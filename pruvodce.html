@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Průvodce dokumenty · Fragmento Holiday</title>
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fokus,#2F4F4F);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:10;background:var(--karta);border-bottom:1px solid var(--linka-jemna)}
+.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.top a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.prog{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--text-3)}
+.prog i{display:block;width:120px;height:6px;border-radius:3px;background:var(--linka);overflow:hidden}
+.prog i b{display:block;height:100%;width:100%;background:var(--akcent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+header.h{padding:40px 0 8px}
+.kick{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--program);margin:0 0 8px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,7vw,4rem);line-height:1.02;margin:0 0 14px;color:var(--akcent)}
+.lead{font-size:1.15rem;color:var(--text-2);max-width:62ch;margin:0}
+.video{margin:28px 0 8px;border-radius:20px;overflow:hidden;background:#16211E;box-shadow:0 20px 50px rgba(30,40,36,.22)}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+details.tr{margin:8px 0 0;color:var(--text-2);font-size:.95rem}
+details.tr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+details.tr p{margin:0 0 10px;max-width:68ch}
+.roles{margin:36px 0 8px}
+.roles h2,.sec h2{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--program);margin:0 0 12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--linka-pole);background:var(--karta);color:var(--text);font:600 1rem "DM Sans",sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--akcent);color:var(--na-akcentu);border-color:var(--akcent)}
+.roles p{color:var(--text-3);font-size:.95rem;margin:10px 0 0;max-width:70ch}
+.sec{margin:40px 0 0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;background:var(--karta);border:1px solid var(--linka-jemna);border-radius:20px;padding:20px 18px;transition:opacity .2s}
+.step.dim{opacity:.38}
+.step .n{grid-row:1/4;width:44px;height:44px;border-radius:50%;background:var(--akcent);color:var(--na-akcentu);display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h3{margin:0;font-size:1.3rem;line-height:1.2}
+.step .meta{font-size:.85rem;color:var(--text-3)}
+.step .meta b{color:var(--program);font-weight:700}
+.step p{margin:0;color:var(--text-2);max-width:66ch}
+.step ul{margin:4px 0 0;padding-left:18px;color:var(--text-2)}
+.step li{margin:2px 0}
+.step .ask{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--program-podklad);color:var(--text);font-size:.95rem}
+.step .ask b{color:var(--program)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--linka-pole);text-decoration:none;font-weight:600;background:var(--bg)}
+.links a.pri{background:var(--akcent);color:var(--na-akcentu);border-color:var(--akcent)}
+.links a:hover{border-color:var(--akcent)}
+.step label{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:.95rem;color:var(--text-2);cursor:pointer}
+.step label input{width:22px;height:22px;accent-color:var(--akcent)}
+.step > *:not(.n){grid-column:2}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tip{background:var(--bg-pas);border-radius:16px;padding:16px 18px}
+.tip b{display:block;margin-bottom:4px}
+.tip p{margin:0;color:var(--text-2);font-size:.95rem}
+footer{padding:48px 0 80px;color:var(--text-3);font-size:.9rem}
+@media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto}.step > *:not(.n){grid-column:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="top"><div class="wrap"><a href="index.html">← Rozcestník</a><div class="prog" aria-live="polite"><span id="pt">0 z 14 hotovo</span><i><b id="pb"></b></i></div></div></div>
+<main class="wrap">
+<header class="h">
+ <p class="kick">Průvodce dokumenty</p>
+ <h1>Fragmento Holiday krok za krokem</h1>
+ <p class="lead">Čtrnáct zastavení, od úvodního videa po seznam toho, co ještě chybí. Každé říká, co v dokumentu najdete, na co se zaměřit a co od vás potřebujeme. Celé to zabere zhruba dvě hodiny, ale nemusíte ho projít celé: vyberte si roli a průvodce zvýrazní, co se týká vás.</p>
+</header>
+
+<div class="video"><video controls preload="metadata" poster="video/intro-poster.jpg" playsinline><source src="video/intro.mp4" type="video/mp4"></video></div>
+<details class="tr"><summary>Přepis videa (77 s)</summary>
+ <p>Fragmento Holiday. Pobyt v nemovitostech, které známe do detailu. Holiday je nová podznačka Fragmenta pro veřejnost. Kdokoli si tu může rezervovat apartmán nebo vilu přímo, bez prostředníka. Cena je celková a žádné příplatky nepřijdou. Rezervace má čtyři kroky: termín a hosté, údaje, platba a potvrzení. Za každý pobyt host získává body. Jeden bod za euro, sto bodů jsou tři eura. Body platí 24 měsíců a použijí se při platbě dalšího pobytu. Úroveň roste s pobyty: Host, Stálý host a Domácí. Cena je pro všechny stejná. Mění se jen to, kolik se vrací. V účtu host vidí pobyty, body i doklady. Přihlásí se odkazem z e-mailu, bez hesla. Všechno existuje česky i anglicky, ve světlém i tmavém režimu. Vizuální směr se jmenuje Zlatá hodinka: teplo, světlo a klid. Teď vás provedeme všemi dokumenty, krok za krokem. Nejedete do hotelu. Vracíte se na svoje.</p>
+</details>
+
+<section class="roles" aria-labelledby="rh"><h2 id="rh">Kdo jste?</h2>
+ <div class="chips" id="chips" role="group" aria-label="Role">
+  <button type="button" data-r="all" aria-pressed="true">Všichni</button>
+  <button type="button" data-r="kl" aria-pressed="false">Klient (David)</button>
+  <button type="button" data-r="gr" aria-pressed="false">Grafik</button>
+  <button type="button" data-r="vy" aria-pressed="false">Vývoj</button>
+  <button type="button" data-r="pr" aria-pressed="false">Právník a provoz</button>
+ </div>
+ <p id="rp">Zobrazuje se všech čtrnáct zastavení.</p>
+</section>
+
+<section class="sec" aria-labelledby="oh"><h2 id="oh">Než začnete: tři věci, které se v ukázkách opakují</h2>
+ <div class="tips">
+  <div class="tip"><b>Lišta návrhu nahoře</b><p>Na každé obrazovce je přepínač <i>Režim</i> (světlý, tmavý), <i>Jazyk</i> (česky, anglicky) a <i>Fáze</i> (1 nebo 2). Fáze 1 ukazuje jen úroveň Host, fáze 2 přidá Stálého hosta a Domácího.</p></div>
+  <div class="tip"><b>Štítek „Ukázka“</b><p>Cokoli s tímto štítkem je vzorová data. Čísla v hranatých závorkách, třeba [X] nebo [datum], doplní klient. Nejsou to chyby.</p></div>
+  <div class="tip"><b>Tahle verze je návrh</b><p>Statické stránky bez backendu, neindexované. Slouží k posouzení, ne k nasazení. Co se musí před spuštěním změnit, říká poslední zastavení.</p></div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="sh"><h2 id="sh">Zastavení</h2>
+<ol class="steps" id="steps">
+
+<li class="step" data-roles="kl gr vy pr" data-id="1"><span class="n">1</span>
+ <h3>Úvodní video</h3><div class="meta"><b>2 min</b> · všichni</div>
+ <p>Celý koncept za 77 sekund: čím Holiday je, jak vypadá rezervace, jak fungují body a úrovně, co host vidí v účtu a jaký je vizuální směr. Pustíte-li si ho nahoře na stránce, budete v dalších krocích vědět, kam se dívat.</p>
+ <label><input type="checkbox"> Mám za sebou</label></li>
+
+<li class="step" data-roles="kl gr vy pr" data-id="2"><span class="n">2</span>
+ <h3>Koncepce a zadání</h3><div class="meta"><b>30 min</b> · hlavní dokument, ostatní z něj vycházejí</div>
+ <p>Hosté a jejich cesty, architektura informací, klíčové obrazovky, věrnostní program, důvěra, tři vizuální směry a seznam blokujících bodů.</p>
+ <ul><li>Kapitola 0: kde se koncepce odchýlila od původního zadání a proč.</li><li>Kapitola 4: pravidla bodů a úrovní.</li><li>Kapitola 9: deset otevřených bodů, kdo je řeší.</li></ul>
+ <div class="ask"><b>Od klienta:</b> potvrdit, že kapitola 0 a rozhodnutí o bodech (100 bodů = 3 €, násobiče ×1 / ×1,5 / ×2) a směru A „Zlatá hodinka“ platí.</div>
+ <div class="links"><a class="pri" href="koncept/koncepce.html">Otevřít koncepci</a></div>
+ <label><input type="checkbox"> Přečteno</label></li>
+
+<li class="step" data-roles="kl gr pr" data-id="3"><span class="n">3</span>
+ <h3>Věrnostní program v rozhraní</h3><div class="meta"><b>15 min</b> · klient, grafik, právník</div>
+ <p>Jak se body a úrovně ukazují hostovi a proč to nepůsobí jako slevový e-shop. Program se ukazuje na třech místech: u ceny na detailu, v potvrzení a v účtu.</p>
+ <ul><li>Body se vždy ukazují s hodnotou v eurech.</li><li>Postup k další úrovni je pozvánka, ne tlak.</li><li>Úroveň nemění cenu pobytu, jen kolik se vrací.</li></ul>
+ <div class="ask"><b>Od právníka:</b> projít pravidla expirace, nevratnosti a změny programu (označeno „ke schválení právníkem“).</div>
+ <div class="links"><a class="pri" href="koncept/vernostni-ux.html">Otevřít</a></div>
+ <label><input type="checkbox"> Přečteno</label></li>
+
+<li class="step" data-roles="vy pr" data-id="4"><span class="n">4</span>
+ <h3>Stavy rezervace a bodů</h3><div class="meta"><b>15 min</b> · vývoj, provoz</div>
+ <p>Životní cyklus rezervace od držení termínu po stornování a stavy bodů od „čeká“ po „expirováno“. Pravidla pro backend: idempotentní platba, blokace termínu od kroku 2, mapování „obsazeno“ na „vypršelo“.</p>
+ <div class="links"><a class="pri" href="koncept/stavy-rezervace.html">Otevřít</a><a href="rezervace/stavy.html">Jak stavy vidí host</a></div>
+ <label><input type="checkbox"> Přečteno</label></li>
+
+<li class="step" data-roles="gr kl" data-id="5"><span class="n">5</span>
+ <h3>Zadání pro grafika</h3><div class="meta"><b>10 min</b> · grafik, klient</div>
+ <p>Co se mělo dodat, v jakém pořadí a podle čeho se výsledek posuzuje. Obsahuje pravidla, která se nesmí porušit (například „nemovitosti, apartmány, vily“ místo „domy“, žádné fotky obchodníků, žádná nemovitost dvakrát), a kritéria přijetí.</p>
+ <div class="links"><a class="pri" href="koncept/zadani-grafik.html">Otevřít</a></div>
+ <label><input type="checkbox"> Přečteno</label></li>
+
+<li class="step" data-roles="gr vy" data-id="6"><span class="n">6</span>
+ <h3>Rozdíly proti Fragmentu</h3><div class="meta"><b>10 min</b> · grafik, vývoj</div>
+ <p>Co Holiday zdědil ze šablony Fragmento (logo, písma, tokeny, pravidla) a co je nové: Mosaz pro body a úroveň, Broskev jako nálada, tmavý režim a nové komponenty.</p>
+ <div class="links"><a class="pri" href="koncept/rozdily.html">Otevřít</a></div>
+ <label><input type="checkbox"> Přečteno</label></li>
+
+<li class="step" data-roles="gr kl" data-id="7"><span class="n">7</span>
+ <h3>Brandmanuál 1.0</h3><div class="meta"><b>20 min</b> · schváleno 27. 10. 2026</div>
+ <p>Podstata značky, logo a jeho ochranná zóna, barvy s naměřenými kontrasty v obou režimech, typografie, fotografie, tón textů a vizuální jazyk věrnostního programu.</p>
+ <ul><li>Zlatá je jen pro jednání (Rezervovat, Zaplatit), Mosaz pro body a úroveň.</li><li>Broskev je jen plocha, nikdy text.</li></ul>
+ <div class="links"><a class="pri" href="brandmanual.html">Otevřít brandmanuál</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="gr vy" data-id="8"><span class="n">8</span>
+ <h3>Knihovna komponent</h3><div class="meta"><b>15 min</b> · grafik, vývoj</div>
+ <p>Tlačítka, chipy, vstupy, karta nemovitosti, kalendář s cenou, panel rezervace, rozpis ceny, krokový ukazatel, karta úrovně, razítko pobytu, stavové hlášky. Všechny obrazovky je používají beze změny.</p>
+ <div class="links"><a class="pri" href="components.html">Otevřít komponenty</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="gr kl" data-id="9"><span class="n">9</span>
+ <h3>Inspirace</h3><div class="meta"><b>10 min</b> · odkud co bereme</div>
+ <p>Reference (Amazing Places, Booking, Mr &amp; Mrs Smith, Sonder, Plum Guide), co z nich přebíráme, pořadí nasazení a co nekopírujeme.</p>
+ <div class="links"><a class="pri" href="inspirace.html">Otevřít</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="kl gr vy pr" data-id="10"><span class="n">10</span>
+ <h3>Objevování: od úvodu k detailu</h3><div class="meta"><b>20 min</b> · pět obrazovek</div>
+ <p>Úvodní stránka s vyhledávačem a poradcem, hledání s filtry a živým počtem, detail nemovitosti s lepivým panelem rezervace, doporučení poradce a stavy (načítání, prázdno, chyba). Zkuste filtr „Pes vítán“: záměrně nic nenajde, aby šlo vidět prázdný stav.</p>
+ <div class="links"><a class="pri" href="objevovani/domu.html">Domů</a><a href="objevovani/hledani.html">Hledání</a><a href="objevovani/detail.html">Detail</a><a href="objevovani/doporuceni.html">Doporučení</a><a href="objevovani/stavy.html">Stavy</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="kl gr vy pr" data-id="11"><span class="n">11</span>
+ <h3>Rezervace ve čtyřech krocích</h3><div class="meta"><b>20 min</b> · nejdůležitější cesta</div>
+ <p>Termín a hosté, údaje, platba, potvrzení. Souhrn ceny je vidět po celou dobu a žádná položka se neobjeví až v platbě. Zkuste to na telefonu, hlavní cesta se má zvládnout jednou rukou.</p>
+ <ul><li>Krok 3: přepínač uplatnění bodů a klidný časovač držení termínu.</li><li>Stavy: platba selhala, vypršelo držení, termín mezitím obsazen.</li></ul>
+ <div class="links"><a class="pri" href="rezervace/krok-1-termin.html">Krok 1</a><a href="rezervace/krok-2-udaje.html">Krok 2</a><a href="rezervace/krok-3-platba.html">Krok 3</a><a href="rezervace/krok-4-potvrzeni.html">Krok 4</a><a href="rezervace/stavy.html">Stavy</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="kl gr vy pr" data-id="12"><span class="n">12</span>
+ <h3>Účet hosta</h3><div class="meta"><b>20 min</b> · osm obrazovek</div>
+ <p>Přihlášení bez hesla, vypršelý odkaz, přehled, detail pobytu, body, úroveň, doklady s profilem a prázdné stavy. Přepněte fázi na 2 a uvidíte, jak se po zapnutí rozšíří úrovně.</p>
+ <div class="links"><a class="pri" href="ucet/prihlaseni.html">Přihlášení</a><a href="ucet/prehled.html">Přehled</a><a href="ucet/pobyt-detail.html">Detail pobytu</a><a href="ucet/body.html">Body</a><a href="ucet/uroven.html">Úroveň</a><a href="ucet/doklady-profil.html">Doklady a profil</a><a href="ucet/odkaz-vyprsel.html">Odkaz vypršel</a><a href="ucet/prazdne-stavy.html">Prázdné stavy</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="kl pr" data-id="13"><span class="n">13</span>
+ <h3>Obsahové stránky</h3><div class="meta"><b>25 min</b> · texty ke schválení</div>
+ <p>Jak to funguje, věrnostní program, storno a podmínky, standard Fragmenta, pomoc a kontakt. Tady jsou texty, které musí před zveřejněním schválit právník (značka „Ke schválení právníkem“).</p>
+ <div class="ask"><b>Od právníka:</b> storno a podmínky (11 míst), pravidla bodů, ochrana osobních údajů, ubytovací poplatek a daně.</div>
+ <div class="links"><a class="pri" href="obsah/jak-to-funguje.html">Jak to funguje</a><a href="obsah/vernostni-program.html">Věrnostní program</a><a href="obsah/storno-a-podminky.html">Storno a podmínky</a><a href="obsah/standard.html">Standard Fragmenta</a><a href="obsah/pomoc.html">Pomoc</a><a href="obsah/kontakt.html">Kontakt</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+<li class="step" data-roles="kl pr vy" data-id="14"><span class="n">14</span>
+ <h3>E-mailové šablony a co zbývá</h3><div class="meta"><b>20 min</b> · sedm šablon česky i anglicky</div>
+ <p>Potvrzení, příprava na příjezd, po pobytu, expirace bodů, storno hostem a storno z naší strany. Na konci projděte, co zbývá doplnit.</p>
+ <ul><li><b>Klient doplní:</b> firmu a IČ, ceny, délku držení termínu, platební bránu, kontakty, výhody Stálého hosta a Domácího.</li><li><b>Právník schválí:</b> storno, pravidla bodů, souhlasy a e-mailové texty.</li><li><b>Vývoj dodělá:</b> zpracování anglických placeholderů, zapojení odkazů, odstranění poznámek návrhu.</li></ul>
+ <div class="links"><a class="pri" href="obsah/emaily/index.html">Otevřít e-maily</a></div>
+ <label><input type="checkbox"> Prohlédnuto</label></li>
+
+</ol></section>
+<footer>Fragmento Holiday · návrh v1 · pracovní verze, neindexováno. Průběh si prohlížeč pamatuje jen u vás.</footer>
+</main>
+<script>
+(function(){
+ var KEY='fh-pruvodce', done={}, steps=[].slice.call(document.querySelectorAll('.step'));
+ try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){done={}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+ function count(){var n=0;steps.forEach(function(s){if(done[s.dataset.id])n++});
+  document.getElementById('pt').textContent=n+' z '+steps.length+' hotovo';
+  document.getElementById('pb').style.transform='scaleX('+(n/steps.length)+')'}
+ steps.forEach(function(s){var c=s.querySelector('input'); c.checked=!!done[s.dataset.id];
+  c.addEventListener('change',function(){if(c.checked)done[s.dataset.id]=1;else delete done[s.dataset.id];save();count()})});
+ count();
+ var txt={all:'Zobrazuje se všech čtrnáct zastavení.',kl:'Pro klienta: koncepce, věrnostní program, brandmanuál a všechny obrazovky. Nejdůležitější je 2, 3, 11 a 14.',gr:'Pro grafika: zadání, brandmanuál, komponenty a všechny obrazovky.',vy:'Pro vývoj: stavy, komponenty, rozdíly proti Fragmentu a seznam toho, co zbývá dodělat.',pr:'Pro právníka a provoz: věrnostní program, stavy rezervace, obsahové stránky s texty ke schválení a e-maily.'};
+ [].forEach.call(document.querySelectorAll('#chips button'),function(b){b.addEventListener('click',function(){
+  var r=b.dataset.r; [].forEach.call(document.querySelectorAll('#chips button'),function(x){x.setAttribute('aria-pressed',x===b)});
+  steps.forEach(function(s){s.classList.toggle('dim',r!=='all'&&s.dataset.roles.split(' ').indexOf(r)<0)});
+  document.getElementById('rp').textContent=txt[r]})});
+})();
+</script></body></html>
