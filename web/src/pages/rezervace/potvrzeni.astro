@@ -1,0 +1,75 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RezKroky from "../../components/RezKroky.astro";
+import RezSouhrn from "../../components/RezSouhrn.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title="Rezervace potvrzena" css={["rezervace"]} header="rez">
+<main id="obsah" class="rez">
+<div class="wrap">
+  <RezKroky krok={4} />
+  <div class="rez-mrizka">
+    <div class="hlavni">
+      <header class="potvrzeni-hlava">
+        <svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-ok"}/></svg>
+        <h1 class="h1r" tabindex="-1" data-en="Your booking is confirmed">Rezervace je potvrzená</h1>
+        <p class="perex" data-p-email></p>
+      </header>
+      <p class="cislo-rez"><span data-en="Booking number">Číslo rezervace</span> <strong data-p-cislo></strong></p>
+      <section class="rez-blok" aria-labelledby="f-h">
+        <h2 class="sr" id="f-h" data-en="Your stay">Váš pobyt</h2>
+        <div class="fakta">
+          <div><small data-en="Arrival">Příjezd</small><b class="num" data-p-od></b><span class="napoveda" data-en="from 3 pm">od 15:00</span></div>
+          <div><small data-en="Departure">Odjezd</small><b class="num" data-p-do></b><span class="napoveda" data-en="by 10 am">do 10:00</span></div>
+          <div class="cele"><small data-en="Guests">Hosté</small><b data-p-hoste></b></div>
+        </div>
+      </section>
+      <section class="rez-blok" aria-labelledby="d-h">
+        <header><h2 class="h2r" id="d-h" data-en="What happens next">Co se stane dál</h2></header>
+        <ol class="casova-osa" data-p-osa></ol>
+      </section>
+      <p class="ucet-poznamka"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-zamek"}/></svg><span data-p-ucet></span></p>
+      <div class="akce-vice">
+        <a class="btn" href={b + "ucet/"} data-en="Go to your account">Přejít do účtu</a>
+        <a class="btn ghost" href="#" data-p-kalendar><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-kalendar"}/></svg><span data-en="Add to calendar">Přidat do kalendáře</span></a>
+        <a class="btn ghost" href={b + "ucet/doklady/"}><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-dolu"}/></svg><span data-en="Documents">Doklady</span></a>
+      </div>
+    </div>
+    <RezSouhrn otevreno />
+  </div>
+</div>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { vyplnSouhrn } from "../../scripts/souhrn";
+  import { addDays } from "../../api/mock";
+  import { bySlug } from "../../data/properties";
+  import { $, t, esc, dateLong, guestsWord, url, onLang } from "../../scripts/ui";
+
+  const b = api.lastBooking();
+  if (!b) location.replace(url(""));
+  function kresli() {
+    if (!b) return; const q = b.quote; const p = bySlug(q.slug)!;
+    vyplnSouhrn(q, b);
+    const mail = esc(b.contact?.email ?? "");
+    $("[data-p-email]")!.innerHTML = t(`Děkujeme. Potvrzení jsme poslali na ${mail}.`, `Thank you. We’ve sent the confirmation to ${mail}.`);
+    $("[data-p-cislo]")!.textContent = b.id;
+    $("[data-p-od]")!.innerHTML = dateLong(q.checkIn);
+    $("[data-p-do]")!.innerHTML = dateLong(q.checkOut);
+    $("[data-p-hoste]")!.innerHTML = guestsWord(q.guests);
+    const ok = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6.5 12.5 3.6 3.6 7.4-7.6"/></svg>';
+    $("[data-p-osa]")!.innerHTML = `
+      <li class="hotovo"><span class="co-bod" aria-hidden="true">${ok}</span><span class="kdy">${t("Hotovo", "Done")}</span><b>${t("Zaplaceno a potvrzeno", "Paid and confirmed")}</b><span class="pop">${t("Potvrzení a doklad máte v e-mailu i ve svém účtu.", "Your confirmation and receipt are in your email and in your account.")}</span></li>
+      <li class="ted"><span class="co-bod" aria-hidden="true"></span><span class="kdy">${t("Teď", "Now")}</span><b>${t("Doplňte údaje ostatních hostů", "Add the other guests’ details")}</b><span class="pop">${t("Ve svém účtu, nejpozději do ", "In your account, by ")}${dateLong(addDays(q.checkIn, -7))}.</span><a class="btn osa-akce" href="${url("ucet/pobyt/")}?id=${encodeURIComponent(b.id)}">${t("Doplnit údaje hostů", "Add guest details")}</a></li>
+      <li><span class="co-bod" aria-hidden="true"></span><span class="kdy">${dateLong(addDays(q.checkIn, -3))}</span><b>${t("Pošleme pokyny k příjezdu", "We’ll send arrival instructions")}</b><span class="pop">${t("Jak se dostat dovnitř, kontakt na nás a tipy na místo.", "How to get in, how to reach us and tips for the area.")}</span></li>
+      <li><span class="co-bod" aria-hidden="true"></span><span class="kdy">${dateLong(q.checkIn)}</span><b>${t("Příjezd", "Arrival")}</b><span class="pop">${t(`Od 15:00 v ${esc(p.name.cs)}. Kdybyste se zdrželi, napište nám.`, `From 3 pm at ${esc(p.name.en)}. If you’re running late, let us know.`)}</span></li>
+      <li><span class="co-bod" aria-hidden="true"></span><span class="kdy">${t("Po odjezdu", "After departure")}</span><b>${t(`Připíšeme ${q.pointsEarned} bodů a zeptáme se na pobyt`, `We’ll credit ${q.pointsEarned} points and ask how it went`)}</b><span class="pop">${t("Jeden e-mail, žádné naléhání.", "One email, no nagging.")}</span></li>`;
+    $("[data-p-ucet]")!.innerHTML = t(`Z ${mail} jsme vám založili účet. Přihlásíte se odkazem, který vám pošleme, heslo nepotřebujete.`, `We’ve created your account from ${mail}. You sign in with a link we email you, no password needed.`);
+    // soubor .ics pro kalendář
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fragmento Holiday//CS", "BEGIN:VEVENT", `UID:${b.id}@fragmento-holiday`, `DTSTART;VALUE=DATE:${q.checkIn.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${q.checkOut.replace(/-/g, "")}`, `SUMMARY:Fragmento Holiday: ${p.name.cs}`, `LOCATION:${p.place.cs}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = $<HTMLAnchorElement>("[data-p-kalendar]")!; a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); a.download = `${b.id}.ics`;
+  }
+  kresli(); onLang(kresli);
+  $<HTMLElement>("h1")?.focus();
+</script>
+</Layout>

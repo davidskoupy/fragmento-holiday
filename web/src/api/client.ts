@@ -1,0 +1,57 @@
+// Jediný vstup šablony k datům. Stránky volají jen tyto funkce.
+// Bez PUBLIC_API_URL běží mock v prohlížeči (src/api/mock.ts).
+// S PUBLIC_API_URL volá backend podle contract/openapi.yaml.
+import * as mock from "./mock";
+import type { Booking, Contact, Guest, QuoteRequest, Quote, AvailabilityDay, Property, PointsAccount, Tier, DocumentItem, Config } from "./types";
+
+const API = (import.meta.env.PUBLIC_API_URL as string | undefined)?.replace(/\/$/, "");
+
+async function http<R>(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<R> {
+  let r: Response;
+  try {
+    r = await fetch(API + path, {
+      method, credentials: "include",
+      headers: { "Content-Type": "application/json", "Accept-Language": document.documentElement.lang, ...headers },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch { throw { code: "NETWORK", message: "Spojení se nepodařilo." }; }
+  if (!r.ok) throw await r.json().catch(() => ({ code: "NETWORK", message: r.statusText }));
+  return r.status === 204 ? (undefined as R) : r.json();
+}
+
+const live = !!API;
+
+export const api = {
+  live,
+  config: (): Promise<Config> => (live ? http("GET", "/config") : Promise.resolve(mock.config)),
+  listProperties: (): Promise<Property[]> => (live ? http("GET", "/properties") : mock.listProperties()),
+  getProperty: (slug: string): Promise<Property> => (live ? http("GET", `/properties/${slug}`) : mock.getProperty(slug)),
+  availability: (slug: string, from: string, days: number): Promise<AvailabilityDay[]> =>
+    live ? http("GET", `/properties/${slug}/availability?from=${from}&days=${days}`) : mock.getAvailability(slug, from, days),
+  quote: (r: QuoteRequest): Promise<Quote> => (live ? http("POST", "/quotes", r) : mock.createQuote(r)),
+
+  // rezervace
+  startBooking: (r: QuoteRequest): Promise<Booking> => (live ? http("POST", "/bookings", r) : mock.startBooking(r)),
+  draft: (): Booking | null => mock.draft(), // rozpracovaná rezervace se drží v prohlížeči i s backendem (id + kalkulace)
+  updateDraft: (p: { contact?: Contact; usePoints?: boolean }): Promise<Booking> =>
+    live ? http("PATCH", `/bookings/${mock.draft()?.id}`, p) : mock.updateDraft(p),
+  hold: (): Promise<Booking> => (live ? http("POST", `/bookings/${mock.draft()?.id}/hold`) : mock.hold()),
+  pay: (method: Booking["paymentMethod"], key: string): Promise<Booking> =>
+    live ? http("POST", `/bookings/${mock.draft()?.id}/payments`, { method }, { "Idempotency-Key": key }) : mock.pay(method, key),
+  lastBooking: () => mock.lastBooking(),
+
+  // účet
+  session: (): Guest | null => mock.session(),
+  requestMagicLink: (email: string) => (live ? http("POST", "/auth/magic-link", { email }) : mock.requestMagicLink(email)),
+  // Odkaz z e-mailu vede na ucet/prihlaseni/?token=…; backend nastaví session cookie a vrátí hosta.
+  verifyMagicLink: (expired = false): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/verify", { token: new URLSearchParams(location.search).get("token") }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : mock.verifyMagicLink(expired)),
+  signOut: () => { if (live) void http("POST", "/auth/logout").catch(() => undefined); mock.signOut(); },
+  updateMe: (p: Partial<Guest>) => (live ? http("PATCH", "/me", p) : mock.updateMe(p)),
+  myBookings: (): Promise<Booking[]> => (live ? http("GET", "/me/bookings") : mock.myBookings()),
+  cancelBooking: (id: string) => (live ? http("POST", `/me/bookings/${id}/cancel`) : mock.cancelBooking(id)),
+  points: (): Promise<PointsAccount | null> => (live ? http("GET", "/me/points") : Promise.resolve(mock.pointsSync())),
+  tier: (): Promise<Tier | null> => (live ? http("GET", "/me/tier") : Promise.resolve(mock.currentTier())),
+  documents: (): Promise<DocumentItem[]> => (live ? http("GET", "/me/documents") : Promise.resolve(mock.documentsSync())),
+};

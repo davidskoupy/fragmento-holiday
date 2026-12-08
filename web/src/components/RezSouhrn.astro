@@ -1,0 +1,24 @@
+---
+// Souhrn rezervace vpravo (na mobilu sbalený). Plní ho scripts/souhrn.ts.
+interface Props { otevreno?: boolean }
+const { otevreno = false } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<aside class={`souhrn${otevreno ? " otevreno" : ""}`} aria-labelledby="sou-h" data-souhrn>
+  <div class="sou-top">
+    <img data-sou-foto src={b + "assets/img/ai-terasa-rano.webp"} alt="" width="1600" height="1067">
+    <div>
+      <h2 class="sou-nazev" id="sou-h" data-sou-nazev>…</h2>
+      <p class="sou-misto" data-sou-misto></p>
+      <p data-sou-termin></p>
+      <p data-sou-noci></p>
+    </div>
+    <button type="button" class="sou-rozbal" aria-expanded={otevreno ? "true" : "false"} aria-controls="sou-telo"><span data-en="Price breakdown">Rozpis ceny</span><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-dolu"}/></svg></button>
+  </div>
+  <div class="sou-telo" id="sou-telo">
+    <p class="sou-zaplaceno" data-sou-zaplaceno hidden></p>
+    <dl class="rozpis" data-sou-rozpis></dl>
+    <p class="radek-body" data-sou-body></p>
+    <p class="sou-storno" data-sou-storno></p>
+  </div>
+</aside>

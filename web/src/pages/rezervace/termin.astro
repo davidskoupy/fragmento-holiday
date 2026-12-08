@@ -1,0 +1,110 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import RezKroky from "../../components/RezKroky.astro";
+import RezSouhrn from "../../components/RezSouhrn.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title="Rezervace: termín a hosté" css={["rezervace"]} header="rez">
+<main id="obsah" class="rez">
+<div class="wrap">
+  <RezKroky krok={1} />
+  <div class="rez-mrizka">
+    <RezSouhrn />
+    <div class="hlavni">
+      <a class="odkaz zpet" href={b + "hledani/"} data-zpet><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-vlevo"}/></svg><span data-en="Back to the property">Zpět na nemovitost</span></a>
+      <h1 class="h1r" data-en="Dates and guests">Termín a hosté</h1>
+      <p class="perex" data-en="Choose your arrival and departure. The total price is in the summary, nothing is added later.">Vyberte příjezd a odjezd. Celkovou cenu vidíte hned a nic se k ní později nepřidává.</p>
+      <div data-chyba></div>
+      <form class="rez-form" novalidate data-form>
+        <section class="rez-blok" aria-labelledby="t-h">
+          <header><h2 class="h2r" id="t-h" data-en="Stay dates">Termín pobytu</h2></header>
+          <div data-rez-kal></div>
+          <div class="kal-legenda"><span><i class="l-vyber"></i><span data-en="arrival and departure">příjezd a odjezd</span></span><span><i class="l-rozsah"></i><span data-en="your stay">váš pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
+        </section>
+        <section class="rez-blok" aria-labelledby="h-h">
+          <header><h2 class="h2r" id="h-h" data-en="Guests">Hosté</h2><p data-limit></p></header>
+          <div class="hoste-radek">
+            <div class="pocitadlo" data-min="1" data-max="12" role="group" aria-labelledby="h-dosp" data-r-dosp>
+              <span><span id="h-dosp" data-en="Adults">Dospělí</span><span class="napoveda" data-en="Age 13+">od 13 let</span></span>
+              <span class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Fewer adults">−</button><output value="2" aria-live="polite">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="More adults">+</button></span>
+            </div>
+          </div>
+          <div class="hoste-radek">
+            <div class="pocitadlo" data-min="0" data-max="12" role="group" aria-labelledby="h-deti" data-r-deti>
+              <span><span id="h-deti" data-en="Children">Děti</span><span class="napoveda" data-en="Up to 12">do 12 let</span></span>
+              <span class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Fewer children">−</button><output value="0" aria-live="polite">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="More children">+</button></span>
+            </div>
+          </div>
+        </section>
+        <div class="akce-krok">
+          <div class="ak-cena ak-ok"><strong class="num" data-ak-cena></strong><span data-ak-popis></span></div>
+          <div class="ak-cena ak-ne"><strong data-en="Choose your departure">Vyberte odjezd</strong><span data-en="The price appears right away">Cena se ukáže hned</span></div>
+          <button type="submit" class="btn" data-dal><span data-en="Continue to your details">Pokračovat k údajům</span></button>
+        </div>
+        <p class="rez-pozn" data-en="You’re not paying anything yet. You pay in step 3 of 4.">Zatím nic neplatíte. Platíte až v kroku 3 ze 4.</p>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { kalendar } from "../../scripts/kalendar";
+  import { vyplnSouhrn, hlaska } from "../../scripts/souhrn";
+  import { bySlug } from "../../data/properties";
+  import { nightsBetween } from "../../api/mock";
+  import { $, t, eur, nightsWord, url, qs, onLang } from "../../scripts/ui";
+  import type { ApiError } from "../../api/types";
+
+  const q = qs(); const d = api.draft();
+  const slug = q.get("slug") ?? d?.quote.slug;
+  if (!slug || !bySlug(slug)) location.replace(url("hledani/"));
+  const p = bySlug(slug!)!;
+  let od = q.get("od") ?? (d?.quote.slug === slug ? d.quote.checkIn : null);
+  let doo = q.get("do") ?? (d?.quote.slug === slug ? d.quote.checkOut : null);
+  const rez = $("main.rez")!; const form = $<HTMLFormElement>("[data-form]")!;
+  ($("[data-zpet]") as HTMLAnchorElement).href = url(`nemovitost/${slug}/`);
+  $("[data-limit]")!.innerHTML = t(`Děti se počítají do limitu ${p.maxGuests} hostů u této nemovitosti.`, `Children count towards the limit of ${p.maxGuests} guests for this property.`);
+  const pocet = (sel: string, n: number) => { const box = $(sel)!; box.dataset.max = String(p.maxGuests); const o = $<HTMLOutputElement>("output", box)!; o.value = String(n); o.textContent = String(n); $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min); };
+  pocet("[data-r-dosp]", Number(q.get("dosp") ?? 2)); pocet("[data-r-deti]", Number(q.get("deti") ?? 0));
+  const dosp = () => Number($<HTMLOutputElement>("[data-r-dosp] output")!.value);
+  const deti = () => Number($<HTMLOutputElement>("[data-r-deti] output")!.value);
+
+  kalendar({ el: $("[data-rez-kal]")!, slug: slug!, start: od, end: doo, minNights: p.minNights, months: 2, onChange: (s, e) => { od = s; doo = e; prepocitej(); } });
+
+  function chybaText() {
+    if (!od || !doo) return "";
+    if (nightsBetween(od, doo) < p.minNights) return t(`Nejkratší pobyt je ${p.minNights} noci.`, `The minimum stay is ${p.minNights} nights.`);
+    if (dosp() + deti() > p.maxGuests) return t(`Tato nemovitost je nejvýš pro ${p.maxGuests} hostů.`, `This property sleeps up to ${p.maxGuests} guests.`);
+    return "";
+  }
+  async function prepocitej() {
+    const ch = chybaText();
+    $("[data-chyba]")!.innerHTML = ch ? hlaska("info", "i-info", ch, t("Upravte termín nebo počet hostů.", "Adjust the dates or the number of guests.")) : "";
+    rez.classList.toggle("bez-terminu", !(od && doo) || !!ch);
+    $<HTMLButtonElement>("[data-dal]")!.disabled = !(od && doo) || !!ch;
+    if (!(od && doo) || ch) return;
+    const qt = await api.quote({ slug: slug!, checkIn: od, checkOut: doo, adults: dosp(), children: deti() });
+    vyplnSouhrn(qt);
+    $("[data-ak-cena]")!.innerHTML = eur(qt.total);
+    $("[data-ak-popis]")!.innerHTML = `${nightsWord(qt.nights)} · ${t("celková cena", "total price")}`;
+  }
+  document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-pocet]")) setTimeout(prepocitej, 0); });
+  onLang(prepocitej);
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      await api.startBooking({ slug: slug!, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti() });
+      location.href = url("rezervace/udaje/");
+    } catch (err) {
+      const x = err as ApiError;
+      $("[data-chyba]")!.innerHTML = x.code === "NETWORK"
+        ? hlaska("chyba", "i-offline", t("Spojení se přerušilo.", "The connection dropped."), t("Vaše volby máme. Zkuste to znovu, jakmile budete online.", "We still have your choices. Try again once you’re back online."))
+        : hlaska("info", "i-info", t("Tento termín je obsazený.", "These dates are taken."), t("Vyberte prosím jiný termín v kalendáři.", "Please choose other dates in the calendar."));
+    }
+  });
+  if (!(od && doo)) rez.classList.add("bez-terminu");
+  prepocitej();
+</script>
+</Layout>

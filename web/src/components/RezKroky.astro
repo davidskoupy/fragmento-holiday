@@ -1,0 +1,9 @@
+---
+interface Props { krok: 1 | 2 | 3 | 4 }
+const { krok } = Astro.props;
+const kroky = [["Termín a hosté", "Dates and guests"], ["Údaje", "Your details"], ["Platba", "Payment"], ["Potvrzení", "Confirmation"]];
+---
+<nav class="kroky" aria-label="Postup rezervace" data-en-label="Booking steps">
+  <ol>{kroky.map(([cs, en], i) => <li aria-current={i + 1 === krok ? "step" : undefined} class={i + 1 < krok ? "hotovo" : undefined}><span data-en={en}>{cs}</span></li>)}</ol>
+  <p class="kroky-mobil" data-en={`Step ${krok} of 4: ${kroky[krok - 1][1]}`}>{`Krok ${krok} ze 4: ${kroky[krok - 1][0]}`}</p>
+</nav>

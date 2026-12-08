@@ -1,0 +1,336 @@
+openapi: 3.1.0
+info:
+  title: Fragmento Holiday API (kontrakt šablony)
+  version: 0.1.0
+  description: |
+    Kontrakt mezi frontendovou šablonou (web/) a backendem (rezervační systém, platby, katalog).
+    Šablona volá jen tyto endpointy, viz src/api/client.ts. Tvary odpovídají src/api/types.ts.
+    Bez PUBLIC_API_URL běží v prohlížeči mock (src/api/mock.ts), který se chová podle tohoto kontraktu.
+
+    Konvence:
+    - Částky v EUR jako číslo (např. 1120.5). Kč šablona jen dopočítá orientačně.
+    - Datum YYYY-MM-DD, čas ISO 8601.
+    - Texty pro hosty jako objekt { cs, en }.
+    - Přihlášení magic linkem, session v HttpOnly cookie (credentials: include). Hlavička Accept-Language: cs | en.
+    - Chyby vždy jako ApiError s kódem, šablona podle kódu ukazuje stav.
+    - Ceny, dostupnost a hodnocení v mocku jsou ukázkové.
+servers:
+  - url: https://api.example.invalid/v1
+    description: Doplní backend (doména zatím není rozhodnutá)
+tags:
+  - name: katalog
+  - name: rezervace
+  - name: ucet
+paths:
+  /config:
+    get:
+      tags: [katalog]
+      summary: Nastavení programu (fáze, kurz bodů, držení termínu, kontakt)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Config" } } } }
+  /properties:
+    get:
+      tags: [katalog]
+      summary: Seznam nemovitostí v nabídce Holiday
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Property" } } } } }
+  /properties/{slug}:
+    get:
+      tags: [katalog]
+      summary: Detail nemovitosti
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Property" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+  /properties/{slug}/availability:
+    get:
+      tags: [katalog]
+      summary: Dostupnost a cena po dnech (dostupnost = rezervace, včetně dní majitelů)
+      parameters:
+        - $ref: "#/components/parameters/Slug"
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: days, in: query, required: true, schema: { type: integer, minimum: 1, maximum: 400 } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AvailabilityDay" } } } } }
+  /quotes:
+    post:
+      tags: [rezervace]
+      summary: Kalkulace ceny pobytu včetně bodů (nic nerezervuje)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/QuoteRequest" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Quote" } } } }
+        "409": { $ref: "#/components/responses/Error" }
+  /bookings:
+    post:
+      tags: [rezervace]
+      summary: Založí rozpracovanou rezervaci (status koncept)
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/QuoteRequest" } } } }
+      responses:
+        "201": { description: Založeno, content: { application/json: { schema: { $ref: "#/components/schemas/Booking" } } } }
+        "409": { $ref: "#/components/responses/Error" }
+  /bookings/{id}:
+    patch:
+      tags: [rezervace]
+      summary: Doplní kontakt hosta nebo použití bodů
+      parameters: [{ $ref: "#/components/parameters/BookingId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                contact: { $ref: "#/components/schemas/Contact" }
+                usePoints: { type: boolean }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Booking" } } } }
+  /bookings/{id}/hold:
+    post:
+      tags: [rezervace]
+      summary: Podrží termín na Config.holdMinutes (status drzi_se, vyplní heldUntil)
+      parameters: [{ $ref: "#/components/parameters/BookingId" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Booking" } } } }
+        "409": { description: "TERM_TAKEN, termín mezitím někdo obsadil", content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }
+  /bookings/{id}/payments:
+    post:
+      tags: [rezervace]
+      summary: Zaplatí rezervaci přes platební bránu
+      description: |
+        Idempotentní podle hlavičky Idempotency-Key (opakované kliknutí nesmí strhnout peníze dvakrát).
+        Při 3D Secure vrátí Booking se status ceka_3ds; šablona pak čeká na návrat z banky.
+        Po úspěchu status potvrzeno, host je přihlášený (cookie) a body se zapíšou jako čekající.
+      parameters:
+        - $ref: "#/components/parameters/BookingId"
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [method], properties: { method: { type: string, enum: [karta, apple, google] } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Booking" } } } }
+        "402": { description: PAYMENT_DECLINED, content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }
+        "410": { description: HOLD_EXPIRED, content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }
+  /auth/magic-link:
+    post:
+      tags: [ucet]
+      summary: Pošle přihlašovací odkaz (platí 15 minut, jednou). Odkaz vede na /ucet/prihlaseni/?token=…
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [email], properties: { email: { type: string, format: email } } } } }
+      responses:
+        "202": { description: Odesláno (odpověď je stejná, i když e-mail neznáme) }
+  /auth/verify:
+    post:
+      tags: [ucet]
+      summary: Ověří token z odkazu, nastaví session cookie a vrátí hosta
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Guest" } } } }
+        "410": { description: LINK_EXPIRED, content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }
+  /auth/logout:
+    post:
+      tags: [ucet]
+      summary: Odhlásí (smaže session cookie)
+      responses:
+        "204": { description: OK }
+  /me:
+    patch:
+      tags: [ucet]
+      summary: Úprava profilu a marketingového souhlasu
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/Guest" } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Guest" } } } }
+        "401": { $ref: "#/components/responses/Error" }
+  /me/bookings:
+    get:
+      tags: [ucet]
+      summary: Rezervace přihlášeného hosta (párované podle e-mailu)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Booking" } } } } }
+  /me/bookings/{id}/cancel:
+    post:
+      tags: [ucet]
+      summary: Zruší rezervaci podle storno podmínek (podmínky čekají na právníka)
+      parameters: [{ $ref: "#/components/parameters/BookingId" }]
+      responses:
+        "204": { description: Zrušeno }
+  /me/points:
+    get:
+      tags: [ucet]
+      summary: Zůstatek a historie bodů
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/PointsAccount" } } } }
+  /me/tier:
+    get:
+      tags: [ucet]
+      summary: Úroveň hosta (Host / Stálý host / Domácí podle pobytů za 24 měsíců)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Tier" } } } }
+  /me/documents:
+    get:
+      tags: [ucet]
+      summary: Doklady k rezervacím (potvrzení, doklad o platbě)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/DocumentItem" } } } } }
+components:
+  parameters:
+    Slug: { name: slug, in: path, required: true, schema: { type: string }, example: apartina-3kk }
+    BookingId: { name: id, in: path, required: true, schema: { type: string }, example: FH-2027-0142 }
+  responses:
+    Error:
+      description: Chyba
+      content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } }
+  schemas:
+    T:
+      type: object
+      required: [cs, en]
+      properties: { cs: { type: string }, en: { type: string } }
+    Config:
+      type: object
+      required: [phase, holdMinutes, czkRate, pointValue, contact]
+      properties:
+        phase: { type: integer, enum: [1, 2] }
+        holdMinutes: { type: integer, example: 15 }
+        czkRate: { type: number, example: 25 }
+        pointValue: { type: number, description: EUR za 1 bod, example: 0.03 }
+        contact: { type: object, properties: { phone: { type: string }, email: { type: string } } }
+    Property:
+      type: object
+      required: [slug, name, type, country, place, geo, rooms, bathrooms, area, maxGuests, amenities, highlights, perex, photos, nightly, minNights]
+      properties:
+        slug: { type: string }
+        name: { $ref: "#/components/schemas/T" }
+        type: { type: string, enum: [apartman, vila] }
+        country: { type: string, description: "ISO 3166-1 alpha-2, malými písmeny", example: hr }
+        place: { $ref: "#/components/schemas/T" }
+        geo: { type: array, items: { type: number }, minItems: 2, maxItems: 2, description: "[lat, lng]" }
+        rooms: { type: integer }
+        bathrooms: { type: integer }
+        area: { type: number, description: m² }
+        terrace: { type: number }
+        garden: { type: number }
+        maxGuests: { type: integer }
+        amenities: { type: array, items: { type: string, enum: [bazen, more, hory, parkovani, wellness, pes] } }
+        highlights: { type: object, properties: { cs: { type: array, items: { type: string } }, en: { type: array, items: { type: string } } } }
+        perex: { $ref: "#/components/schemas/T" }
+        photos: { type: array, items: { type: string, format: uri } }
+        nightly: { type: number, description: "Cena od, EUR za noc" }
+        minNights: { type: integer }
+        rating: { type: number, minimum: 0, maximum: 10 }
+        reviews: { type: integer }
+    AvailabilityDay:
+      type: object
+      required: [date, available, price]
+      properties: { date: { type: string, format: date }, available: { type: boolean }, price: { type: number } }
+    QuoteRequest:
+      type: object
+      required: [slug, checkIn, checkOut, adults, children]
+      properties:
+        slug: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        adults: { type: integer, minimum: 1 }
+        children: { type: integer, minimum: 0 }
+        usePoints: { type: boolean }
+    QuoteLine:
+      type: object
+      required: [label, amount]
+      properties: { label: { $ref: "#/components/schemas/T" }, amount: { type: number } }
+    Quote:
+      type: object
+      required: [slug, checkIn, checkOut, nights, guests, lines, total, pointsUsed, pointsDiscount, toPay, pointsEarned, pointsEarnedValue, czkApprox, touristTaxNote, freeCancelUntil]
+      properties:
+        slug: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        nights: { type: integer }
+        guests: { type: integer }
+        lines: { type: array, items: { $ref: "#/components/schemas/QuoteLine" } }
+        total: { type: number, description: "EUR, vše v ceně" }
+        pointsUsed: { type: integer }
+        pointsDiscount: { type: number }
+        toPay: { type: number }
+        pointsEarned: { type: integer }
+        pointsEarnedValue: { type: number }
+        czkApprox: { type: number }
+        touristTaxNote: { $ref: "#/components/schemas/T" }
+        freeCancelUntil: { type: string, format: date }
+    Contact:
+      type: object
+      required: [firstName, lastName, email, phone, country]
+      properties:
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string, format: email }
+        phone: { type: string }
+        country: { type: string }
+        note: { type: string }
+    BookingStatus:
+      type: string
+      enum: [koncept, drzi_se, ceka_3ds, plati_se, potvrzeno, doplnit_udaje, platba_selhala, vyprselo, obsazeno, stornovano, probehlo]
+    Booking:
+      type: object
+      required: [id, status, quote, createdAt]
+      properties:
+        id: { type: string, example: FH-2027-0142 }
+        status: { $ref: "#/components/schemas/BookingStatus" }
+        quote: { $ref: "#/components/schemas/Quote" }
+        contact: { $ref: "#/components/schemas/Contact" }
+        heldUntil: { type: string, format: date-time }
+        paymentMethod: { type: string, enum: [karta, apple, google] }
+        createdAt: { type: string, format: date-time }
+    PointsEntry:
+      type: object
+      required: [date, label, points, state]
+      properties:
+        date: { type: string, format: date }
+        label: { $ref: "#/components/schemas/T" }
+        points: { type: integer, description: "+ připsáno, − použito" }
+        state: { type: string, enum: [ceka, pripsano, pouzito, expiruje, expirovano] }
+        expires: { type: string, format: date }
+    PointsAccount:
+      type: object
+      required: [balance, value, pending, history]
+      properties:
+        balance: { type: integer }
+        value: { type: number, description: EUR }
+        pending: { type: integer }
+        nextExpiry: { type: object, properties: { date: { type: string, format: date }, points: { type: integer } } }
+        history: { type: array, items: { $ref: "#/components/schemas/PointsEntry" } }
+    Tier:
+      type: object
+      required: [level, stays24m, multiplier]
+      properties:
+        level: { type: string, enum: [registrovany, host, "stalý", domaci] }
+        stays24m: { type: integer }
+        multiplier: { type: number, enum: [1, 1.5, 2] }
+        nextLevel: { type: object, properties: { level: { type: string }, staysNeeded: { type: integer } } }
+    Guest:
+      type: object
+      properties:
+        email: { type: string, format: email }
+        firstName: { type: string }
+        lastName: { type: string }
+        phone: { type: string }
+        lang: { type: string, enum: [cs, en] }
+        marketing: { type: boolean }
+    DocumentItem:
+      type: object
+      required: [id, type, bookingId, date, amount]
+      properties:
+        id: { type: string }
+        type: { type: string, enum: [potvrzeni, faktura] }
+        bookingId: { type: string }
+        date: { type: string, format: date }
+        amount: { type: number }
+        url: { type: string, format: uri, description: Odkaz na PDF (v mocku chybí) }
+    ApiError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, enum: [TERM_TAKEN, HOLD_EXPIRED, PAYMENT_DECLINED, NETWORK, NOT_FOUND, LINK_EXPIRED] }
+        message: { type: string }

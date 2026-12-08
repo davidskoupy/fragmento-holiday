@@ -1,0 +1,43 @@
+/* Fragmento Holiday – doplňky funkční šablony nad CSS návrhu v1.
+   Jen role a stupnice z tokens.css, žádný hex. */
+
+/* Lišta ukázky (v ostrém webu není) */
+.sablona-lista { background: var(--bg-pas); border-bottom: 1px solid var(--linka-jemna); font-size: var(--t2); }
+.sablona-lista .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m-2) var(--m-4); padding-block: 6px; }
+.sablona-lista .doc-ovl { gap: var(--m-2) var(--m-3); margin-left: auto; }
+.sablona-lista select { min-height: var(--cil); padding: 0 10px; border: 1px solid var(--linka-pole); border-radius: var(--r-control); background: var(--karta); color: var(--text); font: inherit; font-size: var(--t2); }
+.sablona-lista .scenar { display: inline-flex; align-items: center; }
+.seg-btn { min-height: var(--cil); display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid var(--linka-pole); border-radius: var(--r-control); color: var(--text-2); font-size: var(--t2); font-weight: var(--w-med); text-decoration: none; background: transparent; }
+.seg-btn:hover { color: var(--text); }
+.preskocit:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip-path: none; z-index: 100; padding: 8px 14px; background: var(--karta); border-radius: var(--r-control); }
+.hl-bezpecne { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--text-2); }
+
+/* Stav načítání a chyby z API */
+.nacitani { display: grid; place-items: center; min-height: 160px; color: var(--text-3); }
+.api-chyba { display: grid; gap: var(--m-2); padding: var(--m-4); border: 1px solid var(--linka-jemna); border-radius: var(--r-karta, 16px); background: var(--karta); }
+[hidden] { display: none !important; }
+
+/* Kalendář šablony: měsíce vedle sebe, dny s cenou */
+.kal-dvoj { display: grid; gap: var(--m-5); }
+@media (min-width: 768px) { .kal-dvoj { grid-template-columns: 1fr 1fr; } }
+.kal-den[data-iso] { cursor: pointer; }
+.kal-den[data-iso][aria-disabled="true"] { cursor: not-allowed; }
+.kal-ovl { display: flex; align-items: center; justify-content: space-between; gap: var(--m-3); margin-bottom: var(--m-3); }
+.kal-stav { min-height: 1.5em; color: var(--text-2); }
+
+/* Karta nemovitosti s fotkou z katalogu */
+.kn-foto img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; height: auto; background: var(--bg-pas); }
+.gal-pas img { aspect-ratio: 3 / 2; object-fit: cover; background: var(--bg-pas); }
+
+/* Drobné */
+.vyber-hoste { display: grid; gap: var(--m-3); }
+.radek-mezi { display: flex; align-items: center; justify-content: space-between; gap: var(--m-3); }
+.zdroj-dat { color: var(--text-3); }
+.detail-kal[data-detail-kal], [data-hl-kal] { display: block; }
+.kal-dvoj .kal { max-width: none; box-shadow: none; border: 1px solid var(--linka-jemna); }
+@media (max-width: 767px) { .kal-dvoj .kal + .kal { display: none; } }
+.kal-legenda { margin-top: var(--m-3); }
+.kal-den.is-konec.is-nedostupny { cursor: pointer; opacity: 1; }
+.kal-den.is-konec.is-nedostupny b { text-decoration: none; color: var(--na-akcentu); font-weight: var(--w-med); }
+.pr-cena strong span, .lr-cena strong span, .kn-castka strong span { font-size: inherit; color: inherit; font-weight: inherit; }
+h1[tabindex="-1"]:focus { outline: none; }

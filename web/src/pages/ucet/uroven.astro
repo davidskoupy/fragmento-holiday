@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import UcetTaby from "../../components/UcetTaby.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const urovne = [
+  { k: "host", cs: "Host", en: "Guest", kdy: ["Od prvního pobytu", "From your first stay"], nas: ["Za 1 € 1 bod", "1 point for every 1 €"], plus: ["Body na další pobyty, přednostní odpovědi", "Points for future stays, priority replies"], st: 1 },
+  { k: "stalý", cs: "Stálý host", en: "Regular", kdy: ["3 pobyty za 24 měsíců", "3 stays in 24 months"], nas: ["Za 1 € 1,5 bodu", "1.5 points for every 1 €"], plus: ["Pozdní odjezd podle dostupnosti", "Late check-out when available"], st: 2 },
+  { k: "domaci", cs: "Domácí", en: "Local", kdy: ["5 pobytů za 24 měsíců", "5 stays in 24 months"], nas: ["Za 1 € 2 body", "2 points for every 1 €"], plus: ["Termíny dřív než ostatní, osobní poradce", "Early access to dates, a personal advisor"], st: 3 },
+];
+---
+<Layout title="Úroveň" css={["ucet"]} active="ucet">
+<main id="obsah">
+<div class="ucet-wrap ucet">
+  <header class="ucet-hlava"><h1 data-en="What your level means">Co znamená vaše úroveň</h1><p data-en="The more often you come back, the more points you get for each euro. Levels are counted from completed stays in the last 24 months.">Čím častěji se vracíte, tím víc bodů dostanete za každé euro. Úroveň počítáme z dokončených pobytů za posledních 24 měsíců.</p></header>
+  <UcetTaby aktivni="body" />
+  <div class="hlaska info" role="note" data-phase="1-only"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b><span data-en="Phase 1: everyone earns 1 point per 1 €">Fáze 1: všichni dostávají 1 bod za 1 €</span></b><p data-en="Multipliers for higher levels start in phase 2. Switch the phase in the design bar to preview it.">Násobiče pro vyšší úrovně začnou platit ve fázi 2. Náhled přepnete v liště návrhu.</p></div>
+  <section class="blok" aria-labelledby="h-u"><h2 class="sr" id="h-u" data-en="Levels">Úrovně</h2>
+    <div class="urovne">
+      {urovne.map((u) => (
+        <section class={"uroven-k" + (u.st > 1 ? " is-phase2" : "")} data-uroven={u.k}>
+          <article class="karta-uroven"><div class="ku-hlava"><span>Fragmento Holiday</span><span class="ku-stupen" aria-hidden="true">{[1, 2, 3].map((x) => <i class={x <= u.st ? "plny" : undefined}></i>)}</span></div>
+            <p class="ku-jmeno"><span data-en={u.en}>{u.cs}</span><small data-en={u.kdy[1]}>{u.kdy[0]}</small></p>
+            <div class="ku-pata"><span data-en={u.nas[1]}>{u.nas[0]}</span><svg class="ku-klic ico" aria-hidden="true"><use href={b + "ikony.svg#i-klic"}/></svg></div></article>
+          <p class="popis-u" data-en={u.plus[1]}>{u.plus[0]}</p>
+          <p class="fine je-moje-txt" hidden><span class="stav program je-moje" data-en="Your level">Vaše úroveň</span></p>
+        </section>))}
+    </div>
+    <p class="fine" data-en="Sample: the benefits of higher levels are a proposal and still need to be approved.">Ukázka: výhody vyšších úrovní jsou návrh a čekají na schválení.</p>
+  </section>
+  <section class="blok is-phase2" aria-labelledby="h-post"><header><h2 id="h-post" data-en="Your progress">Váš postup</h2></header><div class="panel" data-postup></div></section>
+</div>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { postup } from "../../scripts/uroven";
+  import { $ } from "../../scripts/ui";
+  api.tier().then((tier) => {
+    if (!tier) return;
+    $("[data-postup]")!.innerHTML = postup(tier);
+    const m = document.querySelector<HTMLElement>(`[data-uroven="${tier.level}"]`);
+    if (m) { m.classList.add("aktualni"); m.querySelector<HTMLElement>(".je-moje-txt")!.hidden = false; }
+  });
+</script>
+</Layout>
