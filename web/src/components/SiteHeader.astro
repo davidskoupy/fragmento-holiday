@@ -5,6 +5,7 @@ import Icon from "./Icon.astro";
 import KontaktOsoba from "./KontaktOsoba.astro";
 import { properties, countries } from "../data/properties";
 import { SEKCE, STRANKY, KONTAKT, type SekceKlic } from "../data/nav";
+import { tedSeHodi } from "../data/inspirace";
 import { CATEGORIES, CONTINENTS, continentsInUse, countryOf, TEPLO_V_ZIME, PRO, proCount } from "../data/extras";
 interface Props { onPhoto?: boolean; active?: string }
 const { onPhoto = false, active = "" } = Astro.props;
@@ -15,7 +16,8 @@ const aktivniSekce = SEKCE_STRANKY[active];
 const pocet = (k: string) => properties.filter((p) => p.country === k).length;
 const katPocet = (c: (typeof CATEGORIES)[number]) => properties.filter((p) => c.test(p)).length;
 const KAT_ODKAZ: Record<string, string> = { hory: "hledani/?vyb=hory", more: "hledani/?vyb=more", bazen: "hledani/?vyb=bazen", wellness: "hledani/?vyb=wellness", tropy: `hledani/?zeme=${TEPLO_V_ZIME.join(",")}` };
-const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properties[0];
+// Karta v megamenu: článek z Inspirace, který se hodí na tuto sezónu (podle data buildu)
+const tip = tedSeHodi(undefined, 1)[0];
 ---
 <div class:list={["topbar", { "na-foto": onPhoto }]}>
   <div class="wrap">
@@ -65,12 +67,12 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
         <h2 data-en="Who’s travelling">S kým jedete</h2>
         <ul>{PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={20} w={1.6} /><span data-en={g.label.en}>{g.label.cs}</span><small>{proCount(g.key)}</small></a></li>)}</ul>
       </div>
-      <a class="mega-tip" href={u(`nemovitost/${tip.slug}/`)}>
-        <img src={tip.photos[0]} alt="" width="800" height="600" loading="lazy">
-        <span class="mega-tip-text"><small data-en="Our tip">Náš tip</small><b data-en={tip.name.en}>{tip.name.cs}</b><span data-en={tip.place.en}>{tip.place.cs}</span></span>
+      <a class="mega-tip" href={u(`inspirace/${tip.slug}/`)}>
+        <img src={tip.foto} alt="" width="800" height="600" loading="lazy">
+        <span class="mega-tip-text"><small data-en="Journal · right now">Inspirace · teď se hodí</small><b data-en={tip.nazev.en}>{tip.nazev.cs}</b><span data-en={tip.destinace.en}>{tip.destinace.cs}</span></span>
       </a>
     </div>
-    <div class="wrap mega-pata"><a href={u("hledani/")} class="btn-obrys"><span data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</span></a><a href={u("hledani/?pohled=mapa")} class="mega-mapa"><Icon n="map" s={18} /><span data-en="Browse on the map">Procházet na mapě</span></a></div>
+    <div class="wrap mega-pata"><a href={u("hledani/")} class="btn-obrys"><span data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</span></a><a href={u("hledani/?pohled=mapa")} class="mega-mapa"><Icon n="map" s={18} /><span data-en="Browse on the map">Procházet na mapě</span></a><a href={u("inspirace/")} class="mega-mapa"><Icon n="sun" s={18} /><span data-en="Journal: tips and plans">Inspirace: tipy a plány</span></a></div>
   </div>
   {SEKCE.filter((sk) => sk.skupiny).map((sk) => <div class="megamenu" id={`mega-${sk.k}`} data-megamenu={sk.k} hidden>
     <div class="wrap mega-mrizka mega-info">

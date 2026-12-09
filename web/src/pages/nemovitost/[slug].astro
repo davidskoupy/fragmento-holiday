@@ -11,6 +11,8 @@ import { OSOBA } from "../../data/nav";
 import { properties, countries } from "../../data/properties";
 import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod, MISTNOSTI, mistnostFotky, posteleText, DETI, faqOf } from "../../data/extras";
 import type { Property } from "../../api/types";
+import ClanekKarta from "../../components/ClanekKarta.astro";
+import { clankyPro } from "../../data/inspirace";
 export function getStaticPaths() { return properties.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Property };
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -24,6 +26,7 @@ const feats = featuresOf(p);
 const skupiny = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => ({ g, t: GROUPS[g], f: feats.filter((k) => FEATURES[k].group === g) })).filter((x) => x.f.length);
 const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d);
 const tipy = tipsOf(p);
+const clanky = clankyPro(p.slug).slice(0, 3);
 // Časové pásmo nemovitosti (např. „UTC+8“), aby host v Česku nebo jinde věděl, že jde o místní čas.
 const posun = (tz: string) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(new Date(Date.UTC(2027, 0, 15))).find((x) => x.type === "timeZoneName")?.value.replace("GMT", "UTC") ?? "";
 // Jen když se místní čas liší od českého (Chorvatsko, Itálie nebo Španělsko ho mají stejný).
@@ -175,6 +178,12 @@ const fakta = [
         </>}
         <p class="d2-pozn" data-en={okoli.length ? "Distances are as the crow flies. We send the exact address and arrival instructions after you book." : "We send the exact address and arrival instructions after you book."}>{okoli.length ? "Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a pokyny k příjezdu pošleme po rezervaci." : "Přesnou adresu a pokyny k příjezdu pošleme po rezervaci."}</p>
       </section>
+
+      {clanky.length > 0 && <section id="nez-vyrazite" aria-labelledby="nv-h">
+        <h2 id="nv-h" data-en="Before you go">Než vyrazíte</h2>
+        <div class="ins-mrizka ins-mrizka-detail">{clanky.map((c) => <ClanekKarta c={c} />)}</div>
+        <p class="d2-pozn"><a href={u("inspirace/")} data-en="More in our Journal">Další tipy v Inspiraci</a></p>
+      </section>}
 
       <section id="pruvodce-misto" aria-labelledby="pm-h">
         <h2 id="pm-h" data-en="Ask about the place">Zeptejte se na místo</h2>

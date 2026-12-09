@@ -6,6 +6,7 @@ import type {
   AvailabilityDay, Booking, Config, Contact, DocumentItem, Guest, PointsAccount,
   Property, Quote, QuoteRequest, Tier, Currency, ApiError, ReviewSummary, Review, GuideReply, GuideMessage,
 } from "./types";
+import { clankyPro } from "../data/inspirace";
 import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText, TEPLO_V_ZIME, proOf, proByKey } from "../data/extras";
 
 export const config: Config = {
@@ -313,6 +314,8 @@ export async function askGuide(slug: string, message: string, _history: GuideMes
   if (!slug) return generalGuide(q, L, lang);
   const p = bySlug(slug); if (!p) fail("NOT_FOUND", "Nemovitost nenalezena.");
   const name = lang === "en" ? p!.name.en : p!.name.cs;
+  const zClanku = odpovedZClanku(slug, q, lang);
+  if (zClanku) return { text: zClanku, suggestions: clankyPro(slug)[0]?.otazky[lang] };
   const feats = (featuresBySlug[slug] ?? []).map((f) => (lang === "en" ? FEATURES[f].en : FEATURES[f].cs).toLowerCase());
   const near = (nearbyBySlug[slug] ?? []).map((n) => `${lang === "en" ? n.name.en : n.name.cs} (${kmText(km(p!.geo, n.geo))})`);
   const tips = (tipsBySlug[slug] ?? []).map((t) => (lang === "en" ? t.h.en : t.h.cs));
@@ -326,6 +329,28 @@ export async function askGuide(slug: string, message: string, _history: GuideMes
   else if (/cen|price|kolik|cost|levn/.test(q)) text = L("V kalendáři je cena za noc. Celková cena pobytu už zahrnuje i závěrečný úklid a prádlo, na místě se platí jen pobytová taxa obce. Napřímo neplatíme provizi platformám, proto je to levnější než na Bookingu nebo Airbnb.", "The calendar shows the nightly price. The total for your stay already includes final cleaning and linen; only the local tourist tax is paid on site. Booking direct has no platform commission, so it costs less than on Booking or Airbnb.");
   else text = L(`${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} Mohu poradit s výlety, cestou, vybavením nebo s tím, jestli se místo hodí pro děti.`, `${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} I can help with trips, getting there, amenities or whether it suits kids.`);
   return { text, suggestions: lang === "en" ? ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] : ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"] };
+}
+
+// Odpověď z článků Inspirace k domu: najde oddíl nebo otázku, které se slovy nejvíc shodují s dotazem.
+const bezDiakritiky = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const NEVYZNAMNA = new Set(["kdyz", "bude", "jaka", "jake", "jaky", "jsou", "mame", "muzeme", "what", "where", "there", "with", "when", "from", "have", "does", "will", "about", "neni"]);
+function odpovedZClanku(slug: string, q: string, lang: "cs" | "en"): string | null {
+  const slova = bezDiakritiky(q).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !NEVYZNAMNA.has(w)).map((w) => w.slice(0, 5));
+  if (!slova.length) return null;
+  let nej: { skore: number; text: string; clanek: string } | null = null;
+  for (const c of clankyPro(slug)) {
+    const kandidati = [
+      ...c.faq.map((f) => ({ hledat: f.q[lang] + " " + f.a[lang], text: f.a[lang] })),
+      ...c.oddily.map((o) => ({ hledat: o.h[lang] + " " + o.p.map((x) => x[lang]).join(" "), text: o.p[0][lang] + (o.cesta ? (lang === "en" ? ` Getting there: ${o.cesta.en}.` : ` Cesta: ${o.cesta.cs}.`) : "") })),
+    ];
+    for (const k of kandidati) {
+      const slovaTextu = bezDiakritiky(k.hledat).split(/[^a-z0-9]+/).map((w) => w.slice(0, 5));
+      const skore = slova.filter((w) => slovaTextu.includes(w)).length;
+      if (skore > (nej?.skore ?? 0)) nej = { skore, text: k.text, clanek: c.nazev[lang] };
+    }
+  }
+  if (!nej) return null;
+  return lang === "en" ? `${nej.text} More in our article “${nej.clanek}”.` : `${nej.text} Víc v našem článku „${nej.clanek}“.`;
 }
 
 function generalGuide(q: string, L: (cs: string, en: string) => string, lang: "cs" | "en"): GuideReply {

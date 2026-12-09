@@ -35,6 +35,7 @@ const zalozky = [
         {PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={20} w={1.6} /><span data-en={g.label.en}>{g.label.cs}</span><small>{proCount(g.key)}</small></a></li>)}
       </ul>
       <a class="md-vse" href={u("hledani/")} data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</a>
+      <a class="md-vse md-inspirace" href={u("inspirace/")}><Icon n="sun" s={18} /><span data-en="Journal: tips and plans">Inspirace: tipy a plány</span></a>
     </details>
     {SEKCE.filter((s) => s.skupiny).map((sk) => <details class="md-oddil">
       <summary><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic md-sip" /></summary>

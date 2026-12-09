@@ -37,5 +37,9 @@ Anglická verze: https://davidskoupy.github.io/fragmento-holiday/app/en/llms.txt
 - [Časté otázky](https://davidskoupy.github.io/fragmento-holiday/app/pomoc/): Platba, příjezd, klíče, děti a zvířata
 - [Storno a podmínky](https://davidskoupy.github.io/fragmento-holiday/app/storno-a-podminky/): Kdy zrušíte zdarma a co vracíme
 - [Kontakt](https://davidskoupy.github.io/fragmento-holiday/app/kontakt/): Telefon, e-mail a formulář
+- [Inspirace](https://davidskoupy.github.io/fragmento-holiday/app/inspirace/): Tipy a plány pro místa, kde máme domy
+- [Zadar v zimě: 7 důvodů jet, když je klid](https://davidskoupy.github.io/fragmento-holiday/app/inspirace/zadar-v-zime/): Mořské varhany bez davu, Paklenica pro sebe a národní parky za zlomek letní ceny. Co dělat u Zadaru od listopadu do března.
+- [Týden na Plešivci bez jediného přejezdu autem](https://davidskoupy.github.io/fragmento-holiday/app/inspirace/tyden-na-plesivci/): Sjezdovka před domem, běžky na magistrále, jeden den v Božím Daru a jeden v termálech. Plán na lyžařský týden v Krušných horách.
+- [Ko Samui v prosinci? Raději od ledna](https://davidskoupy.github.io/fragmento-holiday/app/inspirace/ko-samui-kdy-jet/): Samui má jiné počasí než zbytek Thajska. Kdy prší, kdy je moře klidné a proč se vyplatí počkat do ledna.
 - [Ochrana osobních údajů](https://davidskoupy.github.io/fragmento-holiday/app/ochrana-osobnich-udaju/)
 - [Cookies](https://davidskoupy.github.io/fragmento-holiday/app/cookies/)

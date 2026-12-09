@@ -1,0 +1,48 @@
+---
+// Inspirace (Journal): přehled článků s filtrem podle rubriky.
+import Layout from "../../layouts/Layout.astro";
+import ClanekKarta from "../../components/ClanekKarta.astro";
+import { schemaDrobky } from "../../data/seo";
+import { CLANKY, RUBRIKY, tedSeHodi, type RubrikaKlic } from "../../data/inspirace";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const hlavni = tedSeHodi(undefined, 1)[0];
+const ostatni = CLANKY.filter((c) => c !== hlavni);
+// Ve filtru jen rubriky, které už mají článek
+const rubriky = (Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.some((c) => c.rubrika === k));
+---
+<Layout title={{ cs: "Inspirace", en: "Journal" }} description={{ cs: "Tipy, plány a sezóny pro místa, kde máme vlastní apartmány a vily: Zadar, Krušné hory, Alpy, Bali, Ko Samui a další.", en: "Tips, plans and seasons for the places where we have our own apartments and villas: Zadar, the Ore Mountains, the Alps, Bali, Koh Samui and more." }} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace" image={hlavni.foto} schema={[schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: { cs: "Inspirace", en: "Journal" }, cesta: "inspirace/" }])]}>
+<main id="obsah" class="ins-prehled">
+  <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
+    <li><a href={b} data-en="Home">Domů</a></li>
+    <li aria-current="page"><span data-en="Journal">Inspirace</span></li>
+  </ol></div></nav>
+  <section class="wrap ins-hlava">
+    <h1 class="nadpis2" data-en="Journal">Inspirace</h1>
+    <p class="perex2" data-en="We only write about places where we have a house of our own. Tips from our managers, plans day by day and when it’s worth going.">Píšeme jen o místech, kde máme vlastní dům. Tipy od správců, plány den po dni a kdy se kam vyplatí jet.</p>
+  </section>
+  <section class="wrap">
+    <ClanekKarta c={hlavni} velka />
+  </section>
+  <section class="wrap ins-seznam" aria-labelledby="ins-vse-h">
+    <h2 class="sr" id="ins-vse-h" data-en="All articles">Všechny články</h2>
+    <div class="chiprow ins-filtr" role="group" aria-label="Rubriky" data-en-label="Sections">
+      <button type="button" class="chip" aria-pressed="true" data-filtr="" data-en="All">Vše</button>
+      {rubriky.map((k) => <button type="button" class="chip" aria-pressed="false" data-filtr={k} data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</button>)}
+    </div>
+    <div class="ins-mrizka" data-ins-mrizka>
+      {[hlavni, ...ostatni].map((c, i) => <div class:list={{ "ins-jen-filtr": i === 0 }}><ClanekKarta c={c} /></div>)}
+    </div>
+  </section>
+</main>
+<script>
+  // Filtr rubrik: hlavní článek nahoře se v mřížce ukáže jen při zvolené rubrice
+  const tl = [...document.querySelectorAll<HTMLButtonElement>("[data-filtr]")];
+  const m = document.querySelector<HTMLElement>("[data-ins-mrizka]")!;
+  tl.forEach((t) => t.addEventListener("click", () => {
+    const f = t.dataset.filtr || "";
+    tl.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+    m.classList.toggle("filtrovano", !!f);
+    m.querySelectorAll<HTMLElement>("[data-rubrika]").forEach((k) => (k.parentElement!.hidden = !!f && k.dataset.rubrika !== f));
+  }));
+</script>
+</Layout>

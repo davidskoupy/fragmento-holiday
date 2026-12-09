@@ -5,6 +5,7 @@ import type { Property, T } from "../api/types";
 import { LANG, SITE, SITE_CS, SITE_EN, KONTAKT, ZNACKA } from "../config/web";
 import { properties, bySlug, countries } from "./properties";
 import { STRANKY, sekceOf } from "./nav";
+import { CLANKY } from "./inspirace";
 
 export const txt = (x: T | string) => (typeof x === "string" ? x : x[LANG]);
 /** Absolutní adresa stránky v aktuálním jazyce (cesta bez základu webu, např. "hledani/"). */
@@ -37,6 +38,8 @@ export function seoStranky(): SeoStranka[] {
     { cesta: "hledani/", nazev: STRANKY["hledani"].nazev, popis: { cs: "Všechny apartmány a vily s filtry a mapou.", en: "All apartments and villas, with filters and a map." }, priorita: 0.9 },
     ...properties.map((p) => ({ cesta: `nemovitost/${p.slug}/`, nazev: p.name, popis: p.perex, priorita: 0.8, obrazky: p.photos.slice(0, 5) })),
     ...INFO.map((k) => ({ cesta: STRANKY[k].href, nazev: STRANKY[k].nazev, popis: STRANKY[k].popis, priorita: 0.5 })),
+    { cesta: STRANKY["inspirace"].href, nazev: STRANKY["inspirace"].nazev, popis: STRANKY["inspirace"].popis, priorita: 0.6 },
+    ...CLANKY.map((c) => ({ cesta: `inspirace/${c.slug}/`, nazev: c.nazev, popis: c.perex, zmena: c.aktualizovano, priorita: 0.6, obrazky: [c.foto] })),
     ...doplnkove.flatMap((f) => f()),
     ...PRAVNI,
   ];

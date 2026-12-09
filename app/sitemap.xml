@@ -287,6 +287,41 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/kontakt/"/>
   </url>
   <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/inspirace/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/inspirace/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/inspirace/zadar-v-zime/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/zadar-v-zime/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/inspirace/zadar-v-zime/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/zadar-v-zime/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-3kk/04.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/inspirace/tyden-na-plesivci/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/tyden-na-plesivci/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/inspirace/tyden-na-plesivci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/tyden-na-plesivci/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/01.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/inspirace/ko-samui-kdy-jet/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/ko-samui-kdy-jet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/inspirace/ko-samui-kdy-jet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/ko-samui-kdy-jet/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/01.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/ochrana-osobnich-udaju/</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.2</priority>
