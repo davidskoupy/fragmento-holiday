@@ -791,3 +791,8 @@ body:has(.filtry.otevreno) .pruvodce-plovak, body:has(dialog[open]) .pruvodce-pl
 :root[data-theme="dark"] :is(.hl-odrolovano .hl2.na-foto, .hl2.na-foto.mega-otevreno) .lk2-tmave { filter: brightness(0) invert(1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.hl-odrolovano .hl2.na-foto, .hl2.na-foto.mega-otevreno) .lk2-tmave { filter: brightness(0) invert(1); } }
 .obsah-drobky + .sekce, .obsah-drobky + .toc { padding-top: var(--m-5); }
+/* otevřené megamenu: zbytek stránky ztmavne */
+@media (min-width: 1100px) {
+  html::after { content: ""; position: fixed; inset: 0; z-index: 940; background: rgb(var(--zavoj-hluboky) / .45); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  html.mega-zavoj::after { opacity: 1; }
+}
