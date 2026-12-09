@@ -31,8 +31,14 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           </div>
           <div class="hoste-radek">
             <div class="pocitadlo" data-min="0" data-max="12" role="group" aria-labelledby="h-deti" data-r-deti>
-              <span><span id="h-deti" data-en="Children">Děti</span><span class="napoveda" data-en="Up to 12">do 12 let</span></span>
+              <span><span id="h-deti" data-en="Children">Děti</span><span class="napoveda" data-en="2 to 12">2–12 let</span></span>
               <span class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Fewer children">−</button><output value="0" aria-live="polite">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="More children">+</button></span>
+            </div>
+          </div>
+          <div class="hoste-radek">
+            <div class="pocitadlo" data-min="0" data-max="4" role="group" aria-labelledby="h-mimi" data-r-mimi>
+              <span><span id="h-mimi" data-en="Infants and toddlers">Miminka a batolata</span><span class="napoveda" data-en="Under 2, don’t count as guests">do 2 let, nepočítají se do hostů</span></span>
+              <span class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat miminko" data-en-label="Fewer infants">−</button><output value="0" aria-live="polite">0</output><button type="button" data-pocet="1" aria-label="Přidat miminko" data-en-label="More infants">+</button></span>
             </div>
           </div>
         </section>
@@ -64,9 +70,11 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   let doo = q.get("do") ?? (d && d.quote.slug === slug ? d.quote.checkOut : null);
   const rez = $("main.rez")!; const form = $<HTMLFormElement>("[data-form]")!;
   ($("[data-zpet]") as HTMLAnchorElement).href = url(`nemovitost/${slug}/`);
-  $("[data-limit]")!.innerHTML = t(`Děti se počítají do limitu ${p.maxGuests} hostů u této nemovitosti.`, `Children count towards the limit of ${p.maxGuests} guests for this property.`);
+  $("[data-limit]")!.innerHTML = t(`Děti se počítají do limitu ${p.maxGuests} hostů u této nemovitosti, miminka do 2 let ne.`, `Children count towards the limit of ${p.maxGuests} guests for this property, infants under 2 don’t.`);
   const pocet = (sel: string, n: number) => { const box = $(sel)!; box.dataset.max = String(p.maxGuests); const o = $<HTMLOutputElement>("output", box)!; o.value = String(n); o.textContent = String(n); $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min); };
   pocet("[data-r-dosp]", Number(q.get("dosp") ?? 2)); pocet("[data-r-deti]", Number(q.get("deti") ?? 0));
+  { const box = $("[data-r-mimi]")!; const o = $<HTMLOutputElement>("output", box)!; const n = Number(q.get("mimi") ?? 0); o.value = String(n); o.textContent = String(n); $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= 0; }
+  const mimi = () => Number($<HTMLOutputElement>("[data-r-mimi] output")!.value);
   const dosp = () => Number($<HTMLOutputElement>("[data-r-dosp] output")!.value);
   const deti = () => Number($<HTMLOutputElement>("[data-r-deti] output")!.value);
 
@@ -84,7 +92,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     rez.classList.toggle("bez-terminu", !(od && doo) || !!ch);
     $<HTMLButtonElement>("[data-dal]")!.disabled = !(od && doo) || !!ch;
     if (!(od && doo) || ch) return;
-    const qt = await api.quote({ slug: slug!, checkIn: od, checkOut: doo, adults: dosp(), children: deti() });
+    const qt = await api.quote({ slug: slug!, checkIn: od, checkOut: doo, adults: dosp(), children: deti(), infants: mimi() });
     vyplnSouhrn(qt);
     $("[data-ak-cena]")!.innerHTML = cena(qt.total, qt.currency);
     $("[data-ak-popis]")!.innerHTML = `${nightsWord(qt.nights)} · ${t("celková cena", "total price")}`;
@@ -95,7 +103,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      await api.startBooking({ slug: slug!, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti() });
+      await api.startBooking({ slug: slug!, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti(), infants: mimi() });
       location.href = url("rezervace/udaje/");
     } catch (err) {
       const x = err as ApiError;

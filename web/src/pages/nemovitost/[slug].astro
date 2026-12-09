@@ -66,7 +66,7 @@ const fakta = [
 ];
 ---
 <Layout title={p.name} description={p.perex} css={["objevovani"]} js={["objevovani"]} active="hledani" tabbar={false}>
-<main id="obsah" class="wrap d2" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests} data-jmeno={JSON.stringify(p.name)} data-geo={JSON.stringify(p.geo)} data-okoli={okoliMapa}>
+<main id="obsah" class="wrap d2" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests} data-postylka={p.kids?.cot === true ? "ano" : p.kids?.cot === false ? "ne" : ""} data-jmeno={JSON.stringify(p.name)} data-geo={JSON.stringify(p.geo)} data-okoli={okoliMapa}>
   <nav class="drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><ol><li><a href={b} data-en="Home">Domů</a></li><li><a href={u(`hledani/?zeme=${p.country}`)} data-en={zeme.en}>{zeme.cs}</a></li><li aria-current="page"><span data-en={p.name.en}>{p.name.cs}</span></li></ol></nav>
 
   <header class="d2-hlava">
@@ -256,10 +256,15 @@ const fakta = [
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
           </div>
           <div class="pocitadlo" data-min="0" data-max={p.maxGuests - 1} role="group" aria-labelledby="d-deti" data-d-deti>
-            <div class="pocitadlo-popis"><b id="d-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
+            <div class="pocitadlo-popis"><b id="d-deti" data-en="Children">Děti</b><small data-en="2 to 12">2–12 let</small></div>
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
           </div>
+          <div class="pocitadlo" data-min="0" data-max="4" role="group" aria-labelledby="d-mimi" data-d-mimi>
+            <div class="pocitadlo-popis"><b id="d-mimi" data-en="Infants and toddlers">Miminka a batolata</b><small data-en="under 2">do 2 let</small></div>
+            <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat miminko" data-en-label="Remove an infant">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat miminko" data-en-label="Add an infant">+</button></div>
+          </div>
         </div>
+        <p class="pr-mimi" data-pr-mimi hidden></p>
         <p class="hlaska-pole" data-pr-chyba hidden></p>
         <a class="btn gold wide" href={u("rezervace/termin/")} data-rezervovat aria-disabled="true" data-en="Reserve">Rezervovat</a>
         <p class="pr-pozn" data-en="You pay in step 3 of 4.">Platíte až v kroku 3 ze 4.</p>
@@ -378,18 +383,19 @@ const fakta = [
   import { api } from "../../api/client";
   import { kalendar } from "../../scripts/kalendar";
   import { nactiHledani, ulozHledani, hledaniQuery } from "../../scripts/hledani-stav";
-  import { $, $$, t, tt, cena, cenaText, dayShort, range, nightsWord, guestsWord, url, onLang } from "../../scripts/ui";
+  import { $, $$, t, tt, cena, cenaText, dayShort, range, nightsWord, guestsWord, infantsWord, url, onLang } from "../../scripts/ui";
   import { taxaHtml } from "../../scripts/souhrn";
   import { nightsBetween } from "../../api/mock";
 
   const main = $("main[data-slug]")!;
-  const slug = main.dataset.slug!; const minN = Number(main.dataset.min); const maxG = Number(main.dataset.max);
+  const slug = main.dataset.slug!; const minN = Number(main.dataset.min); const maxG = Number(main.dataset.max); const postylka = main.dataset.postylka;
   const h = nactiHledani();
   const panel = $("[data-panel]")!;
   const pocet = (sel: string, n: number) => { const box = $(sel, panel)!; const o = $<HTMLOutputElement>("output", box)!; o.value = String(n); o.textContent = String(n); $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min); $<HTMLButtonElement>("[data-pocet='1']", box)!.disabled = n >= Number(box.dataset.max); };
   const dosp = () => Number($<HTMLOutputElement>("[data-d-dosp] output", panel)!.value);
   const deti = () => Number($<HTMLOutputElement>("[data-d-deti] output", panel)!.value);
-  pocet("[data-d-dosp]", Math.min(h.dosp, maxG)); pocet("[data-d-deti]", Math.min(h.deti, maxG - Math.min(h.dosp, maxG)));
+  pocet("[data-d-dosp]", Math.min(h.dosp, maxG)); pocet("[data-d-deti]", Math.min(h.deti, maxG - Math.min(h.dosp, maxG))); pocet("[data-d-mimi]", h.mimi ?? 0);
+  const mimi = () => Number($<HTMLOutputElement>("[data-d-mimi] output", panel)!.value);
 
   let od: string | null = null, doo: string | null = null;
   const kal = kalendar({ el: $("[data-detail-kal]")!, slug, start: h.od, end: h.do, minNights: minN, months: 2, onChange: (s, e) => { od = s; doo = e; prepocitej(); } });
@@ -405,6 +411,12 @@ const fakta = [
     $("[data-pr-od]")!.innerHTML = od ? dayShort(od) : t("Vybrat", "Choose");
     $("[data-pr-do]")!.innerHTML = doo ? dayShort(doo) : t("Vybrat", "Choose");
     const hoste = dosp() + deti();
+    // miminka: nepočítají se do hostů, jen řekneme, jestli je tu postýlka
+    const pm = $("[data-pr-mimi]")!;
+    pm.hidden = !mimi();
+    if (mimi()) pm.innerHTML = postylka === "ano" ? t("Dětskou postýlku tu máme a připravíme ji. Miminka se nepočítají do hostů.", "We have a cot and will set it up. Infants don’t count as guests.")
+      : postylka === "ne" ? t("Postýlku tu nemáme, vezměte si prosím cestovní. Miminka se nepočítají do hostů.", "There’s no cot here, please bring a travel cot. Infants don’t count as guests.")
+      : t("Na postýlku se zeptejte Lenky. Miminka se nepočítají do hostů.", "Ask Lenka about a cot. Infants don’t count as guests.");
     let problem = "";
     if (hoste > maxG) problem = t(`Nejvíc ${maxG} hostů.`, `Up to ${maxG} guests.`);
     if (od && doo && nightsBetween(od, doo) < minN) problem = t(`Nejkratší pobyt je ${minN} ${minN < 5 ? "noci" : "nocí"}.`, `The minimum stay is ${minN} nights.`);
@@ -417,7 +429,7 @@ const fakta = [
       lista.href = "#dostupnost"; lista.innerHTML = t("Vybrat termín", "Choose dates");
       return;
     }
-    const q = await api.quote({ slug, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti() });
+    const q = await api.quote({ slug, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti(), infants: mimi() });
     $("[data-pr-cena]")!.innerHTML = `<strong>${cena(q.total, q.currency)} ${t("za pobyt", "for the stay")}</strong><span>${nightsWord(q.nights)} · ${t("úklid a prádlo v ceně", "cleaning and linen included")}</span>`;
     $("[data-pr-body]")!.hidden = false;
     $("[data-pr-body]")!.innerHTML = `<svg class="ico" aria-hidden="true"><use href="${url("ikony.svg")}#i-body"/></svg>${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b> (≈ ${cenaText(q.pointsEarnedValue, q.currency, "cs")}). Použijete je na další pobyt.`, `You’ll earn <b>${q.pointsEarned} points</b> (≈ ${cenaText(q.pointsEarnedValue, q.currency, "en")}) for this stay, to use on your next one.`)}`;
@@ -425,12 +437,12 @@ const fakta = [
     $("[data-rozpis]")!.innerHTML = q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${cena(l.amount, q.currency)}</dd></div>`).join("") +
       taxaHtml(q) +
       `<div class="r-celkem"><dt>${t("Celkem", "Total")}</dt><dd>${cena(q.total, q.currency)}</dd></div>`;
-    const query = hledaniQuery({ od, do: doo, dosp: dosp(), deti: deti() }, { slug });
+    const query = hledaniQuery({ od, do: doo, dosp: dosp(), deti: deti(), mimi: mimi() }, { slug });
     rez.href = url("rezervace/termin/") + query;
     $("[data-lr-cena]")!.innerHTML = `${cena(q.total, q.currency)} ${t("za pobyt", "for the stay")}`;
-    $("[data-lr-termin]")!.innerHTML = `${range(od!, doo!)} · ${guestsWord(hoste)}`;
+    $("[data-lr-termin]")!.innerHTML = `${range(od!, doo!)} · ${guestsWord(hoste)}${mimi() ? " · " + infantsWord(mimi()) : ""}`;
     lista.href = rez.href; lista.innerHTML = t("Rezervovat", "Reserve");
-    ulozHledani({ ...h, od, do: doo, dosp: dosp(), deti: deti() });
+    ulozHledani({ ...h, od, do: doo, dosp: dosp(), deti: deti(), mimi: mimi() });
   }
   $("[data-rezervovat]")!.addEventListener("click", (e) => { if ((e.currentTarget as HTMLElement).getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#dostupnost")!.scrollIntoView({ behavior: "smooth" }); } });
   $$("[data-skoc-kal]").forEach((bt) => bt.addEventListener("click", () => $("#dostupnost")!.scrollIntoView({ behavior: "smooth" })));

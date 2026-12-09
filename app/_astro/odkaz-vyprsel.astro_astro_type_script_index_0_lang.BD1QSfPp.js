@@ -1,1 +1,0 @@
-import{t as e}from"./client.8kFQ_26r.js";import{t}from"./ui.bPP9Kym4.js";t(`#znovu`).addEventListener(`submit`,async n=>{n.preventDefault();let r=t(`#email`).value.trim();r.includes(`@`)&&(await e.requestMagicLink(r),t(`#poslano`).hidden=!1)});

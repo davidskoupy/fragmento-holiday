@@ -138,7 +138,7 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
 
 
 
-<main id="obsah" class="wrap d2" data-slug="apartina-3kk" data-min="3" data-max="6" data-jmeno="{&quot;cs&quot;:&quot;Apartina, apartmán 3+kk&quot;,&quot;en&quot;:&quot;Apartina, 2-bedroom apartment&quot;}" data-geo="[44.29903771526472,15.292444354647436]" data-okoli="[{&quot;icon&quot;:&quot;beach&quot;,&quot;cs&quot;:&quot;Ostrov Pag, Most Paški&quot;,&quot;en&quot;:&quot;Pag island bridge&quot;,&quot;geo&quot;:[44.3533,15.2575]},{&quot;icon&quot;:&quot;hike&quot;,&quot;cs&quot;:&quot;NP Paklenica&quot;,&quot;en&quot;:&quot;Paklenica National Park&quot;,&quot;geo&quot;:[44.3637,15.4757]},{&quot;icon&quot;:&quot;city&quot;,&quot;cs&quot;:&quot;Zadar, staré město&quot;,&quot;en&quot;:&quot;Zadar old town&quot;,&quot;geo&quot;:[44.1157,15.2244]},{&quot;icon&quot;:&quot;plane&quot;,&quot;cs&quot;:&quot;Letiště Zadar&quot;,&quot;en&quot;:&quot;Zadar airport&quot;,&quot;geo&quot;:[44.1083,15.3467]}]">
+<main id="obsah" class="wrap d2" data-slug="apartina-3kk" data-min="3" data-max="6" data-postylka="ano" data-jmeno="{&quot;cs&quot;:&quot;Apartina, apartmán 3+kk&quot;,&quot;en&quot;:&quot;Apartina, 2-bedroom apartment&quot;}" data-geo="[44.29903771526472,15.292444354647436]" data-okoli="[{&quot;icon&quot;:&quot;beach&quot;,&quot;cs&quot;:&quot;Ostrov Pag, Most Paški&quot;,&quot;en&quot;:&quot;Pag island bridge&quot;,&quot;geo&quot;:[44.3533,15.2575]},{&quot;icon&quot;:&quot;hike&quot;,&quot;cs&quot;:&quot;NP Paklenica&quot;,&quot;en&quot;:&quot;Paklenica National Park&quot;,&quot;geo&quot;:[44.3637,15.4757]},{&quot;icon&quot;:&quot;city&quot;,&quot;cs&quot;:&quot;Zadar, staré město&quot;,&quot;en&quot;:&quot;Zadar old town&quot;,&quot;geo&quot;:[44.1157,15.2244]},{&quot;icon&quot;:&quot;plane&quot;,&quot;cs&quot;:&quot;Letiště Zadar&quot;,&quot;en&quot;:&quot;Zadar airport&quot;,&quot;geo&quot;:[44.1083,15.3467]}]">
   <nav class="drobky" aria-label="Breadcrumb" data-en-label="Breadcrumb"><ol><li><a href="/fragmento-holiday/app/en/" data-en="Home" data-cs="Domů">Home</a></li><li><a href="/fragmento-holiday/app/en/hledani/?zeme=hr" data-en="Croatia" data-cs="Chorvatsko">Croatia</a></li><li aria-current="page"><span data-en="Apartina, 2-bedroom apartment" data-cs="Apartina, apartmán 3+kk">Apartina, 2-bedroom apartment</span></li></ol></nav>
 
   <header class="d2-hlava">
@@ -354,10 +354,15 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Remove an adult" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Add an adult" data-en-label="Add an adult">+</button></div>
           </div>
           <div class="pocitadlo" data-min="0" data-max="5" role="group" aria-labelledby="d-deti" data-d-deti="">
-            <div class="pocitadlo-popis"><b id="d-deti" data-en="Children" data-cs="Děti">Children</b><small data-en="under 12" data-cs="do 12 let">under 12</small></div>
+            <div class="pocitadlo-popis"><b id="d-deti" data-en="Children" data-cs="Děti">Children</b><small data-en="2 to 12" data-cs="2–12 let">2 to 12</small></div>
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Remove a child" data-en-label="Remove a child">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Add a child" data-en-label="Add a child">+</button></div>
           </div>
+          <div class="pocitadlo" data-min="0" data-max="4" role="group" aria-labelledby="d-mimi" data-d-mimi="">
+            <div class="pocitadlo-popis"><b id="d-mimi" data-en="Infants and toddlers" data-cs="Miminka a batolata">Infants and toddlers</b><small data-en="under 2" data-cs="do 2 let">under 2</small></div>
+            <div class="ovl"><button type="button" data-pocet="-1" aria-label="Remove an infant" data-en-label="Remove an infant">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Add an infant" data-en-label="Add an infant">+</button></div>
+          </div>
         </div>
+        <p class="pr-mimi" data-pr-mimi="" hidden=""></p>
         <p class="hlaska-pole" data-pr-chyba="" hidden=""></p>
         <a class="btn gold wide" href="/fragmento-holiday/app/en/rezervace/termin/" data-rezervovat="" aria-disabled="true" data-en="Reserve" data-cs="Rezervovat">Reserve</a>
         <p class="pr-pozn" data-en="You pay in step 3 of 4." data-cs="Platíte až v kroku 3 ze 4.">You pay in step 3 of 4.</p>
@@ -393,7 +398,7 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
 
   <section class="sekce2" aria-labelledby="podobne-h" style="padding-inline:0">
     <div class="sekce2-hlava"><h2 class="nadpis2" id="podobne-h" data-en="You might also like" data-cs="Mohlo by se vám líbit">You might also like</h2></div>
-    <div class="podobne"><article class="karta-n karta2" data-slug="apartina-2kk" data-zeme="hr" data-vyb="bazen more parkovani wellness" data-hoste="4" data-pro="pary" data-pro-duvody="{&quot;pary&quot;:{&quot;cs&quot;:&quot;Až 4 hosté, výhled na moře&quot;,&quot;en&quot;:&quot;Up to 4 guests, sea view&quot;}}">
+    <div class="podobne"><article class="karta-n karta2" data-slug="apartina-2kk" data-zeme="hr" data-vyb="bazen more parkovani wellness" data-hoste="4" data-pro="pary" data-deti="cot highChair babyBath stairGate" data-pro-duvody="{&quot;pary&quot;:{&quot;cs&quot;:&quot;Až 4 hosté, výhled na moře&quot;,&quot;en&quot;:&quot;Up to 4 guests, sea view&quot;}}">
   <div class="k2-foto">
     <a class="k2-pas" href="/fragmento-holiday/app/en/nemovitost/apartina-2kk/" data-karta-odkaz="" tabindex="-1" aria-hidden="true">
       <img src="https://www.fragmento.cz/media/properties/apartina-2kk/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-2kk/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-2kk/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-2kk/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
@@ -416,7 +421,7 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
       <p class="k2-castka">from <b><span class="m-eur">€115</span><span class="m-czk">CZK 2,800</span></b> per night</p>
     </div>
   </div>
-</article><article class="karta-n karta2" data-slug="apartman-2kk-v-srdci-alp" data-zeme="it" data-vyb="hory parkovani wellness" data-hoste="4" data-pro="pary lyze" data-pro-duvody="{&quot;pary&quot;:{&quot;cs&quot;:&quot;Až 4 hosté, lázně a wellness&quot;,&quot;en&quot;:&quot;Up to 4 guests, spa and wellness&quot;},&quot;lyze&quot;:{&quot;cs&quot;:&quot;100 km sjezdovek&quot;,&quot;en&quot;:&quot;100 km of ski slopes&quot;}}">
+</article><article class="karta-n karta2" data-slug="apartman-2kk-v-srdci-alp" data-zeme="it" data-vyb="hory parkovani wellness" data-hoste="4" data-pro="pary lyze" data-deti="cot highChair babyBath" data-pro-duvody="{&quot;pary&quot;:{&quot;cs&quot;:&quot;Až 4 hosté, lázně a wellness&quot;,&quot;en&quot;:&quot;Up to 4 guests, spa and wellness&quot;},&quot;lyze&quot;:{&quot;cs&quot;:&quot;100 km sjezdovek&quot;,&quot;en&quot;:&quot;100 km of ski slopes&quot;}}">
   <div class="k2-foto">
     <a class="k2-pas" href="/fragmento-holiday/app/en/nemovitost/apartman-2kk-v-srdci-alp/" data-karta-odkaz="" tabindex="-1" aria-hidden="true">
       <img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
@@ -439,7 +444,7 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
       <p class="k2-castka">from <b><span class="m-eur">€130</span><span class="m-czk">CZK 3,200</span></b> per night</p>
     </div>
   </div>
-</article><article class="karta-n karta2" data-slug="apartman-na-sjezdovce-plesivec" data-zeme="cz" data-vyb="hory parkovani" data-hoste="6" data-pro="lyze" data-pro-duvody="{&quot;lyze&quot;:{&quot;cs&quot;:&quot;Přímo na svahu Plešivce&quot;,&quot;en&quot;:&quot;Right on the Plešivec slope&quot;}}">
+</article><article class="karta-n karta2" data-slug="apartman-na-sjezdovce-plesivec" data-zeme="cz" data-vyb="hory parkovani" data-hoste="6" data-pro="lyze" data-deti="cot highChair babyBath toys" data-pro-duvody="{&quot;lyze&quot;:{&quot;cs&quot;:&quot;Přímo na svahu Plešivce&quot;,&quot;en&quot;:&quot;Right on the Plešivec slope&quot;}}">
   <div class="k2-foto">
     <a class="k2-pas" href="/fragmento-holiday/app/en/nemovitost/apartman-na-sjezdovce-plesivec/" data-karta-odkaz="" tabindex="-1" aria-hidden="true">
       <img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/06.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
@@ -497,8 +502,12 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
           <div class="ovl"><button type="button" data-pocet="-1" aria-label="Remove an adult" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Add an adult" data-en-label="Add an adult">+</button></div>
         </div>
         <div class="pocitadlo" data-min="0" data-max="10" role="group" aria-labelledby="p-deti" data-hl-deti="">
-          <div class="pocitadlo-popis"><b id="p-deti" data-en="Children" data-cs="Děti">Children</b><small data-en="under 12" data-cs="do 12 let">under 12</small></div>
+          <div class="pocitadlo-popis"><b id="p-deti" data-en="Children" data-cs="Děti">Children</b><small data-en="2 to 12" data-cs="2–12 let">2 to 12</small></div>
           <div class="ovl"><button type="button" data-pocet="-1" aria-label="Remove a child" data-en-label="Remove a child" disabled="">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Add a child" data-en-label="Add a child">+</button></div>
+        </div>
+        <div class="pocitadlo" data-min="0" data-max="4" role="group" aria-labelledby="p-mimi" data-hl-mimi="">
+          <div class="pocitadlo-popis"><b id="p-mimi" data-en="Infants and toddlers" data-cs="Miminka a batolata">Infants and toddlers</b><small data-en="under 2, don’t count as guests" data-cs="do 2 let, nepočítají se do hostů">under 2, don’t count as guests</small></div>
+          <div class="ovl"><button type="button" data-pocet="-1" aria-label="Remove an infant" data-en-label="Remove an infant" disabled="">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Add an infant" data-en-label="Add an infant">+</button></div>
         </div>
       </div>
       <div class="pro-volba">
@@ -516,9 +525,9 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
   </div>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/en/_astro/SearchDialog.astro_astro_type_script_index_0_lang.5KlCyRzW.js"></script>
-<script type="module" src="/fragmento-holiday/app/en/_astro/_slug_.astro_astro_type_script_index_0_lang.DqPiFJnA.js"></script>
-<script type="module" src="/fragmento-holiday/app/en/_astro/_slug_.astro_astro_type_script_index_1_lang.Dg7DsCPA.js"></script>
+<script type="module" src="/fragmento-holiday/app/en/_astro/SearchDialog.astro_astro_type_script_index_0_lang.CPWA1Dzj.js"></script>
+<script type="module" src="/fragmento-holiday/app/en/_astro/_slug_.astro_astro_type_script_index_0_lang.AK1TyTp_.js"></script>
+<script type="module" src="/fragmento-holiday/app/en/_astro/_slug_.astro_astro_type_script_index_1_lang.D8pkXDBU.js"></script>
 
 
 <footer class="pata2">
@@ -618,7 +627,7 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
 </dialog>
 <script type="module">var e=document.getElementById(`menu`);if(e){let t=[...e.querySelectorAll(`.md-oddil`)];t.forEach(e=>e.addEventListener(`toggle`,()=>{e.open&&t.forEach(t=>{t!==e&&(t.open=!1)})})),e.querySelectorAll(`[data-md-zalozka]`).forEach(t=>t.addEventListener(`click`,()=>{e.querySelectorAll(`[data-md-zalozka]`).forEach(e=>e.setAttribute(`aria-selected`,String(e===t))),e.querySelectorAll(`[data-md-panel]`).forEach(e=>e.hidden=e.dataset.mdPanel!==t.dataset.mdZalozka)}))}</script>
 
-<script type="module" src="/fragmento-holiday/app/en/_astro/Layout.astro_astro_type_script_index_0_lang.CSwmOSWZ.js"></script>
+<script type="module" src="/fragmento-holiday/app/en/_astro/Layout.astro_astro_type_script_index_0_lang.Byks2hur.js"></script>
 </body>
 </html>
 <script type="module">var e=document.querySelector(`[data-oh-dlg]`);if(e){let t=e.querySelector(`[data-oh-img]`),n=e.querySelector(`[data-oh-vid]`),r=e.querySelector(`[data-oh-popis]`),i=document.documentElement.lang===`en`,a=e=>(i?e.dataset.enOhText:e.dataset.ohText)??``;document.querySelectorAll(`[data-oh-index]`).forEach(i=>i.addEventListener(`click`,()=>{n.hidden=!0,t.hidden=!1,t.src=i.querySelector(`img`).src,r.textContent=a(i),e.showModal()})),document.querySelectorAll(`[data-oh-video]`).forEach(i=>i.addEventListener(`click`,()=>{t.hidden=!0,n.hidden=!1,n.poster=i.querySelector(`img`).src,n.src=i.dataset.ohVideo,r.textContent=a(i),e.showModal(),n.play().catch(()=>{})})),e.addEventListener(`close`,()=>n.pause()),e.querySelector(`[data-oh-zavrit]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{t.target===e&&e.close()})}</script>

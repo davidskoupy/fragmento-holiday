@@ -49,6 +49,8 @@ export const range = (a: string, b: string) => `${dayShort(a)}–${dayShort(b)}`
 
 export const nightsWord = (n: number) => t(`${n} ${n === 1 ? "noc" : n < 5 ? "noci" : "nocí"}`, `${n} night${n === 1 ? "" : "s"}`);
 export const guestsWord = (n: number) => t(`${n} ${n === 1 ? "host" : n < 5 ? "hosté" : "hostů"}`, `${n} guest${n === 1 ? "" : "s"}`);
+/** Miminka a batolata do 2 let: nepočítají se do hostů */
+export const infantsWord = (n: number) => t(`${n} ${n === 1 ? "miminko" : n < 5 ? "miminka" : "miminek"}`, `${n} infant${n === 1 ? "" : "s"}`);
 export const pointsWord = (n: number) => {
   const cs = nf("cs").format(n), e = nf("en").format(n);
   return t(`${cs} ${Math.abs(n) === 1 ? "bod" : Math.abs(n) < 5 && Math.abs(n) > 0 ? "body" : "bodů"}`, `${e} point${Math.abs(n) === 1 ? "" : "s"}`);

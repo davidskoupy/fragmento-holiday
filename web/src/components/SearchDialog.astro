@@ -35,8 +35,12 @@ const u = (x: string) => b + x;
           <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
         </div>
         <div class="pocitadlo" data-min="0" data-max="10" role="group" aria-labelledby="p-deti" data-hl-deti>
-          <div class="pocitadlo-popis"><b id="p-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
+          <div class="pocitadlo-popis"><b id="p-deti" data-en="Children">Děti</b><small data-en="2 to 12">2–12 let</small></div>
           <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child" disabled>−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
+        </div>
+        <div class="pocitadlo" data-min="0" data-max="4" role="group" aria-labelledby="p-mimi" data-hl-mimi>
+          <div class="pocitadlo-popis"><b id="p-mimi" data-en="Infants and toddlers">Miminka a batolata</b><small data-en="under 2, don’t count as guests">do 2 let, nepočítají se do hostů</small></div>
+          <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat miminko" data-en-label="Remove an infant" disabled>−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat miminko" data-en-label="Add an infant">+</button></div>
         </div>
       </div>
       <div class="pro-volba">
@@ -57,7 +61,7 @@ const u = (x: string) => b + x;
 <script>
   import { kalendar } from "../scripts/kalendar";
   import { nactiHledani, ulozHledani, hledaniQuery, type Hledani } from "../scripts/hledani-stav";
-  import { url, $, $$, t, range, guestsWord } from "../scripts/ui";
+  import { url, $, $$, t, range, guestsWord, infantsWord } from "../scripts/ui";
 
   const dlg = document.getElementById("hledat") as HTMLDialogElement;
   const h: Hledani = nactiHledani();
@@ -66,7 +70,7 @@ const u = (x: string) => b + x;
     out.value = String(n); out.textContent = String(n);
     $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min);
   };
-  nastavPocet("[data-hl-dosp]", h.dosp); nastavPocet("[data-hl-deti]", h.deti);
+  nastavPocet("[data-hl-dosp]", h.dosp); nastavPocet("[data-hl-deti]", h.deti); nastavPocet("[data-hl-mimi]", h.mimi ?? 0);
 
   // S kým jedete: jedna volba, druhým klepnutím se zruší. Děti → nabídneme „S dětmi“.
   const proBtns = $$("[data-pro-volba]", dlg); const proTip = $("[data-pro-tip]", dlg)!;
@@ -74,14 +78,14 @@ const u = (x: string) => b + x;
   kreslPro();
   let rucne = !!h.pro;
   proBtns.forEach((b) => b.addEventListener("click", () => { h.pro = h.pro === b.dataset.proVolba ? null : b.dataset.proVolba!; rucne = true; proTip.hidden = true; kreslPro(); }));
-  $("[data-hl-deti]", dlg)!.addEventListener("click", (e) => {
+  $$("[data-hl-deti], [data-hl-mimi]", dlg).forEach((box) => box.addEventListener("click", (e) => {
     if (!(e.target as HTMLElement).closest("[data-pocet]")) return;
     setTimeout(() => {
-      const deti = Number($<HTMLOutputElement>("[data-hl-deti] output", dlg)!.value);
+      const deti = Number($<HTMLOutputElement>("[data-hl-deti] output", dlg)!.value) + Number($<HTMLOutputElement>("[data-hl-mimi] output", dlg)!.value);
       if (deti > 0 && !rucne && !h.pro) { h.pro = "rodiny"; proTip.hidden = false; kreslPro(); }
       if (deti === 0 && !rucne && h.pro === "rodiny") { h.pro = null; proTip.hidden = true; kreslPro(); }
     }, 0);
-  });
+ }));
 
   const zemeBtns = $$("[data-zeme]", dlg); const vse = $("[data-zeme-vse]", dlg)!;
   const kreslZeme = () => {
@@ -109,13 +113,14 @@ const u = (x: string) => b + x;
   odkaz.addEventListener("click", () => {
     h.dosp = Number($<HTMLOutputElement>("[data-hl-dosp] output", dlg)!.value);
     h.deti = Number($<HTMLOutputElement>("[data-hl-deti] output", dlg)!.value);
+    h.mimi = Number($<HTMLOutputElement>("[data-hl-mimi] output", dlg)!.value);
     if (!h.do) h.od = null;
     ulozHledani(h);
     odkaz.href = url("hledani/") + hledaniQuery(h);
   });
   $("[data-hl-vymazat]", dlg)!.addEventListener("click", () => {
-    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0; h.pro = null; h.flex = 0; kreslFlex(); rucne = false; proTip.hidden = true;
-    kreslZeme(); kreslPro(); kal.clear(); nastavPocet("[data-hl-dosp]", 2); nastavPocet("[data-hl-deti]", 0);
+    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0; h.mimi = 0; h.pro = null; h.flex = 0; kreslFlex(); rucne = false; proTip.hidden = true;
+    kreslZeme(); kreslPro(); kal.clear(); nastavPocet("[data-hl-dosp]", 2); nastavPocet("[data-hl-deti]", 0); nastavPocet("[data-hl-mimi]", 0);
   });
 
   // Souhrn v polích vyhledávače (domů, hledání)
@@ -125,7 +130,7 @@ const u = (x: string) => b + x;
     const kdo = document.querySelector("[data-hl-souhrn-kdo]");
     if (kam) kam.innerHTML = h.zeme.length ? h.zeme.map((z) => $(`[data-zeme='${z}'] span`, dlg)!.outerHTML).join(", ") : t("Kdekoli", "Anywhere");
     if (kdy) kdy.innerHTML = h.od && h.do ? range(h.od, h.do) : t("Přidat termín", "Add dates");
-    if (kdo) kdo.innerHTML = guestsWord(h.dosp + h.deti);
+    if (kdo) kdo.innerHTML = guestsWord(h.dosp + h.deti) + (h.mimi ? " · " + infantsWord(h.mimi) : "");
   };
   souhrn();
   dlg.addEventListener("close", souhrn);

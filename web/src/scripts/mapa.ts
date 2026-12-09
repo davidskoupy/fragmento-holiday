@@ -1,4 +1,5 @@
-// Interaktivní mapa (Leaflet + podklad CARTO/OpenStreetMap).
+// Interaktivní mapa (Leaflet + podklad OpenStreetMap).
+// Pozn.: CARTO od 12/2026 vyžaduje API klíč; pro produkci doporučen klíčovaný podklad (MapTiler, Mapy.cz, CARTO) přes PUBLIC_MAP_TILES.
 // Výsledky: cenové štítky nemovitostí. Detail: poloha a místa v okolí.
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -6,12 +7,14 @@ import { bySlug } from "../data/properties";
 import { cenaText, mena } from "./ui";
 import { iconSvg } from "../data/icons";
 
-const TILES = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const TILES: string = import.meta.env.PUBLIC_MAP_TILES || "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const ATTR: string = import.meta.env.PUBLIC_MAP_ATTR || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 function zaklad(el: HTMLElement, opts: L.MapOptions = {}) {
   const m = L.map(el, { scrollWheelZoom: false, zoomControl: true, ...opts });
   L.tileLayer(TILES, { attribution: ATTR, subdomains: "abcd", maxZoom: 19 }).addTo(m);
+  // mapa se často zobrazí až po přepnutí (skrytý nebo fixní box): po každé změně velikosti přepočítat
+  if ("ResizeObserver" in window) new ResizeObserver(() => m.invalidateSize()).observe(el);
   return m;
 }
 

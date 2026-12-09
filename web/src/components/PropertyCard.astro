@@ -17,7 +17,7 @@ const zeme = countryOf(p.country);
 const pro = proOf(p);
 const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, k)])));
 ---
-<article class="karta-n karta2" data-slug={p.slug} data-zeme={p.country} data-vyb={p.amenities.join(" ")} data-hoste={p.maxGuests} data-pro={pro.join(" ")} data-pro-duvody={duvody}>
+<article class="karta-n karta2" data-slug={p.slug} data-zeme={p.country} data-vyb={p.amenities.join(" ")} data-hoste={p.maxGuests} data-pro={pro.join(" ")} data-deti={Object.entries(p.kids ?? {}).filter(([, v]) => v === true).map(([k]) => k).join(" ")} data-pro-duvody={duvody}>
   <div class="k2-foto">
     <a class="k2-pas" href={u(`nemovitost/${p.slug}/`)} data-karta-odkaz tabindex="-1" aria-hidden="true">
       {fotky.map((f, i) => <img src={f} alt="" width="800" height="600" loading={eager && i === 0 ? "eager" : "lazy"} decoding="async">)}

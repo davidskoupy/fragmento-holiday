@@ -73,6 +73,8 @@ export interface QuoteRequest {
   checkOut: string;
   adults: number;
   children: number;
+  /** miminka a batolata do 2 let, nepočítají se do kapacity; backend podle nich může přichystat postýlku */
+  infants?: number;
   usePoints?: boolean;
   currency?: Currency;         // výchozí: měna zvolená hostem
 }
