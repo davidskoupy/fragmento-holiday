@@ -48,6 +48,16 @@ a přes magic link skončil ve stejném účtu. Pak přesměrovat na `redirect?t
 token ověří stejně jako magic link (`/auth/verify`). Seznam: přihlášení přes Seznam.cz (OAuth 2.0).
 Apple: pozor na skrytý e-mail (privaterelay), účet párovat i podle Apple ID.
 
+## 8. Lokalizace: dvě domény, dvě měny, registrace hostů
+- **Měna**: ceník nativně v CZK i EUR (`Property.nightlyCzk` vedle `nightlyFrom`), žádný přepočet kurzem. Parametr `currency=CZK|EUR` u `/availability`, `/cheapest`, `POST /quotes` a `POST /bookings`; `Quote.currency` a `DocumentItem.currency`. Úklid i body v měně kalkulace (100 bodů = 3 € = 75 Kč).
+- **Pobytová taxa**: `Property.touristTax {perPersonNight:{CZK,EUR}, childrenFreeUnder, note}` a `Quote.touristTaxEstimate`. Platí se na místě, do celkové ceny se nepočítá. Dnes odhad podle země.
+- **Místní čas**: `Property.timezone` (IANA), příjezd a odjezd se ukazují v místním čase.
+- **Jazyk**: `Booking.lang` (cs/en), podle něj jazyk e-mailů a dokladů. Recenze s polem `lang`.
+- **Kontakt**: telefon v E.164 (`+420604827601`), `country` ISO alpha-2, volitelně `invoice {company, companyId, vatId, address}`.
+- **Platba převodem**: `paymentMethod: "prevod"` (QR platba, termín se drží do připsání).
+- **Registrace hostů**: jméno, příjmení, datum narození, státní příslušnost, typ a číslo dokladu (u Čechů v Česku nepovinné), ve Španělsku i adresa bydliště. Backend předává do místních systémů (eVisitor, Alloggiati Web, SES.Hospedajes, TM30).
+- **Domény**: česká a anglická verze běží na samostatných doménách (`PUBLIC_SITE_CS`, `PUBLIC_SITE_EN` při buildu), přihlášení a košík by měly fungovat na obou.
+
 ## Co je dnes ukázkové
 Ceny, dostupnost a hodnocení (doplnky.json) a vše v bodech 1 až 5 (ukazkova-data.json).
 Nemovitosti, fotky a popisy jsou skutečné z produkčního katalogu fragmento.cz.
