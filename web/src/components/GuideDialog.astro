@@ -3,7 +3,13 @@
 // Na detailu nemovitosti odpovídá o daném místě, jinde pomáhá s výběrem.
 import Icon from "./Icon.astro";
 ---
-<button type="button" class="pruvodce-fab" data-otevri-pruvodce aria-label="Zeptat se průvodce" data-en-label="Ask the guide"><Icon n="chat" s={26} /></button>
+<div class="pruvodce-plovak">
+  <div class="pruvodce-bublina" data-pruvodce-bublina hidden>
+    <button type="button" class="pb-text" data-otevri-pruvodce><b data-pb-nadpis data-en="Hi, I’m your guide">Dobrý den, jsem váš průvodce</b><span data-pb-text data-en="Ask me where to go, what’s nearby or which place suits you.">Zeptejte se, kam vyrazit, co je v okolí nebo které místo se vám hodí.</span></button>
+    <button type="button" class="pb-zavrit" data-pb-zavrit aria-label="Skrýt" data-en-label="Hide"><Icon n="close" s={16} /></button>
+  </div>
+  <button type="button" class="pruvodce-fab" data-otevri-pruvodce aria-label="Zeptat se průvodce" data-en-label="Ask the guide"><span class="pf-ikona"><Icon n="chat" s={24} /></span><span class="pf-text" data-en="Ask the guide">Zeptat se průvodce</span><span class="pf-tecka" aria-hidden="true"></span></button>
+</div>
 <dialog id="pruvodce" class="pruvodce-dlg" aria-labelledby="pruvodce-h">
   <div class="pd-hlava">
     <span class="pd-ikona"><Icon n="chat" s={20} /></span>
