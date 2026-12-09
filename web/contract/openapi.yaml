@@ -346,6 +346,7 @@ components:
         checkOut: { type: string, format: date }
         adults: { type: integer, minimum: 1 }
         children: { type: integer, minimum: 0 }
+        infants: { type: integer, minimum: 0, description: "Miminka a batolata do 2 let. Nepočítají se do maxGuests, backend podle nich chystá postýlku." }
         usePoints: { type: boolean }
     QuoteLine:
       type: object

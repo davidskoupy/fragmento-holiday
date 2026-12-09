@@ -39,15 +39,15 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
       const alt = nextFree(slug, h.od ? addDays(h.od, 1) : addDays(iso(new Date()), 14), n);
       box.innerHTML = `<p class="k2-obsazeno">${t("Ve vašem termínu obsazeno", "Booked on your dates")}</p>` +
         (alt ? `<p class="k2-termin">${t("Volno", "Free")} ${range(alt, addDays(alt, n))}</p>` : "");
-      $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + (alt ? hledaniQuery({ od: alt, do: addDays(alt, n), dosp: h.dosp, deti: h.deti }) : "")));
+      $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + (alt ? hledaniQuery({ od: alt, do: addDays(alt, n), dosp: h.dosp, deti: h.deti, mimi: h.mimi }) : "")));
       return;
     }
-    const q = await api.quote({ slug, checkIn: od, checkOut: doo, adults: h.dosp, children: h.deti });
+    const q = await api.quote({ slug, checkIn: od, checkOut: doo, adults: h.dosp, children: h.deti, infants: h.mimi ?? 0 });
     k.dataset.cena = String(q.total);
     const posunText = posun ? ` <span class="k2-posun">${t(`posun o ${Math.abs(posun)} ${Math.abs(posun) === 1 ? "den" : "dny"} ${posun < 0 ? "dřív" : "později"}`, `${Math.abs(posun)} day${Math.abs(posun) === 1 ? "" : "s"} ${posun < 0 ? "earlier" : "later"}`)}</span>` : "";
     box.innerHTML = `<p class="k2-termin">${dalsi ? t("Nejbližší volno ", "Next free ") : ""}${range(od, doo)} · ${guestsWord(hoste)}${posunText}</p>
       <p class="k2-castka"><b>${cena(q.total, q.currency)}</b> ${t("celkem", "total")}</p>`;
-    $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti })));
+    $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti, mimi: h.mimi })));
   }));
   obsazeneNaKonec(karty);
   return vysledek;

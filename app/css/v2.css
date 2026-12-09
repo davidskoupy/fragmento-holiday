@@ -1077,3 +1077,4 @@ html[lang="en"] [data-oauth="seznam"] { display: none; }
 html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
 .filtry.otevreno { z-index: 970; }
 .filtry-hlava h2:focus { outline: none; }
+.pr-mimi { font-size: var(--t2); color: var(--text-2); background: var(--bg-pas); border-radius: 12px; padding: 10px 12px; margin: 0; }
