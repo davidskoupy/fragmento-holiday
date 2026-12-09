@@ -1,0 +1,10 @@
+---
+// Parametrické stránky Inspirace: /inspirace/<rubrika>/, /inspirace/<zeme>/, /inspirace/<rubrika>/<zeme>/
+import InspiracePrehled from "../../components/InspiracePrehled.astro";
+import { strankyInspirace } from "../../data/parametry";
+export function getStaticPaths() {
+  return strankyInspirace().map((s) => ({ params: { filtr: s.cesta.replace(/^inspirace\//, "").replace(/\/$/, "") }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<InspiracePrehled stranka={s} />

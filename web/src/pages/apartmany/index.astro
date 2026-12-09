@@ -1,0 +1,7 @@
+---
+// /apartmany/ samo o sobě je rozcestník hledání: přesměrovat na /hledani/.
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content={`0; url=${b}hledani/`}><link rel="canonical" href={`${b}hledani/`}><title>Apartmány a vily</title></head>
+<body><a href={`${b}hledani/`}>Apartmány a vily</a></body></html>

@@ -3,7 +3,6 @@
 .ins-hlava .perex2 { max-width: 62ch; font-size: var(--t4); }
 .ins-seznam { padding-block: var(--m-8) var(--m-9); }
 .ins-filtr { margin-bottom: var(--m-6); }
-.ins-mrizka:not(.filtrovano) .ins-jen-filtr { display: none; }
 
 /* Článek */
 .ins-c-hlava { padding-block: var(--m-3) var(--m-5); }
@@ -54,7 +53,31 @@
 .ins-lista-dum img { width: 48px; height: 40px; object-fit: cover; border-radius: var(--r-sm); flex: none; }
 @media (max-width: 1039px) { .ins-clanek { padding-bottom: 76px; } }
 @media (min-width: 1040px) { .ins-lista { display: none !important; } }
-.ins-filtry { display: grid; gap: var(--m-3); margin-bottom: var(--m-6); }
-.ins-filtry .ins-filtr { margin-bottom: 0; }
-.ins-chip-zeme { display: inline-flex; align-items: center; gap: 8px; }
 .ins-prazdno { color: var(--text-2); margin-bottom: var(--m-6); }
+
+/* Filtr článků: téma × země, počty u voleb se přepočítávají */
+.ins-prehled.filtrovano .ins-jen-hub { display: none; }
+.ins-nadtitul { font-size: var(--t2); font-weight: var(--w-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--akcent); margin-bottom: var(--m-2); }
+.ins-panel { display: grid; gap: var(--m-4); margin-bottom: var(--m-6); padding: var(--m-4) var(--m-5); background: var(--karta); border: 1px solid var(--linka-jemna); border-radius: var(--r-lg); box-shadow: var(--stin-karta); }
+.ins-panel-radek { display: grid; gap: var(--m-2); min-width: 0; }
+.ins-panel-stitek { font-size: var(--t2); font-weight: var(--w-bold); color: var(--text-2); }
+.ins-panel-chipy { display: flex; flex-wrap: wrap; gap: 8px; }
+.ins-panel .chip { text-decoration: none; min-height: 40px; }
+.ins-panel .chip[aria-pressed="true"]::before { content: ""; width: 12px; height: 7px; margin: -3px 1px 0 -2px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.ins-panel .chip.ins-vse[aria-pressed="true"]::before { display: none; }
+.ins-panel .chip[aria-disabled="true"] { opacity: .45; cursor: not-allowed; border-style: dashed; }
+.ins-panel .chip:not([aria-pressed="true"]):not([aria-disabled="true"]):hover { border-color: var(--text); }
+.ins-panel .chip .pocet { font-variant-numeric: tabular-nums; }
+.ins-panel-pata { display: flex; align-items: center; justify-content: space-between; gap: var(--m-3); padding-top: var(--m-3); border-top: 1px solid var(--linka-jemna); font-size: var(--t2); color: var(--text-2); }
+.ins-panel-pata b { color: var(--text); font-variant-numeric: tabular-nums; }
+.ins-panel-pata .odkaz { min-height: 0; }
+@media (min-width: 900px) {
+  .ins-panel-radek { grid-template-columns: 72px 1fr; align-items: start; }
+  .ins-panel-stitek { padding-top: 10px; }
+}
+@media (max-width: 699px) {
+  .ins-panel { padding: var(--m-4); }
+  .ins-panel-chipy { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--m-4) * -1); padding-inline: var(--m-4); scroll-padding-inline: var(--m-4); }
+  .ins-panel-chipy::-webkit-scrollbar { display: none; }
+}
+.ins-prehled.filtrovano .ins-seznam { padding-top: var(--m-3); }

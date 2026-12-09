@@ -13,6 +13,7 @@ interface Props {
   schema?: object[];       // uzly schema.org pro tuto stránku (viz data/seo.ts)
   ogType?: "website" | "article";
   noindex?: boolean;       // vynutit noindex (neveřejné stránky jsou noindex samy)
+  canonical?: string;      // cesta stránky se stejným obsahem (parametrické kombinace), jinak tato stránka
 }
 import SiteHeader from "../components/SiteHeader.astro";
 import Prepinace from "../components/Prepinace.astro";
@@ -22,7 +23,7 @@ import MobileMenu from "../components/MobileMenu.astro";
 import { SEKCE, STRANKY, sekceOf } from "../data/nav";
 import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT, INDEXOVAT, ZNACKA } from "../config/web";
 import { jeNeverejna, VYCHOZI_OBRAZEK, schemaOrganizace, schemaWeb, graf } from "../data/seo";
-const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true, image = VYCHOZI_OBRAZEK, schema = [], ogType = "website", noindex = false } = Astro.props;
+const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true, image = VYCHOZI_OBRAZEK, schema = [], ogType = "website", noindex = false, canonical } = Astro.props;
 const vyber = (x: Txt) => (typeof x === "string" ? x : x[LANG]);
 const title = vyber(titleP), description = vyber(descP);
 // Cesta stránky bez základu webu: stejná v obou jazycích, mění se jen doména.
@@ -30,6 +31,7 @@ const cesta = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/?$/, 
 const urlCs = SITE_CS + cesta, urlEn = SITE_EN + cesta;
 const indexovat = INDEXOVAT && !noindex && !jeNeverejna(cesta);
 const urlTady = LANG === "en" ? urlEn : urlCs;
+const urlKanon = canonical === undefined ? urlTady : (LANG === "en" ? SITE_EN : SITE_CS) + canonical;
 const celyTitulek = cesta === "" ? `${ZNACKA.nazev} · ${title}` : `${title} · ${ZNACKA.nazev}`;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
@@ -42,7 +44,7 @@ const u = (p: string) => b + p;
 <meta name="robots" content={indexovat ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow"}>
 <meta name="description" content={description}>
 <title>{celyTitulek}</title>
-<link rel="canonical" href={urlTady}>
+<link rel="canonical" href={urlKanon}>
 <link rel="alternate" hreflang="cs" href={urlCs}>
 <link rel="alternate" hreflang="en" href={urlEn}>
 <link rel="alternate" hreflang="x-default" href={urlCs}>

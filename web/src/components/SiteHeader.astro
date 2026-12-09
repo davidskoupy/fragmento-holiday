@@ -81,7 +81,7 @@ const insClanky = CLANKY.filter((c) => c !== insTed);
     <div class="wrap mega-mrizka mega-ins">
       <div class="mega-sloupec">
         <h2 data-en="Sections">Rubriky</h2>
-        <ul>{insRubriky.map((k) => <li><a href={u(`inspirace/?rubrika=${k}`)} aria-current={undefined}><span data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</span><small>{CLANKY.filter((c) => c.rubrika === k).length}</small></a></li>)}</ul>
+        <ul>{insRubriky.map((k) => <li><a href={u(`inspirace/${k}/`)} aria-current={undefined}><span data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</span><small>{CLANKY.filter((c) => c.rubrika === k).length}</small></a></li>)}</ul>
       </div>
       <div class="mega-sloupec mega-ins-clanky">
         <h2 data-en="Latest articles">Nové články</h2>

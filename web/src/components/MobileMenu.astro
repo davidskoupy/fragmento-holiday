@@ -39,7 +39,7 @@ const zalozky = [
     </details>
     <details class="md-oddil">
       <summary><span data-en={sekceOf("inspirace").nazev.en}>{sekceOf("inspirace").nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic md-sip" /></summary>
-      <div class="md-zalozky chiprow">{(Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.some((c) => c.rubrika === k)).map((k) => <a class="chip" href={u(`inspirace/?rubrika=${k}`)} data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</a>)}</div>
+      <div class="md-zalozky chiprow">{(Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.some((c) => c.rubrika === k)).map((k) => <a class="chip" href={u(`inspirace/${k}/`)} data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</a>)}</div>
       <ul class="md-seznam md-clanky">{CLANKY.slice(0, 5).map((c) => <li><a href={u(`inspirace/${c.slug}/`)}><img src={c.foto} alt="" width="64" height="48" loading="lazy"><span><b data-en={c.nazev.en}>{c.nazev.cs}</b><em data-en={c.destinace.en}>{c.destinace.cs}</em></span></a></li>)}</ul>
       <a class="md-vse" href={u("inspirace/")} data-en={`All ${CLANKY.length} articles`}>{`Všech ${CLANKY.length} článků`}</a>
     </details>
