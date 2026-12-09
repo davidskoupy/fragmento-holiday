@@ -1089,7 +1089,7 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
   .vysledky.s-mapou.je-prazdno > .vysl-mrizka { grid-row: 3; }
 }
 
-/* Přihlášení: heslo, passkey */
+/* Přihlášení: heslo */
 .heslo-hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .heslo-hlava .odkaz.maly { font-size: var(--t2); background: none; border: 0; padding: 0; cursor: pointer; color: var(--akcent); text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
 .heslo-vstup { position: relative; }
@@ -1097,13 +1097,4 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
 .heslo-oko { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--text-3); cursor: pointer; border-radius: 99px; }
 .heslo-oko[aria-pressed="true"] { color: var(--akcent); }
 .prihl [data-bez-hesla] { margin-top: 2px; }
-.pk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--n900, #1e1e1e); color: #fff; border-color: transparent; }
-.pk-btn:hover { background: #000; }
-.pk-pozn { font-size: var(--t2); color: var(--text-3); text-align: center; margin: -4px 0 var(--m-3); }
-.pk-nabidka { display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: center; background: var(--karta); border: 1px solid var(--linka-jemna); border-radius: var(--r-lg); padding: 16px 18px; margin: var(--m-4) 0; }
-.pk-nabidka p { margin: 2px 0 0; color: var(--text-2); font-size: var(--t2); }
-.pk-ikona { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-pas); display: grid; place-items: center; color: var(--akcent); }
-.pk-akce { grid-column: 1 / -1; display: flex; gap: 14px; align-items: center; }
-.pk-akce .odkaz { background: none; border: 0; font: inherit; cursor: pointer; color: var(--text-2); text-decoration: underline; }
-.pk-hotovo { grid-column: 1 / -1; color: #166534; font-weight: var(--w-med); margin: 0; }
-@media (min-width: 768px) { .pk-nabidka { grid-template-columns: auto 1fr auto; } .pk-akce, .pk-hotovo { grid-column: auto; } }
+@media (min-width: 768px) { 

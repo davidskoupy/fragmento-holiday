@@ -11,12 +11,6 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <p data-en="Your stays, points and documents are here.">Tady najdete své pobyty, body a doklady.</p>
   </header>
   <UcetTaby aktivni="pobyty" />
-  <aside class="pk-nabidka" data-pk-nabidka hidden aria-labelledby="pk-h">
-    <span class="pk-ikona" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="4"/><path d="M2 21v-1a6 6 0 0 1 9.5-4.9M15.5 11.5a3 3 0 1 1 3 3v2l1.5 1.5-1.5 1.5 1 1-1.5 1.5-1-1V14.5"/></svg></span>
-    <div><b id="pk-h" data-en="Next time with one tap">Příště jedním klepnutím</b><p data-en="Save a passkey to your phone or password manager. You’ll sign in with Face ID or a fingerprint, no email needed.">Uložte si passkey do telefonu nebo správce hesel. Přihlásíte se Face ID nebo otiskem, bez čekání na e-mail.</p></div>
-    <div class="pk-akce"><button type="button" class="btn" data-pk-ulozit data-en="Save passkey">Uložit passkey</button><button type="button" class="odkaz" data-pk-ne data-en="Not now">Teď ne</button></div>
-    <p class="pk-hotovo" data-pk-hotovo hidden data-en="Done. Next time choose “Sign in with a passkey”.">Hotovo. Příště zvolte „Přihlásit se pomocí passkey“.</p>
-  </aside>
   <section class="blok" aria-labelledby="nadchazejici">
     <header><h2 id="nadchazejici" data-en="Upcoming stay">Nadcházející pobyt</h2></header>
     <div data-nadchazejici><p class="nacitani" data-en="Loading…">Načítám…</p></div>
@@ -44,16 +38,6 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   import { pobytHlavni, pobytRadek, jeNadchazejici } from "../../scripts/ucet";
   import { kartaUrovne, postup, zustatek } from "../../scripts/uroven";
   import { $, t, esc, url, onLang } from "../../scripts/ui";
-
-  // Nabídka passkey po přihlášení (jen když ho host ještě nemá a prohlížeč ho umí)
-  const pkBox = $("[data-pk-nabidka]");
-  if (pkBox && api.session() && api.passkeySupported() && !api.hasPasskey() && !sessionStorage.getItem("fh-pk-ne")) {
-    pkBox.hidden = false;
-    $("[data-pk-ne]", pkBox)!.addEventListener("click", () => { sessionStorage.setItem("fh-pk-ne", "1"); pkBox.hidden = true; });
-    $("[data-pk-ulozit]", pkBox)!.addEventListener("click", async () => {
-      try { await api.passkeyRegister(); $(".pk-akce", pkBox)!.hidden = true; $("[data-pk-hotovo]", pkBox)!.hidden = false; } catch { /* host zrušil */ }
-    });
-  }
 
   async function kresli() {
     const g = api.session(); if (!g) return;
