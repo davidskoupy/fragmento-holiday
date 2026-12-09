@@ -1,0 +1,173 @@
+---
+// Přehled článků Inspirace s kombinovatelnými filtry (téma × země).
+// Stejná komponenta slouží rozcestníku /inspirace/ i parametrickým stránkám
+// /inspirace/<rubrika>/, /inspirace/<zeme>/, /inspirace/<rubrika>/<zeme>/.
+// Volby jsou odkazy na tyto stránky (prohledávače je projdou), skript z nich udělá
+// rychlý filtr bez načítání: v jedné skupině se volby sčítají (nebo), mezi skupinami
+// zužují (a), počty u voleb se přepočítávají podle ostatních filtrů.
+import Layout from "../layouts/Layout.astro";
+import ClanekKarta from "./ClanekKarta.astro";
+import { schemaDrobky, abs, txt } from "../data/seo";
+import { CLANKY, RUBRIKY, tedSeHodi, zemeClanku, type RubrikaKlic } from "../data/inspirace";
+import { countryOf } from "../data/extras";
+import { strankyInspirace, insKlic, zemeSlug, type StrankaIns } from "../data/parametry";
+import { ZNACKA } from "../config/web";
+interface Props { stranka?: StrankaIns }
+const { stranka } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const vsechny = strankyInspirace();
+const hlavni = tedSeHodi(undefined, 1)[0];
+const ostatni = CLANKY.filter((c) => c !== hlavni);
+const rubriky = (Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.some((c) => c.rubrika === k));
+const zeme = [...new Set(CLANKY.map(zemeClanku))].filter(Boolean).map((k) => ({ k, nazev: countryOf(k).name }));
+const HUB = {
+  cesta: "inspirace/",
+  h1: { cs: "Inspirace", en: "Journal" },
+  perex: { cs: "Píšeme jen o místech, kde máme vlastní dům. Tipy od správců, plány den po dni a kdy se kam vyplatí jet.", en: "We only write about places where we have a house of our own. Tips from our managers, plans day by day and when it’s worth going." },
+  titulek: { cs: "Inspirace", en: "Journal" },
+};
+const ja = stranka ?? HUB;
+// Stránky podle klíče stavu, aby skript uměl přepnout adresu, nadpis a titulek
+const mapa = Object.fromEntries([["", HUB], ...vsechny.map((s) => [insKlic(s.rubrika, s.zeme), { cesta: s.cesta, h1: s.h1, perex: s.perex, titulek: s.titulek }])]);
+// Odkaz volby: stránka pro tuto hodnotu + aktuální hodnotu druhé skupiny (když existuje)
+const odkaz = (r?: string, z?: string) => b + (mapa[insKlic(r, z)]?.cesta ?? mapa[insKlic(r, undefined)]?.cesta ?? mapa[insKlic(undefined, z)]?.cesta ?? HUB.cesta);
+const pocet = (r?: string, z?: string) => CLANKY.filter((c) => (!r || c.rubrika === r) && (!z || zemeClanku(c) === z)).length;
+const pr = stranka?.rubrika, pz = stranka?.zeme;
+const drobky = [{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: HUB.h1, cesta: HUB.cesta }, ...(stranka ? [{ nazev: stranka.h1, cesta: stranka.cesta }] : [])];
+const seznam = stranka ? { "@type": "ItemList", itemListElement: stranka.clanky.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`inspirace/${c.slug}/`), name: txt(c.nazev) })) } : null;
+const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde máme vlastní apartmány a vily: Zadar, Krušné hory, Alpy, Bali, Ko Samui a další.", en: "Tips, plans and seasons for the places where we have our own apartments and villas: Zadar, the Ore Mountains, the Alps, Bali, Koh Samui and more." };
+---
+<Layout title={ja.titulek} description={popis} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace" image={(stranka?.clanky[0] ?? hlavni).foto} canonical={stranka?.kanon} schema={[schemaDrobky(drobky), ...(seznam ? [seznam] : [])]}>
+<main id="obsah" class="ins-prehled" data-ins-root data-rubrika={pr ?? ""} data-zeme={pz ?? ""} data-base={b} data-znacka={ZNACKA.nazev}>
+  <script type="application/json" data-ins-mapa set:html={JSON.stringify(mapa).replace(/</g, "\\u003c")} />
+  <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
+    <li><a href={b} data-en="Home">Domů</a></li>
+    <li data-drobek-hub aria-current={stranka ? undefined : "page"}>{stranka ? <a href={b + HUB.cesta} data-en="Journal">Inspirace</a> : <span data-en="Journal">Inspirace</span>}</li>
+    <li data-drobek-filtr aria-current="page" hidden={!stranka}><span data-ins-drobek data-en={stranka?.h1.en}>{stranka?.h1.cs}</span></li>
+  </ol></div></nav>
+  <section class="wrap ins-hlava">
+    {stranka && <p class="ins-nadtitul" data-ins-nadtitul data-en="Journal">Inspirace</p>}
+    <h1 class="nadpis2" data-ins-h1 data-en={ja.h1.en}>{ja.h1.cs}</h1>
+    <p class="perex2" data-ins-perex data-en={ja.perex.en}>{ja.perex.cs}</p>
+  </section>
+  <section class="wrap ins-jen-hub">
+    <ClanekKarta c={hlavni} velka />
+  </section>
+  <section class="wrap ins-seznam" aria-labelledby="ins-vse-h">
+    <h2 class="sr" id="ins-vse-h" data-en="All articles">Všechny články</h2>
+    <div class="ins-panel" data-ins-panel>
+      <div class="ins-panel-radek" data-skupina="rubrika">
+        <span class="ins-panel-stitek" id="ins-f-rubrika" data-en="Topic">Téma</span>
+        <div class="ins-panel-chipy" role="group" aria-labelledby="ins-f-rubrika">
+          <a class="chip ins-vse" role="button" href={odkaz(undefined, pz)} data-filtr="" aria-pressed={String(!pr)}><span data-en="All">Vše</span> <span class="pocet">{pocet(undefined, pz)}</span></a>
+          {rubriky.map((k) => { const n = pocet(k, pz); return <a class="chip" role="button" href={odkaz(k, pz)} data-filtr={k} aria-pressed={String(pr === k)} aria-disabled={n === 0 && pr !== k ? "true" : undefined}><span data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</span> <span class="pocet">{n}</span></a>; })}
+        </div>
+      </div>
+      <div class="ins-panel-radek" data-skupina="zeme">
+        <span class="ins-panel-stitek" id="ins-f-zeme" data-en="Country">Země</span>
+        <div class="ins-panel-chipy" role="group" aria-labelledby="ins-f-zeme">
+          <a class="chip ins-vse" role="button" href={odkaz(pr, undefined)} data-filtr="" aria-pressed={String(!pz)}><span data-en="All">Vše</span> <span class="pocet">{pocet(pr, undefined)}</span></a>
+          {zeme.map((z) => { const n = pocet(pr, z.k); return <a class="chip" role="button" href={odkaz(pr, z.k)} data-filtr={z.k} data-slug={zemeSlug(z.k)} aria-pressed={String(pz === z.k)} aria-disabled={n === 0 && pz !== z.k ? "true" : undefined}><svg class="flag" aria-hidden="true"><use href={`${b}ikony.svg#f-${z.k}`}/></svg><span data-en={z.nazev.en}>{z.nazev.cs}</span> <span class="pocet">{n}</span></a>; })}
+        </div>
+      </div>
+      <div class="ins-panel-pata">
+        <p aria-live="polite"><span data-en="Showing">Zobrazeno</span> <b data-ins-pocet>{stranka ? stranka.clanky.length : CLANKY.length}</b> <span data-en="of">z</span> {CLANKY.length} <span data-en="articles">článků</span></p>
+        <a class="odkaz" href={b + HUB.cesta} data-ins-zrusit hidden={!stranka} data-en="Clear filters">Zrušit filtry</a>
+      </div>
+    </div>
+    <p class="ins-prazdno" data-ins-prazdno hidden data-en="No articles match this combination yet.">Pro tuto kombinaci zatím článek nemáme.</p>
+    <div class="ins-mrizka" data-ins-mrizka>
+      {[hlavni, ...ostatni].map((c, i) => { const ok = (!pr || c.rubrika === pr) && (!pz || zemeClanku(c) === pz); return <div class:list={{ "ins-jen-filtr": i === 0 }} hidden={!ok}><ClanekKarta c={c} /></div>; })}
+    </div>
+  </section>
+</main>
+<script>
+  // Rychlý filtr nad odkazy. Stav: v každé skupině množina hodnot.
+  // Adresa: když je v každé skupině nejvýš jedna hodnota a kombinace má vlastní stránku,
+  // přepne se na ni (nadpis, perex, titulek se vymění); jinak ?rubrika=a,b&zeme=hr,it.
+  type Str = { cesta: string; h1: { cs: string; en: string }; perex: { cs: string; en: string }; titulek: { cs: string; en: string } };
+  const root = document.querySelector<HTMLElement>("[data-ins-root]")!;
+  const MAPA = JSON.parse(document.querySelector("[data-ins-mapa]")!.textContent!) as Record<string, Str>;
+  const base = root.dataset.base!;
+  const isEn = () => document.documentElement.lang === "en";
+  const t = (x: { cs: string; en: string }) => (isEn() ? x.en : x.cs);
+  const SK = ["rubrika", "zeme"] as const;
+  type Sk = (typeof SK)[number];
+  const stav: Record<Sk, Set<string>> = { rubrika: new Set(), zeme: new Set() };
+  const panel = root.querySelector<HTMLElement>("[data-ins-panel]")!;
+  const karty = [...root.querySelectorAll<HTMLElement>("[data-ins-mrizka] .ins-karta")];
+  const klic = (r?: string, z?: string) => [r ? `rubrika:${r}` : "", z ? `zeme:${z}` : ""].filter(Boolean).join("|");
+  const jedna = (s: Set<string>) => (s.size === 1 ? [...s][0] : undefined);
+
+  const projde = (k: HTMLElement, vynech?: Sk) => SK.every((g) => g === vynech || !stav[g].size || stav[g].has(k.dataset[g]!));
+  const odkazPro = (r?: string, z?: string) => base + (MAPA[klic(r, z)]?.cesta ?? MAPA[klic(r)]?.cesta ?? MAPA[klic(undefined, z)]?.cesta ?? "inspirace/");
+
+  function prekresli(zapsat = true) {
+    const zapnuto = SK.some((g) => stav[g].size);
+    root.classList.toggle("filtrovano", zapnuto);
+    // volby: stav, počty podle ostatních filtrů, nedostupné vypnout
+    for (const g of SK) {
+      panel.querySelectorAll<HTMLAnchorElement>(`[data-skupina="${g}"] [data-filtr]`).forEach((a) => {
+        const v = a.dataset.filtr!;
+        const n = karty.filter((k) => projde(k, g) && (!v || k.dataset[g] === v)).length;
+        const zvoleno = v ? stav[g].has(v) : !stav[g].size;
+        a.setAttribute("aria-pressed", String(zvoleno));
+        a.querySelector(".pocet")!.textContent = String(n);
+        if (!zvoleno && n === 0) a.setAttribute("aria-disabled", "true"); else a.removeAttribute("aria-disabled");
+        const druha = g === "rubrika" ? jedna(stav.zeme) : jedna(stav.rubrika);
+        a.href = g === "rubrika" ? odkazPro(v || undefined, druha) : odkazPro(druha, v || undefined);
+      });
+    }
+    let n = 0;
+    karty.forEach((k) => {
+      const obal = k.parentElement!; const ok = projde(k);
+      obal.hidden = !ok || (!zapnuto && obal.classList.contains("ins-jen-filtr"));
+      if (!obal.hidden) n++;
+    });
+    root.querySelector("[data-ins-pocet]")!.textContent = String(zapnuto ? n : karty.length);
+    root.querySelector<HTMLElement>("[data-ins-prazdno]")!.hidden = n > 0;
+    root.querySelector<HTMLElement>("[data-ins-zrusit]")!.hidden = !zapnuto;
+    if (!zapsat) return;
+    // adresa, nadpis, titulek
+    const r = jedna(stav.rubrika), z = jedna(stav.zeme);
+    const jednoduche = stav.rubrika.size <= 1 && stav.zeme.size <= 1;
+    const s = jednoduche ? MAPA[klic(r, z)] : undefined;
+    const hub = MAPA[""];
+    let url: string;
+    if (s) url = base + s.cesta;
+    else { const q = new URLSearchParams(); SK.forEach((g) => stav[g].size && q.set(g, [...stav[g]].join(","))); url = base + "inspirace/" + (q.toString() ? "?" + q : ""); }
+    history.replaceState(null, "", url);
+    const ja = s ?? (zapnuto ? { ...hub, h1: { cs: "Vybrané články", en: "Selected articles" }, titulek: { cs: "Vybrané články · Inspirace", en: "Selected articles · Journal" } } : hub);
+    root.querySelector("[data-ins-h1]")!.textContent = t(ja.h1);
+    root.querySelector("[data-ins-perex]")!.textContent = t(ja.perex);
+    document.title = `${t(ja.titulek)} · ${root.dataset.znacka}`;
+    const drobek = root.querySelector<HTMLElement>("[data-drobek-filtr]")!;
+    drobek.hidden = !zapnuto;
+    root.querySelector("[data-ins-drobek]")!.textContent = t(ja.h1);
+    const hubLi = root.querySelector<HTMLElement>("[data-drobek-hub]")!;
+    if (zapnuto) { hubLi.removeAttribute("aria-current"); if (!hubLi.querySelector("a")) hubLi.innerHTML = `<a href="${base}inspirace/">${t(hub.h1)}</a>`; }
+    const nad = root.querySelector<HTMLElement>("[data-ins-nadtitul]"); if (nad) nad.hidden = !zapnuto;
+  }
+
+  panel.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("[data-filtr]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    if (a.getAttribute("aria-disabled") === "true") return;
+    const g = a.closest<HTMLElement>("[data-skupina]")!.dataset.skupina as Sk;
+    const v = a.dataset.filtr!;
+    if (!v) stav[g].clear(); else if (stav[g].has(v)) stav[g].delete(v); else stav[g].add(v);
+    prekresli();
+  });
+  root.querySelector("[data-ins-zrusit]")!.addEventListener("click", (e) => { e.preventDefault(); SK.forEach((g) => stav[g].clear()); prekresli(); });
+
+  // výchozí stav: parametrická stránka + ?rubrika=a,b&zeme=hr (i staré odkazy ?rubrika=sezona)
+  if (root.dataset.rubrika) stav.rubrika.add(root.dataset.rubrika);
+  if (root.dataset.zeme) stav.zeme.add(root.dataset.zeme);
+  const q = new URLSearchParams(location.search);
+  let zUrl = false;
+  for (const g of SK) q.get(g)?.split(",").forEach((v) => { if (panel.querySelector(`[data-skupina="${g}"] [data-filtr="${CSS.escape(v)}"]`)) { stav[g].add(v); zUrl = true; } });
+  prekresli(zUrl);
+  if (zUrl) panel.scrollIntoView();
+</script>
+</Layout>

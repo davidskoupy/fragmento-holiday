@@ -1,0 +1,10 @@
+---
+// Parametrické stránky apartmánů: /apartmany/<zeme>/, /apartmany/<vlastnost>/, /apartmany/<zeme>/<vlastnost>/
+import HledaniStranka from "../../components/HledaniStranka.astro";
+import { strankyApartmanu } from "../../data/parametry";
+export function getStaticPaths() {
+  return strankyApartmanu().map((s) => ({ params: { filtr: s.cesta.replace(/^apartmany\//, "").replace(/\/$/, "") }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<HledaniStranka stranka={s} />

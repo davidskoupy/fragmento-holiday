@@ -46,8 +46,8 @@
     if (!b) return;
     if (b.dataset.rezim) return rezim(b.dataset.rezim === "auto" ? null : b.dataset.rezim);
     if (b.dataset.menaVolba) return b.dataset.menaVolba === root.dataset.mena ? undefined : mena(b.dataset.menaVolba, true);
-    if (b.dataset.fazePrepni) return faze(b.dataset.fazePrepni);
-    if (b.classList.contains("chip")) return b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+    // přepínací štítky; vypnuté (nic by nezbylo) a odkazy s vlastním skriptem (Inspirace) ne
+    if (b.classList.contains("chip")) { if (b.tagName === "A" || b.getAttribute("aria-disabled") === "true") return; return b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); }
     if (b.dataset.pocet) {
       var box = b.closest(".pocitadlo"), out = box.querySelector("output");
       var min = +box.dataset.min, max = +box.dataset.max, n = +out.value + +b.dataset.pocet;

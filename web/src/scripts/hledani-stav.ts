@@ -7,6 +7,9 @@ export function nactiHledani(): Hledani {
   let ulozene: Partial<Hledani> = {};
   try { ulozene = JSON.parse(sessionStorage.getItem(KLIC) || "{}"); } catch { /* */ }
   const has = (k: string) => q.has(k);
+  // parametrická stránka (/apartmany/chorvatsko/): její předvolba má přednost před uloženým zadáním
+  const pr = document.querySelector<HTMLElement>("[data-hl-root]")?.dataset;
+  if (pr && (pr.presetZeme || pr.presetVyb || pr.presetPro)) { ulozene = { ...ulozene, zeme: pr.presetZeme ? [pr.presetZeme] : [], pro: pr.presetPro || null }; }
   return {
     zeme: has("zeme") ? q.get("zeme")!.split(",").filter(Boolean) : ulozene.zeme ?? [],
     od: has("od") ? q.get("od") : ulozene.od ?? null,

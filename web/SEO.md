@@ -18,7 +18,7 @@ a kořenový `robots.txt` repa.
 
 - **Každá stránka** (`src/layouts/Layout.astro`): title, description, canonical, hreflang cs/en/x-default,
   Open Graph (titulek, popis, obrázek, URL, jazyk), Twitter karta, theme-color, odkaz na sitemap a llms.txt.
-  Props: `image`, `schema`, `ogType` (`article` pro články), `noindex`.
+  Props: `image`, `schema`, `ogType` (`article` pro články), `noindex`, `canonical` (cesta širší stránky se stejným obsahem).
 - **Strukturovaná data** (`src/data/seo.ts`), jeden `@graph` na stránku:
   - všude `TravelAgency` (Fragmento Holiday, mateřská firma Fragmento, kontakt, provozní doba) a `WebSite`,
   - úvod a výsledky `ItemList` nemovitostí,
@@ -28,6 +28,24 @@ a kořenový `robots.txt` repa.
     vypnout jde atributem `data-faq-schema="ne"`.
 - **`sitemap.xml`**: všechny veřejné stránky, jazykové alternativy a obrázky nemovitostí.
 - **`llms.txt`** (llmstxt.org): kdo jsme, kontakt, všechny nemovitosti s fakty (místo, typ, hosté, ložnice, m², cena od, hodnocení) a odkazy na info stránky. Zvlášť CZ a EN.
+
+## Parametrické stránky (filtry s vlastní adresou)
+
+Definice v `src/data/parametry.ts`, stránky se generují při buildu:
+
+- **Apartmány** `apartmany/<zeme>/`, `apartmany/<vlastnost>/`, `apartmany/<zeme>/<vlastnost>/`
+  (vlastnosti: u-more, na-horach, s-bazenem, s-wellness, se-psem, pro-pary, pro-rodiny-s-detmi, na-lyze,
+  pro-partu, pro-surfare). Šablona je stejná jako `/hledani/` (`components/HledaniStranka.astro`), jen s předvolbou,
+  vlastním H1, titulkem, popisem, drobečky a `ItemList` nemovitostí. `/apartmany/` přesměruje na `/hledani/`.
+- **Inspirace** `inspirace/<rubrika>/`, `inspirace/<zeme>/`, `inspirace/<rubrika>/<zeme>/` (`components/InspiracePrehled.astro`).
+- Stránka vzniká jen tam, kde je aspoň jedna položka. Když kombinace ukazuje přesně totéž co širší stránka
+  (např. všechny chorvatské domy jsou u moře), má `canonical` na širší stránku a do sitemap nejde.
+- Adresa země je český název bez diakritiky (`chorvatsko`, `bali`); tvar „v Chorvatsku“ je v `LOKATIV`,
+  novou zemi tam doplňte. Build hlídá kolize adres (s články i mezi sebou).
+- Filtry na stránce přepínají bez načítání a adresu přepisují na odpovídající parametrickou stránku
+  (i nadpis a titulek); kombinace bez vlastní stránky (víc zemí, víc vybavení) zůstávají v `?zeme=…&vyb=…`
+  a kanonická adresa je pak rozcestník. Volby v Inspiraci jsou odkazy, takže je prohledávače projdou;
+  u apartmánů je pod výsledky blok „Procházet pobyty“ s odkazy na země, typy pobytu a kombinace.
 
 ## Nová sekce (např. magazín)
 
