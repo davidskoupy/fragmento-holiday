@@ -106,6 +106,7 @@ const fakta = [
     <li><a href="#vybaveni" data-en="Amenities">Vybavení</a></li>
     <li><a href="#okoli" data-en="Area and map">Okolí a mapa</a></li>
     <li><a href="#pruvodce-misto" data-en="Ask the guide">Průvodce</a></li>
+    {(vid || hostMedia.length > 0) && <li><a href="#od-hostu" data-en="From guests">Od hostů</a></li>}
     <li><a href="#recenze" data-en="Reviews">Recenze</a></li>
     <li><a href="#dostupnost" data-en="Availability">Dostupnost</a></li>
     <li><a href="#dotazy" data-en="FAQ">Dotazy</a></li>
@@ -184,20 +185,22 @@ const fakta = [
 
       {(vid || hostMedia.length > 0) && <section id="od-hostu" aria-labelledby="oh-h">
         <h2 id="oh-h" data-en="What it’s really like">Jak to tam vypadá doopravdy</h2>
-        <p class="oh-perex" data-en="No stock footage. A video we shot on site and photos guests took during their stay.">Žádné fotobanky. Video, které jsme natočili na místě, a fotky, které pořídili hosté během pobytu.</p>
-        {vid && <figure class="oh-video">
-          <video controls preload="none" playsinline poster={vid.poster ? media(vid.poster) : undefined} src={media(vid.src)}></video>
-          <figcaption><img src={u(OSOBA.foto)} alt="" width="240" height="240" loading="lazy"><span><b data-en={`${vid.author} filmed it on site`}>{`Natočila ${vid.author} na místě`}</b><small data-en={`${mesicT(vid.recordedAt).en} · ${delkaT(vid.duration)}`}>{`${mesicT(vid.recordedAt).cs} · ${delkaT(vid.duration)}`}</small></span></figcaption>
-        </figure>}
-        {hostMedia.length > 0 && <>
-          <h3 class="oh-h3" data-en="Photos from guests">Fotky od hostů</h3>
-          <ul class="oh-mrizka">{hostMedia.map((m, i) => <li><button type="button" class="oh-foto" data-oh-index={i} data-oh-text={`${m.author} · ${mesicT(m.date).cs}`} aria-label={`Fotka od hosta ${m.author}`} data-en-label={`Photo by guest ${m.author}`}><img src={m.src} alt="" width="400" height="300" loading="lazy"></button>
-            <p class="oh-autor">{m.country && <svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${m.country}`)}/></svg>}<b>{m.author}</b><span data-en={mesicT(m.date).en}>{mesicT(m.date).cs}</span></p></li>)}</ul>
-          <p class="oh-nahrat"><Icon n="photo" s={18} /><span data-en="Stayed here? Add your photos in your account after your stay.">Byli jste tu? Po pobytu můžete přidat své fotky ve svém účtu.</span></p>
-        </>}
-        <dialog class="oh-dlg" data-oh-dlg aria-label="Fotka od hosta" data-en-label="Guest photo">
+        <p class="oh-perex" data-en="No stock footage. Our video from the spot and photos from guests.">Žádné fotobanky. Naše video z místa a fotky od hostů.</p>
+        <ul class="oh-pas">
+          {vid && <li class="oh-pas-video"><button type="button" class="oh-foto" data-oh-video={media(vid.src)} data-oh-text={`Natočila ${vid.author} na místě · ${mesicT(vid.recordedAt).cs}`} data-en-oh-text={`${vid.author} filmed it on site · ${mesicT(vid.recordedAt).en}`} aria-label={`Přehrát video od ${vid.author}`} data-en-label={`Play video by ${vid.author}`}>
+            <img src={vid.poster ? media(vid.poster) : p.photos[0]} alt="" width="400" height="300" loading="lazy">
+            <span class="oh-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="oh-delka">{delkaT(vid.duration)}</span>
+          </button>
+            <p class="oh-autor"><img src={u(OSOBA.foto)} alt="" width="240" height="240" loading="lazy"><b data-en={`Filmed by ${vid.author}`}>{`Natočila ${vid.author}`}</b></p></li>}
+          {hostMedia.map((m, i) => <li><button type="button" class="oh-foto" data-oh-index={i} data-oh-text={`${m.author} · ${mesicT(m.date).cs}`} data-en-oh-text={`${m.author} · ${mesicT(m.date).en}`} aria-label={`Fotka od hosta ${m.author}`} data-en-label={`Photo by guest ${m.author}`}><img src={m.src} alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor">{m.country && <svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${m.country}`)}/></svg>}<b>{m.author}</b><span data-en={mesicT(m.date).en}>{mesicT(m.date).cs}</span></p></li>)}
+        </ul>
+        {hostMedia.length > 0 && <p class="oh-nahrat"><Icon n="photo" s={16} /><span data-en="Stayed here? Add your photos in your account after your stay.">Byli jste tu? Po pobytu můžete přidat své fotky ve svém účtu.</span></p>}
+        <dialog class="oh-dlg" data-oh-dlg aria-label="Od hostů" data-en-label="From guests">
           <button type="button" class="ikona-btn oh-zavrit" data-oh-zavrit aria-label="Zavřít" data-en-label="Close"><Icon n="close" s={22} /></button>
           <img data-oh-img alt="">
+          <video data-oh-vid controls playsinline preload="none" hidden></video>
           <p data-oh-popis></p>
         </dialog>
       </section>}
@@ -217,7 +220,7 @@ const fakta = [
       <section id="dotazy" aria-labelledby="faq-h">
         <h2 id="faq-h" data-en="Frequently asked questions">Časté dotazy</h2>
         <div class="faq2">{faq.map((f) => <details><summary><span data-en={f.q.en}>{f.q.cs}</span></summary><p data-en={f.a.en}>{f.a.cs}</p></details>)}</div>
-        <div class="d2-osoba"><KontaktOsoba nadpis={{ cs: "Nenašli jste odpověď?", en: "Didn’t find your answer?" }} text={{ cs: `Napište mi, ráda poradím s místem ${p.name.cs.split(",")[0]} i s cestou.`, en: `Message me, I’m happy to help with ${p.name.en.split(",")[0]} and getting there.` }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /></div>
+        <div class="d2-osoba jen-mobil-osoba"><KontaktOsoba nadpis={{ cs: "Nenašli jste odpověď?", en: "Didn’t find your answer?" }} text={{ cs: `Napište mi, ráda poradím s místem ${p.name.cs.split(",")[0]} i s cestou.`, en: `Message me, I’m happy to help with ${p.name.en.split(",")[0]} and getting there.` }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /></div>
       </section>
 
       <section id="pravidla" aria-labelledby="prav-h">
@@ -271,6 +274,7 @@ const fakta = [
           <li><Icon n="shield" s={18} w={2} /><span data-en="Free cancellation up to 30 days before">Zrušení zdarma do 30 dnů předem</span></li>
         </ul>
       </aside>
+      <div class="panel-osoba"><KontaktOsoba varianta="panel" nadpis={{ cs: "Máte dotaz?", en: "Any questions?" }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /></div>
     </div>
   </div>
 
@@ -435,15 +439,27 @@ const fakta = [
 </script>
 </Layout>
 <script>
-  // Fotky od hostů: zvětšení v dialogu
+  // Od hostů: fotky i video správce v jednom dialogu
   const dlg = document.querySelector<HTMLDialogElement>("[data-oh-dlg]");
   if (dlg) {
-    const img = dlg.querySelector<HTMLImageElement>("[data-oh-img]")!, popis = dlg.querySelector<HTMLElement>("[data-oh-popis]")!;
+    const img = dlg.querySelector<HTMLImageElement>("[data-oh-img]")!, vid = dlg.querySelector<HTMLVideoElement>("[data-oh-vid]")!, popis = dlg.querySelector<HTMLElement>("[data-oh-popis]")!;
+    const en = document.documentElement.lang === "en";
+    const text = (btn: HTMLElement) => (en ? btn.dataset.enOhText : btn.dataset.ohText) ?? "";
     document.querySelectorAll<HTMLButtonElement>("[data-oh-index]").forEach((btn) => btn.addEventListener("click", () => {
+      vid.hidden = true; img.hidden = false;
       img.src = btn.querySelector("img")!.src;
-      popis.textContent = btn.dataset.ohText ?? "";
+      popis.textContent = text(btn);
       dlg.showModal();
     }));
+    document.querySelectorAll<HTMLButtonElement>("[data-oh-video]").forEach((btn) => btn.addEventListener("click", () => {
+      img.hidden = true; vid.hidden = false;
+      vid.poster = btn.querySelector("img")!.src;
+      vid.src = btn.dataset.ohVideo!;
+      popis.textContent = text(btn);
+      dlg.showModal();
+      vid.play().catch(() => {});
+    }));
+    dlg.addEventListener("close", () => vid.pause());
     dlg.querySelector("[data-oh-zavrit]")!.addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   }

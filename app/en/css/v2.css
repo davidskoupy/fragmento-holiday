@@ -883,3 +883,38 @@ html[lang="en"] [data-oauth="seznam"] { display: none; }
 .osoba-tmava .osoba-akce, .osoba-radek .osoba-akce { display: grid; grid-template-columns: 1fr 1fr; }
 .osoba-tmava .osoba-akce a, .osoba-radek .osoba-akce a { justify-content: center; padding: 0 10px; }
 .osoba-tmava .osoba-akce .osoba-wa, .osoba-radek .osoba-akce .osoba-wa { grid-column: 1 / -1; }
+
+/* Detail: Lenka pod lepicí lištou rezervace (desktop), na mobilu zůstává u dotazů */
+.panel-osoba { display: none; }
+@media (min-width: 1040px) {
+  .d2-telo .detail-panel { position: sticky; top: calc(var(--hl-v) + 66px); align-self: start; padding-top: 0; margin-top: var(--m-6); display: grid; gap: 12px; }
+  .d2-telo .panel-rez { position: static; margin-top: 0; }
+  .panel-osoba { display: block; }
+  .jen-mobil-osoba { display: none; }
+}
+.osoba-panel { padding: 12px 14px; border-radius: var(--r-lg); background: var(--karta); border: 1px solid var(--linka-jemna); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.osoba-panel .osoba-foto { width: 44px; height: 44px; }
+.osoba-panel .osoba-jmeno { font-size: var(--t3); }
+.osoba-panel .osoba-hlava small { display: none; }
+.osoba-panel .osoba-akce { display: flex; gap: 6px; flex-wrap: nowrap; }
+.osoba-panel .osoba-akce a { width: 42px; min-height: 42px; height: 42px; padding: 0; justify-content: center; }
+.osoba-panel .osoba-akce a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 1040px) and (max-height: 820px) { .d2 .panel-rez .duvera2 { display: none; } }
+
+/* Od hostů: kompaktní pás (video správce + fotky hostů) */
+.oh-perex { margin: -4px 0 var(--m-3); font-size: var(--t2); }
+.oh-pas { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0; list-style: none; scrollbar-width: thin; }
+.oh-pas > li { flex: 0 0 150px; scroll-snap-align: start; }
+.oh-pas > li.oh-pas-video { flex-basis: 200px; }
+.oh-pas .oh-foto { position: relative; }
+.oh-pas .oh-foto img { aspect-ratio: 1 / 1; }
+.oh-pas .oh-pas-video .oh-foto img { aspect-ratio: 4 / 3; height: 150px; }
+.oh-pas .oh-foto img { height: 150px; }
+.oh-play { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 99px; background: rgba(255,255,255,.94); color: #111; display: grid; place-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.oh-play svg { margin-left: 3px; }
+.oh-delka { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; font-weight: var(--w-med); }
+.oh-autor img { width: 18px; height: 18px; border-radius: 99px; object-fit: cover; }
+.oh-autor span { flex-basis: 100%; }
+.oh-nahrat { margin-top: var(--m-2); font-size: 13px; color: var(--text-3); }
+.oh-dlg video { display: block; max-width: 100%; max-height: 80dvh; width: min(1000px, 94vw); border-radius: 12px; background: #000; }
+.oh-dlg [hidden] { display: none; }
