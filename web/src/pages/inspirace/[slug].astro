@@ -4,7 +4,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import ClanekKarta from "../../components/ClanekKarta.astro";
-import { CLANKY, RUBRIKY, datumText, type Clanek } from "../../data/inspirace";
+import { CLANKY, RUBRIKY, datumText, zemeClanku, type Clanek } from "../../data/inspirace";
 import { bySlug } from "../../data/properties";
 import { cenaObe, L } from "../../data/cena";
 import { LANG } from "../../config/web";
@@ -36,7 +36,7 @@ const schema = [
   </ol></div></nav>
 
   <header class="wrap ins-c-hlava">
-    <p class="ins-rubrika"><span data-en={r.nazev.en}>{r.nazev.cs}</span> · <span data-en={c.destinace.en}>{c.destinace.cs}</span></p>
+    <p class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${zemeClanku(c)}`)}/></svg><span data-en={r.nazev.en}>{r.nazev.cs}</span> · <span data-en={c.destinace.en}>{c.destinace.cs}</span></p>
     <h1 data-en={c.nazev.en}>{c.nazev.cs}</h1>
     <p class="ins-c-meta">
       <img src={u("assets/img/lenka.webp")} alt="" width="40" height="40">

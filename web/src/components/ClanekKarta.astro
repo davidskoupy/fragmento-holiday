@@ -1,16 +1,17 @@
 ---
 // Karta článku z Inspirace: fotka, rubrika, název, destinace a délka čtení.
-import { RUBRIKY, type Clanek } from "../data/inspirace";
+import { RUBRIKY, zemeClanku, type Clanek } from "../data/inspirace";
 interface Props { c: Clanek; velka?: boolean }
 const { c, velka = false } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const r = RUBRIKY[c.rubrika];
+const zeme = zemeClanku(c);
 ---
-<article class:list={["ins-karta", { "ins-velka": velka }]} data-rubrika={c.rubrika}>
+<article class:list={["ins-karta", { "ins-velka": velka }]} data-rubrika={c.rubrika} data-zeme={zeme}>
   <a href={`${b}inspirace/${c.slug}/`}>
     <span class="ins-foto"><img src={c.foto} alt="" width="800" height="600" loading={velka ? "eager" : "lazy"} decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en={r.nazev.en}>{r.nazev.cs}</span> · <span data-en={c.destinace.en}>{c.destinace.cs}</span></small>
+      <small class="ins-rubrika">{zeme && <svg class="flag" aria-hidden="true"><use href={`${b}ikony.svg#f-${zeme}`}/></svg>}<span data-en={r.nazev.en}>{r.nazev.cs}</span> · <span data-en={c.destinace.en}>{c.destinace.cs}</span></small>
       <b class="ins-nazev" data-en={c.nazev.en}>{c.nazev.cs}</b>
       {velka && <span class="ins-perex" data-en={c.perex.en}>{c.perex.cs}</span>}
       <small class="ins-meta" data-en={`${c.minut} min read`}>{`${c.minut} min čtení`}</small>
