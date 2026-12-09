@@ -5,6 +5,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import PropertyCard from "../components/PropertyCard.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import Icon from "../components/Icon.astro";
+import ClanekKarta from "../components/ClanekKarta.astro";
+import { CLANKY, tedSeHodi } from "../data/inspirace";
 import { properties, bySlug } from "../data/properties";
 import { CATEGORIES, TEPLO_V_ZIME, PRO, proCount } from "../data/extras";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -83,6 +85,13 @@ const nalady = [
       <div class="nalady">
         {nalady.map((n, i) => <a class:list={["nalada", { velka: i === 0 }]} href={u(n.href)}><img src={n.foto} alt="" width="800" height="600" loading="lazy"><span class="nalada-text"><b data-en={n.t.en}>{n.t.cs}</b><span data-en={`${n.s.en} · ${places(n.n)}`}>{`${n.s.cs} · ${mistaSlovo(n.n)}`}</span></span></a>)}
       </div>
+    </div>
+  </section>
+
+  <section class="sekce2" aria-labelledby="ins-h">
+    <div class="wrap">
+      <div class="sekce2-hlava"><div><h2 class="nadpis2" id="ins-h" data-en="Inspiration for your trip">Inspirace na cesty</h2><p class="perex2" data-en="Tips and plans from our managers for the places where we have houses.">Tipy a plány od správců pro místa, kde máme domy.</p></div><a href={u("inspirace/")} data-en={`All ${CLANKY.length} articles`}>{`Všech ${CLANKY.length} článků`}</a></div>
+      <div class="ins-lista-hp">{tedSeHodi(undefined, 4).map((c) => <ClanekKarta c={c} />)}</div>
     </div>
   </section>
 
