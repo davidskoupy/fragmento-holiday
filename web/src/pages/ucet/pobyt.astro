@@ -23,7 +23,7 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
   import { bySlug, countries } from "../../data/properties";
   import { stavPobytu, jeNadchazejici } from "../../scripts/ucet";
   import { seznamZemi } from "../../data/zeme";
-  import { $, $$, t, en, tt, esc, cena, icon, url, qs, dayShort, dateLong, dateNum, nightsWord, guestsWord, pointsWord } from "../../scripts/ui";
+  import { $, $$, t, en, tt, esc, cena, icon, url, qs, dayShort, dateLong, dateNum, nightsWord, guestsWord, pointsWord, terminHostu } from "../../scripts/ui";
   import type { Booking } from "../../api/types";
 
   type Host = { jm: string; pr: string; nar: string; stat: string; dtyp?: string; dcis?: string; adr?: string };
@@ -70,10 +70,10 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
     const list = await api.myBookings();
     const bk = list.find((x) => x.id === id);
     const box = $("[data-pd]")!;
-    if (!bk) { box.innerHTML = `<div class="hlaska chyba" role="alert">${icon("i-chyba")}<b>${t("Pobyt jsme nenašli", "We couldn’t find this stay")}</b><p><a class="odkaz" href="${url("ucet/")}">${t("Zpět na moje pobyty", "Back to my stays")}</a></p></div>`; return; }
+    if (!bk) { box.innerHTML = `<h1 class="sr">${t("Pobyt jsme nenašli", "We couldn’t find this stay")}</h1><div class="hlaska chyba" role="alert">${icon("i-chyba")}<b>${t("Pobyt jsme nenašli", "We couldn’t find this stay")}</b><p><a class="odkaz" href="${url("ucet/")}">${t("Zpět na moje pobyty", "Back to my stays")}</a></p></div>`; return; }
     const p = bySlug(bk.quote.slug)!; const q = bk.quote; const s = stavPobytu(bk);
     const nad = jeNadchazejici(bk); const zru = bk.status === "stornovano";
-    const h = hoste(); const hotovo = Math.min(q.guests, h.length + 1); const termin = addDays(q.checkIn, -7);
+    const h = hoste(); const hotovo = Math.min(q.guests, h.length + 1); const termin = terminHostu(q.checkIn);
       let stav = "";
     if (zru) stav = `<div class="hlaska chyba" role="alert">${icon("i-chyba")}<b>${t("Rezervace je zrušená", "This booking is cancelled")}</b><p>${t("Vrácení peněz se řídí podmínkami storna.", "Any refund follows the cancellation terms.")}</p><div class="akce"><a class="btn" href="${url("nemovitost/" + p.slug + "/")}">${t("Najít jiný termín", "Find other dates")}</a></div></div>`;
     else if (!nad) stav = `<div class="hlaska ok" role="status">${icon("i-ok")}<b>${t("Pobyt je za vámi. Děkujeme.", "Your stay is over. Thank you.")}</b><p>${t(`Připsali jsme vám ${q.pointsEarned} bodů.`, `We’ve added ${q.pointsEarned} points.`)}</p><div class="akce"><a class="btn" href="${url("nemovitost/" + p.slug + "/")}">${t("Rezervovat znovu", "Book again")}</a></div></div>`;

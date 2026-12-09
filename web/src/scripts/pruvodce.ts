@@ -48,11 +48,11 @@ export function initPruvodce() {
   const slug = main?.dataset.slug ?? "";
   const jmeno = main?.dataset.jmeno ? JSON.parse(main.dataset.jmeno) as { cs: string; en: string } : null;
   if (jmeno) {
-    const h = dlg.querySelector<HTMLElement>("[data-pruvodce-nadpis]")!; h.dataset.cs = `Zeptejte se na ${jmeno.cs.split(",")[0]}`; h.dataset.en = `Ask about ${jmeno.en.split(",")[0]}`; h.textContent = en() ? h.dataset.en : h.dataset.cs;
+    const h = dlg.querySelector<HTMLElement>("[data-pruvodce-nadpis]")!; h.dataset.cs = `Zeptejte se na místo ${jmeno.cs.split(",")[0]}`; h.dataset.en = `Ask about ${jmeno.en.split(",")[0]}`; h.textContent = en() ? h.dataset.en : h.dataset.cs;
     const pdl = dlg.querySelector<HTMLElement>("[data-pruvodce-pod]")!; pdl.dataset.cs = "Průvodce zná apartmán i celé okolí"; pdl.dataset.en = "The guide knows the property and the area"; pdl.textContent = en() ? pdl.dataset.en : pdl.dataset.cs;
   }
   const intro = jmeno
-    ? { cs: `Dobrý den, jsem průvodce Fragmento Holiday. Zeptejte se na cokoli o ${jmeno.cs.split(",")[0]} a okolí: výlety, cesta, vybavení, děti.`, en: `Hello, I’m the Fragmento Holiday guide. Ask me anything about ${jmeno.en.split(",")[0]} and the area: trips, getting there, amenities, kids.` }
+    ? { cs: `Dobrý den, jsem průvodce Fragmento Holiday. Zeptejte se na cokoli o místě ${jmeno.cs.split(",")[0]} a okolí: výlety, cesta, vybavení, děti.`, en: `Hello, I’m the Fragmento Holiday guide. Ask me anything about ${jmeno.en.split(",")[0]} and the area: trips, getting there, amenities, kids.` }
     : { cs: "Dobrý den, pomůžu vám vybrat. S kým pojedete a kam to táhne vás: hory, moře, nebo teplo v zimě?", en: "Hello, I’ll help you choose. Who’s coming along, and where are you drawn to: mountains, the sea, or warmth in winter?" };
   const chips = jmeno
     ? { cs: ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"], en: ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] }
@@ -75,7 +75,16 @@ export function initPruvodce() {
 
 /** Bublina u plovoucího tlačítka: po chvíli nabídne pomoc, jde zavřít a do konce návštěvy se neukáže. */
 export function initBublina() {
+  // Na úvodu se plovoucí průvodce ukáže až pod hlavním pásem, ať nesedí na přepínači Seznam/Mapa.
+  const plovak = document.querySelector<HTMLElement>(".pruvodce-plovak");
+  const hero = document.querySelector<HTMLElement>(".hero2");
+  if (plovak && hero) {
+    const hlidej = () => plovak.classList.toggle("ceka", scrollY < hero.offsetHeight * 0.9);
+    hlidej(); addEventListener("scroll", hlidej, { passive: true });
+  }
   const b = document.querySelector<HTMLElement>("[data-pruvodce-bublina]"); if (!b) return;
+  // Na detailu má průvodce vlastní místo v panelu a sekci, bublinu tam nenabízíme.
+  if (document.querySelector("main[data-slug]")) return;
   const KLIC = "fh-bublina-skryta";
   if (sessionStorage.getItem(KLIC)) return;
   const main = document.querySelector<HTMLElement>("main[data-slug]");
@@ -83,7 +92,7 @@ export function initBublina() {
     const jm = JSON.parse(main.dataset.jmeno || "{}") as { cs?: string; en?: string };
     const n = b.querySelector<HTMLElement>("[data-pb-nadpis]")!, t = b.querySelector<HTMLElement>("[data-pb-text]")!;
     const cs1 = "Máte otázku k tomuto místu?", en1 = "Questions about this place?";
-    const cs2 = `Zeptejte se na ${jm.cs?.split(",")[0] ?? "dům"}, okolí, výlety nebo cestu.`, en2 = `Ask about ${jm.en?.split(",")[0] ?? "the house"}, the area, day trips or getting there.`;
+    const cs2 = `Zeptejte se na místo ${jm.cs?.split(",")[0] ?? ""}, okolí, výlety nebo cestu.`, en2 = `Ask about ${jm.en?.split(",")[0] ?? "the house"}, the area, day trips or getting there.`;
     const en = document.documentElement.lang === "en";
     n.dataset.cs = cs1; n.dataset.en = en1; n.textContent = en ? en1 : cs1;
     t.dataset.cs = cs2; t.dataset.en = en2; t.textContent = en ? en2 : cs2;

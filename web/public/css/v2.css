@@ -1166,3 +1166,54 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
 .pohled-mapa .hledani-odkazy { display: none; }
 .hledani-perex { max-width: 68ch; margin-top: var(--m-2); color: var(--text-2); font-size: var(--t3); }
 .hledani-perex:empty { display: none; }
+
+/* ═══════════════ AUDIT UX/UI 9. 12. (druhé kolo): opravy podle auditu, musí být za ostatními pravidly ═══════════════ */
+
+/* Audit 9. 12.: minulé dny jen zašedlé (přeškrtnutí = obsazeno), poznámka s měnou pod kalendářem */
+.kal-den.is-minule { cursor: default; }
+.kal-den.is-minule b { color: var(--text-3); opacity: .5; font-weight: var(--w-text); text-decoration: none; }
+.kal-pozn { margin-top: var(--m-3); font-size: var(--t1); color: var(--text-3); }
+
+/* Audit 9. 12.: průvodce nepřekrývá obsah. Do 1279 px jen kulatá ikona, na detailu od 1040 px
+   je tlačítko v rezervačním panelu a plovoucí schované, na úvodu se objeví až pod hlavním pásem. */
+@media (max-width: 1279px) {
+  .pf-text { display: none; }
+  .pruvodce-fab { padding: 6px; min-height: 0; }
+}
+@media (min-width: 1040px) { body:has(.d2) .pruvodce-plovak { display: none; } }
+body:has(.d2) .pruvodce-bublina { display: none !important; }
+.pruvodce-plovak { transition: opacity var(--d-2) ease, transform var(--d-2) ease; }
+.pruvodce-plovak.ceka { opacity: 0; transform: translateY(12px); }
+.pruvodce-plovak.ceka > * { pointer-events: none; }
+.panel-pruvodce { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 8px; border-radius: var(--r-pill); border: 1px solid var(--linka-pole); background: var(--karta); color: var(--text); font: inherit; font-size: var(--t2); font-weight: var(--w-med); cursor: pointer; }
+.panel-pruvodce:hover { border-color: var(--text-3); }
+.panel-pruvodce .ic, .panel-pruvodce svg { color: var(--akcent); }
+.k2-zeme span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Audit 9. 12.: ložnice jako karty pevné šířky, i bez fotky (dřív jedna ložnice přes celý sloupec) */
+.spani ul { grid-auto-columns: minmax(170px, 240px); justify-content: start; }
+.spani ul:focus-visible { outline: 2px solid var(--akcent); outline-offset: 4px; border-radius: 12px; }
+.storno > div.minule { opacity: .55; }
+.storno > div.minule b { text-decoration: line-through; }
+
+/* Audit 9. 12.: zlatá kurzíva v nadpisu úvodu čitelná i na světlé fotce */
+.hero2 h1 i { color: #f3dcaa; text-shadow: 0 1px 14px rgb(0 0 0 / .55), 0 0 2px rgb(0 0 0 / .35); }
+
+/* Audit 9. 12.: vyhledávací okno na širokém displeji ve dvou sloupcích, Hosté vedle kalendáře (dřív pod ohybem) */
+@media (min-width: 1180px) {
+  #hledat.dlg { width: min(1100px, 94vw); }
+  #hledat .dlg-telo { grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--m-7, 40px); }
+  #hledat .dlg-krok:nth-child(1), #hledat .dlg-krok:nth-child(2) { grid-column: 1; }
+  #hledat .dlg-krok:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
+
+/* Audit 9. 12.: na tabletu se telefon v horní liště nelámal na dva řádky; krátký claim do 1099 px */
+.tb-kontakt a { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1099px) { .tb-claim .tb-dlouhe { display: none; } .tb-claim .tb-kratke { display: inline; } }
+.mapa-poi.kratky b { display: none; }
+.mapa-poi.kratky span { padding: 5px; }
+/* Výbava pro děti: chybějící položka jen zašedlá s „není“, bez dvojího záporu přeškrtnutím */
+.deti-vyb li.nema span { text-decoration: none; }
+.nw { white-space: nowrap; }
+/* Pomoc na mobilu: odkazy „Přejít na“ se zalomí místo uříznutí */
+@media (max-width: 767px) { .toc ul { flex-wrap: wrap; overflow: visible; } }

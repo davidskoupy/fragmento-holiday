@@ -1,113 +1,18 @@
 ---
-import Layout from "../layouts/Layout.astro";
+// Bývalý „Poradce“: roli převzal AI průvodce (plovoucí tlačítko, na detailu v panelu a v sekci Průvodce).
+// Stará adresa jen přesměruje na výsledky, ať nevede do prázdna (audit UX 9. 12. 2026).
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const napady = [
-  ["Blíž k pláži", "Closer to the beach", " Chceme být u moře."],
-  ["Hory místo moře", "Mountains instead", " Raději hory."],
-  ["Bereme psa", "We’re bringing a dog", " Bereme psa."],
-  ["Teplo v zimě", "Warm in winter", " V lednu chceme teplo."],
-];
+const cil = b + "hledani/";
 ---
-<Layout title={{ cs: "Doporučení poradce", en: "Advisor’s picks" }} css={["objevovani"]} js={["objevovani"]} active="hledani">
-<main id="obsah" class="wrap dop">
-  <div class="dop-sloupce">
-    <section class="dop-zadani" aria-labelledby="dop-zadani-h">
-      <div class="dop-radek"><h2 class="dop-h" id="dop-zadani-h" data-en="Your request">Vaše zadání</h2></div>
-      <form class="dop-upres" id="dop-form">
-        <label for="upres"><span data-en="Describe your holiday">Popište dovolenou</span></label>
-        <div class="poradce-pole mala"><textarea id="upres" rows="3" placeholder="Např.: Jedeme ve čtyřech, v červenci chceme moře a bazén." data-en-placeholder="E.g. There are four of us, in July we want the sea and a pool."></textarea></div>
-        <div class="napady">{napady.map(([cs, en, add]) => <button type="button" class="napad" data-pridej={add}><span data-en={en}>{cs}</span></button>)}</div>
-        <button type="submit" class="btn gold"><span data-en="Advise">Poradit</span></button>
-      </form>
-      <p class="dop-mini"><span data-en="How we understood it">Rozumíme takto</span></p>
-      <div class="dop-chipy" data-chipy></div>
-      <div class="poradce-karta" role="region" aria-label="Poradce Fragmenta" data-en-label="Fragmento advisor">
-        <p class="stitek-poradce mala"><span class="tecka" aria-hidden="true"></span><span data-en="Fragmento advisor">Poradce Fragmenta</span></p>
-        <p class="poradce-veta" data-veta></p>
-      </div>
-      <p class="poradce-info tmava" data-en="The advisor only picks from properties and dates we really have. The booking system always confirms the price and availability.">Poradce vybírá jen z nemovitostí a termínů, které opravdu máme. Cenu a dostupnost vždy potvrdí rezervační systém.</p>
-      <p class="fine"><span data-en="Prefer to search yourself?">Raději hledat sami?</span> <a class="odkaz" href={b + "hledani/"} data-en="Go to search">Přejít na hledání</a></p>
-    </section>
-    <section class="dop-vysl" aria-labelledby="dop-vysl-h" aria-live="polite">
-      <h2 class="dop-h" id="dop-vysl-h" data-vysl-h></h2>
-      <div class="dop-karty" data-karty></div>
-    </section>
-  </div>
-</main>
-<script>
-  import { properties, countries, amenityNames } from "../data/properties";
-  import { quoteSync, nextFree, addDays, iso } from "../api/mock";
-  import { $, $$, t, tt, cena, icon, url, esc, dayShort, nightsWord, guestsWord, pointsWord } from "../scripts/ui";
-  import { hledaniQuery } from "../scripts/hledani-stav";
-  import type { Property } from "../api/types";
-
-  const MES: [RegExp, number][] = [[/leden|ledn|january|jan\b/, 0], [/únor|únoru|february/, 1], [/břez|march/, 2], [/dub|april/, 3], [/květ|may\b/, 4], [/červen(?!ec)|červnu|june/, 5], [/červenec|července|červenci|july/, 6], [/srp|august/, 7], [/září|september/, 8], [/říj|october/, 9], [/listopad|november/, 10], [/prosin|december/, 11]];
-  const POCTY: [RegExp, number][] = [[/\bve dvou|\bdva\b|two|couple|pár/, 2], [/ve třech|tři\b|three/, 3], [/ve čtyřech|čtyři|four/, 4], [/v pěti|pět\b|five/, 5], [/v šesti|šest|six/, 6]];
-  const KLICE: Record<string, RegExp> = { more: /moř|pláž|sea|beach/, bazen: /bazén|pool/, hory: /hor[yá]|lyž|sníh|sněh|ski|snow|mountain/, pes: /pes|psa|psem|dog/, wellness: /wellness|saun|spa\b/, parkovani: /park|autem|car\b/ };
-
-  function rozbor(text: string) {
-    const s = text.toLowerCase();
-    const num = s.match(/(\d+)\s*(lidí|osob|hosté|hostů|people|guests)/);
-    let hoste = num ? +num[1] : 0;
-    if (!hoste) for (const [r, n] of POCTY) if (r.test(s)) { hoste = n; break; }
-    const deti = /dět|kids|children/.test(s);
-    if (!hoste) hoste = deti ? 4 : 2;
-    const vyb = Object.keys(KLICE).filter((k) => KLICE[k].test(s));
-    const teplo = /tepl|exot|warm|tropic|asi[ea]|bali|thaj/.test(s);
-    const noci = /víkend|weekend/.test(s) ? 3 : /delší|dlouh|longer|two weeks|dva týdny|14/.test(s) ? 14 : 7;
-    let mesic = -1; for (const [r, m] of MES) if (r.test(s)) { mesic = m; break; }
-    const dnes = new Date(); let od = addDays(iso(dnes), 21);
-    if (mesic >= 0) { const y = dnes.getMonth() > mesic || (dnes.getMonth() === mesic && dnes.getDate() > 10) ? dnes.getFullYear() + 1 : dnes.getFullYear(); od = iso(new Date(y, mesic, 10)); }
-    return { hoste, deti, vyb, teplo, noci, mesic, od };
-  }
-
-  function skore(p: Property, r: ReturnType<typeof rozbor>) {
-    let s = 0; const proc: string[] = [];
-    for (const v of r.vyb) if (p.amenities.includes(v)) { s += 3; proc.push(t(amenityNames[v].cs, amenityNames[v].en)); }
-    if (r.teplo && (p.country === "th" || p.country === "id")) { s += 4; proc.push(t("Teplo i v zimě", "Warm in winter too")); }
-    if (r.teplo && p.country === "cz") s -= 3;
-    if (r.vyb.includes("hory") && p.amenities.includes("more")) s -= 2;
-    if (p.maxGuests >= r.hoste) s += 1; else s -= 10;
-    if (p.bathrooms >= 2 && r.hoste >= 4) { s += 1; proc.push(t(`${p.bathrooms} koupelny pro ${r.hoste} hosty`, `${p.bathrooms} bathrooms for ${r.hoste} guests`)); }
-    s += p.rating / 10;
-    return { s, proc };
-  }
-
-  function kresli(text: string) {
-    const r = rozbor(text);
-    const chips = [guestsWord(r.hoste) + (r.deti ? t(", s dětmi", ", with children") : ""), nightsWord(r.noci), ...(r.mesic >= 0 ? [dayShort(r.od)] : []), ...r.vyb.map((v) => t(amenityNames[v].cs, amenityNames[v].en)), ...(r.teplo ? [t("Teplo", "Warm")] : [])];
-    $("[data-chipy]")!.innerHTML = chips.map((c) => `<span class="chip-x"><span>${c}</span></span>`).join("");
-    const vyber = properties.map((p) => ({ p, ...skore(p, r) })).filter((x) => x.p.maxGuests >= r.hoste).sort((a, b) => b.s - a.s).slice(0, 3);
-    const karty = vyber.map((x, i) => {
-      const p = x.p; const od = nextFree(p.slug, r.od, Math.max(r.noci, p.minNights)) ?? r.od; const noci = Math.max(r.noci, p.minNights); const doo = addDays(od, noci);
-      const q = quoteSync({ slug: p.slug, checkIn: od, checkOut: doo, adults: r.hoste, children: 0 });
-      const href = url(`nemovitost/${p.slug}/`) + hledaniQuery({ zeme: [], od, do: doo, dosp: r.hoste, deti: 0 });
-      const proc = x.proc.length ? x.proc : [tt({ cs: p.highlights.cs[0], en: p.highlights.en[0] })];
-      return `<article class="dop-karta" data-poradi="${i + 1}">
-        <div class="dop-foto"><img src="${p.photos[0]}" alt="" width="1600" height="1067"${i ? ' loading="lazy"' : ""}><span class="chip foto"><svg class="flag" aria-hidden="true"><use href="${url("ikony.svg")}#f-${p.country}"/></svg>${tt(countries[p.country])}</span></div>
-        <div class="dop-telo">${i === 0 ? `<p class="dop-stitek">${t("Nejlepší shoda", "Best match")}</p>` : ""}
-          <h3 class="dop-nazev"><a href="${href}">${tt(p.name)}</a></h3>
-          <p class="kn-misto">${tt(p.place)} · ${p.area} m²</p>
-          <p class="dop-proc-h">${t("Proč sem", "Why here")}</p>
-          <ul class="dop-proc">${proc.slice(0, 3).map((c) => `<li>${icon("i-ok")}${c}</li>`).join("")}</ul>
-          <div class="dop-pata"><div class="dop-cena">
-            <p class="kn-termin"><span>${dayShort(od)}–${dayShort(doo)} · ${nightsWord(noci)}</span> <span class="dop-volno">${icon("i-ok")}${t("Volno celý termín", "Free for all dates")}</span></p>
-            <p class="kn-castka"><strong>${cena(q.toPay, q.currency)}</strong> ${t("za pobyt, vše v ceně", "per stay, all included")}</p>
-            <p class="kn-body">${icon("i-body")}<span>${t("Za pobyt získáte", "You’ll earn")} <b>${pointsWord(q.pointsEarned)}</b></span></p></div>
-            <div class="dop-akce"><a class="odkaz" href="${href}">${t("Detail", "Details")}</a><a class="btn gold" href="${href}">${t("Rezervovat", "Book")}</a></div></div></div></article>`;
-    });
-    $("[data-karty]")!.innerHTML = karty.join("");
-    $("[data-vysl-h]")!.innerHTML = t(`${vyber.length === 1 ? "Jedna nemovitost" : vyber.length + " nemovitosti"} pro vás`, `${vyber.length} ${vyber.length === 1 ? "property" : "properties"} for you`);
-    const prvni = vyber[0]?.p;
-    $("[data-veta]")!.innerHTML = prvni ? t(`Pro ${r.hoste} ${r.hoste < 5 ? "hosty" : "hostů"} jsme vybrali ${vyber.length} nemovitosti s volným termínem. Nejlépe sedí ${esc(prvni.name.cs)}.`, `For ${r.hoste} guests we picked ${vyber.length} properties with free dates. ${esc(prvni.name.en)} fits best.`)
-      : t("Pro tolik hostů teď nic nemáme. Zkuste menší skupinu nebo nám zavolejte.", "We don’t have anything for that many guests right now. Try a smaller group or give us a call.");
-  }
-
-  const pole = $<HTMLTextAreaElement>("#upres")!;
-  pole.value = new URLSearchParams(location.search).get("q") || sessionStorage.getItem("fh-dotaz") || "Jedeme ve čtyřech, děti mají 6 a 9 let. V červenci chceme moře a bazén.";
-  kresli(pole.value);
-  $("#dop-form")!.addEventListener("submit", (e) => { e.preventDefault(); sessionStorage.setItem("fh-dotaz", pole.value); kresli(pole.value); });
-  $$<HTMLButtonElement>("[data-pridej]").forEach((b) => b.addEventListener("click", () => { pole.value = (pole.value.trim() + b.dataset.pridej).trim(); kresli(pole.value); }));
-  document.addEventListener("fh:jazyk", () => kresli(pole.value));
-</script>
-</Layout>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content={`0; url=${cil}`}>
+<link rel="canonical" href={cil}>
+<title>Fragmento Holiday</title>
+<script is:inline define:vars={{ cil }}>location.replace(cil + location.search);</script>
+</head>
+<body><p><a href={cil}>Pokračovat na nabídku pobytů</a></p></body>
+</html>

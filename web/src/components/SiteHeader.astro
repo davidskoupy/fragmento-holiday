@@ -67,7 +67,7 @@ const insClanky = CLANKY.filter((c) => c !== insTed);
         <ul>{CATEGORIES.filter((c) => c.key !== "vse").map((c) => <li><a href={u(KAT_ODKAZ[c.key] ?? "hledani/")}><Icon n={c.icon} s={20} w={1.6} /><span data-en={c.label.en}>{c.label.cs}</span><small>{katPocet(c)}</small></a></li>)}</ul>
       </div>
       <div class="mega-sloupec">
-        <h2 data-en="Who’s travelling">S kým jedete</h2>
+        <h2 data-en="Who it’s for">Pro koho</h2>
         <ul>{PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={20} w={1.6} /><span data-en={g.label.en}>{g.label.cs}</span><small>{proCount(g.key)}</small></a></li>)}</ul>
       </div>
       <a class="mega-tip" href={u(`nemovitost/${tip.slug}/`)}>
@@ -157,7 +157,7 @@ const insClanky = CLANKY.filter((c) => c !== insTed);
     host.querySelector("[data-host-jmeno]")!.textContent = g.firstName;
     const body = pointsSync()?.balance;
     const bEl = host.querySelector<HTMLElement>("[data-host-body]")!;
-    if (body != null) { const n = body.toLocaleString("cs-CZ"); bEl.dataset.cs = `${n} bodů`; bEl.dataset.en = `${n} points`; bEl.textContent = document.documentElement.lang === "en" ? bEl.dataset.en : bEl.dataset.cs; } else bEl.hidden = true;
+    if (body) { const n = body.toLocaleString("cs-CZ"); bEl.dataset.cs = `${n} bodů`; bEl.dataset.en = `${n} points`; bEl.textContent = document.documentElement.lang === "en" ? bEl.dataset.en : bEl.dataset.cs; } else bEl.hidden = true;
     const hb = host.querySelector<HTMLButtonElement>("[data-host-btn]")!, hm = host.querySelector<HTMLElement>("[data-host-menu]")!;
     const hn = (on: boolean) => { hm.hidden = !on; hb.setAttribute("aria-expanded", String(on)); };
     hb.addEventListener("click", () => hn(hm.hidden));

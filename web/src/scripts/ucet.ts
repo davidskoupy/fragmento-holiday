@@ -1,8 +1,8 @@
 // Společné vykreslování pro obrazovky účtu.
 import type { Booking } from "../api/types";
 import { bySlug, countries } from "../data/properties";
-import { iso, addDays } from "../api/mock";
-import { t, tt, esc, icon, url, dayShort, nightsWord, guestsWord, cena, pointsWord, dateNum } from "./ui";
+import { iso } from "../api/mock";
+import { t, tt, esc, icon, url, dayShort, nightsWord, guestsWord, cena, pointsWord, dateNum, terminHostu } from "./ui";
 
 export const stavPobytu = (b: Booking) => {
   const dnes = iso(new Date());
@@ -38,12 +38,12 @@ export function pobytHlavni(b: Booking) {
         <h2 style="margin-top:var(--m-3)"><a href="${detail}">${tt(p.name)}</a></h2>
         <p class="ph-misto">${tt(p.place)} · ${tt(countries[p.country])}</p></div>
       <ul class="fakta">
-        <li>${icon("i-kalendar")}<span>${dayShort(q.checkIn)}–${dayShort(q.checkOut)}</span></li>
+        <li>${icon("i-kalendar")}<span><span class="nw">${dayShort(q.checkIn)}</span>–<span class="nw">${dayShort(q.checkOut)}</span></span></li>
         <li>${icon("i-cas")}${nightsWord(q.nights)}</li>
         <li>${icon("i-hoste")}${guestsWord(q.guests)}</li>
       </ul>
       <div class="ph-prog" role="status">
-        <p class="ph-prog-r"><b>${t(`Údaje hostů: ${Math.min(hoste, q.guests)} z ${q.guests}`, `Guest details: ${Math.min(hoste, q.guests)} of ${q.guests}`)}</b><span>${t("do ", "by ")}${dateNum(addDays(q.checkIn, -7))}</span></p>
+        <p class="ph-prog-r"><b>${t(`Údaje hostů: ${Math.min(hoste, q.guests)} z ${q.guests}`, `Guest details: ${Math.min(hoste, q.guests)} of ${q.guests}`)}</b><span>${t("do ", "by ")}${dateNum(terminHostu(q.checkIn))}</span></p>
         <div class="ph-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${q.guests}" aria-valuenow="${Math.min(hoste, q.guests)}" style="--v:${Math.round((Math.min(hoste, q.guests) / q.guests) * 100)}%"><i style="width:${Math.round((Math.min(hoste, q.guests) / q.guests) * 100)}%"></i></div>
       </div>
       <div class="tlacitka"><a class="btn" href="${detail}#hoste">${t("Doplnit údaje hostů", "Add guest details")}</a><a class="btn ghost" href="${detail}">${t("Detail pobytu", "Stay details")}</a></div>

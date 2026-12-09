@@ -6,7 +6,7 @@ import { LANG, SITE, SITE_CS, SITE_EN, KONTAKT, ZNACKA } from "../config/web";
 import { properties, bySlug, countries } from "./properties";
 import { STRANKY, sekceOf } from "./nav";
 import { CLANKY } from "./inspirace";
-import { strankyInspirace, strankyApartmanu } from "./parametry";
+import { strankyInspirace, strankyApartmanu, jeTenka } from "./parametry";
 
 export const txt = (x: T | string) => (typeof x === "string" ? x : x[LANG]);
 /** Absolutní adresa stránky v aktuálním jazyce (cesta bez základu webu, např. "hledani/"). */
@@ -37,7 +37,7 @@ export function seoStranky(): SeoStranka[] {
   return [
     { cesta: "", nazev: { cs: "Apartmány a vily napřímo", en: "Apartments and villas, booked direct" }, popis: ZNACKA.popis, priorita: 1 },
     { cesta: "hledani/", nazev: STRANKY["hledani"].nazev, popis: { cs: "Všechny apartmány a vily s filtry a mapou.", en: "All apartments and villas, with filters and a map." }, priorita: 0.9 },
-    ...strankyApartmanu().filter((s) => !s.kanon).map((s) => ({ cesta: s.cesta, nazev: s.h1, popis: s.popis, priorita: s.zeme && s.vlastnost ? 0.6 : 0.7, obrazky: s.nemovitosti.slice(0, 3).map((p) => p.photos[0]).filter(Boolean) })),
+    ...strankyApartmanu().filter((s) => !s.kanon && !jeTenka(s)).map((s) => ({ cesta: s.cesta, nazev: s.h1, popis: s.popis, priorita: s.zeme && s.vlastnost ? 0.6 : 0.7, obrazky: s.nemovitosti.slice(0, 3).map((p) => p.photos[0]).filter(Boolean) })),
     ...properties.map((p) => ({ cesta: `nemovitost/${p.slug}/`, nazev: p.name, popis: p.perex, priorita: 0.8, obrazky: p.photos.slice(0, 5) })),
     ...INFO.map((k) => ({ cesta: STRANKY[k].href, nazev: STRANKY[k].nazev, popis: STRANKY[k].popis, priorita: 0.5 })),
     { cesta: STRANKY["inspirace"].href, nazev: STRANKY["inspirace"].nazev, popis: STRANKY["inspirace"].popis, priorita: 0.6 },

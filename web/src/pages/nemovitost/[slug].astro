@@ -51,6 +51,7 @@ const faq = faqOf(p);
 // fotky a video od hostů a video od správce
 const koren = b.replace(/app\/(en\/)?$/, "");
 const media = (x: string) => (/^https?:/.test(x) ? x : koren + x);
+const velkym = (x: string) => x.charAt(0).toLocaleUpperCase("cs") + x.slice(1);
 const hostMedia = p.guestMedia ?? [];
 const vid = p.managerVideo;
 const mesicT = (d: string) => ({ cs: `${MESIC[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`, en: `${MONTH[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}` });
@@ -140,7 +141,7 @@ const fakta = [
         <p class="d2-perex" data-en={p.perex.en}>{p.perex.cs}</p>
         {loznice.length > 0 && <div class="spani">
           <h3 data-en="Where you’ll sleep">Kde budete spát</h3>
-          <ul>{loznice.map((l) => <li>{l.foto ? <img src={l.foto} alt="" width="400" height="300" loading="lazy"> : <span class="spani-ikona"><Icon n="bed" s={30} w={1.4} /></span>}<b data-en={`Bedroom ${l.i + 1}`}>{`Ložnice ${l.i + 1}`}</b><small data-en={l.text.en}>{l.text.cs}</small></li>)}</ul>
+          <ul tabindex="0" aria-label="Ložnice" data-en-label="Bedrooms">{loznice.map((l) => <li>{l.foto ? <img src={l.foto} alt="" width="400" height="300" loading="lazy"> : <span class="spani-ikona"><Icon n="bed" s={30} w={1.4} /></span>}<b data-en={`Bedroom ${l.i + 1}`}>{`Ložnice ${l.i + 1}`}</b><small data-en={l.text.en}>{l.text.cs}</small></li>)}</ul>
         </div>}
         {p.description && p.description.cs.length > 1 && <details class="d2-popis">
           <summary><span data-en="Read the full description">Celý popis</span></summary>
@@ -174,7 +175,7 @@ const fakta = [
         {p.locality && <>
           <h3 data-en="What to do nearby">Co dělat v okolí</h3>
           {p.locality.perex.cs && <p data-en={p.locality.perex.en}>{p.locality.perex.cs}</p>}
-          <ul class="okoli-aktivity">{p.locality.attractions.cs.map((a, i) => <li><Icon n="check" s={18} w={2} /><span data-en={p.locality!.attractions.en[i] ?? a}>{a}</span></li>)}</ul>
+          <ul class="okoli-aktivity">{p.locality.attractions.cs.map((a, i) => <li><Icon n="check" s={18} w={2} /><span data-en={velkym(p.locality!.attractions.en[i] ?? a)}>{velkym(a)}</span></li>)}</ul>
         </>}
         <p class="d2-pozn" data-en={okoli.length ? "Distances are as the crow flies. We send the exact address and arrival instructions after you book." : "We send the exact address and arrival instructions after you book."}>{okoli.length ? "Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a pokyny k příjezdu pošleme po rezervaci." : "Přesnou adresu a pokyny k příjezdu pošleme po rezervaci."}</p>
       </section>
@@ -197,10 +198,10 @@ const fakta = [
         <h2 id="oh-h" data-en="What it’s really like">Jak to tam vypadá doopravdy</h2>
         <p class="oh-perex" data-en="No stock footage. Our video from the spot and photos from guests.">Žádné fotobanky. Naše video z místa a fotky od hostů.</p>
         <ul class="oh-pas">
-          {vid && <li class="oh-pas-video"><button type="button" class="oh-foto" data-oh-video={media(vid.src)} data-oh-text={`Natočila ${vid.author} na místě · ${mesicT(vid.recordedAt).cs}`} data-en-oh-text={`${vid.author} filmed it on site · ${mesicT(vid.recordedAt).en}`} aria-label={`Přehrát video od ${vid.author}`} data-en-label={`Play video by ${vid.author}`}>
-            <img src={vid.poster ? media(vid.poster) : p.photos[0]} alt="" width="400" height="300" loading="lazy">
+          {vid && <li class="oh-pas-video"><button type="button" class="oh-foto" data-oh-video={media(vid.src)} data-oh-text={`Natočila ${vid.author} na místě · ${mesicT(vid.recordedAt).cs}`} data-en-oh-text={`${vid.author} filmed it on site · ${mesicT(vid.recordedAt).en}`} aria-label={`Přehrát video od ${vid.author}, ${delkaT(vid.duration)}`} data-en-label={`Play video by ${vid.author}, ${delkaT(vid.duration)}`}>
+            <img src={vid.poster ? media(vid.poster) : p.photos[0]} data-zaloha={p.photos[0]} onerror="this.onerror=null;this.src=this.dataset.zaloha" alt="" width="400" height="300" loading="lazy">
             <span class="oh-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="oh-delka">{delkaT(vid.duration)}</span>
+            <span class="oh-delka" aria-hidden="true">{delkaT(vid.duration)}</span>
           </button>
             <p class="oh-autor"><img src={u(OSOBA.foto)} alt="" width="240" height="240" loading="lazy"><b data-en={`Filmed by ${vid.author}`}>{`Natočila ${vid.author}`}</b></p></li>}
           {hostMedia.map((m, i) => <li><button type="button" class="oh-foto" data-oh-index={i} data-oh-text={`${m.author} · ${mesicT(m.date).cs}`} data-en-oh-text={`${m.author} · ${mesicT(m.date).en}`} aria-label={`Fotka od hosta ${m.author}`} data-en-label={`Photo by guest ${m.author}`}><img src={m.src} alt="" width="400" height="300" loading="lazy"></button>
@@ -224,7 +225,7 @@ const fakta = [
         <h2 id="dost-h" data-en="Availability and nightly prices">Dostupnost a cena za noc</h2>
         <div class="detail-kal" data-detail-kal></div>
         <div class="kal-legenda" aria-hidden="true"><span><i class="l-vyber"></i><span data-en="selected">vybráno</span></span><span><i class="l-rozsah"></i><span data-en="stay">pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
-        <p class="d2-pozn" data-en={`The minimum stay is ${p.minNights} nights. Prices are per night in euros, cleaning and linen included.`}>{`Nejkratší pobyt je ${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}. Ceny jsou za noc v eurech, úklid a prádlo v ceně.`}</p>
+        <p class="d2-pozn" data-en={`The minimum stay is ${p.minNights} nights. Prices are per night, cleaning and linen included.`}>{`Nejkratší pobyt je ${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}. Ceny jsou za noc, úklid a prádlo v ceně.`}</p>
       </section>
 
       <section id="dotazy" aria-labelledby="faq-h">
@@ -289,7 +290,7 @@ const fakta = [
           <li><Icon n="shield" s={18} w={2} /><span data-en="Free cancellation up to 30 days before">Zrušení zdarma do 30 dnů předem</span></li>
         </ul>
       </aside>
-      <div class="panel-osoba"><KontaktOsoba varianta="panel" nadpis={{ cs: "Máte dotaz?", en: "Any questions?" }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /></div>
+      <div class="panel-osoba"><KontaktOsoba varianta="panel" nadpis={{ cs: "Máte dotaz?", en: "Any questions?" }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /><button type="button" class="panel-pruvodce" data-otevri-pruvodce><Icon n="chat" s={18} /><span data-en="Ask the guide about this place">Zeptat se průvodce na místo</span></button></div>
     </div>
   </div>
 
@@ -361,6 +362,8 @@ const fakta = [
   const odkazy = [...document.querySelectorAll<HTMLAnchorElement>(".d2-sekce-nav a")];
   const io = new IntersectionObserver((ent) => ent.forEach((x) => { if (x.isIntersecting) odkazy.forEach((a) => a.classList.toggle("on", a.hash === "#" + x.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
   odkazy.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
+  // Nahoře nad první sekcí patří zvýraznění Přehledu (dřív zůstávala poslední navštívená záložka).
+  addEventListener("scroll", () => { const prvni = document.querySelector(odkazy[0]?.hash ?? ""); if (prvni && prvni.getBoundingClientRect().top > innerHeight * 0.4) odkazy.forEach((a, i) => a.classList.toggle("on", i === 0)); }, { passive: true });
 
   // Recenze z API
   const KAT: Record<string, [string, string]> = { cistota: ["Čistota", "Cleanliness"], poloha: ["Poloha", "Location"], komunikace: ["Komunikace", "Communication"], vybaveni: ["Vybavení", "Amenities"], hodnota: ["Cena a hodnota", "Value"] };
@@ -382,7 +385,7 @@ const fakta = [
     box.innerHTML = `<div class="rec-souhrn"><span class="rec-skore">${cislo(data.rating)}</span><p><b>${data.rating >= 9.5 ? T("Výjimečné", "Exceptional") : data.rating >= 9 ? T("Skvělé", "Superb") : T("Velmi dobré", "Very good")}</b>${T(`${data.count} hodnocení po skutečném pobytu`, `${data.count} reviews after a real stay`)}</p></div>
       <ul class="rec-kat">${data.categories.map((c) => `<li><span>${T(...KAT[c.key])}</span><i style="--w:${c.score * 10}%"></i><b>${cislo(c.score)}</b></li>`).join("")}</ul>
       <div class="rec-filtr" role="group" aria-label="${T("Typ cesty", "Trip type")}"><button type="button" data-rf="" aria-pressed="${!filtr}">${T("Všechna", "All")}</button>${typy.map((t) => `<button type="button" data-rf="${t}" aria-pressed="${filtr === t}">${T(...CESTA[t])}</button>`).join("")}</div>
-      <div class="rec-seznam">${zobraz.map((r) => { const [y, mm] = r.date.split("-"); return `<article class="rec"><div class="rec-kdo"><span class="rec-av" aria-hidden="true">${esc(r.name[0])}</span><span><b>${esc(r.name)}</b><small>${en() ? MONTHS[+mm - 1] : MESICE[+mm - 1]} ${y} · ${T(...CESTA[r.tripType])}</small></span></div><div class="rec-hv">★ ${cislo(r.rating)}<span class="rec-overeno">✓ ${T("Ověřený pobyt", "Verified stay")}</span></div><p lang="${esc(r.lang)}">${esc(r.text)}</p>${r.lang !== jaz && JAZYK[r.lang] ? `<small class="rec-jazyk">${T(...JAZYK[r.lang])}</small>` : ""}</article>`; }).join("")}</div>
+      <div class="rec-seznam">${zobraz.map((r) => { const [y, mm] = r.date.split("-"); return `<article class="rec"><div class="rec-kdo"><span class="rec-av" aria-hidden="true">${esc(r.name[0])}</span><span><b>${esc(r.name)}</b><small>${(en() ? MONTHS[+mm - 1] : MESICE[+mm - 1]) ?? ""} ${y} · ${T(...CESTA[r.tripType])}</small></span></div><div class="rec-hv">★ ${cislo(r.rating)}<span class="rec-overeno">✓ ${T("Ověřený pobyt", "Verified stay")}</span></div><p lang="${esc(r.lang)}">${esc(r.text)}</p>${r.lang !== jaz && JAZYK[r.lang] ? `<small class="rec-jazyk">${T(...JAZYK[r.lang])}</small>` : ""}</article>`; }).join("")}</div>
       ${list.length > 4 && !vse ? `<button type="button" class="btn-obrys rec-vice" data-rec-vse>${T("Zobrazit další hodnocení", "Show more reviews")}</button>` : ""}`;
   }
   box.addEventListener("click", (e) => { const t = e.target as HTMLElement; const f = t.closest<HTMLElement>("[data-rf]"); if (f) { filtr = f.dataset.rf!; vse = false; vykresli(); } if (t.closest("[data-rec-vse]")) { vse = true; vykresli(); } });

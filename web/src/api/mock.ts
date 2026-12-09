@@ -299,8 +299,8 @@ export async function getReviews(slug: string): Promise<ReviewSummary> {
   const h = hash(slug);
   const types: Review["tripType"][] = ["rodina", "par", "pratele", "rodina", "par"];
   const items: Review[] = [];
-  REV_TEXTS[k].cs.forEach((t, i) => items.push({ id: `${slug}-c${i}`, name: JMENA[(h + i) % JMENA.length], country: "cz", date: `2026-${String(((h >> i) % 9) + 1).padStart(2, "0")}`, tripType: types[(h + i) % types.length], rating: i === 2 ? 9 : 10, text: t, lang: "cs" }));
-  REV_TEXTS[k].en.forEach((t, i) => items.push({ id: `${slug}-e${i}`, name: JMENA_EN[(h + i) % JMENA_EN.length], country: t.startsWith("Ruhig") ? "at" : "gb", date: `2026-${String(((h >> (i + 3)) % 9) + 1).padStart(2, "0")}`, tripType: types[(h + i + 1) % types.length], rating: 10, text: t, lang: t.startsWith("Ruhig") ? "de" : "en" }));
+  REV_TEXTS[k].cs.forEach((t, i) => items.push({ id: `${slug}-c${i}`, name: JMENA[(h + i) % JMENA.length], country: "cz", date: `2026-${String(((h >>> i) % 9) + 1).padStart(2, "0")}`, tripType: types[(h + i) % types.length], rating: i === 2 ? 9 : 10, text: t, lang: "cs" }));
+  REV_TEXTS[k].en.forEach((t, i) => items.push({ id: `${slug}-e${i}`, name: JMENA_EN[(h + i) % JMENA_EN.length], country: t.startsWith("Ruhig") ? "at" : "gb", date: `2026-${String(((h >>> (i + 3)) % 9) + 1).padStart(2, "0")}`, tripType: types[(h + i + 1) % types.length], rating: 10, text: t, lang: t.startsWith("Ruhig") ? "de" : "en" }));
   const r = p!.rating ?? 9.6;
   const c = (d: number) => Math.min(10, Math.round((r + d) * 10) / 10);
   return { rating: r, count: p!.reviews ?? items.length, categories: [{ key: "cistota", score: c(0.1) }, { key: "poloha", score: c(-0.1) }, { key: "komunikace", score: c(0.2) }, { key: "vybaveni", score: c(-0.1) }, { key: "hodnota", score: c(-0.2) }], items };
@@ -364,7 +364,7 @@ function generalGuide(q: string, L: (cs: string, en: string) => string, lang: "c
     let vyber = properties.filter((x) => proOf(x).includes(skupina) && misto(x));
     if (!vyber.length) vyber = properties.filter((x) => proOf(x).includes(skupina));
     const g = proByKey(skupina)!;
-    text = L(`Pro skupinu „${g.label.cs}“ doporučuji: ${vyber.slice(0, 4).map(nm).join(", ")}. Všechna taková místa najdete ve výsledcích pod volbou „S kým jedete“. Napište termín a spočítám vám cenu.`, `For “${g.label.en}” I recommend: ${vyber.slice(0, 4).map(nm).join(", ")}. You’ll find all of them in the results under “Who’s travelling”. Tell me your dates and I’ll work out the price.`);
+    text = L(`Pro skupinu „${g.label.cs}“ doporučuji: ${vyber.slice(0, 4).map(nm).join(", ")}. Všechna taková místa najdete ve výsledcích pod volbou „Pro koho“. Napište termín a spočítám vám cenu.`, `For “${g.label.en}” I recommend: ${vyber.slice(0, 4).map(nm).join(", ")}. You’ll find all of them in the results under “Who’s travelling”. Tell me your dates and I’ll work out the price.`);
   }
   else if (/hor|lyž|lyz|sníh|snih|ski|mountain|snow/.test(q)) text = L(`Na hory máme: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}. Lyže od dveří nabízí Apartmán Na sjezdovce v Krušných horách.`, `For the mountains: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}.`);
   else if (/moř|mor|pláž|plaz|sea|beach/.test(q)) text = L(`K moři: ${pick((x) => x.amenities.includes("more"))}. Jadran je nejblíž autem, Thajsko a Bali jsou ideální v zimě.`, `By the sea: ${pick((x) => x.amenities.includes("more"))}. The Adriatic is closest by car; Thailand and Bali are best in winter.`);
