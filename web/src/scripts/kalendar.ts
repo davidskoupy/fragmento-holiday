@@ -3,7 +3,7 @@
 import { api } from "../api/client";
 import { addDays, iso, parse, nightsBetween } from "../api/mock";
 import type { AvailabilityDay } from "../api/types";
-import { t, esc, icon, MESICE, MONTHS, en, onLang, cenaText } from "./ui";
+import { t, esc, icon, MESICE, MONTHS, en, onLang, cenaText, mena } from "./ui";
 
 export interface KalOpts {
   el: HTMLElement;
@@ -67,16 +67,18 @@ export function kalendar(o: KalOpts) {
       const isFree = free(day);
       const selectable = isFree || (start && !end && canEnd(day));
       const cls = ["kal-den"];
-      if (!selectable) cls.push("is-nedostupny");
+      if (day < today) cls.push("is-minule");
+      else if (!selectable) cls.push("is-nedostupny");
       if (day === start) cls.push("is-start");
       if (day === end) cls.push("is-konec");
       if (start && end && day > start && day < end) cls.push("is-rozsah");
       const lc = !o.slug && isFree ? levne.get(day) : undefined;
       if (lc && lc <= prah) cls.push("is-levne");
-      const price = o.slug && a && isFree ? String(a.price) : lc ? String(lc) : " ";
+      const fmt = (n: number) => new Intl.NumberFormat(en() ? "en-GB" : "cs-CZ").format(n);
+      const price = o.slug && a && isFree ? fmt(a.price) : lc ? fmt(lc) : " ";
       const lbl = `${d}. ${m + 1}. ${y}, ${!selectable ? "obsazeno" : o.slug && a ? cenaText(a.price, undefined, "cs") + " za noc" : lc ? `od ${cenaText(lc, undefined, "cs")} za noc` : "volno"}`;
       const lblEn = `${d} ${MONTHS[m]} ${y}, ${!selectable ? "booked" : o.slug && a ? cenaText(a.price, undefined, "en") + " per night" : lc ? `from ${cenaText(lc, undefined, "en")} per night` : "available"}`;
-      cells += `<button type="button" class="${cls.join(" ")}" data-iso="${day}" ${selectable ? `aria-pressed="${day === start || day === end}"` : 'aria-disabled="true"'} aria-label="${esc(en() ? lblEn : lbl)}" data-cs-label="${esc(lbl)}" data-en-label="${esc(lblEn)}"><b>${d}</b><small>${price}</small></button>`;
+      cells += `<button type="button" class="${cls.join(" ")}" data-iso="${day}" ${selectable ? `aria-pressed="${day === start || day === end}"` : 'aria-disabled="true"'} ><span class="sr">${esc(en() ? lblEn : lbl)}</span><b aria-hidden="true">${d}</b> <small aria-hidden="true">${price}</small></button>`;
     }
     return `<div class="kal"><div class="kal-hlava"><h3>${t(`${MESICE[m]} ${y}`, `${MONTHS[m]} ${y}`)}</h3></div><div class="kal-mrizka">${cells}</div></div>`;
   }
@@ -98,6 +100,10 @@ export function kalendar(o: KalOpts) {
       <button type="button" class="kal-sipka" data-kal-posun="1" aria-label="Další měsíc" data-en-label="Next month">${icon("i-vpravo")}</button></div><div class="kal-dvoj">`;
     for (let i = 0; i < months; i++) { const d = new Date(view.getFullYear(), view.getMonth() + i, 1); html += month(d.getFullYear(), d.getMonth()); }
     html += "</div>";
+    if (o.slug || o.nejlevnejsi) {
+      const m = mena() === "EUR" ? ["v eurech", "in euros"] : ["v korunách", "in Czech koruna"];
+      html += `<p class="kal-pozn">${t(`Ceny za noc ${m[0]}`, `Prices per night ${m[1]}`)}</p>`;
+    }
     o.el.innerHTML = html;
   }
 

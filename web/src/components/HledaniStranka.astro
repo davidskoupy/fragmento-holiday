@@ -8,7 +8,7 @@ import { properties, countries, amenityNames } from "../data/properties";
 import { CONTINENTS, continentsInUse, countryOf, PRO, proCount, DETI } from "../data/extras";
 import { iconSvg } from "../data/icons";
 import { ZNACKA } from "../config/web";
-import { strankyApartmanu, aptKlic, VLASTNOSTI, zemeLokativ, type StrankaApt } from "../data/parametry";
+import { jeTenka, strankyApartmanu, aptKlic, VLASTNOSTI, zemeLokativ, type StrankaApt } from "../data/parametry";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
@@ -27,7 +27,7 @@ const odkazyKombinace = stranka?.zeme ? vsechny.filter((s) => s.zeme === stranka
 const velke = (x: string) => x.replace(/^./, (c) => c.toUpperCase());
 const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vlastnost.fraze : countryOf(s.zeme).name) : s.vlastnost ? s.vlastnost.fraze : countryOf(s.zeme!).name;
 ---
-<Layout schema={[schemaSeznam(stranka?.nemovitosti ?? properties), schemaDrobky(drobky)]} description={ja.popis} title={ja.titulek} css={["objevovani"]} js={["objevovani"]} active="hledani" canonical={stranka?.kanon} image={stranka?.nemovitosti[0]?.photos[0]}>
+<Layout schema={[schemaSeznam(stranka?.nemovitosti ?? properties), schemaDrobky(drobky)]} description={ja.popis} title={ja.titulek} css={["objevovani"]} js={["objevovani"]} active="hledani" canonical={stranka?.kanon} noindex={!!stranka && jeTenka(stranka)} image={stranka?.nemovitosti[0]?.photos[0]}>
 <main id="obsah" class="wrap" data-hl-root data-base={b} data-znacka={ZNACKA.nazev} data-preset-zeme={stranka?.zeme ?? ""} data-preset-vyb={stranka?.vlastnost?.typ === "vyb" ? stranka.vlastnost.klic : ""} data-preset-pro={stranka?.vlastnost?.typ === "pro" ? stranka.vlastnost.klic : ""}>
   <script type="application/json" data-hl-mapa set:html={JSON.stringify({ stranky: mapaStranek, vlastnosti: VLASTNOSTI.map((v) => `${v.typ}:${v.klic}`) }).replace(/</g, "\\u003c")} />
   <div class:list={["hledani-nadpis", { sr: !stranka }]} data-hl-nadpis>
@@ -36,7 +36,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
     <p class="hledani-perex" data-hl-perex data-en={stranka?.perex.en ?? ""}>{stranka?.perex.cs ?? ""}</p>
   </div>
   <div class="hledani-hlava">
-    <button type="button" class="souhrn" data-otevri="hledat" aria-haspopup="dialog" aria-label="Upravit hledání" data-en-label="Edit search"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><b><span data-hl-souhrn-kam>Kdekoli</span> · <span data-hl-souhrn-kdy>Přidat termín</span></b><small data-hl-souhrn-kdo>2 hosté</small></span><i><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg></i></button>
+    <button type="button" class="souhrn" data-otevri="hledat" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><span class="sr" data-en="Edit search:">Upravit hledání:</span><b><span data-hl-souhrn-kam>Kdekoli</span> · <span data-hl-souhrn-kdy>Přidat termín</span></b><small data-hl-souhrn-kdo>2 hosté</small></span><i><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg></i></button>
     <div class="nastroje">
       <p class="pocet-vysl" aria-live="polite"><b data-pocet-vysl>{properties.length}</b> <span data-pocet-slovo>nemovitostí volných</span> <span data-termin-slovo data-en="on your dates">ve vašem termínu</span><span class="pocet-prima" data-en=" · All prices are direct, no platform commission"> · Všechny ceny jsou přímé, bez provize platformám</span></p>
       <button type="button" class="btn-filtry" data-filtry="otevrit" aria-controls="filtry"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg><span data-en="Filters">Filtry</span><span class="odznak" aria-label="aktivní" data-en-label="active"></span></button>
@@ -52,8 +52,8 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
     <aside id="filtry" class="filtry" aria-labelledby="filtry-h">
       <div class="filtry-hlava"><h2 id="filtry-h" tabindex="-1" data-en="Filters">Filtry</h2><button type="button" class="ikona-btn" data-filtry="zavrit" aria-label="Zavřít filtry" data-en-label="Close filters"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
       <div class="filtry-telo">
-        <details class="filtr-sbal" open data-sbal="pro"><summary><span data-en="Who’s travelling">S kým jedete</span><small data-souhrn></small></summary>
-        <fieldset class="filtr"><legend class="sr" data-en="Who’s travelling">S kým jedete</legend><div class="chiprow">
+        <details class="filtr-sbal" open data-sbal="pro"><summary><span data-en="Who it’s for">Pro koho</span><small data-souhrn></small></summary>
+        <fieldset class="filtr"><legend class="sr" data-en="Who it’s for">Pro koho</legend><div class="chiprow">
           {PRO.map((g) => <button type="button" class="chip" aria-pressed="false" data-f-pro={g.key}><Fragment set:html={iconSvg(g.icon, 18, 1.7, "ico")} /><span data-en={g.label.en}>{g.label.cs}</span> <span class="pocet">{proCount(g.key)}</span></button>)}
         </div></fieldset></details>
         <details class="filtr-sbal" open data-sbal="kam"><summary><span data-en="Destination">Kam</span><small data-souhrn></small></summary>
@@ -103,6 +103,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
     </aside>
 
     <div class="vysledky">
+      <h2 class="sr" data-en="Results">Výsledky</h2>
       <div class="aktivni-filtry" data-pro-aktivni hidden></div>
       <div class="vysl-mrizka">
         {properties.map((p, i) => <PropertyCard p={p} eager={i < 3} />)}

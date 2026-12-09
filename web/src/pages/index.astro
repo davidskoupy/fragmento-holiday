@@ -47,7 +47,7 @@ const nalady = [
       <button type="button" class="hledac2-btn" data-otevri="hledat"><Icon n="search" s={20} w={2.2} /><span data-en="Search">Hledat</span></button>
     </div>
     <nav class="kdo2" aria-labelledby="kdo2-h">
-      <p class="kdo2-h" id="kdo2-h" data-en="Who’s coming along?">S kým jedete?</p>
+      <p class="kdo2-h" id="kdo2-h" data-en="Who is it for?">Pro koho to bude?</p>
       <div class="kdo2-chips">
         {PRO.map((g) => <a class="kdo2-chip" href={u(`hledani/?pro=${g.key}`)} data-pro-odkaz={g.key}><Icon n={g.icon} s={17} w={1.8} /><span data-en={g.label.en}>{g.label.cs}</span><em>{proCount(g.key)}</em></a>)}
       </div>
@@ -98,9 +98,9 @@ const nalady = [
   <section class="sekce2" aria-label="Proč napřímo" data-en-label="Why book direct">
     <div class="wrap">
       <div class="proc2">
-        <div><h3 data-en="No commission">Bez provize</h3><p data-en="We pay no commission to platforms, so it costs less than on Booking or Airbnb.">Neplatíme provizi platformám, proto napřímo levněji než na Bookingu i Airbnb.</p></div>
+        <div><h3 data-en="Our own people on site">Vlastní lidé na místě</h3><p data-en="We check and look after every house ourselves. If something isn’t right, our own team sorts it out, not a call centre.">Každý dům sami ověřujeme a spravujeme. Když něco nejde, řeší to náš člověk, ne call centrum.</p></div>
         <div><h3 data-en="We know it there">Známe to tam</h3><p data-en="Ask our guide anything. It answers straight away, even at night.">Na cokoli se zeptejte našeho průvodce. Odpoví hned, i v noci.</p></div>
-        <div><h3 data-en="Points for your next trip">Body na další cestu</h3><p data-en="One point for every euro. The more you come back, the more you save.">Za každé euro bod. Čím víc se vracíte, tím víc ušetříte.</p></div>
+        <div><h3 data-en="Points for your next trip">Body na další cestu</h3><p data-en="One point for every euro. The more you come back, the more you save.">Za každých 25 Kč bod. Čím víc se vracíte, tím víc ušetříte.</p></div>
       </div>
     </div>
   </section>

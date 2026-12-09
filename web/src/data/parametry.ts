@@ -179,3 +179,6 @@ export function strankyApartmanu(): StrankaApt[] {
 /** Klíč stavu filtru pro hledání stránky ze stavu (zeme/vyb/pro, každé max. jedna hodnota) */
 export const aptKlic = (z?: string, v?: Vlastnost) => [z ? `zeme:${z}` : "", v ? `${v.typ}:${v.klic}` : ""].filter(Boolean).join("|");
 export const insKlic = (r?: string, z?: string) => [r ? `rubrika:${r}` : "", z ? `zeme:${z}` : ""].filter(Boolean).join("|");
+
+/** Kombinace země + vlastnost s jediným domem: stránka zůstává pro navigaci, ale bez indexace a mimo sitemapu (tenký obsah). */
+export const jeTenka = (s: StrankaApt) => !!(s.zeme && s.vlastnost && !s.kanon && s.nemovitosti.length < 2);

@@ -1,6 +1,11 @@
 // Pomocné funkce pro skripty stránek: jazyk, formáty, odkazy.
 import type { T } from "../api/types";
-import { parse } from "../api/mock";
+import { parse, iso, addDays } from "../api/mock";
+
+/** Termín pro údaje hostů: 7 dní před příjezdem, u last minute rezervace den příjezdu. */
+export const terminHostu = (checkIn: string) => { const d = addDays(checkIn, -7); return d >= iso(new Date()) ? d : checkIn; };
+/** Datum nejdřív dnes (pro kroky, které by jinak vyšly do minulosti). */
+export const nejdrivDnes = (d: string) => { const dnes = iso(new Date()); return d < dnes ? dnes : d; };
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const url = (p = "") => BASE + p.replace(/^\//, "");

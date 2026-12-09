@@ -44,7 +44,7 @@ const u = (x: string) => b + x;
         </div>
       </div>
       <div class="pro-volba">
-        <p class="pro-volba-h" id="k-pro" data-en="Who’s travelling">S kým jedete</p>
+        <p class="pro-volba-h" id="k-pro" data-en="Who it’s for">Pro koho</p>
         <div class="pro-dlazdice" role="group" aria-labelledby="k-pro" data-hl-pro>
           {PRO.map((g) => <button type="button" class="pro-dl" aria-pressed="false" data-pro-volba={g.key}><Fragment set:html={iconSvg(g.icon, 20, 1.7)} /><b data-en={g.short.en}>{g.short.cs}</b><small data-en={`${proCount(g.key)} places`}>{mistaSlovo(proCount(g.key))}</small></button>)}
         </div>

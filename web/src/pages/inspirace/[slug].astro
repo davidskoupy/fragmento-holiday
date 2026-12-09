@@ -73,7 +73,7 @@ const schema = [
 
     <aside class="ins-c-bok" aria-labelledby="kde-h">
       <div class="ins-dum">
-        <a href={u(`nemovitost/${dum.slug}/`)} class="ins-dum-foto"><img src={dum.photos[0]} alt="" width="800" height="600" loading="lazy"></a>
+        <a href={u(`nemovitost/${dum.slug}/`)} class="ins-dum-foto" aria-label={dum.name.cs} data-en-label={dum.name.en}><img src={dum.photos[0]} alt="" width="800" height="600" loading="lazy"></a>
         <div class="ins-dum-text">
           <p class="ins-rubrika" id="kde-h" data-en="Where to stay">Kde bydlet</p>
           <h2><a href={u(`nemovitost/${dum.slug}/`)} data-en={dum.name.en}>{dum.name.cs}</a></h2>

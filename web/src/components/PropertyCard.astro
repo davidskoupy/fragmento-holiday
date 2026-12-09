@@ -14,6 +14,9 @@ const fotky = p.photos.slice(0, 4);
 const hodn = p.rating ? String(p.rating).replace(".", ",") : "";
 const hl = p.highlights;
 const zeme = countryOf(p.country);
+// Nadpis karty je název domu, pod ním lokalita se zemí (bez opakování, když místo zemí končí).
+const spoj = (misto: string, z: string) => (misto.endsWith(z) ? misto : `${misto}, ${z}`);
+const kde = { cs: spoj(p.place.cs, zeme.name.cs), en: spoj(p.place.en, zeme.name.en) };
 const pro = proOf(p);
 const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, k)])));
 ---
@@ -29,11 +32,11 @@ const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, 
   </div>
   <div class="k2-telo">
     <div class="k2-radek">
-      <h3 class="k2-misto"><a href={u(`nemovitost/${p.slug}/`)} data-karta-odkaz><span data-en={p.place.en}>{p.place.cs}</span></a></h3>
+      <h3 class="k2-misto"><a href={u(`nemovitost/${p.slug}/`)} data-karta-odkaz><span data-en={p.name.en}>{p.name.cs}</span></a></h3>
       {hodn && <span class="k2-hodn" aria-label={`Hodnocení ${hodn} z 10`} data-en-label={`Rated ${p.rating} out of 10`}>★ {hodn}</span>}
     </div>
-    <p class="k2-zeme"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${p.country}`)}/></svg><span data-en={zeme.name.en}>{zeme.name.cs}</span></p>
-    <p class="k2-nazev"><span data-en={p.name.en}>{p.name.cs}</span> · <span data-en={hl.en[0]}>{hl.cs[0]}</span></p>
+    <p class="k2-zeme"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${p.country}`)}/></svg><span data-en={kde.en}>{kde.cs}</span></p>
+    <p class="k2-nazev"><span data-en={hl.en[0]}>{hl.cs[0]}</span></p>
     <p class="k2-duvod" data-pro-duvod hidden></p>
     <div class="k2-cena" data-kn-cena>
       <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>

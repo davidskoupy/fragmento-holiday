@@ -64,7 +64,8 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
   const q = qs(); const d = api.draft();
   const slug = q.get("slug") ?? d?.quote.slug;
-  if (!slug || !bySlug(slug)) location.replace(url("hledani/"));
+  // Bez nemovitosti (obnovená stránka, sdílený odkaz) rovnou na výsledky; zbytek skriptu už nepouštět.
+  if (!slug || !bySlug(slug)) { location.replace(url("hledani/")); throw new Error("Krok 1 bez nemovitosti: přesměrováno na výsledky"); }
   const p = bySlug(slug!)!;
   let od = q.get("od") ?? (d && d.quote.slug === slug ? d.quote.checkIn : null);
   let doo = q.get("do") ?? (d && d.quote.slug === slug ? d.quote.checkOut : null);
