@@ -27,6 +27,9 @@ export interface Property {
   minNights: number;
   rating?: number;            // 0–10
   reviews?: number;
+  features?: string[];        // klíče vybavení s ikonou (src/data/extras.ts)
+  nearby?: { icon: string; name: T; geo: [number, number] }[];
+  tips?: { icon: string; h: T; p: T }[];
 }
 
 export interface AvailabilityDay {
@@ -138,3 +141,25 @@ export interface Config {
 }
 
 export interface ApiError { code: "TERM_TAKEN" | "HOLD_EXPIRED" | "PAYMENT_DECLINED" | "NETWORK" | "NOT_FOUND" | "LINK_EXPIRED"; message: string }
+
+// Hodnocení hostů (GET /properties/{slug}/reviews)
+export interface Review {
+  id: string;
+  name: string;               // křestní jméno hosta
+  country: string;            // ISO 3166-1 alpha-2
+  date: string;               // YYYY-MM (měsíc pobytu)
+  tripType: "rodina" | "par" | "pratele" | "sam";
+  rating: number;             // 0–10
+  text: string;
+  lang: Lang | string;
+}
+export interface ReviewSummary {
+  rating: number;
+  count: number;
+  categories: { key: "cistota" | "poloha" | "komunikace" | "vybaveni" | "hodnota"; score: number }[];
+  items: Review[];
+}
+
+// AI průvodce k nemovitosti (POST /properties/{slug}/guide)
+export interface GuideMessage { role: "host" | "pruvodce"; text: string }
+export interface GuideReply { text: string; suggestions?: string[] }

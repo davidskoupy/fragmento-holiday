@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PropertyCard from "../components/PropertyCard.astro";
+import SearchDialog from "../components/SearchDialog.astro";
+import Icon from "../components/Icon.astro";
+import { properties } from "../data/properties";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title="Uložené" css={["objevovani"]} js={["objevovani"]} active="ulozene">
+<main id="obsah" class="wrap">
+  <header class="stranka2-hlava">
+    <h1 data-en="Saved">Uložené</h1>
+    <p class="perex2" data-ulozene-perex data-en="Places you’ve marked with a heart. They stay saved on this device.">Místa, která jste si označili srdíčkem. Zůstanou uložená na tomto zařízení.</p>
+  </header>
+  <div class="mrizka2" data-ulozene-mrizka>
+    {properties.map((p) => <div class="mrizka2-pol" data-ulozene-pol={p.slug} hidden><PropertyCard p={p} /></div>)}
+  </div>
+  <div class="ulozene-prazdno" data-ulozene-prazdno hidden>
+    <Icon n="heart" s={40} w={1.4} />
+    <h2 class="nadpis2" data-en="Nothing saved yet">Zatím nic uloženého</h2>
+    <p data-en="Tap the heart on any place and it will wait for you here.">Klepněte na srdíčko u kteréhokoli místa a počká na vás tady.</p>
+    <a class="btn-zlate" href={`${b}hledani/`} data-en="Browse places">Prohlédnout místa</a>
+  </div>
+</main>
+<SearchDialog />
+<script>
+  import { vyplnKarty, teckyKaret } from "../scripts/karty";
+  import { nactiHledani } from "../scripts/hledani-stav";
+  import { nactiUlozene } from "../scripts/ulozene";
+  function obnov() {
+    const ul = nactiUlozene();
+    const pol = [...document.querySelectorAll<HTMLElement>("[data-ulozene-pol]")];
+    pol.forEach((p) => (p.hidden = !ul.includes(p.dataset.ulozenePol!)));
+    document.querySelector<HTMLElement>("[data-ulozene-prazdno]")!.hidden = ul.length > 0;
+    vyplnKarty(nactiHledani(), pol.filter((p) => !p.hidden).map((p) => p.querySelector<HTMLElement>(".karta-n")!));
+  }
+  obnov(); teckyKaret();
+  document.addEventListener("fh:ulozene", obnov);
+  document.addEventListener("fh:jazyk", obnov);
+</script>
+</Layout>

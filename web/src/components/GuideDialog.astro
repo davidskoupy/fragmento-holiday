@@ -1,0 +1,14 @@
+---
+// AI průvodce jako panel: otevírá ho plovoucí tlačítko a záložka Průvodce na mobilu.
+// Na detailu nemovitosti odpovídá o daném místě, jinde pomáhá s výběrem.
+import Icon from "./Icon.astro";
+---
+<button type="button" class="pruvodce-fab" data-otevri-pruvodce aria-label="Zeptat se průvodce" data-en-label="Ask the guide"><Icon n="chat" s={26} /></button>
+<dialog id="pruvodce" class="pruvodce-dlg" aria-labelledby="pruvodce-h">
+  <div class="pd-hlava">
+    <span class="pd-ikona"><Icon n="chat" s={20} /></span>
+    <div><h2 id="pruvodce-h" data-pruvodce-nadpis data-en="Ask our guide">Zeptejte se průvodce</h2><p data-pruvodce-pod data-en="Helps you choose a place and answers about each property">Poradí s výběrem a odpoví na cokoli o místech</p></div>
+    <button type="button" class="pd-zavrit" data-zavri aria-label="Zavřít" data-en-label="Close"><Icon n="close" s={20} /></button>
+  </div>
+  <div class="guide" data-guide></div>
+</dialog>

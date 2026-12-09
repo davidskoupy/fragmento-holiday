@@ -52,6 +52,37 @@ paths:
         - { name: days, in: query, required: true, schema: { type: integer, minimum: 1, maximum: 400 } }
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AvailabilityDay" } } } } }
+  /properties/{slug}/reviews:
+    get:
+      tags: [katalog]
+      summary: Hodnocení hostů (celkové skóre, dílčí kategorie, recenze). Zdroj recenzí zatím není rozhodnutý.
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewSummary" } } } }
+  /properties/{slug}/guide:
+    post:
+      tags: [katalog]
+      summary: AI průvodce. Odpovídá jen o dané nemovitosti a jejím okolí, z údajů katalogu a tipů.
+      parameters: [{ $ref: "#/components/parameters/Slug" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 1000 }
+                history: { type: array, maxItems: 20, items: { type: object, properties: { role: { type: string, enum: [host, pruvodce] }, text: { type: string } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string }, suggestions: { type: array, items: { type: string } } } } } } }
+  /guide:
+    post:
+      tags: [katalog]
+      summary: AI průvodce bez konkrétní nemovitosti (pomoc s výběrem). Tělo i odpověď jako /properties/{slug}/guide.
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [message], properties: { message: { type: string } } } } } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: object, required: [text], properties: { text: { type: string }, suggestions: { type: array, items: { type: string } } } } } } }
   /quotes:
     post:
       tags: [rezervace]
@@ -227,6 +258,30 @@ components:
         minNights: { type: integer }
         rating: { type: number, minimum: 0, maximum: 10 }
         reviews: { type: integer }
+        features: { type: array, items: { type: string }, description: "Klíče vybavení s ikonou (viz src/data/extras.ts FEATURES), např. vyhled_more, sauna, wifi" }
+        nearby: { type: array, items: { type: object, properties: { icon: { type: string }, name: { $ref: "#/components/schemas/T" }, geo: { type: array, items: { type: number } } } }, description: "Místa v okolí; vzdálenost dopočítá šablona" }
+        tips: { type: array, items: { type: object, properties: { icon: { type: string }, h: { $ref: "#/components/schemas/T" }, p: { $ref: "#/components/schemas/T" } } }, description: "Naše tipy z okolí" }
+    ReviewSummary:
+      type: object
+      required: [rating, count, categories, items]
+      properties:
+        rating: { type: number }
+        count: { type: integer }
+        categories: { type: array, items: { type: object, properties: { key: { type: string, enum: [cistota, poloha, komunikace, vybaveni, hodnota] }, score: { type: number } } } }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, name, country, date, tripType, rating, text]
+            properties:
+              id: { type: string }
+              name: { type: string }
+              country: { type: string }
+              date: { type: string, description: YYYY-MM }
+              tripType: { type: string, enum: [rodina, par, pratele, sam] }
+              rating: { type: number }
+              text: { type: string }
+              lang: { type: string }
     AvailabilityDay:
       type: object
       required: [date, available, price]
