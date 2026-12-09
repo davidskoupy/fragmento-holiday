@@ -6,13 +6,14 @@ import { LANG, SITE, SITE_CS, SITE_EN, KONTAKT, ZNACKA } from "../config/web";
 import { properties, bySlug, countries } from "./properties";
 import { STRANKY, sekceOf } from "./nav";
 import { CLANKY } from "./inspirace";
+import { enCesta } from "./cesty";
 import { strankyInspirace, strankyApartmanu, jeTenka } from "./parametry";
 
 export const txt = (x: T | string) => (typeof x === "string" ? x : x[LANG]);
 /** Absolutní adresa stránky v aktuálním jazyce (cesta bez základu webu, např. "hledani/"). */
 export const abs = (cesta = "") => SITE + cesta.replace(/^\//, "");
 export const absCs = (cesta = "") => SITE_CS + cesta.replace(/^\//, "");
-export const absEn = (cesta = "") => SITE_EN + cesta.replace(/^\//, "");
+export const absEn = (cesta = "") => SITE_EN + enCesta(cesta.replace(/^\//, ""));
 
 /** Cesty, které se nikdy neindexují (osobní a transakční stránky). */
 export const NEVEREJNE = ["ucet/", "rezervace/", "ulozene/", "poradce/"];

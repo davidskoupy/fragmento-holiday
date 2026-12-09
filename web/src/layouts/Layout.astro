@@ -22,13 +22,14 @@ import GuideDialog from "../components/GuideDialog.astro";
 import MobileMenu from "../components/MobileMenu.astro";
 import { SEKCE, STRANKY, sekceOf } from "../data/nav";
 import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT, INDEXOVAT, ZNACKA } from "../config/web";
+import { enCesta } from "../data/cesty";
 import { jeNeverejna, VYCHOZI_OBRAZEK, schemaOrganizace, schemaWeb, graf } from "../data/seo";
 const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true, image = VYCHOZI_OBRAZEK, schema = [], ogType = "website", noindex = false, canonical } = Astro.props;
 const vyber = (x: Txt) => (typeof x === "string" ? x : x[LANG]);
 const title = vyber(titleP), description = vyber(descP);
-// Cesta stránky bez základu webu: stejná v obou jazycích, mění se jen doména.
+// Cesta stránky bez základu webu (česká). Anglická verze má anglické adresy (data/cesty.ts).
 const cesta = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/?$/, "/").length).replace(/^\//, "");
-const urlCs = SITE_CS + cesta, urlEn = SITE_EN + cesta;
+const urlCs = SITE_CS + cesta, urlEn = SITE_EN + enCesta(cesta);
 const indexovat = INDEXOVAT && !noindex && !jeNeverejna(cesta);
 const urlTady = LANG === "en" ? urlEn : urlCs;
 const urlKanon = canonical === undefined ? urlTady : (LANG === "en" ? SITE_EN : SITE_CS) + canonical;
@@ -130,19 +131,20 @@ const u = (p: string) => b + p;
 
 <script>
   import { setScenario, session } from "../api/mock";
+  import { url } from "../scripts/ui";
   // Testování chybových stavů bez backendu: ?scenar=platba_selhala | 3ds | obsazeno | vyprselo | sit | normal
   const sc = new URLSearchParams(location.search).get("scenar"); if (sc) setScenario(sc as never);
   // Přihlášený host: v hlavičce „Můj účet“ místo „Přihlásit se“
   const g = session();
   document.querySelectorAll<HTMLAnchorElement>("[data-ucet-odkaz]").forEach((a) => {
     if (!g) return;
-    a.href = import.meta.env.BASE_URL.replace(/\/?$/, "/") + "ucet/";
+    a.href = url("ucet/");
     a.dataset.cs = "Můj účet"; a.dataset.en = "My account";
     a.textContent = document.documentElement.lang === "en" ? "My account" : "Můj účet";
   });
   // Přihlášený host: registraci nenabízíme
   if (g) document.querySelectorAll<HTMLElement>("[data-registrace-odkaz]").forEach((a) => (a.hidden = true));
-  if (!g) document.querySelectorAll<HTMLAnchorElement>("[data-ucet-tab]").forEach((a) => (a.href = import.meta.env.BASE_URL.replace(/\/?$/, "/") + "ucet/prihlaseni/"));
+  if (!g) document.querySelectorAll<HTMLAnchorElement>("[data-ucet-tab]").forEach((a) => (a.href = url("ucet/prihlaseni/")));
   import("../scripts/ulozene").then((m) => m.initUlozene());
   import("../scripts/pruvodce").then((m) => { m.initPruvodce(); m.initBublina(); });
   // Dialogy (nabídka): otevřít data-otevri, zavřít data-zavri

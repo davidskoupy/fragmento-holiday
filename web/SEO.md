@@ -10,6 +10,8 @@ Jedno nastavení při buildu: `PUBLIC_INDEXOVAT=ano`.
 | `<meta name="robots">` | `noindex, follow` všude | `index, follow, max-image-preview:large` na veřejných stránkách |
 | neveřejné stránky | noindex | noindex vždy (`NEVEREJNE` v `src/data/seo.ts`) |
 
+Anglická verze má anglické adresy (`/en/stay/…`, `/en/apartments/croatia/`, `/en/journal/…`). Slovník je v `src/data/cesty-zaklad.ts` (pevné stránky) a `src/data/cesty.ts` (země, vlastnosti, rubriky a články z anglických názvů); stránky se po buildu přesunou a odkazy přepíšou v `integrations/anglicka-verze.mjs`. Odkazy ve skriptech skládat přes `url()` z `src/scripts/ui.ts`. Změna anglického názvu článku mění jeho adresu.
+
 Spolu s tím nastavit domény: `PUBLIC_SITE_CS`, `PUBLIC_SITE_EN` (plné adresy), `BASE=/` a `SITE`.
 `robots.txt` platí jen v kořeni domény, na GitHub Pages pod `/app/` drží náhled mimo index meta noindex
 a kořenový `robots.txt` repa.

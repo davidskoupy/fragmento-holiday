@@ -7,7 +7,8 @@ import SearchDialog from "../components/SearchDialog.astro";
 import { properties, countries, amenityNames } from "../data/properties";
 import { CONTINENTS, continentsInUse, countryOf, PRO, proCount, DETI } from "../data/extras";
 import { iconSvg } from "../data/icons";
-import { ZNACKA } from "../config/web";
+import { ZNACKA, LANG } from "../config/web";
+import { enCesta } from "../data/cesty";
 import { jeTenka, strankyApartmanu, aptKlic, VLASTNOSTI, zemeLokativ, type StrankaApt } from "../data/parametry";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
@@ -18,7 +19,9 @@ const { stranka } = Astro.props;
 const vsechny = strankyApartmanu();
 const HUB = { cesta: "hledani/", perex: { cs: "", en: "" }, h1: { cs: "Apartmány a vily", en: "Apartments and villas" }, titulek: { cs: "Apartmány a vily", en: "Apartments and villas" }, popis: { cs: "Všechny apartmány a vily Fragmento Holiday: filtry podle místa, termínu a počtu hostů, mapa a ceny napřímo.", en: "All Fragmento Holiday apartments and villas: filter by place, dates and guests, with a map and direct prices." } };
 const ja = stranka ?? HUB;
-const mapaStranek = Object.fromEntries([["", HUB], ...vsechny.map((s) => [aptKlic(s.zeme, s.vlastnost), { cesta: s.cesta, h1: s.h1, titulek: s.titulek, perex: s.perex }])]);
+// Cesty pro history.replaceState v prohlížeči: v anglické verzi rovnou anglické.
+const cestaJazyk = (c: string) => (LANG === "en" ? enCesta(c) : c);
+const mapaStranek = Object.fromEntries([["", { ...HUB, cesta: cestaJazyk(HUB.cesta) }], ...vsechny.map((s) => [aptKlic(s.zeme, s.vlastnost), { cesta: cestaJazyk(s.cesta), h1: s.h1, titulek: s.titulek, perex: s.perex }])]);
 const drobky = [{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: HUB.h1, cesta: HUB.cesta }, ...(stranka ? [{ nazev: stranka.drobek, cesta: stranka.cesta }] : [])];
 // Odkazy pro procházení (a prohledávače): země a vlastnosti, které mají vlastní stránku
 const odkazyZeme = vsechny.filter((s) => s.zeme && !s.vlastnost);
@@ -129,7 +132,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
   import { vyplnKarty, teckyKaret } from "../scripts/karty";
   import type { MapaVysledku } from "../scripts/mapa";
   import { nactiHledani, ulozHledani } from "../scripts/hledani-stav";
-  import { $, $$, en, cenaText } from "../scripts/ui";
+  import { $, $$, en, cenaText, url } from "../scripts/ui";
   import { PRO } from "../data/extras";
   import { iconSvg } from "../data/icons";
 
@@ -376,7 +379,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
       if (dvyb.length) q.set("dvyb", dvyb.join(","));
       if (pro) q.set("pro", pro);
     }
-    const cesta = root.dataset.base + (s ? s.cesta : "hledani/");
+    const cesta = s ? root.dataset.base + s.cesta : url("hledani/");
     history.replaceState(null, "", cesta + (q.toString() ? "?" + q : ""));
     const ja = s ?? MAPA.stranky[""];
     $("[data-hl-nadpis]")!.classList.toggle("sr", !s);
