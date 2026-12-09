@@ -1,0 +1,123 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const i = (id: string) => `${b}ikony.svg#${id}`;
+---
+<Layout title="Detail pobytu" css={["ucet"]} active="ucet">
+<main id="obsah">
+<div class="ucet-wrap ucet pobyt-det">
+  <a class="zpet" href={b + "ucet/"}><svg class="ico" aria-hidden="true"><use href={i("i-vlevo")}/></svg><span data-en="My stays">Moje pobyty</span></a>
+  <div data-pd><p class="nacitani" data-en="Loading…">Načítám…</p></div>
+</div>
+<dialog id="storno-dlg" class="modal" aria-labelledby="storno-h">
+  <div class="modal-telo">
+    <h2 id="storno-h" data-en="Cancel this booking?">Zrušit rezervaci?</h2>
+    <p data-storno-text></p>
+    <p class="fine" data-en="Sample: the refund amount follows the cancellation terms, which are still waiting for legal review.">Ukázka: částka vrácení se řídí podmínkami storna, které ještě čekají na právníka.</p>
+    <div class="modal-pata"><button type="button" class="btn" data-zavri><span data-en="Keep the booking">Ponechat rezervaci</span></button><button type="button" class="btn nebezpeci" data-storno-ano><span data-en="Cancel the booking">Zrušit rezervaci</span></button></div>
+  </div>
+</dialog>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { addDays, iso } from "../../api/mock";
+  import { bySlug, countries } from "../../data/properties";
+  import { stavPobytu, jeNadchazejici } from "../../scripts/ucet";
+  import { $, $$, t, tt, esc, eur, icon, url, qs, dayShort, dateLong, dateNum, nightsWord, guestsWord, pointsWord } from "../../scripts/ui";
+  import type { Booking } from "../../api/types";
+
+  type Host = { jm: string; pr: string; nar: string; stat: string };
+  const id = qs().get("id") ?? "";
+  const klic = "fh-hoste-" + id;
+  const hoste = (): Host[] => JSON.parse(localStorage.getItem(klic) || "[]");
+
+  function vraceni(bk: Booking) {
+    const dny = Math.round((new Date(bk.quote.checkIn).getTime() - Date.now()) / 86400000);
+    if (dny >= 30) return { cast: bk.quote.toPay, txt: t("Rušíte víc než 30 dní předem, vrátíme celou částku", "You’re cancelling more than 30 days ahead, so we refund the full amount") };
+    if (dny >= 8) return { cast: bk.quote.toPay / 2, txt: t("Rušíte 30 až 8 dní předem, vrátíme polovinu", "You’re cancelling 30 to 8 days ahead, so we refund half") };
+    return { cast: 0, txt: t("Rušíte méně než 8 dní předem, částka se nevrací", "You’re cancelling less than 8 days ahead, so there is no refund") };
+  }
+
+  function formHosta(n: number, dite: boolean) {
+    const p = `h${n}`;
+    return `<li><details class="host"${n === hoste().length + 2 ? " open" : ""}>
+      <summary><span class="ico stavik" aria-hidden="true">${icon("i-ceka")}</span><span><b>${t(`Host ${n}${dite ? ", dítě" : ""}`, `Guest ${n}${dite ? ", child" : ""}`)}</b><span class="host-c">${t("Chybí: jméno, datum narození, státní příslušnost", "Missing: name, date of birth, nationality")}</span></span><span class="btn-text">${t("Doplnit", "Add")}</span></summary>
+      <form class="host-form" data-host novalidate>
+        <div class="pole-mrizka">
+          <div class="pole"><label for="${p}-jm">${t("Jméno", "First name")}</label><input class="vstup" id="${p}-jm" name="jm" required autocomplete="off"></div>
+          <div class="pole"><label for="${p}-pr">${t("Příjmení", "Last name")}</label><input class="vstup" id="${p}-pr" name="pr" required autocomplete="off"></div>
+          <div class="pole"><label for="${p}-nar">${t("Datum narození", "Date of birth")}</label><input class="vstup" id="${p}-nar" name="nar" type="date" required></div>
+          <div class="pole"><label for="${p}-st">${t("Státní příslušnost", "Nationality")}</label><select class="vstup" id="${p}-st" name="stat"><option value="CZ">Česko / Czechia</option><option value="SK">Slovensko / Slovakia</option><option value="DE">Německo / Germany</option><option value="X">Jiná / Other</option></select></div>
+        </div>
+        <p class="hlaska-pole" role="alert" hidden>${icon("i-chyba")}${t("Vyplňte prosím jméno, příjmení a datum narození.", "Please fill in the first name, last name and date of birth.")}</p>
+        <div><button type="submit" class="btn">${t("Uložit hosta", "Save guest")}</button></div>
+      </form></details></li>`;
+  }
+
+  async function kresli() {
+    const list = await api.myBookings();
+    const bk = list.find((x) => x.id === id);
+    const box = $("[data-pd]")!;
+    if (!bk) { box.innerHTML = `<div class="hlaska chyba" role="alert">${icon("i-chyba")}<b>${t("Pobyt jsme nenašli", "We couldn’t find this stay")}</b><p><a class="odkaz" href="${url("ucet/")}">${t("Zpět na moje pobyty", "Back to my stays")}</a></p></div>`; return; }
+    const p = bySlug(bk.quote.slug)!; const q = bk.quote; const s = stavPobytu(bk);
+    const nad = jeNadchazejici(bk); const zru = bk.status === "stornovano";
+    const h = hoste(); const hotovo = Math.min(q.guests, h.length + 1); const termin = addDays(q.checkIn, -7);
+      let stav = "";
+    if (zru) stav = `<div class="hlaska chyba" role="alert">${icon("i-chyba")}<b>${t("Rezervace je zrušená", "This booking is cancelled")}</b><p>${t("Vrácení peněz se řídí podmínkami storna.", "Any refund follows the cancellation terms.")}</p><div class="akce"><a class="btn" href="${url("nemovitost/" + p.slug + "/")}">${t("Najít jiný termín", "Find other dates")}</a></div></div>`;
+    else if (!nad) stav = `<div class="hlaska ok" role="status">${icon("i-ok")}<b>${t("Pobyt je za vámi. Děkujeme.", "Your stay is over. Thank you.")}</b><p>${t(`Připsali jsme vám ${q.pointsEarned} bodů.`, `We’ve added ${q.pointsEarned} points.`)}</p><div class="akce"><a class="btn" href="${url("nemovitost/" + p.slug + "/")}">${t("Rezervovat znovu", "Book again")}</a></div></div>`;
+    else if (hotovo < q.guests) stav = `<div class="hlaska ceka" role="status">${icon("i-ceka")}<b>${t(`Chybí údaje ${q.guests - hotovo} z ${q.guests} hostů`, `Details missing for ${q.guests - hotovo} of ${q.guests} guests`)}</b><p>${t(`Doplňte je do ${dateNum(termin)}, ať je příjezd bez čekání.`, `Add them by ${dateNum(termin)} so check-in is quick.`)}</p><div class="akce"><a class="btn" href="#hoste">${t("Doplnit údaje hostů", "Add guest details")}</a></div></div>`;
+    else stav = `<div class="hlaska ok" role="status">${icon("i-ok")}<b>${t("Vše je připravené", "Everything is ready")}</b><p>${t("Pokyny k příjezdu pošleme 7 dní předem.", "We’ll send arrival instructions 7 days ahead.")}</p></div>`;
+
+    const hosteHtml = [`<li class="host hotovo"><div class="host-r">${icon("i-ok")}<div><b>${esc(bk.contact?.firstName ?? "")} ${t("(rezervující)", "(booker)")}</b><span class="host-c">${t("Údaje jsou kompletní", "Details complete")}</span></div><span class="stav ok">${icon("i-ok")}${t("Hotovo", "Done")}</span></div></li>`,
+      ...h.map((x) => `<li class="host hotovo"><div class="host-r">${icon("i-ok")}<div><b>${esc(x.jm)} ${esc(x.pr)}</b><span class="host-c">${dateNum(x.nar)}</span></div><span class="stav ok">${icon("i-ok")}${t("Hotovo", "Done")}</span></div></li>`)];
+    for (let n = h.length + 2; n <= q.guests; n++) hosteHtml.push(formHosta(n, false));
+
+    const v = vraceni(bk);
+    box.innerHTML = `
+      <div class="pd-foto"><img src="${p.photos[0]}" alt="" width="1600" height="1067"></div>
+      <header class="pd-hlava"><div><span class="stav ${s.cls}">${icon(s.ico)}${s.txt}</span></div>
+        <h1 tabindex="-1">${tt(p.name)}</h1>
+        <ul class="fakta"><li>${icon("i-kalendar")}<span>${dayShort(q.checkIn)}–${dayShort(q.checkOut)}</span></li><li>${icon("i-cas")}${nightsWord(q.nights)}</li><li>${icon("i-hoste")}${guestsWord(q.guests)}</li><li>${icon("i-misto")}<span>${tt(p.place)} · ${tt(countries[p.country])}</span></li></ul>
+        <p class="fine">${t("Rezervace", "Booking")} ${esc(bk.id)}</p></header>
+      <div class="pd-stav">${stav}</div>
+      <div class="pd-mrizka"><div class="pd-sloupec">
+        <section class="blok" id="prijezd" aria-labelledby="h-prijezd"><header><h2 id="h-prijezd">${t("Příjezd a odjezd", "Arrival and departure")}</h2></header>
+          <div class="panel"><dl class="udaje">
+            <div><dt>${t("Příjezd", "Arrival")}</dt><dd>${dateLong(q.checkIn)}, ${t("od 15:00", "from 3 pm")}</dd></div>
+            <div><dt>${t("Odjezd", "Departure")}</dt><dd>${dateLong(q.checkOut)}, ${t("do 10:00", "by 10 am")}</dd></div>
+            <div><dt>${t("Adresa", "Address")}</dt><dd>${tt(p.place)}, ${t("přesnou adresu pošleme s pokyny k příjezdu", "we’ll send the exact address with the arrival instructions")}</dd></div>
+          </dl></div></section>
+        ${nad && !zru ? `<section class="blok" id="hoste" aria-labelledby="h-hoste"><header><h2 id="h-hoste">${t("Registrace hostů", "Guest registration")}</h2><p>${t("Údaje všech hostů potřebujeme k příjezdu a k ohlášení pobytu.", "We need every guest’s details for check-in and to register the stay.")}</p></header>
+          <div class="panel"><div class="reg-postup"><div class="drah" role="progressbar" aria-valuemin="0" aria-valuemax="${q.guests}" aria-valuenow="${hotovo}" style="--v:${Math.round((hotovo / q.guests) * 100)}%"><i></i></div>
+            <p><b>${t(`${hotovo} z ${q.guests} hostů hotovo.`, `${hotovo} of ${q.guests} guests done.`)}</b></p></div>
+            <ul class="hoste">${hosteHtml.join("")}</ul></div></section>` : ""}
+      </div><aside class="pd-sloupec">
+        <section class="blok" aria-labelledby="h-platba"><header><h2 id="h-platba">${t("Platba", "Payment")}</h2></header>
+          <div class="panel"><dl class="rozpis">${q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${eur(l.amount)}</dd></div>`).join("")}
+            ${q.pointsUsed ? `<div><dt>${t(`Body (${q.pointsUsed})`, `Points (${q.pointsUsed})`)}</dt><dd>−${eur(q.pointsDiscount)}</dd></div>` : ""}
+            <div><dt><b>${t("Zaplaceno", "Paid")}</b></dt><dd><b>${eur(q.toPay)}</b></dd></div></dl>
+            <p class="radek-body">${icon("i-body")}<span>${zru ? t("Body za tento pobyt jsme odečetli", "We’ve taken back the points for this stay") : `${pointsWord(q.pointsEarned)} ${nad ? t("připíšeme po odjezdu", "added after check-out") : t("připsáno", "added")}`}</span></p>
+            <p><a class="odkaz" href="${url("ucet/doklady/")}">${t("Doklady k pobytu", "Stay documents")}</a></p></div></section>
+        <section class="blok" aria-labelledby="h-kontakt"><header><h2 id="h-kontakt">${t("Potřebujete poradit?", "Need help?")}</h2></header>
+          <div class="panel"><p>${t("Volejte nebo pište, odpovídáme v pracovní dny.", "Call or write, we reply on working days.")}</p><p><a class="odkaz" href="tel:+420604827601">+420 604 827 601</a><br><a class="odkaz" href="mailto:info@fragmento.cz">info@fragmento.cz</a></p></div></section>
+        ${nad && !zru ? `<section class="blok" aria-labelledby="h-storno"><header><h2 id="h-storno">${t("Zrušení", "Cancellation")}</h2></header>
+          <div class="panel"><p>${q.freeCancelUntil >= iso(new Date()) ? t(`Zdarma zrušíte do ${dateNum(q.freeCancelUntil)}.`, `Free cancellation until ${dateNum(q.freeCancelUntil)}.`) : t("Termín pro zrušení zdarma už uplynul.", "The free cancellation period has ended.")}</p>
+          <button type="button" class="btn ghost" data-otevri-storno>${t("Zrušit rezervaci", "Cancel booking")}</button></div></section>` : ""}
+      </aside></div>`;
+    $("[data-storno-text]")!.innerHTML = `${v.txt}: <b>${eur(v.cast)}</b>.`;
+    $("[data-otevri-storno]")?.addEventListener("click", () => $<HTMLDialogElement>("#storno-dlg")!.showModal());
+    $$<HTMLFormElement>("[data-host]").forEach((f) => f.addEventListener("submit", (e) => {
+      e.preventDefault(); const d = new FormData(f);
+      const x = { jm: String(d.get("jm") ?? "").trim(), pr: String(d.get("pr") ?? "").trim(), nar: String(d.get("nar") ?? ""), stat: String(d.get("stat") ?? "") };
+      const ok = x.jm && x.pr && x.nar; f.querySelector<HTMLElement>(".hlaska-pole")!.hidden = !!ok; if (!ok) return;
+      localStorage.setItem(klic, JSON.stringify([...hoste(), x])); kresli().then(() => document.getElementById("hoste")?.scrollIntoView({ block: "start" }));
+    }));
+  }
+  $("[data-storno-ano]")!.addEventListener("click", async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement; btn.setAttribute("aria-busy", "true"); btn.disabled = true;
+    await api.cancelBooking(id); $<HTMLDialogElement>("#storno-dlg")!.close(); btn.disabled = false; btn.removeAttribute("aria-busy");
+    await kresli(); $<HTMLElement>(".pd-hlava h1")?.focus();
+  });
+  kresli();
+</script>
+</Layout>

@@ -1,0 +1,98 @@
+---
+// Vyhledávač termínu (dialog): kam, kdy, kolik hostů → stránka Hledání.
+import { countries } from "../data/properties";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (x: string) => b + x;
+---
+<dialog id="hledat" class="dlg" aria-labelledby="hledat-h">
+  <div class="dlg-hlava"><h2 id="hledat-h" data-en="Where, when and who’s coming">Kam, kdy a kolik vás pojede</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít" data-en-label="Close"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
+  <div class="dlg-telo">
+    <section class="dlg-krok" aria-labelledby="k-kam">
+      <h3 id="k-kam" data-en="Where">Kam</h3>
+      <div class="chiprow" role="group" aria-labelledby="k-kam" data-hl-zeme>
+        <button type="button" class="chip" aria-pressed="true" data-zeme-vse><span data-en="Anywhere">Kdekoli</span></button>
+        {Object.entries(countries).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-zeme={k}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={v.en}>{v.cs}</span></button>)}
+      </div>
+    </section>
+    <section class="dlg-krok" aria-labelledby="k-kdy">
+      <h3 id="k-kdy" data-en="When">Kdy</h3>
+      <div data-hl-kal></div>
+      <p class="fine" data-en="You’ll see nightly prices in each property’s calendar. Without dates we show the next free week.">Ceny za noc uvidíte v kalendáři u každé nemovitosti. Bez termínu ukážeme nejbližší volný týden.</p>
+    </section>
+    <section class="dlg-krok" aria-labelledby="k-hoste">
+      <h3 id="k-hoste" data-en="Guests">Hosté</h3>
+      <div>
+        <div class="pocitadlo" data-min="1" data-max="12" role="group" aria-labelledby="p-dosp" data-hl-dosp>
+          <div class="pocitadlo-popis"><b id="p-dosp" data-en="Adults">Dospělí</b></div>
+          <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
+        </div>
+        <div class="pocitadlo" data-min="0" data-max="10" role="group" aria-labelledby="p-deti" data-hl-deti>
+          <div class="pocitadlo-popis"><b id="p-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
+          <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child" disabled>−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="dlg-pata">
+    <button class="odkaz" type="button" data-hl-vymazat data-en="Clear">Vymazat</button>
+    <a class="btn" href={u("hledani/")} data-hl-hledat data-en="See available dates">Zobrazit volné termíny</a>
+  </div>
+</dialog>
+
+<script>
+  import { kalendar } from "../scripts/kalendar";
+  import { nactiHledani, ulozHledani, hledaniQuery, type Hledani } from "../scripts/hledani-stav";
+  import { url, $, $$, t, range, guestsWord } from "../scripts/ui";
+
+  const dlg = document.getElementById("hledat") as HTMLDialogElement;
+  const h: Hledani = nactiHledani();
+  const nastavPocet = (sel: string, n: number) => {
+    const box = $(sel, dlg)!; const out = $<HTMLOutputElement>("output", box)!;
+    out.value = String(n); out.textContent = String(n);
+    $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min);
+  };
+  nastavPocet("[data-hl-dosp]", h.dosp); nastavPocet("[data-hl-deti]", h.deti);
+
+  const zemeBtns = $$("[data-zeme]", dlg); const vse = $("[data-zeme-vse]", dlg)!;
+  const kreslZeme = () => {
+    zemeBtns.forEach((b) => b.setAttribute("aria-pressed", String(h.zeme.includes(b.dataset.zeme!))));
+    vse.setAttribute("aria-pressed", String(!h.zeme.length));
+  };
+  kreslZeme();
+  $("[data-hl-zeme]", dlg)!.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>(".chip"); if (!b) return;
+    setTimeout(() => {
+      if (b.dataset.zemeVse !== undefined) h.zeme = [];
+      else { const z = b.dataset.zeme!; h.zeme = h.zeme.includes(z) ? h.zeme.filter((x) => x !== z) : [...h.zeme, z]; }
+      kreslZeme();
+    }, 0);
+  });
+
+  const kal = kalendar({ el: $("[data-hl-kal]", dlg)!, start: h.od, end: h.do, months: 2, onChange: (s, e) => { h.od = s; h.do = e; } });
+
+  const odkaz = $<HTMLAnchorElement>("[data-hl-hledat]", dlg)!;
+  odkaz.addEventListener("click", () => {
+    h.dosp = Number($<HTMLOutputElement>("[data-hl-dosp] output", dlg)!.value);
+    h.deti = Number($<HTMLOutputElement>("[data-hl-deti] output", dlg)!.value);
+    if (!h.do) h.od = null;
+    ulozHledani(h);
+    odkaz.href = url("hledani/") + hledaniQuery(h);
+  });
+  $("[data-hl-vymazat]", dlg)!.addEventListener("click", () => {
+    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0;
+    kreslZeme(); kal.clear(); nastavPocet("[data-hl-dosp]", 2); nastavPocet("[data-hl-deti]", 0);
+  });
+
+  // Souhrn v polích vyhledávače (domů, hledání)
+  const souhrn = () => {
+    const kam = document.querySelector("[data-hl-souhrn-kam]");
+    const kdy = document.querySelector("[data-hl-souhrn-kdy]");
+    const kdo = document.querySelector("[data-hl-souhrn-kdo]");
+    if (kam) kam.innerHTML = h.zeme.length ? h.zeme.map((z) => $(`[data-zeme='${z}'] span`, dlg)!.outerHTML).join(", ") : t("Kdekoli", "Anywhere");
+    if (kdy) kdy.innerHTML = h.od && h.do ? range(h.od, h.do) : t("Přidat termín", "Add dates");
+    if (kdo) kdo.innerHTML = guestsWord(h.dosp + h.deti);
+  };
+  souhrn();
+  dlg.addEventListener("close", souhrn);
+  document.addEventListener("fh:jazyk", souhrn);
+</script>

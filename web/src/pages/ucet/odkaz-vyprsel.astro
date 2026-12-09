@@ -1,0 +1,32 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const i = (id: string) => `${b}ikony.svg#${id}`;
+---
+<Layout title="Odkaz vypršel" css={["ucet"]} active="ucet">
+<main id="obsah">
+<div class="prihl">
+  <div class="prihl-foto" style={`background-image:url(${b}assets/img/ai-plaz-vecer.webp)`} aria-hidden="true"></div>
+  <div class="prihl-sloupec">
+    <div class="prihl-karta">
+      <div class="prihl-ikona cas"><svg class="ico" aria-hidden="true"><use href={i("i-cas")}/></svg></div>
+      <h1 data-en="This link has expired">Odkaz už vypršel</h1>
+      <p data-en="For your security a sign-in link works for 15 minutes and only once. Nothing is lost: your bookings and points are safe.">Z bezpečnostních důvodů platí odkaz 15 minut a jen jednou. Nic se neztratilo, rezervace i body jsou v pořádku.</p>
+      <form class="forma" id="znovu" novalidate>
+        <div class="pole"><label for="email"><span data-en="Email">E-mail</span></label><input class="vstup" id="email" type="email" autocomplete="email" required placeholder="jana@example.com"></div>
+        <button type="submit" class="btn wide"><span data-en="Send a new link">Poslat nový odkaz</span></button>
+      </form>
+      <div class="hlaska ok" role="status" hidden id="poslano"><svg class="ico" aria-hidden="true"><use href={i("i-ok")}/></svg><b><span data-en="New link sent">Nový odkaz je na cestě</span></b><p><a class="odkaz" href={b + "ucet/prihlaseni/"} data-en="Back to sign-in">Zpět na přihlášení</a></p></div>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { $ } from "../../scripts/ui";
+  $("#znovu")!.addEventListener("submit", async (e) => {
+    e.preventDefault(); const v = $<HTMLInputElement>("#email")!.value.trim(); if (!v.includes("@")) return;
+    await api.requestMagicLink(v); $("#poslano")!.hidden = false;
+  });
+</script>
+</Layout>

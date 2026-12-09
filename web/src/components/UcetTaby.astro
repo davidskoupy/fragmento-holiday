@@ -1,0 +1,18 @@
+---
+interface Props { aktivni: "pobyty" | "body" | "doklady" }
+const { aktivni } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const taby = [
+  { k: "pobyty", href: "ucet/", ico: "i-kalendar", cs: "Pobyty", en: "Stays" },
+  { k: "body", href: "ucet/body/", ico: "i-body", cs: "Body a úroveň", en: "Points and level" },
+  { k: "doklady", href: "ucet/doklady/", ico: "i-dokument", cs: "Doklady a profil", en: "Documents and profile" },
+];
+---
+<nav class="ztab" aria-label="Účet" data-en-label="Account"><ul>
+  {taby.map((t) => <li><a href={b + t.href} aria-current={aktivni === t.k ? "page" : undefined}><svg class="ico" aria-hidden="true"><use href={`${b}ikony.svg#${t.ico}`}/></svg><span data-en={t.en}>{t.cs}</span></a></li>)}
+</ul></nav>
+<script>
+  // Účet je jen pro přihlášené: jinak na přihlášení
+  import { api } from "../api/client";
+  if (!api.session()) location.replace(import.meta.env.BASE_URL.replace(/\/?$/, "/") + "ucet/prihlaseni/");
+</script>

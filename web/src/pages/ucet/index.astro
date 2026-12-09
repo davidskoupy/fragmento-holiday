@@ -1,0 +1,58 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import UcetTaby from "../../components/UcetTaby.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Layout title="Můj účet" css={["ucet"]} active="ucet">
+<main id="obsah">
+<div class="ucet-wrap ucet">
+  <header class="ucet-hlava">
+    <h1 data-pozdrav>Dobrý den</h1>
+    <p data-en="Your stays, points and documents are here.">Tady najdete své pobyty, body a doklady.</p>
+  </header>
+  <UcetTaby aktivni="pobyty" />
+  <section class="blok" aria-labelledby="nadchazejici">
+    <header><h2 id="nadchazejici" data-en="Upcoming stay">Nadcházející pobyt</h2></header>
+    <div data-nadchazejici><p class="nacitani" data-en="Loading…">Načítám…</p></div>
+  </section>
+  <section class="blok" aria-labelledby="body-uroven">
+    <header><h2 id="body-uroven" data-en="Points and level">Body a úroveň</h2></header>
+    <div class="dvasloupce">
+      <div data-zustatek></div>
+      <div class="panel uroven-mini">
+        <div data-karta></div>
+        <p data-phase="1-only" class="pozn-vypnuto"><span data-en="More levels are on the way.">Další úrovně připravujeme.</span></p>
+        <div data-postup></div>
+        <a class="odkaz" href={b + "ucet/uroven/"}><span data-en="What your level means">Co úroveň znamená</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="blok" aria-labelledby="minule">
+    <header><h2 id="minule" data-en="Past and cancelled stays">Minulé a zrušené pobyty</h2></header>
+    <div class="pobyty-r" data-minule></div>
+  </section>
+</div>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { pobytHlavni, pobytRadek, jeNadchazejici } from "../../scripts/ucet";
+  import { kartaUrovne, postup, zustatek } from "../../scripts/uroven";
+  import { $, t, esc, url, onLang } from "../../scripts/ui";
+
+  async function kresli() {
+    const g = api.session(); if (!g) return;
+    const jm = g.firstName ? esc(g.firstName) : "";
+    const osl = jm === "Jana" ? "Jano" : jm;
+    $("[data-pozdrav]")!.innerHTML = jm ? t(`Dobrý den, ${osl}`, `Hello, ${jm}`) : t("Dobrý den", "Hello");
+    const [list, body, tier] = await Promise.all([api.myBookings(), api.points(), api.tier()]);
+    const nad = list.filter(jeNadchazejici).sort((a, b) => (a.quote.checkIn < b.quote.checkIn ? -1 : 1));
+    const min = list.filter((b) => !jeNadchazejici(b)).sort((a, b) => (a.quote.checkIn < b.quote.checkIn ? 1 : -1));
+    $("[data-nadchazejici]")!.innerHTML = nad.length ? nad.map(pobytHlavni).join("")
+      : `<div class="panel"><p>${t("Zatím nemáte naplánovaný žádný pobyt.", "You don’t have any upcoming stays yet.")}</p><p><a class="btn" href="${url("hledani/")}">${t("Najít pobyt", "Find a stay")}</a></p></div>`;
+    $("[data-minule]")!.innerHTML = min.length ? min.map(pobytRadek).join("") : `<p class="fine">${t("Tady se objeví pobyty, které máte za sebou.", "Stays you’ve completed will appear here.")}</p>`;
+    if (body) { $("[data-zustatek]")!.innerHTML = zustatek(body); $<HTMLAnchorElement>("[data-hledat]")!.href = url("hledani/"); }
+    if (tier) { $("[data-karta]")!.innerHTML = kartaUrovne(tier); $("[data-postup]")!.innerHTML = postup(tier); }
+  }
+  kresli(); onLang(kresli);
+</script>
+</Layout>

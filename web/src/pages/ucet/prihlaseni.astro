@@ -1,0 +1,62 @@
+---
+import Layout from "../../layouts/Layout.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const i = (id: string) => `${b}ikony.svg#${id}`;
+---
+<Layout title="Přihlášení" css={["ucet"]} active="ucet">
+<main id="obsah">
+<div class="prihl">
+  <div class="prihl-foto" style={`background-image:url(${b}assets/img/ai-terasa-rano.webp)`} aria-hidden="true"><p><span data-en="Places we know inside out.">Místa, která známe do detailu.</span></p></div>
+  <div class="prihl-sloupec">
+    <div class="prihl-karta" id="krok-email">
+      <h1 data-en="Sign in without a password">Přihlášení bez hesla</h1>
+      <p data-en="Enter the email you booked with. We’ll send you a link, and one tap gets you in.">Zadejte e-mail, na který jste rezervovali. Pošleme vám odkaz, jedním klepnutím jste uvnitř.</p>
+      <form id="prihl-email" class="forma" novalidate>
+        <div class="pole"><label for="email"><span data-en="Email">E-mail</span></label>
+          <input class="vstup" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="jana@example.com" required aria-describedby="email-n">
+          <p class="hlaska-pole" id="email-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href={i("i-chyba")}/></svg><span data-en="Please check the email, it needs an @.">Zkontrolujte e-mail, chybí v něm zavináč.</span></p></div>
+        <button type="submit" class="btn wide"><svg class="ico" aria-hidden="true"><use href={i("i-email")}/></svg><span data-en="Send the link">Poslat odkaz</span></button>
+      </form>
+      <div class="deli"><span data-en="or try the sample">nebo vyzkoušejte ukázku</span></div>
+      <button type="button" class="btn ghost wide" data-demo><svg class="ico" aria-hidden="true"><use href={i("i-klic")}/></svg><span data-en="Sign in as a sample regular guest">Přihlásit se jako ukázkový stálý host</span></button>
+      <ul class="duvera">
+        <li><svg class="ico" aria-hidden="true"><use href={i("i-zamek")}/></svg><span data-en="No password. Your bookings and points are matched by email.">Žádné heslo. Rezervace a body se přiřadí podle e-mailu.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href={i("i-cas")}/></svg><span data-en="The link is valid for 15 minutes and opens only once.">Odkaz platí 15 minut a otevře se jen jednou.</span></li>
+      </ul>
+    </div>
+    <div class="prihl-karta" id="krok-odeslano" hidden>
+      <div class="prihl-ikona"><svg class="ico" aria-hidden="true"><use href={i("i-email")}/></svg></div>
+      <h1 tabindex="-1" data-en="Check your email">Zkontrolujte e-mail</h1>
+      <p><span data-en="We’ve sent a link to">Poslali jsme odkaz na</span> <b data-adresa></b>.</p>
+      <p class="maly-odkaz"><span data-en="Open it on this device and you’re signed in. Didn’t arrive? Check your spam folder.">Otevřete ho na tomto zařízení a jste přihlášení. Nedorazil? Zkontrolujte složku s nevyžádanou poštou.</span></p>
+      <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={i("i-info")}/></svg><b><span data-en="Sample: no email is sent">Ukázka: žádný e-mail neodchází</span></b><p data-en="Use the buttons below to simulate opening the link.">Otevření odkazu nasimulujete tlačítky níže.</p>
+        <div class="akce"><button type="button" class="btn" data-otevrit><span data-en="Open the link from the email">Otevřít odkaz z e-mailu</span></button><a class="btn ghost" href={b + "ucet/odkaz-vyprsel/"} data-en="Open an expired link">Otevřít vypršelý odkaz</a></div></div>
+      <div class="tlacitka"><button type="button" class="btn ghost" data-zmenit-email><span data-en="Use another email">Jiný e-mail</span></button></div>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+  import { api } from "../../api/client";
+  import { signInAs, DEMO_EMAIL } from "../../api/mock";
+  import { $, url, qs } from "../../scripts/ui";
+  if (api.session()) location.replace(url("ucet/"));
+  // Odkaz z e-mailu (s backendem): ?token=… ověříme a pustíme dovnitř, jinak stránka vypršelého odkazu
+  if (qs().has("token")) api.verifyMagicLink().then(() => location.replace(url("ucet/"))).catch(() => location.replace(url("ucet/odkaz-vyprsel/")));
+  const f = $<HTMLFormElement>("#prihl-email")!, e = $<HTMLInputElement>("#email")!, n = $("#email-n")!;
+  const k1 = $("#krok-email")!, k2 = $("#krok-odeslano")!;
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value.trim());
+    n.hidden = ok; e.setAttribute("aria-invalid", String(!ok)); if (!ok) { e.focus(); return; }
+    const btn = f.querySelector("button")!; btn.setAttribute("aria-busy", "true"); btn.disabled = true;
+    await api.requestMagicLink(e.value.trim());
+    btn.removeAttribute("aria-busy"); btn.disabled = false;
+    $("[data-adresa]")!.textContent = e.value.trim();
+    k1.hidden = true; k2.hidden = false; $<HTMLElement>("#krok-odeslano h1")!.focus();
+  });
+  $("[data-zmenit-email]")!.addEventListener("click", () => { k2.hidden = true; k1.hidden = false; e.focus(); });
+  $("[data-otevrit]")!.addEventListener("click", async () => { await api.verifyMagicLink(); location.href = url("ucet/"); });
+  $("[data-demo]")!.addEventListener("click", () => { signInAs(DEMO_EMAIL); location.href = url("ucet/"); });
+</script>
+</Layout>

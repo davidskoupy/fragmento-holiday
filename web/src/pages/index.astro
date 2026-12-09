@@ -1,0 +1,154 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PropertyCard from "../components/PropertyCard.astro";
+import SearchDialog from "../components/SearchDialog.astro";
+import { properties } from "../data/properties";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (x: string) => b + x;
+const vyber = ["apartina-3kk", "apartman-2kk-v-srdci-alp", "vila-dokola-korenec", "boutique-vila-luna-4kk-v-tropicke-zahrade", "uluwatu-bali-4kk", "apartman-na-sjezdovce-plesivec", "apartina-2kk", "banga-vila-3kk"].map((s) => properties.find((p) => p.slug === s)!);
+---
+<Layout title="Pobyty přímo u Fragmenta" css={["objevovani"]} js={["objevovani"]} header="none">
+<div class="foto-hlava hero">
+  <img src={u("assets/img/ai-terasa-rano.webp")} alt="" width="1344" height="752" fetchpriority="high">
+  <header class="hl na-foto">
+  <div class="wrap">
+    <a class="lockup tmavy na-fotce" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
+      <img class="lk-svetle" src={u("assets/brand/logo-fragmento.svg")} alt="" width="261" height="54">
+      <img class="lk-tmave" src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54">
+      <span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span>
+    </a>
+    <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
+      <a href={u("hledani/")} data-en="Find a stay">Hledat pobyt</a>
+      <a href={u("jak-to-funguje/")} data-en="How it works">Jak to funguje</a>
+      <a href={u("vernostni-program/")} data-en="Loyalty programme">Věrnostní program</a>
+      <a href={u("pomoc/")} data-en="Help">Pomoc</a>
+    </nav>
+    <a class="btn light hl-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
+    <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-menu")}/></svg></button>
+  </div>
+  </header>
+  <div class="wrap hero-telo na-foto">
+    <p class="stitek-poradce"><span class="tecka" aria-hidden="true"></span><span data-en="Direct with Fragmento, no commission">Přímo u Fragmenta, bez provize</span></p>
+    <h1 class="vyjezd poradce-h1" data-en="Where and when will you travel?">Kam a kdy pojedete?</h1>
+    <p class="podtitul" data-en="Pick your dates, or describe your holiday. The price is always the total, with no extra charges.">Vyberte termín, nebo nám popište dovolenou. Cena je vždy celková, žádné příplatky nepřijdou.</p>
+    <div class="poradce">
+      <div id="panel-presne" class="poradce-panel">
+        <div class="hledac" role="search" aria-label="Hledat pobyt" data-en-label="Find a stay">
+          <button type="button" class="hledac-mobil" data-otevri="hledat" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><b data-en="Choose place and dates">Vybrat místo a termín</b><small data-en="Place · dates · guests">Místo · termín · hosté</small></span></button>
+          <div class="hledac-pole">
+            <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="Where">Kam</small><span data-hl-souhrn-kam>Kdekoli</span></button>
+            <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="When">Kdy</small><span data-hl-souhrn-kdy>Přidat termín</span></button>
+            <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="Guests">Hosté</small><span data-hl-souhrn-kdo>2 hosté</span></button>
+          </div>
+          <button type="button" class="btn" data-otevri="hledat"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span data-en="See available dates">Zobrazit volné termíny</span></button>
+        </div>
+      </div>
+      <p class="poradce-nebo" data-en="or describe your holiday and we’ll advise">nebo nám popište dovolenou a poradíme</p>
+      <div id="panel-poradit" class="poradce-panel">
+        <div class="poradce-pole">
+          <label class="sr" for="dotaz"><span data-en="Describe your holiday">Popište svou dovolenou</span></label>
+          <textarea id="dotaz" rows="2" placeholder="Např.: Jedeme ve čtyřech, děti mají 6 a 9 let. V červenci chceme moře a bazén."></textarea>
+          <div class="poradce-pata">
+            <p class="fine" data-en="Say who’s coming, when, and what you like or don’t. You don’t need exact dates.">Napište třeba kdo jede, kdy, co máte rádi a co ne. Termín nemusíte znát přesně.</p>
+            <a class="btn gold" href={u("poradce/")} data-poradit data-en="Advise">Poradit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="napady" aria-label="Nápady na zadání" data-en-label="Ideas">
+      <button type="button" class="napad" data-napad="Jedeme ve čtyřech, děti mají 6 a 9 let. V červenci chceme moře a bazén."><span data-en="With kids by the sea">S dětmi k moři</span></button>
+      <button type="button" class="napad" data-napad="Jedeme ve dvou, chceme klid a hory, na prodloužený víkend."><span data-en="Two of us, quiet and mountains">Ve dvou, klid a hory</span></button>
+      <button type="button" class="napad" data-napad="Je nás šest, v únoru chceme sníh a lyžování."><span data-en="Winter, snow, six people">Zima, sníh, šest lidí</span></button>
+      <button type="button" class="napad" data-napad="V lednu chceme teplo a delší pobyt, ve dvou."><span data-en="Warm in January, a longer stay">Teplo v lednu, delší pobyt</span></button>
+    </div>
+    <p class="poradce-info" data-en="In this template the advisor picks from the catalogue by keywords. In production it will be AI that only offers properties and dates we really have.">V šabloně poradce vybírá z katalogu podle klíčových slov. V ostrém provozu to bude umělá inteligence, která nabízí jen nemovitosti a termíny, které opravdu máme.</p>
+  </div>
+</div>
+
+<main id="obsah">
+  <section class="sekce" aria-labelledby="vyber-h">
+    <div class="wrap">
+      <div class="sekce-hlava">
+        <div><h2 class="h2" id="vyber-h" data-en="Selected properties">Vybrané nemovitosti</h2>
+          <p class="perex" data-en="Apartments and villas managed by Fragmento. We know each one, from the kitchen to check-in.">Apartmány a vily, které Fragmento spravuje. Každou známe od kuchyně po příjezd.</p></div>
+        <a class="odkaz" href={u("hledani/")} data-en="All properties">Všechny nemovitosti</a>
+      </div>
+      <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="Properties, photos and descriptions are from the fragmento.cz catalogue. Prices, availability and points are sample data.">Nemovitosti, fotky a popisy jsou z katalogu fragmento.cz. Ceny, dostupnost a body jsou ukázková data.</p></div>
+      <div class="vyber" role="list">
+        {vyber.map((p) => <PropertyCard p={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sekce pas" aria-labelledby="duvera-h">
+    <div class="wrap">
+      <div class="sekce-hlava"><div><h2 class="h2" id="duvera-h" data-en="Why book directly with us">Proč rezervovat přímo u nás</h2></div></div>
+      <div class="duvera">
+        <div class="duv-lead"><h3 data-en="No commission.">Cena bez provize.</h3><p data-en="You book directly with us, with no middleman. The total price of the stay is shown from the start.">Rezervujete přímo u nás, bez zprostředkovatele. Celková cena pobytu je vidět od prvního pohledu.</p><a class="odkaz" href={u("jak-to-funguje/")} data-en="What’s included">Co je v ceně</a></div>
+        <ul>
+<li><b data-en="The Fragmento standard">Standard Fragmenta</b><p data-en="The same list applies to every property: cleaning between stays, arrival instructions in advance and a contact during your stay.">U každé nemovitosti platí stejný seznam: úklid mezi pobyty, pokyny k příjezdu předem a kontakt během pobytu.</p><a class="odkaz" href={u("standard/")} data-en="What exactly applies">Co přesně platí</a></li>
+<li><b data-en="Clear cancellation terms">Storno předem jasné</b><p data-en="You see the cancellation terms for each property before you pay, as a timeline with dates.">Podmínky zrušení vidíte u každé nemovitosti ještě před platbou, jako časovou osu s daty.</p><a class="odkaz" href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a></li>
+<li><b data-en="Reviews from Google">Hodnocení z Googlu</b><p data-en="For each property we show its Google reviews as they are. Reviews from our own guests will follow after the first stays.">U nemovitostí ukazujeme hodnocení z Googlu tak, jak jsou. Vlastní hodnocení hostů přibudou po prvních pobytech.</p><a class="odkaz" href={u("pomoc/")} data-en="Where reviews come from">Odkud hodnocení máme</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekce" aria-labelledby="vernost-h">
+    <div class="wrap">
+      <div class="vernost">
+        <div class="vernost-text">
+          <p class="lab" data-en="Loyalty programme">Věrnostní program</p>
+          <h2 class="h2" id="vernost-h" data-en="Points for every stay">Body za každý pobyt</h2>
+          <p class="perex" data-en="You earn 1 point for every 1 € of the stay price. Use your points when you pay for your next stay.">Za každé 1 € ceny pobytu získáte 1 bod (v korunách za každých 25 Kč). Body použijete při platbě dalšího pobytu.</p>
+          <ul class="vernost-fakta">
+            <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-body")}/></svg><span data-en="&lt;b&gt;100 points = 3 €.&lt;/b&gt; Your balance always shows the value in euros too."><b>100 bodů = 3 €.</b> U zůstatku vždy uvidíte i hodnotu v eurech.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-cas")}/></svg><span data-en="Points are valid for 24 months from when they’re added.">Body platí 24 měsíců od připsání.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-klic")}/></svg><span data-en="You reach &lt;b&gt;Guest&lt;/b&gt; level with your first completed stay and registration.">Úroveň <b>Host</b> získáte prvním dokončeným pobytem a registrací.</span></li>
+          </ul>
+          <p class="fine" data-phase="1-only" data-en="More levels are on the way.">Další úrovně připravujeme.</p>
+          <ul class="urovne" data-phase="2" aria-label="Úrovně" data-en-label="Levels">
+            <li><span class="u-jmeno" data-en="Guest">Host</span><span class="u-podminka" data-en="1 completed stay and registration">1 dokončený pobyt a registrace</span><span class="u-nasobic">×1</span></li>
+            <li><span class="u-jmeno" data-en="Regular">Stálý host</span><span class="u-podminka" data-en="3 stays in 24 months">3 pobyty za 24 měsíců</span><span class="u-nasobic">×1,5</span></li>
+            <li><span class="u-jmeno" data-en="At Home">Domácí</span><span class="u-podminka" data-en="5 or more stays in 24 months">5 a více pobytů za 24 měsíců</span><span class="u-nasobic">×2</span></li>
+          </ul>
+          <a class="odkaz" href={u("vernostni-program/")} data-en="How the programme works">Jak program funguje</a>
+        </div>
+        <div class="karta-uroven" aria-label="Karta úrovně Host" data-en-label="Guest level card">
+          <div class="ku-hlava"><span>Fragmento Holiday</span><svg class="ku-klic ico" aria-hidden="true" style="stroke-width:1.4"><use href={u("ikony.svg#i-klic")}/></svg></div>
+          <p class="ku-jmeno"><span data-en="Guest">Host</span><small data-en="level from your first stay">úroveň od prvního pobytu</small></p>
+          <div class="ku-pata"><span data-en="&lt;b&gt;1 point&lt;/b&gt; per 1 €"><b>1 bod</b> za 1 €</span><span class="ku-stupen is-phase2" aria-label="Úroveň 1 ze 3" data-en-label="Level 1 of 3"><i class="plny"></i><i></i><i></i></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekce pas" aria-labelledby="fragmento-h">
+    <div class="wrap fragmento-blok">
+      <div style="display:grid;gap:var(--m-4);align-content:start">
+        <img class="logo-fragmento" src={u("assets/brand/logo-fragmento.svg")} alt="Fragmento" width="155" height="32" style="height:32px;width:auto">
+        <h2 class="h2" id="fragmento-h" data-en="Fragmento is behind Holiday">Za Holiday stojí Fragmento</h2>
+        <p data-en="Fragmento Holiday is the stays side of Fragmento. Fragmento selects, furnishes and manages the properties you stay in. If you’d like a place like this for good, you’ll find more projects at fragmento.cz.">Fragmento Holiday je pobytová část Fragmenta. Nemovitosti, ve kterých u nás bydlíte, Fragmento vybírá, vybavuje a spravuje. Kdo by chtěl podobné místo mít natrvalo, najde další projekty na fragmento.cz.</p>
+        <a class="odkaz odkaz-ven" href="https://www.fragmento.cz/"><span data-en="More projects at fragmento.cz">Další projekty na fragmento.cz</span><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-vonkajsi")}/></svg></a>
+      </div>
+      <div class="kontakt">
+        <h3 class="h3" data-en="Who’s behind it">Kdo za tím stojí</h3>
+        <p><b>FRAGMENTO SE</b>, <span data-en="Reg. no.">IČO</span> 21956839</p>
+        <p><span data-en="Address">Sídlo</span>: Okružní 433/1, Lesná, 638 00 Brno</p>
+        <p><span data-en="Phone">Telefon</span>: <a href="tel:+420604827601">+420 604 827 601</a></p>
+        <p><span data-en="Email">E-mail</span>: <a href="mailto:info@fragmento.cz">info@fragmento.cz</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+<SearchDialog />
+<script>
+  import { vyplnKarty } from "../scripts/karty";
+  import { nactiHledani } from "../scripts/hledani-stav";
+  vyplnKarty(nactiHledani());
+  // Poradce: zadání z pole předáme na stránku doporučení
+  document.querySelector("[data-poradit]")?.addEventListener("click", () => { const v = (document.getElementById("dotaz") as HTMLTextAreaElement | null)?.value.trim(); if (v) sessionStorage.setItem("fh-dotaz", v); else sessionStorage.removeItem("fh-dotaz"); });
+  document.addEventListener("fh:jazyk", () => vyplnKarty(nactiHledani()));
+</script>
+</Layout>

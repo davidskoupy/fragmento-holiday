@@ -1,0 +1,226 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SearchDialog from "../../components/SearchDialog.astro";
+import { properties, countries } from "../../data/properties";
+import type { Property } from "../../api/types";
+export function getStaticPaths() { return properties.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Property };
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (x: string) => b + x;
+const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
+const pokoje = (n: number) => (n === 1 ? "pokoj" : n < 5 ? "pokoje" : "pokojů");
+const koup = (n: number) => (n === 1 ? "koupelna" : n < 5 ? "koupelny" : "koupelen");
+const mapa = `https://www.google.com/maps/search/?api=1&query=${p.geo[0]},${p.geo[1]}`;
+---
+<Layout title={p.name.cs} description={p.perex.cs} css={["objevovani"]} js={["objevovani"]} active="hledani">
+<main id="obsah" class="wrap" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests}>
+  <nav class="drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><ol><li><a href={b} data-en="Home">Domů</a></li><li><a href={u(`hledani/?zeme=${p.country}`)} data-en={countries[p.country].en}>{countries[p.country].cs}</a></li><li aria-current="page"><span data-en={p.name.en}>{p.name.cs}</span></li></ol></nav>
+
+  <section class="galerie" aria-label="Fotky nemovitosti" data-en-label="Property photos">
+    <div class="gal-pas" tabindex="0" aria-label="Galerie, posouvejte do stran" data-en-label="Gallery, scroll sideways">
+      {p.photos.map((f, i) => <figure><img src={f} alt={`${p.name.cs}, fotka ${i + 1}`} width="1600" height="1067" loading={i === 0 ? "eager" : "lazy"}></figure>)}
+    </div>
+    <button type="button" class="gal-sipka vlevo" aria-label="Předchozí fotka" data-en-label="Previous photo"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-vlevo")}/></svg></button>
+    <button type="button" class="gal-sipka vpravo" aria-label="Další fotka" data-en-label="Next photo"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-vpravo")}/></svg></button>
+    <span class="gal-pocet" aria-hidden="true"><span data-gal-index>1</span> / {p.photos.length}</span>
+    <div class="gal-vse"><button type="button" class="btn" data-gal-vse><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-fotky")}/></svg><span data-en={`All ${p.photos.length} photos`}>{`Všech ${p.photos.length} fotek`}</span></button></div>
+  </section>
+
+  <header class="detail-hlava">
+    <span class="chip foto" style="justify-self:start"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${p.country}`)}/></svg><span data-en={countries[p.country].en}>{countries[p.country].cs}</span></span>
+    <h1 data-en={p.name.en}>{p.name.cs}</h1>
+    <p class="misto"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-misto")}/></svg><span data-en={p.place.en}>{p.place.cs}</span></p>
+    <ul class="parametry" aria-label="Parametry" data-en-label="Details">
+      <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-pokoje")}/></svg><span data-en={`<b>${p.rooms}</b> rooms`} set:html={`<b>${p.rooms}</b> ${pokoje(p.rooms)}`} /></li>
+      <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-koupelna")}/></svg><span data-en={`<b>${p.bathrooms}</b> bathroom${p.bathrooms > 1 ? "s" : ""}`} set:html={`<b>${p.bathrooms}</b> ${koup(p.bathrooms)}`} /></li>
+      <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-plocha")}/></svg><span set:html={`<b>${p.area}</b> m²`} /></li>
+      {p.terrace && <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-terasa")}/></svg><span data-en={`terrace <b>${p.terrace}</b> m²`} set:html={`terasa <b>${p.terrace}</b> m²`} /></li>}
+      {p.garden && <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-terasa")}/></svg><span data-en={`garden <b>${p.garden}</b> m²`} set:html={`zahrada <b>${p.garden}</b> m²`} /></li>}
+      <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hoste")}/></svg><span data-en={`up to <b>${p.maxGuests}</b> guests`} set:html={`až <b>${p.maxGuests}</b> hostů`} /></li>
+    </ul>
+  </header>
+
+  <div class="detail-telo">
+    <div class="detail-obsah">
+      <section class="blok" aria-labelledby="o-h">
+        <h2 id="o-h" data-en="About the stay">O pobytu</h2>
+        <p data-en={p.perex.en}>{p.perex.cs}</p>
+        <p class="fine zdroj-dat" data-en="Description and photos are from the fragmento.cz catalogue.">Popis a fotky jsou z katalogu fragmento.cz.</p>
+      </section>
+
+      <section class="blok" id="dostupnost" aria-labelledby="dost-h">
+        <div class="blok-hlava"><h2 id="dost-h" data-en="Availability and nightly prices">Dostupnost a cena za noc</h2><span class="ukazka"><span data-en="Sample">Ukázka</span></span></div>
+        <div class="detail-kal" data-detail-kal></div>
+        <div class="kal-legenda" aria-hidden="true"><span><i class="l-vyber"></i><span data-en="selected">vybráno</span></span><span><i class="l-rozsah"></i><span data-en="stay">pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
+        <p class="min-pobyt"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><span data-en={`The minimum stay is ${p.minNights} nights. Prices are per night in euros.`}>{`Nejkratší pobyt je ${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}. Ceny jsou za noc v eurech.`}</span></p>
+      </section>
+
+      <section class="blok" aria-labelledby="vcene-h">
+        <h2 id="vcene-h" data-en="What’s included">Co je v ceně</h2>
+        <ul class="seznam-ikon dva">
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-uklid")}/></svg><span data-en="Final cleaning">Závěrečný úklid</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><span data-en="Bed linen and towels">Ložní prádlo a ručníky</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-wifi")}/></svg><span data-en="Wi-Fi">Wi-Fi</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><span><span data-en="Tourist tax">Pobytová taxa</span><small data-en="paid on site under local rules">platí se na místě podle místních pravidel</small></span></li>
+        </ul>
+        <p data-en="The total in the booking panel already includes everything above except the tourist tax. Nothing is added at payment.">Celková cena v panelu rezervace už obsahuje všechno výše kromě pobytové taxy. V kroku platby nic nepřibude.</p>
+      </section>
+
+      <section class="blok" aria-labelledby="vyb-h">
+        <h2 id="vyb-h" data-en="Why this one">Proč právě tahle</h2>
+        <ul class="seznam-ikon dva">
+          {p.highlights.cs.map((h, i) => <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-ok")}/></svg><span data-en={p.highlights.en[i]}>{h}</span></li>)}
+        </ul>
+        <div class="chiprow" style="margin-top:var(--m-3)">
+          {p.amenities.map((a) => <span class="chip"><svg class="ico" aria-hidden="true"><use href={u(`ikony.svg#${ikonaVyb[a]}`)}/></svg><span>{a === "bazen" ? "Bazén" : a === "more" ? "U moře" : a === "hory" ? "Hory" : a === "parkovani" ? "Parkování" : a === "wellness" ? "Wellness" : "Pes vítán"}</span></span>)}
+        </div>
+      </section>
+
+      <section class="blok" aria-labelledby="prav-h">
+        <div class="blok-hlava"><h2 id="prav-h" data-en="House rules">Pravidla pobytu</h2><span class="ukazka"><span data-en="Sample">Ukázka</span></span></div>
+        <dl class="pravidla">
+          <div><dt data-en="Check-in">Příjezd</dt><dd data-en="from 3 pm">od 15:00</dd></div>
+          <div><dt data-en="Check-out">Odjezd</dt><dd data-en="by 10 am">do 10:00</dd></div>
+          <div><dt data-en="Maximum guests">Nejvíc hostů</dt><dd>{p.maxGuests}</dd></div>
+          <div><dt data-en="Pets">Domácí zvířata</dt><dd data-en="not allowed">nejsou povolena</dd></div>
+          <div><dt data-en="Smoking">Kouření</dt><dd data-en="outside only">jen venku</dd></div>
+          <div><dt data-en="Quiet hours">Noční klid</dt><dd data-en="10 pm – 7 am">22:00–7:00</dd></div>
+        </dl>
+      </section>
+
+      <section class="blok storno-blok" aria-labelledby="storno-h">
+        <div class="blok-hlava"><h2 id="storno-h" data-en="Cancellation">Storno</h2><span class="ukazka"><span data-en="For legal approval">Ke schválení právníkem</span></span></div>
+        <p data-en="Cancel free up to 30 days before arrival. From 30 to 8 days before we refund 50 %. After that the stay is non-refundable.">Do 30 dnů před příjezdem zrušíte zdarma. Od 30 do 8 dnů před příjezdem vracíme 50 %. Později už pobyt nevracíme.</p>
+        <div class="storno" role="list" data-storno-osa>
+          <div role="listitem"><b data-en="Free cancellation">Zrušíte zdarma</b><span class="storno-datum" data-en="up to 30 days before">do 30 dnů předem</span></div>
+          <div role="listitem"><b data-en="50 % refunded">Vracíme 50 %</b><span class="storno-datum" data-en="30–8 days before">30–8 dnů předem</span></div>
+          <div role="listitem"><b data-en="Arrival">Příjezd</b><span class="storno-datum" data-en="non-refundable">bez vrácení</span></div>
+        </div>
+      </section>
+
+      <section class="blok" aria-labelledby="okoli-h">
+        <h2 id="okoli-h" data-en="Map and surroundings">Mapa a okolí</h2>
+        <div class="mapa mala" role="img" aria-label={`Poloha: ${p.place.cs}`}>
+          <div class="mapa-podklad"></div>
+          <span class="spendlik" aria-hidden="true" style="pointer-events:none"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-misto")}/></svg>{p.name.cs.split(",")[0]}</span>
+        </div>
+        <p><a class="odkaz odkaz-ven" href={mapa}><span data-en="Open in Google Maps">Otevřít v Mapách Google</span><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-vonkajsi")}/></svg></a></p>
+        <p data-en="We’ll send the exact address and arrival instructions after you book.">Přesnou adresu a pokyny k příjezdu pošleme po rezervaci.</p>
+      </section>
+
+      {p.rating && <section class="blok" aria-labelledby="rec-h">
+        <h2 id="rec-h" data-en="Guest reviews">Hodnocení hostů</h2>
+        <div class="hodnoceni-box"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-recenze")}/></svg><b data-en={`${p.rating} out of 10`}>{`${String(p.rating).replace(".", ",")} z 10`}</b><p data-en={`${p.reviews} guest reviews. In production the rating comes from Google and Booking.com, shown unchanged.`}>{`${p.reviews} hodnocení hostů. V ostrém provozu přijde hodnocení z Googlu a Booking.com, ukázané beze změny.`}</p></div>
+        <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="The count is sample data.">Počet hodnocení je ukázkový.</p></div>
+      </section>}
+
+      <section class="blok" aria-labelledby="std-h">
+        <h2 id="std-h" data-en="The Fragmento standard">Standard Fragmenta</h2>
+        <ul class="seznam-ikon dva">
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg><span data-en="Fragmento selected and manages this property">Nemovitost Fragmento vybralo a spravuje</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg><span data-en="Cleaning between stays">Úklid mezi pobyty</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg><span data-en="Arrival instructions in advance">Pokyny k příjezdu předem</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg><span data-en="A contact for us during your stay">Kontakt na nás během pobytu</span></li>
+        </ul>
+        <a class="odkaz" href={u("standard/")} data-en="What exactly applies">Co přesně platí</a>
+      </section>
+    </div>
+
+    <div class="detail-panel">
+      <aside class="panel-rez" aria-label="Rezervace" data-en-label="Booking" data-panel>
+        <div class="pr-cena" data-pr-cena><strong data-en={`from ${p.nightly} € per night`}>{`od ${p.nightly} € za noc`}</strong><span data-en="Choose your dates in the calendar">Vyberte termín v kalendáři</span></div>
+        <div class="pr-pole">
+          <button type="button" data-skoc-kal><small data-en="Arrival">Příjezd</small><span data-pr-od data-en="Choose">Vybrat</span></button>
+          <button type="button" data-skoc-kal><small data-en="Departure">Odjezd</small><span data-pr-do data-en="Choose">Vybrat</span></button>
+        </div>
+          <div class="vyber-hoste">
+            <div class="pocitadlo" data-min="1" data-max={p.maxGuests} role="group" aria-labelledby="d-dosp" data-d-dosp>
+              <div class="pocitadlo-popis"><b id="d-dosp" data-en="Adults">Dospělí</b></div>
+              <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
+            </div>
+            <div class="pocitadlo" data-min="0" data-max={p.maxGuests - 1} role="group" aria-labelledby="d-deti" data-d-deti>
+              <div class="pocitadlo-popis"><b id="d-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
+              <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
+            </div>
+          </div>
+        <p class="hlaska-pole" data-pr-chyba hidden></p>
+        <a class="btn gold wide" href={u("rezervace/termin/")} data-rezervovat aria-disabled="true" data-en="Reserve">Rezervovat</a>
+        <p class="pr-pozn" data-en="You pay in step 3 of 4.">Platíte až v kroku 3 ze 4.</p>
+        <p class="radek-body" data-pr-body hidden></p>
+        <details data-pr-rozpis hidden>
+          <summary data-en="Price breakdown">Rozpis ceny</summary>
+          <dl class="rozpis" data-rozpis></dl>
+        </details>
+      </aside>
+    </div>
+  </div>
+</main>
+<div class="lista-rez fixni" data-lista>
+  <div class="lr-cena"><strong data-lr-cena data-en={`from ${p.nightly} € per night`}>{`od ${p.nightly} € za noc`}</strong><span data-lr-termin data-en="Choose your dates">Vyberte termín</span></div>
+  <a class="btn gold" href="#dostupnost" data-lr-akce data-en="Choose dates">Vybrat termín</a>
+</div>
+<SearchDialog />
+<script>
+  import { api } from "../../api/client";
+  import { kalendar } from "../../scripts/kalendar";
+  import { nactiHledani, ulozHledani, hledaniQuery } from "../../scripts/hledani-stav";
+  import { $, $$, t, tt, eur, czk, dayShort, range, nightsWord, guestsWord, url, onLang } from "../../scripts/ui";
+  import { nightsBetween } from "../../api/mock";
+
+  const main = $("main[data-slug]")!;
+  const slug = main.dataset.slug!; const minN = Number(main.dataset.min); const maxG = Number(main.dataset.max);
+  const h = nactiHledani();
+  const panel = $("[data-panel]")!;
+  const pocet = (sel: string, n: number) => { const box = $(sel, panel)!; const o = $<HTMLOutputElement>("output", box)!; o.value = String(n); o.textContent = String(n); $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min); $<HTMLButtonElement>("[data-pocet='1']", box)!.disabled = n >= Number(box.dataset.max); };
+  const dosp = () => Number($<HTMLOutputElement>("[data-d-dosp] output", panel)!.value);
+  const deti = () => Number($<HTMLOutputElement>("[data-d-deti] output", panel)!.value);
+  pocet("[data-d-dosp]", Math.min(h.dosp, maxG)); pocet("[data-d-deti]", Math.min(h.deti, maxG - Math.min(h.dosp, maxG)));
+
+  let od: string | null = null, doo: string | null = null;
+  const kal = kalendar({ el: $("[data-detail-kal]")!, slug, start: h.od, end: h.do, minNights: minN, months: 2, onChange: (s, e) => { od = s; doo = e; prepocitej(); } });
+  kal.ready.then(() => {
+    const v = kal.get();
+    // termín ze zadání použij jen když je opravdu volný
+    if (h.od && h.do && (v.start !== h.od || v.end !== h.do)) kal.set(null, null);
+    od = h.od; doo = h.do; prepocitej();
+  });
+
+  async function prepocitej() {
+    const rez = $<HTMLAnchorElement>("[data-rezervovat]")!; const chyba = $("[data-pr-chyba]")!;
+    $("[data-pr-od]")!.innerHTML = od ? dayShort(od) : t("Vybrat", "Choose");
+    $("[data-pr-do]")!.innerHTML = doo ? dayShort(doo) : t("Vybrat", "Choose");
+    const hoste = dosp() + deti();
+    let problem = "";
+    if (hoste > maxG) problem = t(`Nejvíc ${maxG} hostů.`, `Up to ${maxG} guests.`);
+    if (od && doo && nightsBetween(od, doo) < minN) problem = t(`Nejkratší pobyt je ${minN} ${minN < 5 ? "noci" : "nocí"}.`, `The minimum stay is ${minN} nights.`);
+    const hotovo = !!(od && doo) && !problem;
+    chyba.hidden = !problem; chyba.innerHTML = problem;
+    rez.setAttribute("aria-disabled", String(!hotovo));
+    const lista = $("[data-lr-akce]") as HTMLAnchorElement;
+    if (!hotovo) {
+      $("[data-pr-body]")!.hidden = true; $("[data-pr-rozpis]")!.hidden = true;
+      lista.href = "#dostupnost"; lista.innerHTML = t("Vybrat termín", "Choose dates");
+      return;
+    }
+    const q = await api.quote({ slug, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti() });
+    $("[data-pr-cena]")!.innerHTML = `<strong>${eur(q.total)} ${t("za pobyt", "for the stay")}</strong><span>${nightsWord(q.nights)} · ${t("úklid a prádlo v ceně", "cleaning and linen included")}</span><span class="jen-cs">${czk(q.czkApprox)} orientačně</span>`;
+    $("[data-pr-body]")!.hidden = false;
+    $("[data-pr-body]")!.innerHTML = `<svg class="ico" aria-hidden="true"><use href="${url("ikony.svg")}#i-body"/></svg>${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b> (≈ ${q.pointsEarnedValue.toLocaleString("cs-CZ")} €). Použijete je na další pobyt.`, `You’ll earn <b>${q.pointsEarned} points</b> (≈ ${q.pointsEarnedValue} €) for this stay, to use on your next one.`)}`;
+    $("[data-pr-rozpis]")!.hidden = false;
+    $("[data-rozpis]")!.innerHTML = q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${eur(l.amount)}</dd></div>`).join("") +
+      `<div class="r-misto"><dt>${t("Pobytová taxa", "Tourist tax")}</dt><dd>${t("na místě", "on site")}</dd></div>` +
+      `<div class="r-celkem"><dt>${t("Celkem", "Total")}</dt><dd>${eur(q.total)}</dd></div>` +
+      `<div class="r-kc jen-cs"><dt>orientačně v korunách</dt><dd>${czk(q.czkApprox)}</dd></div>`;
+    const query = hledaniQuery({ od, do: doo, dosp: dosp(), deti: deti() }, { slug });
+    rez.href = url("rezervace/termin/") + query;
+    $("[data-lr-cena]")!.innerHTML = `${eur(q.total)} ${t("za pobyt", "for the stay")}`;
+    $("[data-lr-termin]")!.innerHTML = `${range(od!, doo!)} · ${guestsWord(hoste)}`;
+    lista.href = rez.href; lista.innerHTML = t("Rezervovat", "Reserve");
+    ulozHledani({ ...h, od, do: doo, dosp: dosp(), deti: deti() });
+  }
+  $("[data-rezervovat]")!.addEventListener("click", (e) => { if ((e.currentTarget as HTMLElement).getAttribute("aria-disabled") === "true") { e.preventDefault(); $("#dostupnost")!.scrollIntoView({ behavior: "smooth" }); } });
+  $$("[data-skoc-kal]").forEach((bt) => bt.addEventListener("click", () => $("#dostupnost")!.scrollIntoView({ behavior: "smooth" })));
+  panel.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-pocet]")) setTimeout(prepocitej, 0); });
+  onLang(prepocitej);
+</script>
+</Layout>

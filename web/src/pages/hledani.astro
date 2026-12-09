@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PropertyCard from "../components/PropertyCard.astro";
+import SearchDialog from "../components/SearchDialog.astro";
+import { properties, countries, amenityNames } from "../data/properties";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (x: string) => b + x;
+const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
+---
+<Layout title="Hledat pobyt" css={["objevovani"]} js={["objevovani"]} active="hledani">
+<main id="obsah" class="wrap">
+  <h1 class="sr" data-en="Available stays">Volné pobyty</h1>
+  <div class="hledani-hlava">
+    <button type="button" class="souhrn" data-otevri="hledat" aria-haspopup="dialog" aria-label="Upravit hledání" data-en-label="Edit search"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><b><span data-hl-souhrn-kam>Kdekoli</span> · <span data-hl-souhrn-kdy>Přidat termín</span></b><small data-hl-souhrn-kdo>2 hosté</small></span><i><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg></i></button>
+    <div class="nastroje">
+      <p class="pocet-vysl" aria-live="polite"><b data-pocet-vysl>{properties.length}</b> <span data-pocet-slovo>nemovitostí volných</span> <span data-termin-slovo data-en="on your dates">ve vašem termínu</span></p>
+      <button type="button" class="btn-filtry" data-filtry="otevrit" aria-controls="filtry"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg><span data-en="Filters">Filtry</span><span class="odznak" aria-label="aktivní"></span></button>
+      <div class="razeni"><label for="razeni" data-en="Sort">Řadit</label><select id="razeni" class="vstup"><option value="dop" data-en="Recommended">Doporučené</option><option value="levne" data-en="Total price, lowest first">Celková cena, od nejnižší</option><option value="drahe" data-en="Total price, highest first">Celková cena, od nejvyšší</option></select></div>
+    </div>
+  </div>
+
+  <div class="hledani-telo">
+    <aside id="filtry" class="filtry" aria-labelledby="filtry-h">
+      <div class="filtry-hlava"><h2 id="filtry-h" tabindex="-1" data-en="Filters">Filtry</h2><button type="button" class="ikona-btn" data-filtry="zavrit" aria-label="Zavřít filtry" data-en-label="Close filters"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
+      <div class="filtry-telo">
+        <fieldset class="filtr"><legend data-en="Country">Země</legend><div class="chiprow">
+          {Object.entries(countries).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-zeme={k}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={v.en}>{v.cs}</span> <span class="pocet">{properties.filter((p) => p.country === k).length}</span></button>)}
+        </div></fieldset>
+        <fieldset class="filtr"><legend data-en="Guests">Hosté</legend>
+          <div class="pocitadlo" data-min="1" data-max="12" role="group" aria-labelledby="f-dosp" data-f-dosp>
+            <div class="pocitadlo-popis"><b id="f-dosp" data-en="Adults">Dospělí</b></div>
+            <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
+          </div>
+          <div class="pocitadlo" data-min="0" data-max="10" role="group" aria-labelledby="f-deti" data-f-deti>
+            <div class="pocitadlo-popis"><b id="f-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
+            <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
+          </div>
+        </fieldset>
+        <fieldset class="filtr"><legend data-en="Amenities">Vybavení</legend><div class="chiprow">
+          {Object.entries(amenityNames).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-vyb={k}><svg class="ico" aria-hidden="true"><use href={u(`ikony.svg#${ikonaVyb[k]}`)}/></svg><span data-en={v.en}>{v.cs}</span></button>)}
+        </div><p class="fine" data-en="Dogs welcome: to be confirmed by operations, no property has it yet.">Pes vítán: údaj doplní provoz, zatím ho nemá žádná nemovitost.</p></fieldset>
+        <fieldset class="filtr"><legend data-en="Total price for the stay">Celková cena za pobyt</legend>
+          <div class="cena-rozsah">
+            <div class="pole"><label for="cena-od" data-en="From (€)">Od (€)</label><input id="cena-od" class="vstup" inputmode="numeric" placeholder="0"></div>
+            <div class="pole"><label for="cena-do" data-en="To (€)">Do (€)</label><input id="cena-do" class="vstup" inputmode="numeric" placeholder="5000"></div>
+          </div>
+          <p class="fine" data-en="Price for the whole stay including cleaning.">Cena za celý pobyt včetně úklidu.</p>
+        </fieldset>
+      </div>
+      <div class="filtry-pata">
+        <button class="odkaz" type="button" data-vymazat data-en="Clear filters">Vymazat filtry</button>
+        <button type="button" class="btn" data-filtry="zavrit" data-zobraz><span data-en="Show">Zobrazit</span> <span data-pocet-vysl>{properties.length}</span></button>
+      </div>
+    </aside>
+
+    <div class="vysledky pohled-seznam">
+      <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="Properties are from the fragmento.cz catalogue. Prices and availability are sample data.">Nemovitosti jsou z katalogu fragmento.cz. Ceny a dostupnost jsou ukázková data.</p></div>
+      <div class="vysl-mrizka">
+        {properties.map((p, i) => <PropertyCard p={p} eager={i < 3} />)}
+      </div>
+      <div class="vysl-prazdno hlaska info" role="status"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><b data-en="Nothing is free with these filters.">S těmito filtry nemáme nic volného.</b><p data-en="Try removing an amenity or country, or change your dates.">Zkuste ubrat vybavení nebo zemi, případně změnit termín.</p><div class="akce"><button class="btn ghost" type="button" data-vymazat data-en="Clear filters">Vymazat filtry</button> <button class="btn ghost" type="button" data-otevri="hledat" data-en="Change dates">Změnit termín</button></div></div>
+    </div>
+  </div>
+</main>
+<SearchDialog />
+<script>
+  import { vyplnKarty } from "../scripts/karty";
+  import { nactiHledani, ulozHledani } from "../scripts/hledani-stav";
+  import { $, $$, en } from "../scripts/ui";
+
+  const h = nactiHledani();
+  const filtry = $("#filtry")!;
+  const karty = $$(".vysl-mrizka .karta-n");
+  const mrizka = $(".vysl-mrizka")!;
+  let volne = new Map<string, boolean>();
+
+  // výchozí stav filtrů ze zadání
+  $$("[data-f-zeme]", filtry).forEach((b) => b.setAttribute("aria-pressed", String(h.zeme.includes(b.dataset.fZeme!))));
+  const pocet = (sel: string, n: number) => { const o = $<HTMLOutputElement>(`${sel} output`, filtry)!; o.value = String(n); o.textContent = String(n); };
+  pocet("[data-f-dosp]", h.dosp); pocet("[data-f-deti]", h.deti);
+
+  const slovo = (n: number) => en() ? (n === 1 ? "property free" : "properties free") : n === 1 ? "nemovitost volná" : n > 1 && n < 5 ? "nemovitosti volné" : "nemovitostí volných";
+
+  function filtruj() {
+    const zeme = $$("[data-f-zeme][aria-pressed='true']", filtry).map((b) => b.dataset.fZeme!);
+    const vyb = $$("[data-f-vyb][aria-pressed='true']", filtry).map((b) => b.dataset.fVyb!);
+    const hoste = Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value) + Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value);
+    const od = Number(($<HTMLInputElement>("#cena-od")!.value || "0").replace(/\D/g, "")) || 0;
+    const doo = Number(($<HTMLInputElement>("#cena-do")!.value || "0").replace(/\D/g, "")) || Infinity;
+    let n = 0;
+    karty.forEach((k) => {
+      const cena = Number(k.dataset.cena || "0");
+      const ok = (!zeme.length || zeme.includes(k.dataset.zeme!)) &&
+        vyb.every((v) => k.dataset.vyb!.split(" ").includes(v)) &&
+        hoste <= Number(k.dataset.hoste) &&
+        (volne.get(k.dataset.slug!) ?? true) && !!k.dataset.cena &&
+        cena >= od && cena <= doo;
+      k.hidden = !ok; if (ok) n++;
+    });
+    $$("[data-pocet-vysl]").forEach((el) => (el.textContent = String(n)));
+    $$("[data-pocet-slovo]").forEach((el) => (el.textContent = slovo(n)));
+    const aktivni = zeme.length + vyb.length;
+    $$(".btn-filtry .odznak").forEach((el) => (el.textContent = aktivni ? String(aktivni) : ""));
+    $(".vysledky")!.classList.toggle("je-prazdno", n === 0);
+    // řazení
+    const r = $<HTMLSelectElement>("#razeni")!.value;
+    const serazene = [...karty].sort((a, b) => r === "dop" ? 0 : (Number(a.dataset.cena || 1e9) - Number(b.dataset.cena || 1e9)) * (r === "levne" ? 1 : -1));
+    if (r === "dop") karty.forEach((k) => mrizka.appendChild(k)); else serazene.forEach((k) => mrizka.appendChild(k));
+    // termín v textu
+    const ts = $("[data-termin-slovo]")!;
+    ts.hidden = !(h.od && h.do);
+    // zapamatovat zadání
+    ulozHledani({ ...h, zeme, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) });
+  }
+
+  async function obnov() {
+    volne = await vyplnKarty({ ...h, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) }, karty);
+    filtruj();
+  }
+  filtry.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest(".chip")) setTimeout(filtruj, 0);
+    if (t.closest("[data-pocet]")) setTimeout(obnov, 0);
+  });
+  $$("#cena-od, #cena-do").forEach((i) => i.addEventListener("input", filtruj));
+  $("#razeni")!.addEventListener("change", filtruj);
+  $$("[data-vymazat]").forEach((b) => b.addEventListener("click", () => {
+    $$(".chip[aria-pressed='true']", filtry).forEach((c) => c.setAttribute("aria-pressed", "false"));
+    $<HTMLInputElement>("#cena-od")!.value = ""; $<HTMLInputElement>("#cena-do")!.value = "";
+    filtruj();
+  }));
+  document.addEventListener("fh:jazyk", () => obnov());
+  obnov();
+</script>
+</Layout>
