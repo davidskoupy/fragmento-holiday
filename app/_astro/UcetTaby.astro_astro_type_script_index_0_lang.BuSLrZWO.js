@@ -1,1 +1,0 @@
-import{t as e}from"./client.DPvn-W7Y.js";e.session()||location.replace(`/fragmento-holiday/app/`.replace(/\/?$/,`/`)+`ucet/prihlaseni/`);
