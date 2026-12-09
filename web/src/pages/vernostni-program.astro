@@ -1,15 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { schemaDrobkyInfo } from "../data/seo";
 import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
-<Layout title={{ cs: "Věrnostní body", en: "Loyalty points" }} description={{ cs: "Jak fungují body a úrovně ve věrnostním programu Fragmento Holiday: 1 bod za každých 25 Kč, 100 bodů = 75 Kč.", en: "How points and levels work in the Fragmento Holiday loyalty programme: 1 point per €1, 100 points = €3." }} css={["obsah"]} js={["objevovani"]} active="vernostni-program">
+<Layout title={{ cs: "Věrnostní body", en: "Loyalty points" }} description={{ cs: "Jak fungují body a úrovně ve věrnostním programu Fragmento Holiday: 1 bod za každých 25 Kč, 100 bodů = 75 Kč.", en: "How points and levels work in the Fragmento Holiday loyalty programme: 1 point per €1, 100 points = €3." }} schema={[schemaDrobkyInfo("vernostni-program")]} css={["obsah"]} js={["objevovani"]} active="vernostni-program">
 <main id="obsah">
 <ObsahNav aktivni="vernostni-program" />
 <section class="sekce" aria-labelledby="body-h">
   <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="body-h" data-en="How points work">Jak body fungují</h2></div></div>
+    <div class="sekce-hlava"><div><h1 class="h2" id="body-h" data-en="How points work">Jak body fungují</h1></div></div>
 <div class="dva-sloupce"><ul class="vernost-fakta"><li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-body")}/></svg><span data-en="You earn &lt;b&gt;1 point&lt;/b&gt; for every €1 of the stay price. In the Czech version that is every 25 Kč.">Za každých 25 Kč z ceny pobytu dostanete <b>1 bod</b>. V české verzi to je za každých 25 Kč.</span></li><li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-cena")}/></svg><span data-en="&lt;b&gt;100 points = €3.&lt;/b&gt; Your balance always shows the value in euros too, for example 600 points ≈ €18."><b>100 bodů = 75 Kč.</b> U zůstatku vždy vidíte i hodnotu v korunách, například 600 bodů ≈ 450 Kč.</span></li><li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><span data-en="Points are worked out from the stay price without accommodation fees and taxes. Non-refundable parts of the price earn no points.">Body se počítají z ceny pobytu bez ubytovacího poplatku a daní. Nevratné části ceny body nedávají.</span></li><li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-cas")}/></svg><span data-en="Points are added after you leave. Until then they show in your account as pending.">Body se připíšou po odjezdu. Do té doby je v účtu vidíte jako čekající.</span></li><li><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-klic")}/></svg><span data-en="You use them with one switch when you pay for your next stay. You see the saving straight away, for example 600 points = €18.">Při platbě dalšího pobytu je použijete jedním přepínačem. Hned uvidíte, kolik ušetříte, například 600 bodů = 450 Kč.</span></li></ul><section class="zustatek" aria-labelledby="zu-n">
         <h3 class="zu-hlava" id="zu-n"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-body")}/></svg><span data-en="Your points">Vaše body</span></h3>
         <p class="zu-cislo">2 700 <span data-en="points">bodů</span></p>

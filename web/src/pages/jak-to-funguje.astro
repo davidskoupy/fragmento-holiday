@@ -1,6 +1,7 @@
 ---
 import { cenaObe } from "../data/cena";
 import Layout from "../layouts/Layout.astro";
+import { schemaDrobkyInfo } from "../data/seo";
 import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const kroky = [
@@ -16,7 +17,7 @@ const osa = [
   ["Po odjezdu", "After check-out", "Připíšeme body za pobyt a zeptáme se, jak se vám líbilo.", "We add your points for the stay and ask how it went."],
 ];
 ---
-<Layout title={{ cs: "Jak rezervace funguje", en: "How booking works" }} description={{ cs: "Rezervace ve Fragmento Holiday: čtyři kroky, co je v ceně, platba a co se děje po rezervaci.", en: "Booking with Fragmento Holiday: four steps, what the price includes, payment and what happens after you book." }} css={["obsah"]} js={["objevovani"]} active="jak-to-funguje">
+<Layout title={{ cs: "Jak rezervace funguje", en: "How booking works" }} description={{ cs: "Rezervace ve Fragmento Holiday: čtyři kroky, co je v ceně, platba a co se děje po rezervaci.", en: "Booking with Fragmento Holiday: four steps, what the price includes, payment and what happens after you book." }} schema={[schemaDrobkyInfo("jak-to-funguje")]} css={["obsah"]} js={["objevovani"]} active="jak-to-funguje">
 <main id="obsah">
 <ObsahNav aktivni="jak-to-funguje" />
 <section class="sekce" aria-labelledby="kroky-h"><div class="wrap">
@@ -52,7 +53,7 @@ const osa = [
   </dl></div>
 </div></section>
 <section class="sekce pas" aria-labelledby="po-h"><div class="wrap">
-  <div class="sekce-hlava"><div><h2 class="h2" id="po-h" data-en="What happens after you book">Co se děje po rezervaci</h2><p class="perex" data-en="You sign in with a link or a one-time code from your email, so there’s no password to remember.">Přihlašujete se odkazem nebo jednorázovým kódem z e-mailu, takže si žádné heslo pamatovat nemusíte.</p></div></div>
+  <div class="sekce-hlava"><div><h2 class="h2" id="po-h" data-en="What happens after you book">Co se děje po rezervaci</h2><p class="perex" data-en="You sign in with a password, a one-time code from your email, or with Google, Apple or Facebook.">Přihlásíte se heslem, jednorázovým kódem z e-mailu nebo přes Google, Apple, Seznam či Facebook.</p></div></div>
   <ol class="osa">{osa.map(([k, ke, p, pe]) => <li><b class="osa-kdy" data-en={ke}>{k}</b><p data-en={pe}>{p}</p></li>)}</ol>
 </div></section>
 <section class="sekce" aria-labelledby="cta-h"><div class="wrap cta-pruh">

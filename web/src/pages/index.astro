@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { schemaSeznam, schemaDrobky } from "../data/seo";
 import SiteHeader from "../components/SiteHeader.astro";
 import PropertyCard from "../components/PropertyCard.astro";
 import SearchDialog from "../components/SearchDialog.astro";
@@ -26,7 +27,7 @@ const nalady = [
   { t: { cs: "Práce s výhledem", en: "Work with a view" }, s: { cs: "Wi-Fi a klid všude", en: "Wi-Fi and quiet everywhere" }, n: properties.length, foto: bySlug("apartina-3kk")!.photos[0], href: "hledani/" },
 ];
 ---
-<Layout title={{ cs: "Apartmány a vily napřímo", en: "Apartments and villas, booked direct" }} css={["objevovani"]} js={["objevovani"]} header="none">
+<Layout schema={[schemaSeznam(properties)]} description={{ cs: "Apartmány a vily na horách, v Alpách, u Jadranu i v tropech, které Fragmento samo vybírá a spravuje. Rezervujete napřímo, za nejvýhodnější cenu na internetu.", en: "Apartments and villas in the mountains, the Alps, the Adriatic and the tropics, selected and managed by Fragmento itself. Book direct at the best price online." }} title={{ cs: "Apartmány a vily napřímo", en: "Apartments and villas, booked direct" }} css={["objevovani"]} js={["objevovani"]} header="none">
 <div class="hero2">
   <img class="hero2-foto" src={u("assets/img/ai-terasa-rano.webp")} alt="" width="1344" height="752" fetchpriority="high">
   <SiteHeader onPhoto />

@@ -9,6 +9,10 @@ interface Props {
   header?: "normal" | "none" | "rez" | "hero";
   tabbar?: boolean;
   active?: string;
+  image?: string;          // obrázek pro sdílení (absolutní URL), jinak výchozí
+  schema?: object[];       // uzly schema.org pro tuto stránku (viz data/seo.ts)
+  ogType?: "website" | "article";
+  noindex?: boolean;       // vynutit noindex (neveřejné stránky jsou noindex samy)
 }
 import SiteHeader from "../components/SiteHeader.astro";
 import Prepinace from "../components/Prepinace.astro";
@@ -16,13 +20,17 @@ import Icon from "../components/Icon.astro";
 import GuideDialog from "../components/GuideDialog.astro";
 import MobileMenu from "../components/MobileMenu.astro";
 import { SEKCE, STRANKY } from "../data/nav";
-import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT } from "../config/web";
-const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true } = Astro.props;
+import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT, INDEXOVAT, ZNACKA } from "../config/web";
+import { jeNeverejna, VYCHOZI_OBRAZEK, schemaOrganizace, schemaWeb, graf } from "../data/seo";
+const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true, image = VYCHOZI_OBRAZEK, schema = [], ogType = "website", noindex = false } = Astro.props;
 const vyber = (x: Txt) => (typeof x === "string" ? x : x[LANG]);
 const title = vyber(titleP), description = vyber(descP);
 // Cesta stránky bez základu webu: stejná v obou jazycích, mění se jen doména.
 const cesta = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/?$/, "/").length).replace(/^\//, "");
 const urlCs = SITE_CS + cesta, urlEn = SITE_EN + cesta;
+const indexovat = INDEXOVAT && !noindex && !jeNeverejna(cesta);
+const urlTady = LANG === "en" ? urlEn : urlCs;
+const celyTitulek = cesta === "" ? `${ZNACKA.nazev} · ${title}` : `${title} · ${ZNACKA.nazev}`;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
@@ -31,14 +39,26 @@ const u = (p: string) => b + p;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content={indexovat ? "index, follow, max-image-preview:large, max-snippet:-1" : "noindex, follow"}>
 <meta name="description" content={description}>
-<title>{title} · Fragmento Holiday</title>
-<link rel="canonical" href={LANG === "en" ? urlEn : urlCs}>
+<title>{celyTitulek}</title>
+<link rel="canonical" href={urlTady}>
 <link rel="alternate" hreflang="cs" href={urlCs}>
 <link rel="alternate" hreflang="en" href={urlEn}>
 <link rel="alternate" hreflang="x-default" href={urlCs}>
+<meta name="theme-color" content="#263E3E">
+<meta property="og:site_name" content={ZNACKA.nazev}>
+<meta property="og:type" content={ogType}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={urlTady}>
+<meta property="og:image" content={image}>
 <meta property="og:locale" content={LANG === "en" ? "en_GB" : "cs_CZ"}>
+<meta property="og:locale:alternate" content={LANG === "en" ? "cs_CZ" : "en_GB"}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="sitemap" type="application/xml" href={u("sitemap.xml")}>
+<link rel="alternate" type="text/plain" title="llms.txt" href={u("llms.txt")}>
+{!jeNeverejna(cesta) && <script type="application/ld+json" is:inline set:html={graf([schemaOrganizace(), schemaWeb(), ...schema])} />}
 <script is:inline define:vars={{ vychozi: VYCHOZI_MENA }}>try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") document.documentElement.dataset.mena = m; else document.documentElement.dataset.mena = vychozi; } catch (e) {}</script>
 <link rel="icon" href={u("assets/brand/favicon.svg")} type="image/svg+xml">
 <link rel="preload" href={u("assets/fonts/dm-sans-400.woff2")} as="font" type="font/woff2" crossorigin>

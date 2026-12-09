@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { schemaSeznam, schemaDrobky } from "../data/seo";
 import PropertyCard from "../components/PropertyCard.astro";
 import Icon from "../components/Icon.astro";
 import SearchDialog from "../components/SearchDialog.astro";
@@ -10,7 +11,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
 ---
-<Layout title={{ cs: "Apartmány a vily", en: "Apartments and villas" }} css={["objevovani"]} js={["objevovani"]} active="hledani">
+<Layout schema={[schemaSeznam(properties), schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: { cs: "Apartmány a vily", en: "Apartments and villas" }, cesta: "hledani/" }])]} description={{ cs: "Všechny apartmány a vily Fragmento Holiday: filtry podle místa, termínu a počtu hostů, mapa a ceny napřímo.", en: "All Fragmento Holiday apartments and villas: filter by place, dates and guests, with a map and direct prices." }} title={{ cs: "Apartmány a vily", en: "Apartments and villas" }} css={["objevovani"]} js={["objevovani"]} active="hledani">
 <main id="obsah" class="wrap">
   <h1 class="sr" data-en="Available stays">Volné pobyty</h1>
   <div class="hledani-hlava">

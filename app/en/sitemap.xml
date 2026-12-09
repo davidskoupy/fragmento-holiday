@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- English site -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/hledani/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/hledani/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/hledani/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/hledani/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartina-3kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartina-3kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartina-3kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartina-3kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-3kk/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-3kk/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-3kk/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-3kk/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-3kk/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartina-2kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartina-2kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartina-2kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartina-2kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-2kk/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-2kk/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-2kk/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-2kk/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartina-2kk/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartman-2kk-v-srdci-alp/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartman-2kk-v-srdci-alp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartman-2kk-v-srdci-alp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartman-2kk-v-srdci-alp/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartman-na-sjezdovce-plesivec/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartman-na-sjezdovce-plesivec/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/apartman-na-sjezdovce-plesivec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartman-na-sjezdovce-plesivec/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/06.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/88c29ec3d98415049ab57c7e.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/vila-dokola-korenec/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/vila-dokola-korenec/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/vila-dokola-korenec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/vila-dokola-korenec/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/vila-dokola-korenec/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/vila-dokola-korenec/06.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/ffcee456e76b5c4e71356735.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/4f75baf28425cb02876ccbff.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/db99f439ad9e78a686e2d168.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/uluwatu-bali-4kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-bali-4kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/uluwatu-bali-4kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-bali-4kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/banga-vila-3kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/banga-vila-3kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/banga-vila-3kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/banga-vila-3kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/banga-vila-3kk/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/banga-vila-3kk/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/banga-vila-3kk/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/banga-vila-3kk/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/banga-vila-3kk/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/casares-playa-3kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/casares-playa-3kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/casares-playa-3kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/casares-playa-3kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/fa103ae0e028b629f65650cf.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/0ceeab69e799e84654c366db.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/1e4b39f75ea9a5389b3be9cd.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/7917617bb1142c7da87a998c.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/12/a127c21c9611c4f500f46af2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/uluwatu-moon-vila-4kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-moon-vila-4kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/uluwatu-moon-vila-4kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-moon-vila-4kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/99d62200796852fbff9528be.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/ca4dc427f828ebd64199c96a.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/ea84d71079650ff7841f1a74.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/b7ddfd208dcf7ec67e8aee96.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/7f1179b95bb1e87f22935b21.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/uluwatu-sun-vila-4kk/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-sun-vila-4kk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/uluwatu-sun-vila-4kk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-sun-vila-4kk/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/99d62200796852fbff9528be.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/ca4dc427f828ebd64199c96a.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/ea84d71079650ff7841f1a74.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/b7ddfd208dcf7ec67e8aee96.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/7f1179b95bb1e87f22935b21.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/virgin-beach-villa-aurora/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/virgin-beach-villa-aurora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/virgin-beach-villa-aurora/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/virgin-beach-villa-aurora/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/e825264a5ce82baf6913d5d6.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/b594c1287b00d846e370b0cc.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/5d4291a778543d170cd6a241.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/ab92ea75949859e7d49ee711.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/a025f43978a4c58f32aa4a02.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/designovy-apartman-3kk-spanelsko/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/designovy-apartman-3kk-spanelsko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/designovy-apartman-3kk-spanelsko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/designovy-apartman-3kk-spanelsko/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/designovy-apartman-3kk-spanelsko/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/designovy-apartman-3kk-spanelsko/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/designovy-apartman-3kk-spanelsko/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/designovy-apartman-3kk-spanelsko/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/designovy-apartman-3kk-spanelsko/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/al-mouj-apartman-oman/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/al-mouj-apartman-oman/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/al-mouj-apartman-oman/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/al-mouj-apartman-oman/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/b5a2a0f15cced33fa860dcdf.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/8f4ea501f2c1c43e5c88f5e4.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/86f49a5890faaf3d5c563da1.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/225ddec0b4b267369a18ba20.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/uploads/2026/11/a0d96abd4fa742d754ef08bf.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/lintaon-hills-filipiny/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/lintaon-hills-filipiny/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/lintaon-hills-filipiny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/lintaon-hills-filipiny/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/lintaon-hills-filipiny/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/lintaon-hills-filipiny/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/lintaon-hills-filipiny/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/lintaon-hills-filipiny/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/lintaon-hills-filipiny/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/thajsko-la-casita/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/thajsko-la-casita/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/nemovitost/thajsko-la-casita/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/thajsko-la-casita/"/>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/thajsko-la-casita/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/thajsko-la-casita/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/thajsko-la-casita/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/thajsko-la-casita/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.fragmento.cz/media/properties/thajsko-la-casita/05.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/jak-to-funguje/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/jak-to-funguje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/jak-to-funguje/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/jak-to-funguje/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/standard/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/standard/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/standard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/standard/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/vernostni-program/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/vernostni-program/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/vernostni-program/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/vernostni-program/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/pomoc/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/pomoc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/pomoc/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/storno-a-podminky/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/storno-a-podminky/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/storno-a-podminky/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/storno-a-podminky/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/kontakt/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/kontakt/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/ochrana-osobnich-udaju/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/ochrana-osobnich-udaju/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/ochrana-osobnich-udaju/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/ochrana-osobnich-udaju/"/>
+  </url>
+  <url>
+    <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/cookies/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://davidskoupy.github.io/fragmento-holiday/app/cookies/"/>
+  </url>
+</urlset>
