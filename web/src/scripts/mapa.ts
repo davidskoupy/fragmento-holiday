@@ -15,31 +15,84 @@ function zaklad(el: HTMLElement, opts: L.MapOptions = {}) {
   return m;
 }
 
-export interface MapaVysledku { obnov: (karty: HTMLElement[]) => void; zmen: () => void }
+export interface MapaVysledku {
+  obnov: (karty: HTMLElement[]) => void;
+  zmen: () => void;
+  zvyrazni: (slug: string | null) => void;
+  /** zapne/vypne hledání při posunu mapy; cb dostane slugy míst ve výřezu */
+  posun: (cb: ((slugy: Set<string>) => void) | null) => void;
+  ukaz: (slug: string) => void;
+}
 
-/** Mapa výsledků: štítek s cenou za každou viditelnou kartu */
+interface Bod { slug: string; geo: L.LatLngTuple; label: string; popup: string; title: string }
+
+/** Mapa výsledků: cenové štítky, blízká místa spojená do kruhu s počtem */
 export function mapaVysledku(el: HTMLElement, onVyber: (slug: string) => void): MapaVysledku {
   const m = zaklad(el);
   const vrstva = L.layerGroup().addTo(m);
   m.setView([47, 14], 5);
+  let body: Bod[] = [];
+  let aktivni: string | null = null;
+  let posunCb: ((slugy: Set<string>) => void) | null = null;
+  const znacky = new Map<string, L.Marker>();
+  const en = () => document.documentElement.lang === "en";
+
+  function vykresli() {
+    vrstva.clearLayers(); znacky.clear();
+    // jednoduché shlukování v pixelech podle aktuálního přiblížení
+    const shluky: { body: Bod[]; px: L.Point }[] = [];
+    body.forEach((b) => {
+      const px = m.latLngToLayerPoint(b.geo);
+      const s = shluky.find((x) => x.px.distanceTo(px) < 56);
+      if (s) s.body.push(b); else shluky.push({ body: [b], px });
+    });
+    shluky.forEach((s) => {
+      if (s.body.length === 1 || s.body.some((b) => b.slug === aktivni && s.body.length === 1)) {
+        const b = s.body[0];
+        const ico = L.divIcon({ className: "mapa-cena" + (b.slug === aktivni ? " on" : ""), html: `<span>${b.label}</span>`, iconSize: undefined as unknown as L.PointExpression });
+        const mk = L.marker(b.geo, { icon: ico, title: b.title, keyboard: true, zIndexOffset: b.slug === aktivni ? 1000 : 0 }).addTo(vrstva);
+        mk.bindPopup(b.popup, { closeButton: false, offset: [0, -8], maxWidth: 260 });
+        mk.on("click", () => onVyber(b.slug));
+        znacky.set(b.slug, mk);
+      } else {
+        const lat = s.body.reduce((a, b) => a + b.geo[0], 0) / s.body.length, lng = s.body.reduce((a, b) => a + b.geo[1], 0) / s.body.length;
+        const ico = L.divIcon({ className: "mapa-shluk" + (s.body.some((b) => b.slug === aktivni) ? " on" : ""), html: `<span>${s.body.length}</span>`, iconSize: [44, 44], iconAnchor: [22, 22] });
+        const mk = L.marker([lat, lng], { icon: ico, title: en() ? `${s.body.length} places` : `${s.body.length} míst`, keyboard: true }).addTo(vrstva);
+        mk.on("click", () => {
+          const hr = L.latLngBounds(s.body.map((b) => b.geo));
+          if (hr.getNorthEast().equals(hr.getSouthWest())) m.setView(hr.getCenter(), m.getZoom() + 3); else m.fitBounds(hr, { padding: [80, 80], maxZoom: 16 });
+        });
+        s.body.forEach((b) => znacky.set(b.slug, mk));
+      }
+    });
+  }
+  m.on("zoomend", vykresli);
+  m.on("moveend", () => {
+    if (!posunCb) return;
+    const hr = m.getBounds();
+    posunCb(new Set(body.filter((b) => hr.contains(b.geo)).map((b) => b.slug)));
+  });
+
   const obnov = (karty: HTMLElement[]) => {
-    vrstva.clearLayers();
-    const body: L.LatLngExpression[] = [];
+    body = [];
     karty.forEach((k) => {
       const p = bySlug(k.dataset.slug!); if (!p) return;
       const cena = Number(k.dataset.cena || 0);
       const label = cena ? cenaText(cena) : cenaText(mena() === "CZK" ? p.nightlyCzk : p.nightly);
-      const ico = L.divIcon({ className: "mapa-cena", html: `<span>${label}</span>`, iconSize: undefined as unknown as L.PointExpression });
-      const mk = L.marker(p.geo, { icon: ico, title: p.name.cs, keyboard: true }).addTo(vrstva);
-      const en = document.documentElement.lang === "en";
       const odkaz = k.querySelector<HTMLAnchorElement>("[data-karta-odkaz]")?.href ?? "#";
-      mk.bindPopup(`<a class="mapa-karta" href="${odkaz}"><img src="${p.photos[0]}" alt=""><b>${en ? p.name.en : p.name.cs}</b><span>${en ? p.place.en : p.place.cs}${p.rating ? ` · ★ ${String(p.rating).replace(".", ",")}` : ""}</span><span class="mk-cena"><b>${label}</b> ${cena ? (en ? "total" : "celkem") : (en ? "per night" : "za noc")}</span></a>`, { closeButton: false, offset: [0, -8], maxWidth: 260 });
-      mk.on("click", () => onVyber(p.slug));
-      body.push(p.geo);
+      const popup = `<a class="mapa-karta" href="${odkaz}"><img src="${p.photos[0]}" alt=""><b>${en() ? p.name.en : p.name.cs}</b><span>${en() ? p.place.en : p.place.cs}${p.rating ? ` · ★ ${String(p.rating).replace(".", ",")}` : ""}</span><span class="mk-cena"><b>${label}</b> ${cena ? (en() ? "total" : "celkem") : (en() ? "per night" : "za noc")}</span></a>`;
+      body.push({ slug: p.slug, geo: p.geo as L.LatLngTuple, label, popup, title: en() ? p.name.en : p.name.cs });
     });
-    if (body.length) m.fitBounds(L.latLngBounds(body), { padding: [60, 60], maxZoom: 9 });
+    if (body.length && !posunCb) m.fitBounds(L.latLngBounds(body.map((b) => b.geo)), { padding: [60, 60], maxZoom: 9 });
+    vykresli();
   };
-  return { obnov, zmen: () => m.invalidateSize() };
+  return {
+    obnov,
+    zmen: () => { m.invalidateSize(); vykresli(); },
+    zvyrazni: (slug) => { if (aktivni === slug) return; aktivni = slug; vykresli(); },
+    posun: (cb) => { posunCb = cb; if (cb) m.fire("moveend"); },
+    ukaz: (slug) => { const b = body.find((x) => x.slug === slug); if (!b) return; aktivni = slug; if (!m.getBounds().pad(-0.15).contains(b.geo)) m.panTo(b.geo); vykresli(); },
+  };
 }
 
 /** Mapa na detailu: dům + místa v okolí */

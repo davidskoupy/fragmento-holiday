@@ -46,7 +46,7 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
     k.dataset.cena = String(q.total);
     const posunText = posun ? ` <span class="k2-posun">${t(`posun o ${Math.abs(posun)} ${Math.abs(posun) === 1 ? "den" : "dny"} ${posun < 0 ? "dřív" : "později"}`, `${Math.abs(posun)} day${Math.abs(posun) === 1 ? "" : "s"} ${posun < 0 ? "earlier" : "later"}`)}</span>` : "";
     box.innerHTML = `<p class="k2-termin">${dalsi ? t("Nejbližší volno ", "Next free ") : ""}${range(od, doo)} · ${guestsWord(hoste)}${posunText}</p>
-      <p class="k2-castka"><b>${cena(q.total, q.currency)}</b> ${t("celkem", "total")} <span class="k2-prima">${t("Přímá cena", "Direct price")}</span></p>`;
+      <p class="k2-castka"><b>${cena(q.total, q.currency)}</b> ${t("celkem", "total")}</p>`;
     $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti })));
   }));
   obsazeneNaKonec(karty);
