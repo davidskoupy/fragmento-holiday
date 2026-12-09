@@ -23,7 +23,7 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
       <a href="tel:+420604827601"><Icon n="phone" s={16} /><span class="tb-dlouhe">+420 604 827 601</span><span class="tb-kratke" data-en="Call">Zavolat</span></a>
       <a href="mailto:info@fragmento.cz"><Icon n="mail" s={16} /><span class="tb-dlouhe">info@fragmento.cz</span><span class="tb-kratke" data-en="Email">Napsat</span></a>
     </div>
-    <p class="tb-claim"><span class="tb-dlouhe" data-en="Book direct, no platform commission">Přímá rezervace bez provize platformám</span><span class="tb-kratke" data-en="No commission">Bez provize</span></p>
+    <p class="tb-claim"><span class="tb-dlouhe" data-en="The best price online. Book direct, no platform fees">Nejvýhodnější cena na internetu. Napřímo, bez poplatků platformám</span><span class="tb-kratke" data-en="Best price online">Nejvýhodnější cena online</span></p>
   </div>
 </div>
 <header class:list={["hl2", { "na-foto": onPhoto }]}>
@@ -36,7 +36,7 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
     <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
       {SEKCE.map((sk) => <button type="button" class="hl2-mega-btn" aria-expanded="false" aria-controls={`mega-${sk.k}`} data-mega={sk.k} aria-current={aktivniSekce === sk.k ? "page" : undefined}><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic mega-sip" /></button>)}
     </nav>
-    <a class="hl2-ulozene" href={u("ulozene/")} aria-label="Uložené nemovitosti" data-en-label="Saved properties"><Icon n="heart" s={20} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
+    <a class="hl2-ulozene" href={u("ulozene/")} aria-label="Uložené nemovitosti" data-en-label="Saved properties"><Icon n="heart" s={24} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
     <a class="hl2-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <a class="btn-zlate hl2-registrace" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz><span class="tb-dlouhe" data-en="Sign up">Registrovat se</span><span class="tb-kratke" data-en="Sign up">Registrovat</span></a>
     <div class="hl2-host" data-host hidden>

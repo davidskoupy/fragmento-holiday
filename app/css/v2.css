@@ -25,7 +25,7 @@
 .tb-kontakt { display: flex; gap: var(--m-4); }
 .tb-kontakt a { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; min-height: 38px; }
 .tb-kontakt a:hover { color: var(--tm-1); text-decoration: underline; }
-.tb-claim { color: var(--s200); font-weight: var(--w-med); }
+.tb-claim { color: var(--s200); font-weight: var(--w-med); white-space: nowrap; }
 .tb-kratke { display: none; }
 @media (max-width: 767px) { .tb-dlouhe { display: none; } .tb-kratke { display: inline; } }
 .topbar.na-foto { background: rgb(var(--zavoj-hluboky) / .45); backdrop-filter: blur(6px); position: relative; z-index: 3; }
@@ -131,7 +131,7 @@
 .k2-pas img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; transition: transform .5s var(--ease); }
 @media (hover: hover) { .karta2:hover .k2-pas img { transform: scale(1.03); } }
 .k2-stitek { position: absolute; left: 12px; top: 12px; padding: 5px 11px; border-radius: var(--r-pill); background: var(--plocha-sklo); color: var(--n900); font-size: var(--t1); font-weight: var(--w-bold); box-shadow: var(--stin-chip); }
-.k2-srdce { position: absolute; right: 6px; top: 6px; width: var(--cil); height: var(--cil); display: grid; place-items: center; border: 0; background: none; color: var(--tm-1); cursor: pointer; }
+.k2-srdce { position: absolute; right: 2px; top: 2px; width: 52px; height: 52px; touch-action: manipulation; display: grid; place-items: center; border: 0; background: none; color: var(--tm-1); cursor: pointer; }
 .k2-srdce svg { fill: rgb(0 0 0 / .35); filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); transition: transform var(--d-2) ease; }
 .k2-srdce:hover svg { transform: scale(1.1); }
 .k2-srdce[aria-pressed="true"] svg { fill: #E0465B; stroke: #fff; }
@@ -1097,4 +1097,9 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
 .heslo-oko { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--text-3); cursor: pointer; border-radius: 99px; }
 .heslo-oko[aria-pressed="true"] { color: var(--akcent); }
 .prihl [data-bez-hesla] { margin-top: 2px; }
-@media (min-width: 768px) { 
+/* Horní lišta na úzkém mobilu: kontakty jen ikonou, ať se claim vejde celý */
+@media (max-width: 399px) {
+  .tb-kontakt { gap: var(--m-1); }
+  .tb-kontakt a { min-width: 40px; justify-content: center; }
+  .tb-kontakt .tb-kratke { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
