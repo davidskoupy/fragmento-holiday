@@ -77,6 +77,16 @@ export function availabilitySync(slug: string, from: string, days: number): Avai
   });
 }
 export async function getAvailability(slug: string, from: string, days: number) { await net(); return availabilitySync(slug, from, days); }
+/** Nejnižší cena za noc v každém dni napříč nabídkou (pro kalendář hledání). */
+export async function getCheapest(from: string, days: number, zeme: string[] = []) {
+  await net();
+  const ps = properties.filter((p) => !zeme.length || zeme.includes(p.country));
+  const all = ps.map((p) => availabilitySync(p.slug, from, days));
+  return Array.from({ length: days }, (_, i) => {
+    const free = all.map((a) => a[i]).filter((d) => d.available);
+    return { date: addDays(from, i), available: free.length > 0, price: free.length ? Math.min(...free.map((d) => d.price)) : 0 };
+  });
+}
 
 /** Jsou všechny noci volné? */
 export function rangeFree(slug: string, checkIn: string, checkOut: string) {

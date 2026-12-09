@@ -28,6 +28,9 @@ export const api = {
   getProperty: (slug: string): Promise<Property> => (live ? http("GET", `/properties/${slug}`) : mock.getProperty(slug)),
   availability: (slug: string, from: string, days: number): Promise<AvailabilityDay[]> =>
     live ? http("GET", `/properties/${slug}/availability?from=${from}&days=${days}`) : mock.getAvailability(slug, from, days),
+  // nejnižší cena za noc po dnech napříč nabídkou (kalendář v hledání)
+  cheapest: (from: string, days: number, zeme: string[] = []): Promise<AvailabilityDay[]> =>
+    live ? http("GET", `/availability/cheapest?from=${from}&days=${days}${zeme.length ? `&zeme=${zeme.join(",")}` : ""}`) : mock.getCheapest(from, days, zeme),
   reviews: (slug: string): Promise<ReviewSummary> => (live ? http("GET", `/properties/${slug}/reviews`) : mock.getReviews(slug)),
   // AI průvodce: se slugem odpovídá o dané nemovitosti a okolí, bez slugu radí s výběrem
   guide: (slug: string, message: string, history: GuideMessage[] = []): Promise<GuideReply> =>

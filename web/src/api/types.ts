@@ -36,6 +36,19 @@ export interface Property {
   countryName?: T;
   tags?: string[];            // štítky z katalogu Fragmenta (sea, mountain, surf…)
   suitableFor?: string[];     // pro koho: pary | rodiny | lyze | parta | surf (ručně, má přednost před pravidly)
+  photoAlts?: T[];            // popisky fotek (podle nich šablona řadí fotky do místností)
+  verification?: Verification; // Ověřeno Fragmentem (u vlastních nemovitostí vždy)
+  bedrooms?: { beds: { type: "double" | "single" | "bunk" | "sofa"; count: number }[]; photo?: number | null }[];
+  faq?: { q: T; a: T }[];
+  kids?: { cot?: boolean; highChair?: boolean; babyBath?: boolean; stairGate?: boolean; fencedPool?: boolean | null; toys?: boolean };
+}
+
+export interface Verification {
+  by: "fragmento";
+  checkedAt: string;          // YYYY-MM, poslední osobní kontrola
+  wifiMbps?: number;          // změřená rychlost Wi-Fi
+  mainBed?: string;           // rozměr hlavní postele, např. "180 × 200"
+  keys?: "osobne" | "schranka"; // předání klíčů
 }
 
 export interface AvailabilityDay {

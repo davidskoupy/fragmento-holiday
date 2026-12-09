@@ -96,7 +96,7 @@
 
   <section class="d2-galerie" data-galerie aria-label="Fotky a mapa" data-en-label="Photos and map">
     <div class="d2-fotky" tabindex="0" aria-label="Fotky, posouvejte do stran" data-en-label="Photos, scroll sideways">
-      <img src="https://www.fragmento.cz/media/uploads/2026/11/99d62200796852fbff9528be.webp" alt="Uluwatu, Sun vila 4+kk, fotka 1" width="1600" height="1067" loading="eager"><img src="https://www.fragmento.cz/media/uploads/2026/11/ca4dc427f828ebd64199c96a.webp" alt="Uluwatu, Sun vila 4+kk, fotka 2" width="1600" height="1067" loading="eager"><img src="https://www.fragmento.cz/media/uploads/2026/11/ea84d71079650ff7841f1a74.webp" alt="Uluwatu, Sun vila 4+kk, fotka 3" width="1600" height="1067" loading="eager"><img src="https://www.fragmento.cz/media/uploads/2026/11/b7ddfd208dcf7ec67e8aee96.webp" alt="Uluwatu, Sun vila 4+kk, fotka 4" width="1600" height="1067" loading="lazy"><img src="https://www.fragmento.cz/media/uploads/2026/11/7f1179b95bb1e87f22935b21.webp" alt="Uluwatu, Sun vila 4+kk, fotka 5" width="1600" height="1067" loading="lazy"><img src="https://www.fragmento.cz/media/uploads/2026/11/69e4991583ae549b4b3b82de.webp" alt="Uluwatu, Sun vila 4+kk, fotka 6" width="1600" height="1067" loading="lazy"><img src="https://www.fragmento.cz/media/uploads/2026/11/bb2854b7ff6de1395fccca70.webp" alt="Uluwatu, Sun vila 4+kk, fotka 7" width="1600" height="1067" loading="lazy">
+      <img src="https://www.fragmento.cz/media/uploads/2026/11/99d62200796852fbff9528be.webp" alt="Vila s dřevěnými okenicemi v patře a soukromým bazénem před domem" data-mistnost="venku" width="1600" height="1067" loading="eager"><img src="https://www.fragmento.cz/media/uploads/2026/11/ca4dc427f828ebd64199c96a.webp" alt="Obývací prostor s pohovkou, betonovým schodištěm a kuchyní v pozadí" data-mistnost="obyvak" width="1600" height="1067" loading="eager"><img src="https://www.fragmento.cz/media/uploads/2026/11/ea84d71079650ff7841f1a74.webp" alt="Kuchyně s ostrůvkem, barovými židlemi a dřevěnými skříněmi" data-mistnost="obyvak" width="1600" height="1067" loading="eager"><img src="https://www.fragmento.cz/media/uploads/2026/11/b7ddfd208dcf7ec67e8aee96.webp" alt="Jídelní kout se stříbrným lustrem u prosklené stěny do zahrady" data-mistnost="obyvak" width="1600" height="1067" loading="lazy"><img src="https://www.fragmento.cz/media/uploads/2026/11/7f1179b95bb1e87f22935b21.webp" alt="Ložnice s manželskou postelí, nočními lampami a modrým obrazem nad čelem" data-mistnost="loznice" width="1600" height="1067" loading="lazy"><img src="https://www.fragmento.cz/media/uploads/2026/11/69e4991583ae549b4b3b82de.webp" alt="Koupelna s betonovým dvojumyvadlem a výhledem do tropické zahrady" data-mistnost="koupelna" width="1600" height="1067" loading="lazy"><img src="https://www.fragmento.cz/media/uploads/2026/11/bb2854b7ff6de1395fccca70.webp" alt="Venkovní volně stojící vana na dřevěné terase mezi zelení" data-mistnost="koupelna" width="1600" height="1067" loading="lazy">
     </div>
     <div class="d2-mapa-velka" data-gal-mapa role="application" aria-label="Mapa polohy" data-en-label="Location map"></div>
     <div class="d2-prepinac pohled-prepinac" role="group" aria-label="Zobrazení" data-en-label="View">
@@ -107,6 +107,11 @@
     <button type="button" class="d2-vse" data-gal-vse><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><span data-en="All 7 photos">Všech 7 fotek</span></button>
   </section>
 
+  <div class="d2-mistnosti" role="group" aria-label="Fotky podle místností" data-en-label="Photos by room">
+    <button type="button" aria-pressed="true" data-mistnost-vyber=""><span data-en="All">Vše</span> <small>7</small></button>
+    <button type="button" aria-pressed="false" data-mistnost-vyber="loznice"><span data-en="Bedrooms">Ložnice</span> <small>1</small></button><button type="button" aria-pressed="false" data-mistnost-vyber="koupelna"><span data-en="Bathrooms">Koupelny</span> <small>2</small></button><button type="button" aria-pressed="false" data-mistnost-vyber="obyvak"><span data-en="Living and kitchen">Obývák a kuchyně</span> <small>3</small></button><button type="button" aria-pressed="false" data-mistnost-vyber="venku"><span data-en="Outdoors and area">Venku a okolí</span> <small>1</small></button>
+  </div>
+
   <nav class="d2-sekce-nav" aria-label="Části stránky" data-en-label="Page sections"><ul>
     <li><a href="#prehled" data-en="Overview">Přehled</a></li>
     <li><a href="#vybaveni" data-en="Amenities">Vybavení</a></li>
@@ -114,6 +119,7 @@
     <li><a href="#pruvodce-misto" data-en="Ask the guide">Průvodce</a></li>
     <li><a href="#recenze" data-en="Reviews">Recenze</a></li>
     <li><a href="#dostupnost" data-en="Availability">Dostupnost</a></li>
+    <li><a href="#dotazy" data-en="FAQ">Dotazy</a></li>
     <li><a href="#pravidla" data-en="Rules">Pravidla</a></li>
   </ul></nav>
 
@@ -124,11 +130,24 @@
         <ul class="fakta">
           <li><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg><span><b data-en="up to 6">až 6</b><small data-en="guests">hostů</small></span></li><li><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></svg><span><b data-en="4">4</b><small data-en="bedrooms">ložnice</small></span></li><li><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg><span><b data-en="3">3</b><small data-en="bathrooms">koupelny</small></span></li><li><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h5M15 4v5M9 20v-6h11"/></svg><span><b data-en="209 m²">209 m²</b><small data-en="floor area">plocha</small></span></li><li><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 14c0-3 2.5-5 6-5 0 3-2.5 5-6 5z"/><path d="M5 21h14"/></svg><span><b data-en="397 m²">397 m²</b><small data-en="garden">zahrada</small></span></li><li><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg><span><b data-en="from 5">od 5</b><small data-en="nights">nocí</small></span></li>
         </ul>
+        <div class="overeno">
+          <div class="ov-hlava"><span class="ov-ikona"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><b data-en="Verified by Fragmento">Ověřeno Fragmentem</b><small data-en="We manage this place ourselves. Last checked in person: November 2026">Místo spravujeme sami. Naposledy osobně zkontrolováno: listopad 2026</small></div></div>
+          <ul class="ov-udaje">
+            <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg><b>77 Mb/s</b><small data-en="Wi-Fi measured on site">Wi-Fi změřená na místě</small></li>
+            <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></svg><b>180 × 200</b><small data-en="main bed (cm)">hlavní postel (cm)</small></li>
+            <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg><b data-en="In person">Osobně</b><small data-en="key handover">předání klíčů</small></li>
+            <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 9 12M6 13h7l2 8H4zM8 17v4M11 17v4"/></svg><b data-en="Our own team">Vlastní tým</b><small data-en="cleaning and care">úklid a péče</small></li>
+          </ul>
+        </div>
         <div class="hodi-pro">
           <h3 data-en="Great for">Hodí se pro</h3>
           <ul><li><a href="/fragmento-holiday/app/hledani/?pro=rodiny"><span class="hp-ikona"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.3"/><circle cx="16.5" cy="8.5" r="1.8"/><path d="M3.5 21v-5.5a3.5 3.5 0 0 1 7 0V21M13.5 21v-3.5a3 3 0 0 1 6 0V21"/></svg></span><span><b data-en="With kids">S dětmi</b><small data-en="4 bedrooms, pool, garden, up to 6 guests">4 ložnice, bazén, zahrada, až 6 hostů</small></span></a></li><li><a href="/fragmento-holiday/app/hledani/?pro=parta"><span class="hp-ikona"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg></span><span><b data-en="With friends">S partou</b><small data-en="Up to 6 guests, 4 bedrooms, private 32 m² pool">Až 6 hostů, 4 ložnice, soukromý bazén 32 m²</small></span></a></li><li><a href="/fragmento-holiday/app/hledani/?pro=surf"><span class="hp-ikona"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C8 9 14 4 20 4c0 6-5 12-15 15z"/><path d="M8 16 15 9"/></svg></span><span><b data-en="For surfers">Pro surfaře</b><small data-en="Padang Padang and Bingin beaches">Pláže Padang Padang a Bingin</small></span></a></li></ul>
         </div>
         <p class="d2-perex" data-en="Moon’s sister villa with the same layout: four bedrooms, a private pool and a garden. Padang Padang and Bingin beaches are close by and Uluwatu temple is just down the road.">Sesterská vila Moon se stejnou dispozicí: čtyři ložnice, soukromý bazén a zahrada. Pláže Padang Padang a Bingin jsou na dosah, chrám Uluwatu kousek od domu.</p>
+        <div class="spani">
+          <h3 data-en="Where you’ll sleep">Kde budete spát</h3>
+          <ul><li><img src="https://www.fragmento.cz/media/uploads/2026/11/7f1179b95bb1e87f22935b21.webp" alt="" width="400" height="300" loading="lazy"><b data-en="Bedroom 1">Ložnice 1</b><small data-en="1 double bed">1 manželská postel</small></li><li><span class="spani-ikona"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></svg></span><b data-en="Bedroom 2">Ložnice 2</b><small data-en="2 single beds">2 samostatné postele</small></li><li><span class="spani-ikona"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></svg></span><b data-en="Bedroom 3">Ložnice 3</b><small data-en="1 double bed">1 manželská postel</small></li><li><span class="spani-ikona"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></svg></span><b data-en="Bedroom 4">Ložnice 4</b><small data-en="2 single beds">2 samostatné postele</small></li></ul>
+        </div>
         
       </section>
 
@@ -143,6 +162,10 @@
         
           <h3 data-en="Comfort and services">Pohodlí a služby</h3>
           <ul class="vybaveni"><li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 9 12M6 13h7l2 8H4zM8 17v4M11 17v4"/></svg><span data-en="Final cleaning included">Závěrečný úklid v ceně</span></li></ul>
+        
+        
+          <h3 data-en="For children">Pro děti</h3>
+          <ul class="vybaveni deti-vyb"><li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM4 11V7M20 11V7M8 11V8M12 11V8M16 11V8"/></svg><span data-en="Cot">Dětská postýlka</span></li><li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 8h3"/></svg><span data-en="High chair">Jídelní židlička</span></li><li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg><span data-en="Baby bath">Dětská vanička</span></li><li class="nema"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-en="No stair gate">Zábrana na schody: není</span></li><li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></svg><span data-en="Fenced pool">Oplocený bazén</span></li><li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2.3"/><circle cx="16.5" cy="8.5" r="1.8"/><path d="M3.5 21v-5.5a3.5 3.5 0 0 1 7 0V21M13.5 21v-3.5a3 3 0 0 1 6 0V21"/></svg><span data-en="Toys and games">Hračky a hry</span></li></ul>
         
       </section>
 
@@ -174,6 +197,11 @@
         <div class="detail-kal" data-detail-kal></div>
         <div class="kal-legenda" aria-hidden="true"><span><i class="l-vyber"></i><span data-en="selected">vybráno</span></span><span><i class="l-rozsah"></i><span data-en="stay">pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
         <p class="d2-pozn" data-en="The minimum stay is 5 nights. Prices are per night in euros, cleaning and linen included.">Nejkratší pobyt je 5 nocí. Ceny jsou za noc v eurech, úklid a prádlo v ceně.</p>
+      </section>
+
+      <section id="dotazy" aria-labelledby="faq-h">
+        <h2 id="faq-h" data-en="Frequently asked questions">Časté dotazy</h2>
+        <div class="faq2"><details><summary><span data-en="Is there parking?">Je u domu parkování?</span></summary><p data-en="There is no private parking. We’ll tell you the nearest option in the arrival instructions.">Vlastní parkování tu není. Kde zaparkovat nejblíž, napíšeme v pokynech k příjezdu.</p></details><details><summary><span data-en="How do we get the keys?">Jak probíhá předání klíčů?</span></summary><p data-en="Our property manager hands over the keys in person. You agree the arrival time in advance.">Klíče vám osobně předá náš správce. Čas příjezdu si domluvíte předem.</p></details><details><summary><span data-en="How fast is the Wi-Fi?">Jak rychlá je Wi-Fi?</span></summary><p data-en="We measured 77 Mbps at our last check, enough for video calls and work.">Při poslední kontrole jsme naměřili 77 Mb/s, na videohovory i práci stačí.</p></details><details><summary><span data-en="Can we bring a dog?">Můžeme přijet se psem?</span></summary><p data-en="Unfortunately pets aren’t allowed here.">Tady zvířata bohužel povolená nejsou.</p></details><details><summary><span data-en="What is the minimum stay?">Jaký je nejkratší pobyt?</span></summary><p data-en="The minimum stay is 5 nights. Cleaning and linen are included.">Nejkratší pobyt je 5 nocí. Úklid a prádlo jsou v ceně.</p></details><details><summary><span data-en="Is it suitable for small children?">Hodí se to pro malé děti?</span></summary><p data-en="Yes, we prepare a cot and high chair free of charge. See the kids’ equipment for more.">Ano, dětskou postýlku i židličku připravíme zdarma. Co dalšího je k dispozici, najdete ve vybavení pro děti.</p></details><details><summary><span data-en="How many of us can stay?">Kolik nás může přijet?</span></summary><p data-en="Up to 6 guests including children.">Nejvíc 6 hostů včetně dětí.</p></details></div>
       </section>
 
       <section id="pravidla" aria-labelledby="prav-h">
@@ -321,7 +349,12 @@
     <section class="dlg-krok" aria-labelledby="k-kdy">
       <h3 id="k-kdy" data-en="When">Kdy</h3>
       <div data-hl-kal></div>
-      <p class="fine" data-en="You’ll see nightly prices in each property’s calendar. Without dates we show the next free week.">Ceny za noc uvidíte v kalendáři u každé nemovitosti. Bez termínu ukážeme nejbližší volný týden.</p>
+      <div class="flex-volba" role="group" aria-label="Jak přesný termín" data-en-label="How exact are your dates" data-hl-flex>
+        <button type="button" class="chip" aria-pressed="true" data-flex="0"><span data-en="Exact dates">Přesně</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-flex="1"><span data-en="± 1 day">± 1 den</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-flex="3"><span data-en="± 3 days">± 3 dny</span></button>
+      </div>
+      <p class="fine" data-en="The price under each day is the lowest nightly price across our places. Green days are the cheapest. Without dates we show the next free week.">Pod každým dnem je nejnižší cena za noc u našich míst, zeleně jsou nejlevnější dny. Bez termínu ukážeme nejbližší volný týden.</p>
     </section>
     <section class="dlg-krok" aria-labelledby="k-hoste">
       <h3 id="k-hoste" data-en="Guests">Hosté</h3>
@@ -350,9 +383,9 @@
   </div>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.Dg68Hygu.js"></script>
-<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_0_lang.DJSwAV_P.js"></script>
-<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_1_lang.BCeOhPpf.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.erx4K9iH.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_0_lang.Bh4hu0LB.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_1_lang.3o0BQ1Tx.js"></script>
 
 
 <footer class="pata2">
@@ -410,6 +443,6 @@
   <div class="md-kontakt"><a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a><a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a></div>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.CL3pK1iP.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.es4hXYvx.js"></script>
 </body>
 </html>

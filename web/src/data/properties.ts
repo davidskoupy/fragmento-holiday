@@ -6,6 +6,8 @@
 import type { Amenity, Property, T } from "../api/types";
 import data from "./fragmento/rentals.json";
 import doplnky from "./fragmento/doplnky.json";
+// Ukázková data, která zatím backend neposílá (ověření, ložnice, dětská výbava). Viz scripts/ukazkova_data.mjs.
+import ukazka from "./fragmento/ukazkova-data.json";
 
 type Lang3 = { cs: string | null; en: string | null; de?: string | null };
 interface Doplnek {
@@ -14,6 +16,13 @@ interface Doplnek {
   rooms?: number; bathrooms?: number; area?: number; geo?: [number, number]; pro?: string[];
 }
 const D = doplnky as unknown as Record<string, Doplnek>;
+interface Ukazka {
+  overeno: { kontrola: string; wifiMbps: number; hlavniPostel: string; klice: "osobne" | "schranka" };
+  loznice: { postele: { typ: string; pocet: number }[]; foto: number | null }[];
+  deti: { postylka: boolean; zidlicka: boolean; vanicka: boolean; zabranaSchody: boolean; oplocenyBazen: boolean | null; hracky: boolean };
+}
+const U = ukazka as unknown as Record<string, Ukazka>;
+const TYP_POSTELE: Record<string, "double" | "single" | "bunk" | "sofa"> = { manzelska: "double", samostatna: "single", palanda: "bunk", gauc: "sofa" };
 const KONTINENT: Record<string, string> = { europe: "evropa", asia: "asie", america: "amerika", africa: "afrika", oceania: "oceanie" };
 
 // Obchodní věty (prodej podílů) do textů pro hosty nepatří.
@@ -63,6 +72,10 @@ function prevod(r: Raw): Property {
     minNights: d.minNights,
     rating: d.rating ?? undefined,
     reviews: d.reviews ?? undefined,
+    photoAlts: (r.photos as { alt?: Lang3 }[]).map((f) => txt(f.alt)),
+    verification: U[r.slug] ? { by: "fragmento", checkedAt: U[r.slug].overeno.kontrola, wifiMbps: U[r.slug].overeno.wifiMbps, mainBed: U[r.slug].overeno.hlavniPostel, keys: U[r.slug].overeno.klice } : undefined,
+    bedrooms: U[r.slug]?.loznice.map((l) => ({ beds: l.postele.map((b) => ({ type: TYP_POSTELE[b.typ] ?? "double", count: b.pocet })), photo: l.foto })),
+    kids: U[r.slug] ? { cot: U[r.slug].deti.postylka, highChair: U[r.slug].deti.zidlicka, babyBath: U[r.slug].deti.vanicka, stairGate: U[r.slug].deti.zabranaSchody, fencedPool: U[r.slug].deti.oplocenyBazen, toys: U[r.slug].deti.hracky } : undefined,
     tags: ((r.tags as unknown as { cs?: { key: string }[] } | null)?.cs ?? []).map((t) => t.key),
     suitableFor: d.pro,
   };

@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
 <Layout title="Věrnostní program" description="Jak fungují body a úrovně ve věrnostním programu Fragmento Holiday: 1 bod za 1 €, 100 bodů = 3 €." css={["obsah"]} js={["objevovani"]} active="vernostni-program">
 <main id="obsah">
-<nav class="subnav" aria-label="V této části" data-en-label="In this section"><div class="wrap"><ul><li><a href={u("jak-to-funguje/")}><span data-en="How it works">Jak to funguje</span></a></li><li><a href={u("vernostni-program/")} aria-current="page"><span data-en="Loyalty programme">Věrnostní program</span></a></li><li><a href={u("standard/")}><span data-en="The Fragmento standard">Standard Fragmenta</span></a></li><li><a href={u("storno-a-podminky/")}><span data-en="Cancellation and terms">Storno a podmínky</span></a></li><li><a href={u("pomoc/")}><span data-en="Help and questions">Pomoc a otázky</span></a></li><li><a href={u("kontakt/")}><span data-en="Contact">Kontakt</span></a></li></ul></div></nav>
+<ObsahNav aktivni="vernostni-program" />
 <section class="sekce" aria-labelledby="body-h">
   <div class="wrap">
     <div class="sekce-hlava"><div><h2 class="h2" id="body-h" data-en="How points work">Jak body fungují</h2></div></div>
@@ -52,6 +53,7 @@ const u = (p: string) => b + p;
       <h2 class="h3" id="cta-h" data-en="More questions about points?">Další otázky k bodům?</h2>
       <a class="btn ghost" href={u("pomoc/")} data-en="Help and questions">Pomoc a otázky</a>
     </div></section>
+<ObsahNav aktivni="vernostni-program" misto="dole" />
 </main>
 <script>
   // Formuláře na obsahových stránkách: bez backendu jen ukážou potvrzení
