@@ -373,7 +373,7 @@
 .duvera2 { display: grid; gap: 8px; margin-top: var(--m-3); padding-top: var(--m-3); border-top: 1px solid var(--linka-jemna); }
 .duvera2 li { display: flex; align-items: center; gap: 10px; font-size: var(--t2); color: var(--text-2); }
 .duvera2 .ic { color: var(--ok-t); }
-.pravidla2 { display: grid; gap: 0; }
+.pravidla2 { display: grid; gap: 0; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) { .pravidla2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--m-6); } }
 .pravidla2 li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--linka-jemna); }
 .pravidla2 .ic { color: var(--text-2); }
@@ -713,7 +713,9 @@ html[data-mena="CZK"] .m-eur, html[data-mena="EUR"] .m-czk { display: none; }
 .rozpis .r-pozn dd, .r-pozn dd { margin: -4px 0 6px; font-size: 13px; color: var(--text-2); grid-column: 1 / -1; }
 .tel-pole { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 8px; }
 .faktura { display: grid; gap: var(--m-3, 12px); margin-top: 8px; padding: 14px; border: 1px solid var(--linka); border-radius: var(--r-m, 12px); }
-.pravidla2 li small { font-size: 13px; color: var(--text-2); }
+.pravidla2 li { flex-wrap: wrap; }
+.pravidla2 b { white-space: nowrap; }
+.pravidla2 li small { flex-basis: 100%; padding-left: 34px; margin-top: -6px; font-size: 13px; color: var(--text-2); }
 .rec-jazyk { display: block; margin-top: 6px; font-size: 13px; color: var(--text-2); }
 /* ═══════════════ MENU: 3 MEGAMENU STEJNÉ STAVBY ═══════════════ */
 .hl2 .mega-info { grid-template-columns: 1.3fr 1.3fr 1.1fr; }

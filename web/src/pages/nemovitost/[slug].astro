@@ -22,9 +22,9 @@ const skupiny = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => ({ g
 const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d);
 const tipy = tipsOf(p);
 // Časové pásmo nemovitosti (např. „UTC+8“), aby host v Česku nebo jinde věděl, že jde o místní čas.
-const mistniCas = p.timezone && p.timezone !== "Europe/Prague"
-  ? new Intl.DateTimeFormat("en-GB", { timeZone: p.timezone, timeZoneName: "shortOffset" }).formatToParts(new Date(Date.UTC(2027, 0, 15))).find((x) => x.type === "timeZoneName")?.value.replace("GMT", "UTC")
-  : null;
+const posun = (tz: string) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(new Date(Date.UTC(2027, 0, 15))).find((x) => x.type === "timeZoneName")?.value.replace("GMT", "UTC") ?? "";
+// Jen když se místní čas liší od českého (Chorvatsko, Itálie nebo Španělsko ho mají stejný).
+const mistniCas = p.timezone && posun(p.timezone) !== posun("Europe/Prague") ? posun(p.timezone) : null;
 const proP = proOf(p);
 // Fotky podle místností (z popisků), jen když jsou aspoň dvě místnosti
 const alty = p.photos.map((_, i) => p.photoAlts?.[i]?.cs ?? "");
