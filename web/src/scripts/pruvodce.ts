@@ -36,6 +36,7 @@ export function mountGuide(root: HTMLElement, slug: string, intro: { cs: string;
       wait.classList.remove("g-pise"); wait.textContent = en() ? "Sorry, I can’t answer right now. Call us on +420 604 827 601." : "Omlouvám se, teď neodpovím. Zavolejte nám na +420 604 827 601.";
     }
   }
+  (root as HTMLElement & { zeptej?: (t: string) => Promise<void> }).zeptej = ask;
   form.addEventListener("submit", (e) => { e.preventDefault(); void ask(input.value); });
   chipBox.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) void ask(b.textContent || ""); });
 }
@@ -57,10 +58,15 @@ export function initPruvodce() {
     ? { cs: ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"], en: ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] }
     : { cs: ["Jedeme ve dvou", "S dětmi", "S partou přátel", "Na lyže"], en: ["Just the two of us", "With kids", "With friends", "Skiing"] };
   document.addEventListener("click", (e) => {
-    if (!(e.target as HTMLElement).closest("[data-otevri-pruvodce]")) return;
-    mountGuide(dlg.querySelector<HTMLElement>("[data-guide]")!, slug, intro, chips);
+    const spoust = (e.target as HTMLElement).closest<HTMLElement>("[data-otevri-pruvodce]");
+    if (!spoust) return;
+    const root = dlg.querySelector<HTMLElement>("[data-guide]")!;
+    mountGuide(root, slug, intro, chips);
     dlg.showModal();
     dlg.querySelector<HTMLInputElement>(".g-pole input")?.focus();
+    // Hotová otázka (např. z článku Inspirace): rovnou ji položí
+    const otazka = en() ? spoust.dataset.otazkaEn : spoust.dataset.otazka;
+    if (otazka) void (root as HTMLElement & { zeptej?: (t: string) => Promise<void> }).zeptej?.(otazka);
   });
   dlg.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-zavri]") || e.target === dlg) dlg.close(); });
   // inline průvodce na detailu

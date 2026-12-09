@@ -1103,3 +1103,24 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
   .tb-kontakt a { min-width: 40px; justify-content: center; }
   .tb-kontakt .tb-kratke { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* ═══════════════ INSPIRACE: karta článku (přehled, článek, detail nemovitosti) ═══════════════ */
+.ins-mrizka { display: grid; gap: var(--m-6) var(--m-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.ins-karta a { display: grid; gap: var(--m-3); color: var(--text); text-decoration: none; }
+.ins-foto { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; background: var(--bg-pas); }
+.ins-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.ins-karta a:hover .ins-foto img { transform: scale(1.04); }
+.ins-text { display: grid; gap: 4px; }
+.ins-rubrika { font-size: var(--t2); font-weight: var(--w-bold); color: var(--zlaty-text, var(--s700)); }
+.ins-nazev { font-size: var(--t4); font-weight: var(--w-bold); line-height: 1.3; text-wrap: balance; }
+.ins-karta a:hover .ins-nazev { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ins-perex { color: var(--text-2); }
+.ins-meta { font-size: var(--t2); color: var(--text-3); }
+.ins-velka a { grid-template-columns: minmax(0, 1fr); }
+.ins-velka .ins-nazev { font-size: var(--t7); line-height: var(--lh-nadpis); letter-spacing: var(--tr-nadpis); }
+@media (min-width: 860px) {
+  .ins-velka a { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: var(--m-7); }
+  .ins-velka .ins-foto { aspect-ratio: 16 / 10; }
+}
+.ins-mrizka-detail { margin-top: var(--m-4); }
+.md-inspirace { display: inline-flex; align-items: center; gap: 8px; }

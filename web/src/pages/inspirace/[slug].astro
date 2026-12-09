@@ -1,0 +1,104 @@
+---
+// Článek Inspirace: text vlevo, karta domu vpravo (na mobilu spodní lišta).
+// Hotové otázky otevřou AI průvodce k hlavnímu domu článku.
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import ClanekKarta from "../../components/ClanekKarta.astro";
+import { CLANKY, RUBRIKY, datumText, type Clanek } from "../../data/inspirace";
+import { bySlug } from "../../data/properties";
+import { cenaObe, L } from "../../data/cena";
+import { LANG, SITE } from "../../config/web";
+import type { Property } from "../../api/types";
+export function getStaticPaths() { return CLANKY.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+interface Props { c: Clanek }
+const { c } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (p: string) => b + p;
+const domy = c.nemovitosti.map(bySlug).filter(Boolean) as Property[];
+const dum = domy[0];
+const r = RUBRIKY[c.rubrika];
+const dalsi = CLANKY.filter((x) => x !== c).slice(0, 3);
+const hodn = dum.rating ? String(dum.rating).replace(".", ",") : "";
+const t = (x: { cs: string; en: string }) => x[LANG];
+const urlClanku = `${SITE}inspirace/${c.slug}/`;
+const ld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: t(c.nazev), description: t(c.perex), image: [c.foto], datePublished: c.vydano, dateModified: c.aktualizovano, inLanguage: LANG, author: { "@type": "Person", name: c.autor }, publisher: { "@type": "Organization", name: "Fragmento Holiday" }, mainEntityOfPage: urlClanku },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: t(f.q), acceptedAnswer: { "@type": "Answer", text: t(f.a) } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: L("Domů", "Home"), item: SITE },
+    { "@type": "ListItem", position: 2, name: L("Inspirace", "Journal"), item: `${SITE}inspirace/` },
+    { "@type": "ListItem", position: 3, name: t(c.nazev), item: urlClanku },
+  ] },
+];
+---
+<Layout title={c.nazev} description={c.perex} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace" tabbar={false}>
+<script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+<main id="obsah" class="ins-clanek" data-slug={dum.slug} data-jmeno={JSON.stringify(dum.name)}>
+  <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
+    <li><a href={b} data-en="Home">Domů</a></li>
+    <li><a href={u("inspirace/")} data-en="Journal">Inspirace</a></li>
+    <li aria-current="page"><span data-en={c.destinace.en}>{c.destinace.cs}</span></li>
+  </ol></div></nav>
+
+  <header class="wrap ins-c-hlava">
+    <p class="ins-rubrika"><span data-en={r.nazev.en}>{r.nazev.cs}</span> · <span data-en={c.destinace.en}>{c.destinace.cs}</span></p>
+    <h1 data-en={c.nazev.en}>{c.nazev.cs}</h1>
+    <p class="ins-c-meta">
+      <img src={u("assets/img/lenka.webp")} alt="" width="40" height="40">
+      <span><span data-en={`Written by ${c.autor}`}>{`Napsala ${c.autor}`}</span> · <span data-en={`updated for ${c.sezonaPro.en}`}>{`aktualizováno pro ${c.sezonaPro.cs}`}</span> · <time datetime={c.aktualizovano}>{datumText(c.aktualizovano, LANG)}</time> · <span data-en={`${c.minut} min read`}>{`${c.minut} min čtení`}</span></span>
+    </p>
+  </header>
+  <div class="wrap"><img class="ins-c-foto" src={c.foto} alt="" width="1600" height="900" loading="eager"></div>
+
+  <div class="wrap ins-c-telo">
+    <article class="ins-c-text">
+      <p class="ins-kratce"><b data-en="In short:">Krátce:</b> <span data-en={c.kratce.en}>{c.kratce.cs}</span></p>
+      <nav class="ins-obsah" aria-label="Obsah článku" data-en-label="In this article">
+        <b data-en="In this article">V článku</b>
+        <ol>{c.oddily.map((o, i) => <li><a href={`#o${i + 1}`} data-en={o.h.en}>{o.h.cs}</a></li>)}</ol>
+      </nav>
+      {c.oddily.map((o, i) => <section id={`o${i + 1}`}>
+        <h2><span class="ins-cislo">{i + 1}.</span> <span data-en={o.h.en}>{o.h.cs}</span></h2>
+        {o.cesta && <p class="ins-cesta"><Icon n="car" s={18} /><span data-en={`From ${dum.name.en.split(",")[0]}: ${o.cesta.en}`}>{`Od ${dum.name.cs.split(",")[0]}: ${o.cesta.cs}`}</span></p>}
+        {o.p.map((p) => <p data-en={p.en}>{p.cs}</p>)}
+        {o.tip && <p class="ins-tip"><b data-en="Manager’s tip:">Tip správce:</b> <span data-en={o.tip.en}>{o.tip.cs}</span></p>}
+      </section>)}
+
+      <section class="ins-faq" aria-labelledby="faq-h">
+        <h2 id="faq-h" data-en="Frequently asked questions">Časté otázky</h2>
+        <div class="faq">{c.faq.map((f, i) => <details open={i === 0}><summary><span data-en={f.q.en}>{f.q.cs}</span></summary><div class="odp"><p data-en={f.a.en}>{f.a.cs}</p></div></details>)}</div>
+      </section>
+
+      <section class="ins-zeptat" aria-labelledby="zep-h">
+        <h2 id="zep-h" data-en="Ask the guide">Zeptejte se průvodce</h2>
+        <p data-en={`The guide knows ${dum.name.en.split(",")[0]} and the area. Try one of these:`}>{`Průvodce zná ${dum.name.cs.split(",")[0]} i okolí. Zkuste třeba:`}</p>
+        <div class="chiprow">{c.otazky.cs.map((q, i) => <button type="button" class="chip" data-otevri-pruvodce data-otazka={q} data-otazka-en={c.otazky.en[i]} data-en={c.otazky.en[i]}>{q}</button>)}</div>
+      </section>
+    </article>
+
+    <aside class="ins-c-bok" aria-labelledby="kde-h">
+      <div class="ins-dum">
+        <a href={u(`nemovitost/${dum.slug}/`)} class="ins-dum-foto"><img src={dum.photos[0]} alt="" width="800" height="600" loading="lazy"></a>
+        <div class="ins-dum-text">
+          <p class="ins-rubrika" id="kde-h" data-en="Where to stay">Kde bydlet</p>
+          <h2><a href={u(`nemovitost/${dum.slug}/`)} data-en={dum.name.en}>{dum.name.cs}</a></h2>
+          <p class="ins-dum-misto"><span data-en={dum.place.en}>{dum.place.cs}</span> · <span data-en={`up to ${dum.maxGuests} guests`}>{`až ${dum.maxGuests} hostů`}</span>{hodn && <> · ★ {hodn}</>}</p>
+          <p class="ins-dum-cena" set:html={L(`od <b>${cenaObe(dum.nightly, dum.nightlyCzk)}</b> za noc`, `from <b>${cenaObe(dum.nightly, dum.nightlyCzk)}</b> per night`)} />
+          <a class="btn gold wide" href={u(`nemovitost/${dum.slug}/#dostupnost`)} data-en="See available dates">Volné termíny</a>
+          <button type="button" class="btn ghost wide" data-otevri-pruvodce data-en="Ask the guide">Zeptat se průvodce</button>
+          {domy.length > 1 && <ul class="ins-dalsi-domy">{domy.slice(1).map((d) => <li><a href={u(`nemovitost/${d.slug}/`)}><img src={d.photos[0]} alt="" width="120" height="90" loading="lazy"><span><b data-en={d.name.en}>{d.name.cs}</b><small set:html={L(`až ${d.maxGuests} hostů · od ${cenaObe(d.nightly, d.nightlyCzk)}`, `up to ${d.maxGuests} guests · from ${cenaObe(d.nightly, d.nightlyCzk)}`)} /></span></a></li>)}</ul>}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="wrap sekce2" aria-labelledby="dalsi-h">
+    <div class="sekce2-hlava"><h2 class="nadpis2" id="dalsi-h" data-en="More from the Journal">Další inspirace</h2><a href={u("inspirace/")} data-en="All articles">Všechny články</a></div>
+    <div class="ins-mrizka">{dalsi.map((x) => <ClanekKarta c={x} />)}</div>
+  </section>
+</main>
+<div class="lista-rez fixni ins-lista">
+  <a class="ins-lista-dum" href={u(`nemovitost/${dum.slug}/`)}><img src={dum.photos[0]} alt="" width="80" height="60" loading="lazy"><span class="lr-cena"><strong data-en={dum.name.en.split(",")[0]}>{dum.name.cs.split(",")[0]}</strong><span set:html={L(`od ${cenaObe(dum.nightly, dum.nightlyCzk)} za noc`, `from ${cenaObe(dum.nightly, dum.nightlyCzk)} per night`)} /></span></a>
+  <a class="btn gold" href={u(`nemovitost/${dum.slug}/#dostupnost`)} data-en="Dates">Termíny</a>
+</div>
+</Layout>
