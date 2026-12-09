@@ -1,0 +1,30 @@
+---
+// Cookies a úložiště prohlížeče. Web zatím nepoužívá analytiku ani reklamní
+// cookies, proto nemá lištu se souhlasem. Při jejich přidání je potřeba souhlas.
+import Layout from "../layouts/Layout.astro";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const polozky: [string, string, string, string][] = [
+  ["Zvolená měna", "Chosen currency", "Aby se ceny ukazovaly v korunách, nebo v eurech, podle vaší volby.", "So prices show in koruna or euros, as you chose."],
+  ["Uložená místa", "Saved places", "Nemovitosti, které jste označili srdcem. Zůstávají jen v tomto zařízení.", "Properties you marked with a heart. They stay on this device only."],
+  ["Přihlášení", "Sign-in", "Abyste po přihlášení odkazem nemuseli zadávat e-mail znovu.", "So you don’t have to enter your email again after signing in with a link."],
+  ["Rozpracovaná rezervace a hledání", "Booking in progress and search", "Termín, hosté a údaje, abyste nepřišli o rozpracovanou rezervaci.", "Dates, guests and details, so you don’t lose a booking in progress."],
+  ["Světlý nebo tmavý vzhled", "Light or dark theme", "Pokud si vzhled přepnete.", "If you switch the theme."],
+];
+---
+<Layout title={{ cs: "Cookies", en: "Cookies" }} description={{ cs: "Jaké cookies a úložiště prohlížeče web Fragmento Holiday používá.", en: "Which cookies and browser storage the Fragmento Holiday website uses." }} css={["obsah"]} js={["objevovani"]}>
+<main id="obsah">
+<nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol><li><a href={b} data-en="Home">Domů</a></li><li aria-current="page"><span>Cookies</span></li></ol></div></nav>
+<section class="sekce" aria-labelledby="ck-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h1 class="h2" id="ck-h">Cookies</h1><p class="perex" data-en="We don’t use advertising or analytics cookies. We only store what the website needs to work, in your browser.">Nepoužíváme reklamní ani analytické cookies. V prohlížeči ukládáme jen to, co web potřebuje, aby fungoval.</p></div></div>
+  <div class="proza"><dl class="fakta-dl">{polozky.map(([h, he, p, pe]) => <div><dt data-en={he}>{h}</dt><dd data-en={pe}>{p}</dd></div>)}</dl>
+    <p data-en="These items are necessary for the website to work, so they don’t need your consent. You can delete them at any time in your browser settings.">Tyto položky jsou nezbytné pro fungování webu, proto k nim nepotřebujeme souhlas. Kdykoli je smažete v nastavení prohlížeče.</p>
+    <p data-en="Maps load map tiles from CARTO and OpenStreetMap, which see your IP address like any website you visit.">Mapy načítají podklady od CARTO a OpenStreetMap, které stejně jako každý navštívený web vidí vaši IP adresu.</p>
+    <p data-en="If we ever add analytics or advertising cookies, we’ll ask for your consent first.">Kdybychom někdy přidali analytické nebo reklamní cookies, nejdřív vás požádáme o souhlas.</p>
+  </div>
+</div></section>
+<section class="sekce pas" aria-labelledby="ou2-h"><div class="wrap cta-pruh">
+  <h2 class="h3" id="ou2-h" data-en="How we process personal data">Jak zpracováváme osobní údaje</h2>
+  <a class="btn ghost" href={b + "ochrana-osobnich-udaju/"} data-en="Privacy policy">Ochrana osobních údajů</a>
+</div></section>
+</main>
+</Layout>

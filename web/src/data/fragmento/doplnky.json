@@ -14,7 +14,7 @@
   ],
   "name": {
    "cs": "Apartina, apartmán 3+kk",
-   "en": "Apartina, 3-room apartment"
+   "en": "Apartina, 2-bedroom apartment"
   },
   "place": {
    "cs": "Rtina (Ražanac) u Zadaru",
@@ -62,7 +62,7 @@
   ],
   "name": {
    "cs": "Apartina, apartmán 2+kk",
-   "en": "Apartina, 2-room apartment"
+   "en": "Apartina, 1-bedroom apartment"
   },
   "place": {
    "cs": "Rtina (Ražanac) u Zadaru",
@@ -70,7 +70,7 @@
   },
   "perex": {
    "cs": "Menší apartmán ve stejném butikovém domě jako Apartina 3+kk. Pro dva až čtyři hosty, s terasou, bazénem a saunou v domě.",
-   "en": "A smaller apartment in the same boutique house as Apartina 3-room. For two to four guests, with a terrace, pool and sauna in the building."
+   "en": "A smaller apartment in the same boutique house as the 2-bedroom Apartina. For two to four guests, with a terrace, pool and sauna in the building."
   },
   "highlights": {
    "cs": [
@@ -239,7 +239,7 @@
   ],
   "name": {
    "cs": "Butiková vila Luna 4+kk",
-   "en": "Boutique Villa Luna, 4 rooms"
+   "en": "Boutique villa Luna, 3 bedrooms"
   },
   "place": {
    "cs": "Mae Nam, Ko Samui",
@@ -283,7 +283,7 @@
   ],
   "name": {
    "cs": "Butiková vila Nova 3+kk",
-   "en": "Boutique Villa Nova, 3 rooms"
+   "en": "Boutique villa Nova, 2 bedrooms"
   },
   "place": {
    "cs": "Mae Nam, Ko Samui",
@@ -326,7 +326,7 @@
   ],
   "name": {
    "cs": "Uluwatu, Eclipse vila 4+kk",
-   "en": "Uluwatu, Eclipse Villa, 4 rooms"
+   "en": "Uluwatu, Eclipse villa"
   },
   "place": {
    "cs": "Pecatu, Uluwatu, Bali",
@@ -369,7 +369,7 @@
   ],
   "name": {
    "cs": "Uluwatu, Harmonia vila 3+kk",
-   "en": "Uluwatu, Harmonia Villa, 3 rooms"
+   "en": "Uluwatu, Harmonia villa"
   },
   "place": {
    "cs": "Pecatu, Uluwatu, Bali",
@@ -413,7 +413,7 @@
   ],
   "name": {
    "cs": "Casares Playa, apartmán 3+kk",
-   "en": "Casares Playa, 3-room apartment"
+   "en": "Casares Playa, 2-bedroom apartment"
   },
   "place": {
    "cs": "Casares, Costa del Sol",
@@ -448,7 +448,7 @@
   "bathrooms": 3,
   "name": {
    "cs": "Uluwatu, Moon vila 4+kk",
-   "en": "Uluwatu, Moon villa 4 bedrooms"
+   "en": "Uluwatu, Moon villa, 4 bedrooms"
   },
   "place": {
    "cs": "Pecatu, Uluwatu, Bali",
@@ -487,7 +487,7 @@
   "bathrooms": 3,
   "name": {
    "cs": "Uluwatu, Sun vila 4+kk",
-   "en": "Uluwatu, Sun villa 4 bedrooms"
+   "en": "Uluwatu, Sun villa, 4 bedrooms"
   },
   "place": {
    "cs": "Pecatu, Uluwatu, Bali",
@@ -525,7 +525,7 @@
   ],
   "name": {
    "cs": "Virgin Beach, vila Aurora 3+kk",
-   "en": "Virgin Beach, villa Aurora"
+   "en": "Virgin Beach, 2-bedroom villa Aurora"
   },
   "place": {
    "cs": "Pertima, Karangasem, Bali",
@@ -546,7 +546,7 @@
   ],
   "name": {
    "cs": "Designový apartmán 3+kk se zahradou",
-   "en": "Design 3-room apartment with a garden"
+   "en": "Design 2-bedroom apartment with a garden"
   },
   "place": {
    "cs": "Casares Costa, Costa del Sol",
@@ -653,7 +653,7 @@
   ],
   "name": {
    "cs": "La Casita, apartmán 3+kk",
-   "en": "La Casita, 3-room apartment"
+   "en": "La Casita, 2-bedroom apartment"
   },
   "place": {
    "cs": "Thajsko",

@@ -12,7 +12,8 @@
     document.querySelectorAll("[data-rezim]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rezim === (v || "auto"))); });
     uloz("fh-rezim", v || "auto");
   }
-  /* Jazyk: texty s data-en se přepínají, česká verze se uloží do data-cs */
+  /* Jazyk: daný doménou webu (atribut lang). Česká a anglická verze jsou samostatné weby,
+     anglickou předpřipraví build, tady se jen dorovnají prvky doplněné skriptem. */
   function jazyk(v) {
     document.querySelectorAll("[data-en]").forEach(function (el) {
       if (el.dataset.cs === undefined) el.dataset.cs = el.innerHTML;
@@ -23,12 +24,14 @@
       el.setAttribute("aria-label", v === "en" ? el.dataset.enLabel : el.dataset.csLabel);
     });
     root.lang = v === "en" ? "en" : "cs";
-    document.querySelectorAll("[data-jazyk]").forEach(function (b) {
-      if (b.tagName === "A") { if (b.dataset.jazyk === v) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }
-      else b.setAttribute("aria-pressed", String(b.dataset.jazyk === v));
-    });
-    uloz("fh-jazyk", v);
     document.dispatchEvent(new CustomEvent("fh:jazyk", { detail: v }));
+  }
+  /* Měna: CZK nebo EUR. Ceny vykreslené na serveru mají obě varianty (přepne CSS),
+     ceny ze skriptů se po změně spočítají znovu, proto se stránka načte znovu. */
+  function mena(v, prekresli) {
+    root.dataset.mena = v;
+    document.querySelectorAll("[data-mena-volba]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.menaVolba === v)); });
+    if (prekresli) { uloz("fh-mena", v); location.reload(); }
   }
   /* Fáze: 1 = jen Host, 2 = náhled vypnutých komponent */
   function faze(v) {
@@ -39,11 +42,10 @@
   }
 
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-rezim],[data-jazyk],[data-faze-prepni],.chip[aria-pressed],[data-pocet],.kal-den[data-d],[data-mesic]");
+    var b = e.target.closest("[data-rezim],[data-mena-volba],[data-faze-prepni],.chip[aria-pressed],[data-pocet],.kal-den[data-d],[data-mesic]");
     if (!b) return;
     if (b.dataset.rezim) return rezim(b.dataset.rezim === "auto" ? null : b.dataset.rezim);
-    /* V ukázce odkaz jazyka jen přepne texty; na ostré stránce vede na doménu daného jazyka a data-jazyk se vynechá */
-    if (b.dataset.jazyk) { if (b.tagName === "A") e.preventDefault(); return jazyk(b.dataset.jazyk); }
+    if (b.dataset.menaVolba) return b.dataset.menaVolba === root.dataset.mena ? undefined : mena(b.dataset.menaVolba, true);
     if (b.dataset.fazePrepni) return faze(b.dataset.fazePrepni);
     if (b.classList.contains("chip")) return b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
     if (b.dataset.pocet) {
@@ -88,6 +90,7 @@
   }
 
   rezim((function (v) { return v === "light" || v === "dark" ? v : null; })(nacti("fh-rezim")));
-  jazyk(nacti("fh-jazyk") === "en" ? "en" : "cs");
+  jazyk(root.lang === "en" ? "en" : "cs");
+  mena(root.dataset.mena === "EUR" ? "EUR" : "CZK", false);
   faze(nacti("fh-faze") === "2" ? "2" : "1");
 })();

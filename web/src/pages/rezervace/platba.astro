@@ -4,7 +4,7 @@ import RezKroky from "../../components/RezKroky.astro";
 import RezSouhrn from "../../components/RezSouhrn.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Layout title="Rezervace: platba" css={["rezervace"]} header="rez">
+<Layout title={{ cs: "Rezervace: platba", en: "Booking: payment" }} css={["rezervace"]} header="rez">
 <main id="obsah" class="rez">
 <div class="wrap">
   <RezKroky krok={3} />
@@ -20,7 +20,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           <h2 class="sr" id="b-h" data-en="Points">Body</h2>
           <p class="br-hlava" data-body-hlava></p>
           <label class="prepinac" for="body-sw"><span data-body-popis></span><input type="checkbox" role="switch" id="body-sw" aria-describedby="b-n"></label>
-          <p class="napoveda" id="b-n" data-en="100 points = 3 €. We take them off the price of this stay.">100 bodů = 3 €. Odečteme je z ceny tohoto pobytu.</p>
+          <p class="napoveda" id="b-n" data-en="100 points = €3. We take them off the price of this stay.">100 bodů = 75 Kč. Odečteme je z ceny tohoto pobytu.</p>
         </section>
         <section class="rez-blok" aria-labelledby="p-h">
           <header><h2 class="h2r" id="p-h" data-en="How you’d like to pay">Jak chcete zaplatit</h2></header>
@@ -32,6 +32,8 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             </div>
             <label class="volba"><input type="radio" name="platba" value="apple"><b>Apple Pay</b><small></small></label>
             <div class="volba-panel" data-panel="apple" hidden><p data-en="After you tap Pay, the Apple Pay sheet opens and you confirm on your device.">Po klepnutí na Zaplatit se otevře okno Apple Pay a platbu potvrdíte ve svém zařízení.</p></div>
+            <label class="volba"><input type="radio" name="platba" value="prevod"><b data-en="Bank transfer">Bankovní převod s QR kódem</b><small></small></label>
+            <div class="volba-panel" data-panel="prevod" hidden><p data-en="After you tap Pay, we’ll show the payment details. With an instant bank transfer the payment arrives within minutes and we hold the dates in the meantime.">Po klepnutí na Zaplatit uvidíte QR kód a údaje k platbě. Okamžitá platba dorazí během pár minut, termín vám mezitím držíme.</p></div>
             <label class="volba"><input type="radio" name="platba" value="google"><b>Google Pay</b><small></small></label>
             <div class="volba-panel" data-panel="google" hidden><p data-en="After you tap Pay, the Google Pay sheet opens and you confirm on your device.">Po klepnutí na Zaplatit se otevře okno Google Pay a platbu potvrdíte ve svém zařízení.</p></div>
           </fieldset>
@@ -41,7 +43,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           <h2 class="kz-popis" id="kz-h" data-en="To pay">K zaplacení</h2>
           <strong class="num" data-kz-castka></strong>
           <span class="kz-bylo" data-kz-bylo hidden></span>
-          <span class="kz-kc jen-cs" data-kz-kc></span>
+          <span class="kz-kc" data-kz-kc></span>
         </section>
         <section class="rez-blok" aria-labelledby="st-h">
           <header><h2 class="h2r" id="st-h" data-en="Cancellation">Storno</h2></header>
@@ -61,7 +63,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   import { api } from "../../api/client";
   import { vyplnSouhrn, hlaska } from "../../scripts/souhrn";
   import { pointsSync, addDays } from "../../api/mock";
-  import { $, $$, t, eur, czk, nightsWord, url, dateLong, onLang } from "../../scripts/ui";
+  import { $, $$, t, cena, cenaText, nightsWord, url, dateLong, onLang } from "../../scripts/ui";
   import type { ApiError } from "../../api/types";
 
   let d = api.draft();
@@ -72,12 +74,12 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   function kresli() {
     d = api.draft(); if (!d) return; const q = d.quote;
     vyplnSouhrn(q);
-    $("[data-kz-castka]")!.innerHTML = eur(q.toPay);
-    const bylo = $("[data-kz-bylo]")!; bylo.hidden = !q.pointsUsed; bylo.innerHTML = t(`bylo ${q.total} € před body`, `was ${q.total} € before points`);
-    $("[data-kz-kc]")!.textContent = `orientačně ${czk(q.czkApprox)}. Účtujeme v eurech, koruny jsou jen pro představu.`;
-    $("[data-ak-cena]")!.innerHTML = eur(q.toPay);
+    $("[data-kz-castka]")!.innerHTML = cena(q.toPay, q.currency);
+    const bylo = $("[data-kz-bylo]")!; bylo.hidden = !q.pointsUsed; bylo.innerHTML = t(`bylo ${cenaText(q.total, q.currency, "cs")} před body`, `was ${cenaText(q.total, q.currency, "en")} before points`);
+    $("[data-kz-kc]")!.innerHTML = q.currency === "CZK" ? t("Platíte v korunách, bez poplatku za převod měny.", "You pay in Czech koruna.") : t("Platíte v eurech. Platbu v korunách přepnete v patičce.", "You pay in euros.");
+    $("[data-ak-cena]")!.innerHTML = cena(q.toPay, q.currency);
     $("[data-ak-popis]")!.innerHTML = `${nightsWord(q.nights)} · ${t("celková cena", "total price")}`;
-    $("[data-btn-castka]")!.innerHTML = eur(q.toPay);
+    $("[data-btn-castka]")!.innerHTML = cena(q.toPay, q.currency);
     const den = (n: number) => dateLong(addDays(q.checkIn, -n));
     $("[data-storno]")!.innerHTML = `<div role="listitem"><b>${t("Zrušíte zdarma", "Free cancellation")}</b><span>${t("do ", "until ")}${den(30)}</span></div>
       <div role="listitem"><b>${t("Vracíme 50 %", "50 % refunded")}</b><span>${t("do ", "until ")}${den(8)}</span></div>
@@ -140,7 +142,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     $("[data-chyba]")!.innerHTML = "";
     const tdsTimer = setTimeout(() => { if (api.draft()?.status === "ceka_3ds") $("[data-chyba]")!.innerHTML = hlaska("ceka", "i-cas", t("Čekáme na potvrzení od vaší banky.", "We’re waiting for confirmation from your bank."), t("Potvrďte platbu v aplikaci banky. Stránku nechte otevřenou, jakmile banka potvrdí, pokračujeme. Termín držíme.", "Confirm the payment in your banking app. Keep this page open: as soon as the bank confirms, we’ll move on. We’re holding your dates.")); }, 1200);
     try {
-      const metoda = radia.find((r) => r.checked)!.value as "karta" | "apple" | "google";
+      const metoda = radia.find((r) => r.checked)!.value as "karta" | "apple" | "google" | "prevod";
       await api.pay(metoda, klic);
       location.href = url("rezervace/potvrzeni/");
     } catch (err) {

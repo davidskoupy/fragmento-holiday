@@ -1,0 +1,57 @@
+---
+// Zásady zpracování osobních údajů. Text před spuštěním zkontroluje právník.
+import Layout from "../layouts/Layout.astro";
+import { KONTAKT } from "../config/web";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const ucely: [string, string, string, string, string, string][] = [
+  ["Rezervace a pobyt", "Booking and stay", "Jméno, e-mail, telefon, země, termín, počet hostů, poznámka, údaje pro fakturu", "Name, email, phone, country, dates, number of guests, note, invoice details", "Plnění smlouvy o ubytování", "Performance of the accommodation contract"],
+  ["Ohlášení hostů úřadům", "Registering guests with the authorities", "Údaje hostů podle předpisů země, kde nemovitost stojí (obvykle jméno, datum narození, státní příslušnost, číslo dokladu)", "Guest details required in the country where the property is (usually name, date of birth, nationality, ID number)", "Právní povinnost", "Legal obligation"],
+  ["Platba a účetnictví", "Payment and accounting", "Částka, měna, způsob platby, doklady. Údaje o kartě zpracovává jen platební brána, my je nevidíme.", "Amount, currency, payment method, receipts. Card details are handled only by the payment gateway; we never see them.", "Plnění smlouvy a právní povinnost", "Contract and legal obligation"],
+  ["Účet a věrnostní program", "Account and loyalty programme", "E-mail, historie pobytů, body a úroveň", "Email, stay history, points and level", "Plnění smlouvy (podmínky programu)", "Contract (programme terms)"],
+  ["Tipy na další pobyt", "Ideas for your next stay", "E-mail a jazyk", "Email and language", "Souhlas, který kdykoli odvoláte", "Consent, which you can withdraw at any time"],
+  ["Odpověď na dotaz", "Replying to your message", "Jméno, e-mail, číslo rezervace, text zprávy", "Name, email, booking number, your message", "Oprávněný zájem odpovědět vám", "Legitimate interest in replying to you"],
+];
+const prava: [string, string][] = [
+  ["Přístup k údajům a jejich kopii", "Access to your data and a copy of it"],
+  ["Opravu nepřesných údajů", "Correction of inaccurate data"],
+  ["Výmaz, pokud údaje už nepotřebujeme", "Erasure when we no longer need the data"],
+  ["Omezení zpracování a námitku", "Restriction of processing and objection"],
+  ["Přenos údajů k jinému správci", "Portability to another controller"],
+  ["Odvolání souhlasu s tipy na pobyt, kdykoli v účtu nebo odkazem v e-mailu", "Withdrawal of consent to marketing, any time in your account or via the link in the email"],
+  ["Stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz) nebo u dozorového úřadu země, kde žijete", "A complaint to the Czech Office for Personal Data Protection (www.uoou.gov.cz) or the supervisory authority in your country"],
+];
+---
+<Layout title={{ cs: "Ochrana osobních údajů", en: "Privacy policy" }} description={{ cs: "Jak Fragmento Holiday zpracovává osobní údaje hostů a jaká máte práva.", en: "How Fragmento Holiday processes guests’ personal data and what your rights are." }} css={["obsah"]} js={["objevovani"]}>
+<main id="obsah">
+<nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol><li><a href={b} data-en="Home">Domů</a></li><li aria-current="page"><span data-en="Privacy policy">Ochrana osobních údajů</span></li></ol></div></nav>
+<section class="sekce" aria-labelledby="ou-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h1 class="h2" id="ou-h" data-en="Privacy policy">Ochrana osobních údajů</h1><p class="perex" data-en="We process only what we need to arrange your stay, and we never sell your data.">Zpracováváme jen to, co potřebujeme k zajištění pobytu, a údaje nikomu neprodáváme.</p></div></div>
+  <div class="proza"><dl class="fakta-dl">
+    <div><dt data-en="Controller">Správce</dt><dd data-en={`FRAGMENTO SE, reg. no. 21956839, Okružní 433/1, Brno, Czech Republic. Contact: ${KONTAKT.email}, ${KONTAKT.tel}.`}>{`FRAGMENTO SE, IČO 21956839, Okružní 433/1, Brno. Kontakt: ${KONTAKT.email}, ${KONTAKT.tel}.`}</dd></div>
+  </dl></div>
+</div></section>
+<section class="sekce pas" aria-labelledby="ucel-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h2 class="h2" id="ucel-h" data-en="What we process and why">Co zpracováváme a proč</h2></div></div>
+  <div class="tab-wrap"><table class="tab"><caption class="sr" data-en="Purposes of processing">Účely zpracování</caption>
+    <thead><tr><th scope="col" data-en="Purpose">Účel</th><th scope="col" data-en="Data">Údaje</th><th scope="col" data-en="Legal basis">Právní důvod</th></tr></thead>
+    <tbody>{ucely.map(([u, ue, d, de, z, ze]) => <tr><th scope="row" data-en={ue}>{u}</th><td><span class="mob" data-en="Data">Údaje</span><span data-en={de}>{d}</span></td><td><span class="mob" data-en="Legal basis">Právní důvod</span><span data-en={ze}>{z}</span></td></tr>)}</tbody>
+  </table></div>
+</div></section>
+<section class="sekce" aria-labelledby="komu-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h2 class="h2" id="komu-h" data-en="Who we share data with">Komu údaje předáváme</h2></div></div>
+  <div class="proza">
+    <p data-en="Only to those who help us arrange your stay: the local property manager, the payment gateway, our email and hosting providers, and the authorities where the law requires guest registration.">Jen těm, kdo nám pomáhají pobyt zajistit: místnímu správci nemovitosti, platební bráně, poskytovatelům e-mailu a hostingu a úřadům tam, kde zákon vyžaduje ohlášení hostů.</p>
+    <p data-en="Some of our properties are outside the EU (Thailand, Indonesia, Oman, the Philippines). For a stay there we pass the data needed for check-in and registration to the local manager and authorities, because it is necessary to perform the contract you made with us.">Část nemovitostí je mimo EU (Thajsko, Indonésie, Omán, Filipíny). U pobytu tam předáváme místnímu správci a úřadům údaje potřebné k příjezdu a ohlášení, protože je to nezbytné pro splnění smlouvy, kterou jste s námi uzavřeli.</p>
+    <p data-en="We keep data for as long as the stay and its settlement require, and accounting and tax records for as long as the law requires. Marketing consent applies until you withdraw it.">Údaje uchováváme po dobu pobytu a jeho vyúčtování, účetní a daňové doklady po dobu, kterou stanoví zákon. Souhlas s tipy na pobyt platí, dokud ho neodvoláte.</p>
+  </div>
+</div></section>
+<section class="sekce pas" aria-labelledby="prava-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h2 class="h2" id="prava-h" data-en="Your rights">Vaše práva</h2><p class="perex" data-en={`Write to ${KONTAKT.email} and we’ll reply within a month.`}>{`Napište na ${KONTAKT.email}, odpovíme do měsíce.`}</p></div></div>
+  <div class="proza"><ul>{prava.map(([cs, en]) => <li data-en={en}>{cs}</li>)}</ul></div>
+</div></section>
+<section class="sekce" aria-labelledby="dal-h"><div class="wrap cta-pruh">
+  <h2 class="h3" id="dal-h" data-en="Cookies and local storage">Cookies a úložiště prohlížeče</h2>
+  <a class="btn ghost" href={b + "cookies/"} data-en="How we use them">Jak je používáme</a>
+</div></section>
+</main>
+</Layout>

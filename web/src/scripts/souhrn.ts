@@ -2,7 +2,14 @@
 import type { Quote, Booking } from "../api/types";
 import { bySlug } from "../data/properties";
 import { iso } from "../api/mock";
-import { $, t, tt, eur, czk, dayShort, nightsWord, guestsWord, url, icon, dateLong } from "./ui";
+import { $, t, tt, cena, dayShort, nightsWord, guestsWord, url, icon, dateLong, cenaText } from "./ui";
+
+/** Řádek pobytové taxy: odhad za celý pobyt, platí se na místě (není v celkové ceně). */
+export function taxaHtml(q: Quote) {
+  const odhad = q.touristTaxEstimate;
+  return `<div class="r-misto"><dt>${t("Pobytová taxa, platí se na místě", "Tourist tax, paid on site")}</dt><dd>${odhad ? `≈ ${cena(odhad, q.currency)}` : t("nevybírá se", "none")}</dd></div>` +
+    (odhad ? `<div class="r-pozn"><dd>${tt(q.touristTaxNote)}</dd></div>` : "");
+}
 
 export function vyplnSouhrn(q: Quote, b?: Booking | null) {
   const s = $("[data-souhrn]"); if (!s) return;
@@ -12,18 +19,18 @@ export function vyplnSouhrn(q: Quote, b?: Booking | null) {
   $("[data-sou-misto]", s)!.innerHTML = `<svg class="flag" aria-hidden="true"><use href="${url("ikony.svg")}#f-${p.country}"/></svg>${tt(p.place)}`;
   $("[data-sou-termin]", s)!.innerHTML = `<span class="num">${dayShort(q.checkIn)}</span> – <span class="num">${dayShort(q.checkOut)}</span>`;
   $("[data-sou-noci]", s)!.innerHTML = `${nightsWord(q.nights)} · ${guestsWord(q.guests)}`;
-  $("[data-sou-rozpis]", s)!.innerHTML = q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd class="num">${eur(l.amount)}</dd></div>`).join("") +
-    (q.pointsUsed ? `<div class="r-body"><dt>${t(`Použité body (${q.pointsUsed})`, `Points used (${q.pointsUsed})`)}</dt><dd class="num">−${eur(q.pointsDiscount)}</dd></div>` : "") +
-    `<div class="r-misto"><dt>${t("Pobytová taxa", "Tourist tax")}</dt><dd>${t("na místě", "on site")}</dd></div>` +
-    `<div class="r-celkem"><dt>${t("Celkem", "Total")}</dt><dd class="num">${eur(q.toPay)}</dd></div>` +
-    `<div class="r-kc jen-cs"><dt>orientačně v korunách</dt><dd class="num">${czk(q.czkApprox)}</dd></div>`;
-  $("[data-sou-body]", s)!.innerHTML = `${icon("i-body")}${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b> (≈ ${String(q.pointsEarnedValue).replace(".", ",")} €). Připíšeme je po odjezdu.`, `You’ll earn <b>${q.pointsEarned} points</b> (≈ ${q.pointsEarnedValue} €) for this stay. We credit them after departure.`)}`;
+  $("[data-sou-rozpis]", s)!.innerHTML = q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd class="num">${cena(l.amount, q.currency)}</dd></div>`).join("") +
+    (q.pointsUsed ? `<div class="r-body"><dt>${t(`Použité body (${q.pointsUsed})`, `Points used (${q.pointsUsed})`)}</dt><dd class="num">−${cena(q.pointsDiscount, q.currency)}</dd></div>` : "") +
+    taxaHtml(q) +
+    `<div class="r-celkem"><dt>${t("Celkem", "Total")}</dt><dd class="num">${cena(q.toPay, q.currency)}</dd></div>` +
+    "";
+  $("[data-sou-body]", s)!.innerHTML = `${icon("i-body")}${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b> (≈ ${cenaText(q.pointsEarnedValue, q.currency, "cs")}). Připíšeme je po odjezdu.`, `You’ll earn <b>${q.pointsEarned} points</b> (≈ ${cenaText(q.pointsEarnedValue, q.currency, "en")}) for this stay. We credit them after departure.`)}`;
   const zdarma = q.freeCancelUntil >= iso(new Date());
   const datum = dateLong(q.freeCancelUntil).replace(/<[^>]+>/g, "");
   $("[data-sou-storno]", s)!.innerHTML = `${icon("i-storno")}${zdarma ? t(`Zrušíte zdarma do ${datum}.`, `Free cancellation until ${datum}.`) : t("Příjezd je za méně než 30 dní, storno podle podmínek.", "Arrival is less than 30 days away, cancellation as per terms.")} <a href="${url("storno-a-podminky/")}">${t("Podmínky storna", "Cancellation terms")}</a>`;
   if (b?.status === "potvrzeno") {
     const z = $("[data-sou-zaplaceno]", s)!; z.hidden = false;
-    z.innerHTML = `${icon("i-ok")}${b.paymentMethod === "apple" ? "Apple Pay" : b.paymentMethod === "google" ? "Google Pay" : t("Zaplaceno kartou", "Paid by card")}`;
+    z.innerHTML = `${icon("i-ok")}${b.paymentMethod === "apple" ? "Apple Pay" : b.paymentMethod === "google" ? "Google Pay" : b.paymentMethod === "prevod" ? t("Zaplaceno převodem", "Paid by bank transfer") : t("Zaplaceno kartou", "Paid by card")}`;
   }
   const rb = $("[data-souhrn] .sou-rozbal");
   if (rb && !rb.dataset.navazano) {

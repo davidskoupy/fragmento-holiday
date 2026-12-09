@@ -6,7 +6,7 @@ import Icon from "../components/Icon.astro";
 import { properties } from "../data/properties";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Layout title="Uložené" css={["objevovani"]} js={["objevovani"]} active="ulozene">
+<Layout title={{ cs: "Uložené", en: "Saved" }} css={["objevovani"]} js={["objevovani"]} active="ulozene">
 <main id="obsah" class="wrap">
   <header class="stranka2-hlava">
     <h1 data-en="Saved">Uložené</h1>
@@ -34,7 +34,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   import { nactiUlozene } from "../scripts/ulozene";
   import { bySlug } from "../data/properties";
   import { countryOf, proOf, proByKey } from "../data/extras";
-  import { url, en, eur, esc } from "../scripts/ui";
+  import { url, en, cena, esc } from "../scripts/ui";
   import { iconSvg } from "../data/icons";
   let pohled: "karty" | "porovnat" = "karty";
   const T = (cs: string, e: string) => (en() ? e : cs);
@@ -44,13 +44,13 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   // Porovnání vedle sebe: data z katalogu, cena z karet (po vyplnKarty)
   function porovnani(slugy: string[]) {
     const ps = slugy.map((s) => bySlug(s)!).filter(Boolean);
-    const cena = (s: string) => Number(document.querySelector<HTMLElement>(`.karta-n[data-slug="${s}"]`)?.dataset.cena || 0);
-    const ceny = ps.map((p) => cena(p.slug)).filter((c) => c > 0);
+    const cenaZ = (s: string) => Number(document.querySelector<HTMLElement>(`.karta-n[data-slug="${s}"]`)?.dataset.cena || 0);
+    const ceny = ps.map((p) => cenaZ(p.slug)).filter((c) => c > 0);
     const min = ceny.length ? Math.min(...ceny) : 0;
     const ano = (v: boolean) => (v ? iconSvg("check", 18, 2.2, "ic ano") : '<span class="ne">–</span>');
     const L = (t: { cs: string; en: string }) => esc(en() ? t.en : t.cs);
     const radky: [string, (p: (typeof ps)[number]) => string][] = [
-      [T("Cena v termínu", "Price for your dates"), (p) => { const c = cena(p.slug); return c ? `<b class="${c === min && ps.length > 1 ? "nej" : ""}">${eur(c)}</b>` : `<span class="ne">${T("obsazeno", "booked")}</span>`; }],
+      [T("Cena v termínu", "Price for your dates"), (p) => { const c = cenaZ(p.slug); return c ? `<b class="${c === min && ps.length > 1 ? "nej" : ""}">${cena(c)}</b>` : `<span class="ne">${T("obsazeno", "booked")}</span>`; }],
       [T("Hodnocení", "Rating"), (p) => (p.rating ? `★ ${String(p.rating).replace(".", en() ? "." : ",")}` : "–")],
       [T("Hosté", "Guests"), (p) => T(`až ${p.maxGuests}`, `up to ${p.maxGuests}`)],
       [T("Ložnice", "Bedrooms"), (p) => String(p.rooms)],

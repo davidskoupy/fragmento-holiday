@@ -4,15 +4,14 @@
 import { properties, bySlug } from "../data/properties";
 import type {
   AvailabilityDay, Booking, Config, Contact, DocumentItem, Guest, PointsAccount,
-  Property, Quote, QuoteRequest, Tier, ApiError, ReviewSummary, Review, GuideReply, GuideMessage,
+  Property, Quote, QuoteRequest, Tier, Currency, ApiError, ReviewSummary, Review, GuideReply, GuideMessage,
 } from "./types";
 import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText, TEPLO_V_ZIME, proOf, proByKey } from "../data/extras";
 
 export const config: Config = {
   phase: 1,
   holdMinutes: 15,          // [doplní klient] délka držení termínu
-  czkRate: 25,
-  pointValue: 0.03,         // 100 bodů = 3 €
+  pointValue: { CZK: 0.75, EUR: 0.03 }, // 100 bodů = 3 € = 75 Kč (1 € = 25 Kč pevně pro body)
   contact: { phone: "+420 604 827 601", email: "info@fragmento.cz" },
 };
 
@@ -40,6 +39,12 @@ const wait = (ms = 250) => new Promise((r) => setTimeout(r, ms));
 function fail(code: ApiError["code"], message: string): never { throw { code, message } as ApiError; }
 async function net() { await wait(); if (scenario() === "sit") fail("NETWORK", "Spojení se nepodařilo."); }
 
+/** Měna, kterou si host zvolil v patičce (backend dostane ?currency=). */
+export const currency = (): Currency => (typeof document !== "undefined" && document.documentElement.dataset.mena === "EUR" ? "EUR" : "CZK");
+/** Body: 1 bod za 1 € nebo za 25 Kč útraty. */
+const zaBod = (c: Currency) => (c === "CZK" ? 25 : 1);
+const zaokrouhli = (n: number, c: Currency) => (c === "CZK" ? Math.round(n / 10) * 10 : Math.round(n));
+
 // ───────── ceny a dostupnost (ukázka) ─────────
 function seasonFactor(p: Property, date: Date) {
   const m = date.getMonth() + 1;
@@ -49,10 +54,10 @@ function seasonFactor(p: Property, date: Date) {
   if (m === 12 || m <= 2) return mountain ? 1.3 : 0.9;
   return 1.0;
 }
-export function nightPrice(p: Property, day: string) {
+export function nightPrice(p: Property, day: string, c: Currency = currency()) {
   const d = parse(day);
   const weekend = d.getDay() === 5 || d.getDay() === 6 ? 1.08 : 1;
-  return Math.round(p.nightly * seasonFactor(p, d) * weekend);
+  return zaokrouhli((c === "CZK" ? p.nightlyCzk : p.nightly) * seasonFactor(p, d) * weekend, c);
 }
 /** Obsazené dny: deterministické bloky 3–7 nocí, zhruba třetina kalendáře. */
 export function isBooked(slug: string, day: string) {
@@ -69,11 +74,11 @@ export async function listProperties(): Promise<Property[]> { await net(); retur
 export async function getProperty(slug: string): Promise<Property> {
   await net(); const p = bySlug(slug); if (!p) fail("NOT_FOUND", "Nemovitost nenalezena."); return p;
 }
-export function availabilitySync(slug: string, from: string, days: number): AvailabilityDay[] {
+export function availabilitySync(slug: string, from: string, days: number, c: Currency = currency()): AvailabilityDay[] {
   const p = bySlug(slug)!; const today = iso(new Date());
   return Array.from({ length: days }, (_, i) => {
     const date = addDays(from, i);
-    return { date, available: date >= today && !isBooked(slug, date) && !extraBooked(slug, date), price: nightPrice(p, date) };
+    return { date, available: date >= today && !isBooked(slug, date) && !extraBooked(slug, date), price: nightPrice(p, date, c) };
   });
 }
 export async function getAvailability(slug: string, from: string, days: number) { await net(); return availabilitySync(slug, from, days); }
@@ -102,26 +107,30 @@ export function nextFree(slug: string, from: string, nights: number, limit = 180
 /** plain = bez úrovně a bodů hosta (pro ukázkové pobyty, jinak by se počítání zacyklilo). */
 export function quoteSync(r: QuoteRequest, plain = false): Quote {
   const p = bySlug(r.slug)!;
+  const c = r.currency ?? currency();
   const nights = nightsBetween(r.checkIn, r.checkOut);
-  const stay = availabilitySync(r.slug, r.checkIn, nights).reduce((s, d) => s + d.price, 0);
-  const cleaning = p.type === "vila" ? 90 : 55;
+  const stay = availabilitySync(r.slug, r.checkIn, nights, c).reduce((s, d) => s + d.price, 0);
+  const cleaning = c === "CZK" ? (p.type === "vila" ? 2200 : 1350) : p.type === "vila" ? 90 : 55;
   const total = stay + cleaning;
   const tier = plain ? null : currentTier();
   const acct = !plain && r.usePoints ? pointsSync() : null;
-  const pointsUsed = r.usePoints && acct ? Math.min(acct.balance, Math.floor(total / config.pointValue)) : 0;
-  const pointsDiscount = Math.round(pointsUsed * config.pointValue * 100) / 100;
+  const pointsUsed = r.usePoints && acct ? Math.min(acct.balance, Math.floor(total / config.pointValue[c])) : 0;
+  const pointsDiscount = Math.round(pointsUsed * config.pointValue[c] * 100) / 100;
   const toPay = Math.round((total - pointsDiscount) * 100) / 100;
-  const pointsEarned = Math.floor(toPay) * (tier?.multiplier ?? 1);
+  const pointsEarned = Math.floor(toPay / zaBod(c)) * (tier?.multiplier ?? 1);
+  const taxa = p.touristTax;
+  const dospeli = r.adults, deti = r.children;
+  const touristTaxEstimate = taxa ? Math.round(taxa.perPersonNight[c] * nights * (dospeli + (taxa.childrenFreeUnder ? 0 : deti)) * 100) / 100 : undefined;
   return {
-    slug: r.slug, checkIn: r.checkIn, checkOut: r.checkOut, nights, guests: r.adults + r.children,
+    slug: r.slug, checkIn: r.checkIn, checkOut: r.checkOut, nights, guests: r.adults + r.children, currency: c,
     lines: [
       { label: { cs: `Ubytování, ${nights} ${nights === 1 ? "noc" : nights < 5 ? "noci" : "nocí"}`, en: `Stay, ${nights} night${nights === 1 ? "" : "s"}` }, amount: stay },
       { label: { cs: "Závěrečný úklid a povlečení", en: "Final cleaning and linen" }, amount: cleaning },
     ],
     total, pointsUsed, pointsDiscount, toPay, pointsEarned,
-    pointsEarnedValue: Math.round(pointsEarned * config.pointValue * 100) / 100,
-    czkApprox: Math.round((toPay * config.czkRate) / 100) * 100,
-    touristTaxNote: { cs: "Pobytová taxa se platí na místě podle místních pravidel.", en: "Tourist tax is paid on site under local rules." },
+    pointsEarnedValue: Math.round(pointsEarned * config.pointValue[c] * 100) / 100,
+    touristTaxNote: taxa?.note ?? { cs: "Pobytová taxa se platí na místě podle místních pravidel.", en: "Tourist tax is paid on site under local rules." },
+    touristTaxEstimate,
     freeCancelUntil: addDays(r.checkIn, -30),
   };
 }
@@ -131,7 +140,15 @@ export async function createQuote(r: QuoteRequest) { await net(); return quoteSy
 const DRAFT = "fh-rozpracovana";
 const BOOKINGS = "fh-rezervace";
 
-export const draft = (): Booking | null => store.get<Booking | null>(DRAFT, null);
+export const draft = (): Booking | null => {
+  const b = store.get<Booking | null>(DRAFT, null);
+  // Host přepnul měnu uprostřed rezervace: kalkulaci přepočítáme z ceníku v nové měně.
+  if (b && b.quote.currency !== currency() && (b.status === "koncept" || b.status === "drzi_se")) {
+    const q = b.quote; b.quote = quoteSync({ slug: q.slug, checkIn: q.checkIn, checkOut: q.checkOut, adults: q.guests, children: 0, usePoints: q.pointsUsed > 0 });
+    store.set(DRAFT, b);
+  }
+  return b;
+};
 const saveDraft = (b: Booking | null) => (b ? store.set(DRAFT, b) : store.del(DRAFT));
 
 export async function startBooking(r: QuoteRequest): Promise<Booking> {
@@ -139,7 +156,7 @@ export async function startBooking(r: QuoteRequest): Promise<Booking> {
   if (!rangeFree(r.slug, r.checkIn, r.checkOut)) fail("TERM_TAKEN", "Termín je obsazený.");
   const year = parse(r.checkIn).getFullYear();
   const id = `FH-${year}-${String(1000 + (hash(r.slug + r.checkIn + Date.now()) % 9000))}`;
-  const b: Booking = { id, status: "koncept", quote: quoteSync(r), createdAt: new Date().toISOString() };
+  const b: Booking = { id, status: "koncept", quote: quoteSync(r), lang: document.documentElement.lang === "en" ? "en" : "cs", createdAt: new Date().toISOString() };
   saveDraft(b); return b;
 }
 export async function updateDraft(patch: { contact?: Contact; usePoints?: boolean; guests?: { adults: number; children: number } }) {
@@ -249,7 +266,7 @@ export function pointsSync(): PointsAccount | null {
   const balance = history.filter((h) => h.state === "pripsano" || h.state === "pouzito").reduce((s, h) => s + h.points, 0);
   const pending = history.filter((h) => h.state === "ceka").reduce((s, h) => s + h.points, 0);
   const exp = history.filter((h) => h.state === "pripsano" && h.expires).sort((a, b) => (a.expires! < b.expires! ? -1 : 1))[0];
-  return { balance: Math.max(0, balance), value: Math.round(Math.max(0, balance) * config.pointValue * 100) / 100, pending, nextExpiry: exp ? { date: exp.expires!, points: exp.points } : undefined, history };
+  return { balance: Math.max(0, balance), value: Math.round(Math.max(0, balance) * config.pointValue[currency()] * 100) / 100, pending, nextExpiry: exp ? { date: exp.expires!, points: exp.points } : undefined, history };
 }
 function spendPoints(points: number, id: string) {
   const s = store.get<{ id: string; points: number; date: string }[]>("fh-pouzite-body", []);
@@ -258,8 +275,8 @@ function spendPoints(points: number, id: string) {
 
 export function documentsSync(): DocumentItem[] {
   return myBookingsSync().filter((b) => b.status !== "stornovano").flatMap((b) => {
-    const d: DocumentItem[] = [{ id: b.id + "-P", type: "potvrzeni", bookingId: b.id, date: b.createdAt.slice(0, 10), amount: b.quote.toPay }];
-    if (b.status === "probehlo") d.push({ id: b.id + "-F", type: "faktura", bookingId: b.id, date: b.quote.checkOut, amount: b.quote.toPay });
+    const d: DocumentItem[] = [{ id: b.id + "-P", type: "potvrzeni", bookingId: b.id, date: b.createdAt.slice(0, 10), amount: b.quote.toPay, currency: b.quote.currency }];
+    if (b.status === "probehlo") d.push({ id: b.id + "-F", type: "faktura", bookingId: b.id, date: b.quote.checkOut, amount: b.quote.toPay, currency: b.quote.currency });
     return d;
   });
 }
@@ -306,7 +323,7 @@ export async function askGuide(slug: string, message: string, _history: GuideMes
   else if (/pes|psa|dog|pet/.test(q)) text = L("Psy zatím nepřijímáme. Pokud je to pro vás důležité, napište nám a zeptáme se majitele.", "We don’t accept dogs yet. If it matters to you, write to us and we’ll ask the owner.");
   else if (/prác|prac|wifi|work/.test(q)) text = L(`Wi-Fi je ve všech našich nemovitostech. ${name} je klidné místo, na práci s výhledem ideální.`, `Wi-Fi is in all our properties. ${name} is quiet and good for working with a view.`);
   else if (/výlet|vylet|okolí|okoli|tip|trip|do |see/.test(q)) text = L(`Z okolí doporučujeme: ${tips.join(", ")}. Blízko je také ${near.slice(0, 2).join(" a ")}.`, `Around here we recommend: ${tips.join(", ")}. Also close: ${near.slice(0, 2).join(" and ")}.`);
-  else if (/cen|price|kolik|cost|levn/.test(q)) text = L("Cena v kalendáři je celková za noc a úklid i prádlo jsou v ceně. Napřímo je vždy levnější než na Bookingu nebo Airbnb, protože neplatíme provizi.", "The calendar shows the full nightly price; cleaning and linen are included. Booking direct is always cheaper than Booking or Airbnb because there is no commission.");
+  else if (/cen|price|kolik|cost|levn/.test(q)) text = L("V kalendáři je cena za noc. Celková cena pobytu už zahrnuje i závěrečný úklid a prádlo, na místě se platí jen pobytová taxa obce. Napřímo neplatíme provizi platformám, proto je to levnější než na Bookingu nebo Airbnb.", "The calendar shows the nightly price. The total for your stay already includes final cleaning and linen; only the local tourist tax is paid on site. Booking direct has no platform commission, so it costs less than on Booking or Airbnb.");
   else text = L(`${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} Mohu poradit s výlety, cestou, vybavením nebo s tím, jestli se místo hodí pro děti.`, `${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} I can help with trips, getting there, amenities or whether it suits kids.`);
   return { text, suggestions: lang === "en" ? ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] : ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"] };
 }
@@ -328,7 +345,7 @@ function generalGuide(q: string, L: (cs: string, en: string) => string, lang: "c
   else if (/moř|mor|pláž|plaz|sea|beach/.test(q)) text = L(`K moři: ${pick((x) => x.amenities.includes("more"))}. Jadran je nejblíž autem, Thajsko a Bali jsou ideální v zimě.`, `By the sea: ${pick((x) => x.amenities.includes("more"))}. The Adriatic is closest by car; Thailand and Bali are best in winter.`);
   else if (/tepl|zim|tropy|warm|winter|tropic/.test(q)) text = L(`Když u nás sněží, doporučujeme vily v Thajsku a na Bali: ${pick((x) => TEPLO_V_ZIME.includes(x.country))}.`, `When it snows here, try our villas in Thailand and Bali: ${pick((x) => TEPLO_V_ZIME.includes(x.country))}.`);
   else if (/dět|det|rodin|kid|family/.test(q)) text = L(`Pro rodiny se hodí místa s bazénem a víc pokoji: ${pick((x) => x.maxGuests >= 6)}.`, `Good for families: ${pick((x) => x.maxGuests >= 6)}.`);
-  else if (/cen|levn|booking|airbnb|price|cheap/.test(q)) text = L("Napřímo u nás je pobyt vždy levnější než na Bookingu nebo Airbnb, protože neplatíme provizi platformám. Cena je celková, úklid i prádlo jsou v ceně.", "Booking direct is always cheaper than Booking or Airbnb because there is no platform commission. Prices are all-in, cleaning and linen included.");
+  else if (/cen|levn|booking|airbnb|price|cheap/.test(q)) text = L("Napřímo neplatíme provizi platformám, proto je pobyt u nás levnější než na Bookingu nebo Airbnb. Celková cena zahrnuje úklid i prádlo, na místě se platí jen pobytová taxa obce.", "Booking direct has no platform commission, so your stay costs less than on Booking or Airbnb. The total includes cleaning and linen; only the local tourist tax is paid on site.");
   else if (/storno|zruš|zrus|cancel/.test(q)) text = L("Do 30 dnů před příjezdem zrušíte zdarma, od 30 do 8 dnů vracíme 50 %.", "Free cancellation up to 30 days before arrival; 50 % refund from 30 to 8 days.");
   else text = L("Rád pomůžu vybrat. Napište, jestli chcete hory, moře nebo teplo v zimě, kolik vás pojede a kdy. Na detailu každého místa se mě pak můžete ptát na konkrétní apartmán a okolí.", "Happy to help you choose. Tell me if you want mountains, the sea or warmth in winter, how many of you and when. On each property page you can ask me about that place and its surroundings.");
   return { text, suggestions: lang === "en" ? ["Just the two of us", "Sea with kids", "With friends", "Warm in winter"] : ["Jedeme ve dvou", "K moři s dětmi", "S partou přátel", "Teplo v zimě"] };

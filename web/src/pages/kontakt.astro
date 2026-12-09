@@ -1,11 +1,12 @@
 ---
+import { KONTAKT } from "../config/web";
 import Layout from "../layouts/Layout.astro";
 import ObsahNav from "../components/ObsahNav.astro";
 import KontaktOsoba from "../components/KontaktOsoba.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
-<Layout title="Kontakt" description="Telefon, e-mail a kontaktní formulář Fragmento Holiday." css={["obsah"]} js={["objevovani"]} active="kontakt">
+<Layout title={{ cs: "Kontakt", en: "Contact" }} description={{ cs: "Telefon, e-mail a kontaktní formulář Fragmento Holiday.", en: "Phone, email and contact form for Fragmento Holiday." }} css={["obsah"]} js={["objevovani"]} active="kontakt">
 <main id="obsah">
 <ObsahNav aktivni="kontakt" />
 <section class="sekce" aria-labelledby="kontakt-h">
@@ -22,7 +23,8 @@ const u = (p: string) => b + p;
         <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-email")}/></svg>
         <h2 class="h3" id="k-mail" data-en="Email">E-mail</h2>
         <p class="kontakt-cislo"><a href="mailto:info@fragmento.cz">info@fragmento.cz</a></p>
-        <p data-en="We reply on working days, usually by the next day.">Odpovídáme v pracovní dny, obvykle do druhého dne.</p>
+        <p><b data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</b></p>
+        <p data-en="We speak Czech and English. Emails get a reply on working days, usually by the next day.">Mluvíme česky a anglicky. Na e-maily odpovídáme v pracovní dny, obvykle do druhého dne.</p>
       </article>
       <article class="karta-info" aria-labelledby="k-fir">
         <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg>

@@ -696,6 +696,25 @@ body:has(.filtry.otevreno) .pruvodce-plovak, body:has(dialog[open]) .pruvodce-pl
 .obsah-dalsi small { display: block; color: var(--text-2); font-size: var(--t2); margin-top: 2px; }
 @media (max-width: 559px) { .por-tab thead th { min-width: 150px; } .por-tab thead th:first-child, .por-tab tbody th { min-width: 92px; max-width: 110px; white-space: normal; } .por-tab thead img { aspect-ratio: 3 / 2; } .por-tab th, .por-tab td { padding: 10px; } }
 
+/* ── Jazyk a měna (lokalizace) ───────────────────────────────
+   Jazyk = samostatná doména, přepínač je odkaz na protějšek stránky.
+   Měna = volba hosta, ceny z buildu mají obě varianty a CSS ukáže jednu. */
+html[data-mena="CZK"] .m-eur, html[data-mena="EUR"] .m-czk { display: none; }
+.prepinace { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.jazyky a, .meny button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--tm-linka-2); background: transparent; color: var(--tm-3); font: inherit; font-size: var(--t2); text-decoration: none; cursor: pointer; }
+.jazyky a[aria-current="true"], .meny button[aria-pressed="true"] { border-color: var(--s200); color: var(--tm-1); background: var(--tm-plocha-1); font-weight: 600; }
+.jazyky a:focus-visible, .meny button:focus-visible { outline: 2px solid var(--s200); outline-offset: 2px; }
+.meny { display: inline-flex; gap: 6px; }
+.pata-rez .prepinace { margin-left: auto; }
+.pata-rez .jazyky a, .pata-rez .meny button { color: var(--text-2); border-color: var(--linka); }
+.pata-rez .jazyky a[aria-current="true"], .pata-rez .meny button[aria-pressed="true"] { color: var(--text); border-color: var(--akcent); background: none; }
+@media (max-width: 559px) { .pata-rez .prepinace { margin-left: 0; } }
+.p2-hodiny { font-size: 14px; opacity: .8; }
+.rozpis .r-pozn dd, .r-pozn dd { margin: -4px 0 6px; font-size: 13px; color: var(--text-2); grid-column: 1 / -1; }
+.tel-pole { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 8px; }
+.faktura { display: grid; gap: var(--m-3, 12px); margin-top: 8px; padding: 14px; border: 1px solid var(--linka); border-radius: var(--r-m, 12px); }
+.pravidla2 li small { font-size: 13px; color: var(--text-2); }
+.rec-jazyk { display: block; margin-top: 6px; font-size: 13px; color: var(--text-2); }
 /* ═══════════════ MENU: 3 MEGAMENU STEJNÉ STAVBY ═══════════════ */
 .hl2 .mega-info { grid-template-columns: 1.3fr 1.3fr 1.1fr; }
 .mega-popisy a { align-items: flex-start; min-height: 0; padding: 10px; }

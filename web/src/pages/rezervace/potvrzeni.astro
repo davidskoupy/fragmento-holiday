@@ -4,7 +4,7 @@ import RezKroky from "../../components/RezKroky.astro";
 import RezSouhrn from "../../components/RezSouhrn.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Layout title="Rezervace potvrzena" css={["rezervace"]} header="rez">
+<Layout title={{ cs: "Rezervace potvrzena", en: "Booking confirmed" }} css={["rezervace"]} header="rez">
 <main id="obsah" class="rez">
 <div class="wrap">
   <RezKroky krok={4} />

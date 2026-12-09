@@ -2,9 +2,14 @@
 import Layout from "../../layouts/Layout.astro";
 import RezKroky from "../../components/RezKroky.astro";
 import RezSouhrn from "../../components/RezSouhrn.astro";
+import { LANG } from "../../config/web";
+import { seznamZemi } from "../../data/zeme";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const { top, zbytek } = seznamZemi(LANG);
+const volby = (z: typeof top) => z.map((x) => `<option value="${x.iso}" data-tel="${x.tel}">${x[LANG]}</option>`).join("");
+const predvolby = [...top, ...zbytek].filter((x, i, a) => a.findIndex((y) => y.tel === x.tel) === i).map((x) => `<option value="${x.tel}" data-iso="${x.iso}">${x.iso} ${x.tel}</option>`).join("");
 ---
-<Layout title="Rezervace: údaje" css={["rezervace"]} header="rez">
+<Layout title={{ cs: "Rezervace: údaje", en: "Booking: your details" }} css={["rezervace"]} header="rez">
 <main id="obsah" class="rez">
 <div class="wrap">
   <RezKroky krok={2} />
@@ -29,21 +34,44 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             <p class="hlaska-pole" hidden data-en="Please enter a valid email, for example jana@example.com.">Zadejte prosím platný e-mail, například jana@example.com.</p>
           </div>
           <div class="pole">
+            <label for="u-zeme" data-en="Country of residence">Země bydliště</label>
+            <select class="vstup" id="u-zeme" name="country" autocomplete="country" required aria-describedby="u-zeme-n">
+              <option value="" data-en="Choose a country">Vyberte zemi</option>
+              <Fragment set:html={volby(top)} />
+              <option disabled>──────────</option>
+              <Fragment set:html={volby(zbytek)} />
+            </select>
+            <p class="napoveda" id="u-zeme-n" data-en="We need it for the receipt and for registering guests as local law requires.">Potřebujeme ji na doklad a k ohlášení hostů podle místních předpisů.</p>
+            <p class="hlaska-pole" hidden data-en="Please choose your country.">Vyberte prosím zemi.</p>
+          </div>
+          <div class="pole">
             <label for="u-tel" data-en="Phone">Telefon</label>
-            <input class="vstup" id="u-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="u-tel-n">
-            <p class="napoveda" id="u-tel-n" data-en="With the country code, so we can reach you about your arrival.">S předvolbou země, ať se vám dovoláme kvůli příjezdu.</p>
-            <p class="hlaska-pole" hidden data-en="Please enter your phone number with the country code.">Zadejte prosím telefon s předvolbou.</p>
+            <div class="tel-pole">
+              <select class="vstup" id="u-predvolba" name="dial" aria-label="Předvolba" data-en-label="Country code" autocomplete="tel-country-code"><Fragment set:html={predvolby} /></select>
+              <input class="vstup" id="u-tel" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required aria-describedby="u-tel-n">
+            </div>
+            <p class="napoveda" id="u-tel-n" data-en="So we can reach you about your arrival.">Ať se vám dovoláme kvůli příjezdu.</p>
+            <p class="hlaska-pole" hidden data-en="Please enter your phone number.">Zadejte prosím telefonní číslo.</p>
           </div>
           <div class="pole">
             <label for="u-pozn"><span data-en="Note for us">Poznámka pro nás</span> <span class="nepovinne" data-en="optional">nepovinné</span></label>
             <textarea class="vstup" id="u-pozn" name="note" rows="3" aria-describedby="u-pozn-n"></textarea>
             <p class="napoveda" id="u-pozn-n" data-en="For example, your arrival time or a cot.">Například čas příjezdu nebo dětská postýlka.</p>
           </div>
+          <label class="souhlas"><input type="checkbox" name="invoice" data-faktura-prepni><span data-en="I need an invoice for a company">Chci fakturu na firmu</span></label>
+          <div class="faktura" data-faktura hidden>
+            <div class="pole"><label for="u-firma" data-en="Company name">Název firmy</label><input class="vstup" id="u-firma" name="company" autocomplete="organization" data-povinne-faktura><p class="hlaska-pole" hidden data-en="Please fill in the company name.">Vyplňte prosím název firmy.</p></div>
+            <div class="dva-sloupce">
+              <div class="pole"><label for="u-ico"><span data-en="Company reg. no.">IČO</span> <span class="nepovinne" data-en="optional">nepovinné</span></label><input class="vstup" id="u-ico" name="companyId" inputmode="numeric"></div>
+              <div class="pole"><label for="u-dic"><span data-en="VAT number">DIČ</span> <span class="nepovinne" data-en="optional">nepovinné</span></label><input class="vstup" id="u-dic" name="vatId" placeholder="CZ12345678" data-en-placeholder="e.g. DE123456789"></div>
+            </div>
+            <div class="pole"><label for="u-adresa" data-en="Billing address">Fakturační adresa</label><textarea class="vstup" id="u-adresa" name="address" rows="2" autocomplete="street-address" data-povinne-faktura></textarea><p class="hlaska-pole" hidden data-en="Please fill in the billing address.">Vyplňte prosím fakturační adresu.</p></div>
+          </div>
         </section>
         <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b data-en="You’ll register the other guests later">Ostatní hosty zaregistrujete později</b><p data-en="After payment we’ll ask for their details in your account, no later than 7 days before arrival. We don’t need them now.">Po zaplacení vás požádáme o jejich údaje ve vašem účtu, nejpozději 7 dní před příjezdem. Teď je nepotřebujeme.</p></div>
         <section class="rez-blok" aria-labelledby="s-h">
           <header><h2 class="h2r" id="s-h" data-en="Terms">Podmínky</h2></header>
-          <label class="souhlas"><input type="checkbox" name="terms" required><span data-en={`I agree with the <a href="${b}storno-a-podminky/">booking and cancellation terms</a> and have read how my data is processed.`} set:html={`Souhlasím s <a href="${b}storno-a-podminky/">podmínkami rezervace a storna</a> a seznámil(a) jsem se se zpracováním údajů.`} /></label>
+          <label class="souhlas"><input type="checkbox" name="terms" required><span data-en={`I agree with the <a href="${b}storno-a-podminky/">booking and cancellation terms</a> and have read <a href="${b}ochrana-osobnich-udaju/">how my data is processed</a>.`} set:html={`Souhlasím s <a href="${b}storno-a-podminky/">podmínkami rezervace a storna</a> a seznámil(a) jsem se se <a href="${b}ochrana-osobnich-udaju/">zpracováním údajů</a>.`} /></label>
           <p class="hlaska-pole" hidden data-souhlas-chyba data-en="Please agree to the terms to continue.">Pro pokračování prosím potvrďte souhlas s podmínkami.</p>
           <label class="souhlas"><input type="checkbox" name="marketing"><span><span data-en="Send me ideas for my next stay">Posílejte mi tipy na další pobyt</span><small data-en="Optional. You can withdraw it any time in your account.">Nepovinné. Souhlas můžete kdykoli odvolat ve svém účtu.</small></span></label>
         </section>
@@ -62,32 +90,54 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   import { vyplnSouhrn, hlaska } from "../../scripts/souhrn";
   import { nextFree, addDays, resetDraftStatus } from "../../api/mock";
   import { bySlug } from "../../data/properties";
-  import { $, $$, t, eur, nightsWord, url, range, onLang } from "../../scripts/ui";
+  import { $, $$, t, cena, nightsWord, url, range, onLang } from "../../scripts/ui";
   import type { ApiError } from "../../api/types";
 
   const d = api.draft();
   if (!d) location.replace(url("hledani/"));
   const form = $<HTMLFormElement>("[data-form]")!;
-  const kresli = () => { const b = api.draft(); if (!b) return; vyplnSouhrn(b.quote); $("[data-ak-cena]")!.innerHTML = eur(b.quote.total); $("[data-ak-popis]")!.innerHTML = `${nightsWord(b.quote.nights)} · ${t("celková cena", "total price")}`; };
+  const kresli = () => { const b = api.draft(); if (!b) return; vyplnSouhrn(b.quote); $("[data-ak-cena]")!.innerHTML = cena(b.quote.total, b.quote.currency); $("[data-ak-popis]")!.innerHTML = `${nightsWord(b.quote.nights)} · ${t("celková cena", "total price")}`; };
   kresli(); onLang(kresli);
   // předvyplnit z rozpracované rezervace nebo z přihlášení
   const g = api.session(); const c = d?.contact;
   const set = (n: string, v?: string) => { const el = form.elements.namedItem(n) as HTMLInputElement | null; if (el && v) el.value = v; };
-  set("firstName", c?.firstName ?? g?.firstName); set("lastName", c?.lastName ?? g?.lastName); set("email", c?.email ?? g?.email); set("phone", c?.phone ?? g?.phone); set("note", c?.note);
+  set("firstName", c?.firstName ?? g?.firstName); set("lastName", c?.lastName ?? g?.lastName); set("email", c?.email ?? g?.email); set("note", c?.note);
 
-  function over(el: HTMLInputElement) {
+  // Země a předvolba: česky předvybrané Česko, anglicky podle jazyka prohlížeče (en-GB → GB).
+  const zeme = $<HTMLSelectElement>("#u-zeme")!, predvolba = $<HTMLSelectElement>("#u-predvolba")!, tel = $<HTMLInputElement>("#u-tel")!;
+  const maZemi = (iso: string) => [...zeme.options].some((o) => o.value === iso);
+  const zProhlizece = navigator.languages.map((l) => l.split("-")[1]?.toUpperCase()).find((r) => r && maZemi(r));
+  zeme.value = c?.country && maZemi(c.country) ? c.country : document.documentElement.lang === "en" ? zProhlizece ?? "" : "CZ";
+  const nastavPredvolbu = () => { const o = zeme.selectedOptions[0]; if (o?.dataset.tel) predvolba.value = o.dataset.tel; };
+  nastavPredvolbu();
+  zeme.addEventListener("change", () => { if (!tel.value.trim()) nastavPredvolbu(); over(zeme); });
+  // uložený telefon v E.164 rozdělíme na předvolbu a číslo
+  const ulozeny = c?.phone ?? g?.phone ?? "";
+  if (ulozeny) {
+    const pr = [...predvolba.options].map((o) => o.value).sort((a, z) => z.length - a.length).find((v) => ulozeny.replace(/\s/g, "").startsWith(v));
+    if (pr) { predvolba.value = pr; tel.value = ulozeny.replace(/\s/g, "").slice(pr.length); } else tel.value = ulozeny;
+  }
+  // Faktura na firmu
+  const fakturaPrepni = $<HTMLInputElement>("[data-faktura-prepni]")!, faktura = $("[data-faktura]")!;
+  const fakturaStav = () => { faktura.hidden = !fakturaPrepni.checked; $$<HTMLInputElement>("[data-povinne-faktura]", faktura).forEach((el) => (el.required = fakturaPrepni.checked)); };
+  if (c?.invoice) { fakturaPrepni.checked = true; set("company", c.invoice.company); set("companyId", c.invoice.companyId); set("vatId", c.invoice.vatId); set("address", c.invoice.address); }
+  fakturaPrepni.addEventListener("change", fakturaStav); fakturaStav();
+  /** Telefon v jednotném tvaru E.164, např. +420604827601 */
+  const e164 = () => { const n = tel.value.replace(/[^\d+]/g, ""); return n.startsWith("+") ? n : predvolba.value + n.replace(/^0+/, ""); };
+
+  function over(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
     const v = el.value.trim();
-    const ok = el.type === "email" ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : el.type === "tel" ? v.replace(/\D/g, "").length >= 9 : v.length > 0;
+    const ok = el.type === "email" ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : el.type === "tel" ? v.replace(/\D/g, "").length >= 6 : v.length > 0;
     const pole = el.closest(".pole")!; pole.classList.toggle("chyba", !ok);
     const h = pole.querySelector<HTMLElement>(".hlaska-pole"); if (h) h.hidden = ok;
     if (ok) el.removeAttribute("aria-invalid"); else el.setAttribute("aria-invalid", "true");
     return ok;
   }
-  $$<HTMLInputElement>("input[required]:not([type=checkbox])", form).forEach((el) => el.addEventListener("blur", () => el.value && over(el)));
+  $$<HTMLInputElement>("input[required]:not([type=checkbox]), [data-povinne-faktura]", form).forEach((el) => el.addEventListener("blur", () => el.value && over(el)));
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const pole = $$<HTMLInputElement>("input[required]:not([type=checkbox])", form);
+    const pole = $$<HTMLInputElement>("input[required]:not([type=checkbox]), select[required], textarea[required]", form);
     const vysledky = pole.map(over);
     const souhlas = (form.elements.namedItem("terms") as HTMLInputElement).checked;
     $("[data-souhlas-chyba]")!.hidden = souhlas;
@@ -95,7 +145,8 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     const f = new FormData(form);
     const btn = $<HTMLButtonElement>("[data-dal]")!; btn.setAttribute("aria-busy", "true"); btn.disabled = true;
     try {
-      await api.updateDraft({ contact: { firstName: String(f.get("firstName")), lastName: String(f.get("lastName")), email: String(f.get("email")).trim(), phone: String(f.get("phone")), country: "CZ", note: String(f.get("note") || "") } });
+      await api.updateDraft({ contact: { firstName: String(f.get("firstName")), lastName: String(f.get("lastName")), email: String(f.get("email")).trim(), phone: e164(), country: String(f.get("country")), note: String(f.get("note") || ""),
+        invoice: fakturaPrepni.checked ? { company: String(f.get("company")).trim(), companyId: String(f.get("companyId") || "").trim() || undefined, vatId: String(f.get("vatId") || "").trim() || undefined, address: String(f.get("address")).trim() } : undefined } });
       await api.hold();
       location.href = url("rezervace/platba/");
     } catch (err) {
