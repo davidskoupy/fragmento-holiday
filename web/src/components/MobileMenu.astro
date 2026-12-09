@@ -1,6 +1,7 @@
 ---
 // Mobilní nabídka: stejné tři oddíly jako megamenu na počítači, rozbalují se po jednom.
 import Icon from "./Icon.astro";
+import KontaktOsoba from "./KontaktOsoba.astro";
 import { SEKCE, STRANKY, KONTAKT } from "../data/nav";
 import { properties, countries as ZEME } from "../data/properties";
 import { CATEGORIES, continentsInUse, countryOf, PRO, proCount, TEPLO_V_ZIME } from "../data/extras";
@@ -42,7 +43,7 @@ const zalozky = [
       </ul>
     </details>)}
   </nav>
-  <div class="md-kontakt"><a href={KONTAKT.telHref}><Icon n="phone" s={18} />{KONTAKT.tel}</a><a href={`mailto:${KONTAKT.email}`}><Icon n="mail" s={18} />{KONTAKT.email}</a></div>
+  <div class="md-kontakt"><KontaktOsoba varianta="radek" /></div>
   <div class="md-ucet"><a class="btn ghost" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
 </dialog>
 <script>

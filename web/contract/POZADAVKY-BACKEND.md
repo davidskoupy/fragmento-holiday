@@ -48,6 +48,13 @@ a přes magic link skončil ve stejném účtu. Pak přesměrovat na `redirect?t
 token ověří stejně jako magic link (`/auth/verify`). Seznam: přihlášení přes Seznam.cz (OAuth 2.0).
 Apple: pozor na skrytý e-mail (privaterelay), účet párovat i podle Apple ID.
 
+## 8. Fotky a videa od hostů, video od správce
+- `Property.guestMedia`: fotky (a videa) od hostů `{ type, src, poster?, author, country?, date }`.
+  Host je nahraje v účtu po pobytu (nový endpoint `POST /me/bookings/{id}/media`), správce
+  je schválí, teprve pak se zobrazí. Ukládat jen křestní jméno a zemi, souhlas s uveřejněním.
+- `Property.managerVideo`: krátké video ze správy místa `{ src, poster, duration, author, recordedAt }`,
+  ideálně do 2 minut, 16:9, s náhledem. Dnes všude stejné ukázkové `video/intro.mp4`.
+
 ## Co je dnes ukázkové
-Ceny, dostupnost a hodnocení (doplnky.json) a vše v bodech 1 až 5 (ukazkova-data.json).
+Ceny, dostupnost a hodnocení (doplnky.json) a vše v bodech 1 až 5 a 8 (ukazkova-data.json).
 Nemovitosti, fotky a popisy jsou skutečné z produkčního katalogu fragmento.cz.

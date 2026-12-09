@@ -34,3 +34,9 @@ export const sekceOf = (k: SekceKlic) => SEKCE.find((s) => s.k === k)!;
 /** Informační stránky pro „Mohlo by vás zajímat“ (bez účtu a registrace). */
 export const INFO_STRANKY = ["jak-to-funguje", "standard", "vernostni-program", "pomoc", "storno-a-podminky", "kontakt"].map((k) => STRANKY[k]);
 export const KONTAKT = { tel: "+420 604 827 601", telHref: "tel:+420604827601", email: "info@fragmento.cz" };
+/** Přímý kontakt na člověka. WhatsApp: zatím stejné číslo jako telefon, až dorazí vlastní, změnit jen tady. */
+export const OSOBA = {
+  jmeno: "Lenka Šídla", krestni: "Lenka", foto: "assets/img/lenka.webp",
+  role: { cs: "Vaše kontaktní osoba", en: "Your contact person" },
+  whatsapp: "420604827601",
+};

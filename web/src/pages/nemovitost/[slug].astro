@@ -3,6 +3,8 @@ import Layout from "../../layouts/Layout.astro";
 import SearchDialog from "../../components/SearchDialog.astro";
 import PropertyCard from "../../components/PropertyCard.astro";
 import Icon from "../../components/Icon.astro";
+import KontaktOsoba from "../../components/KontaktOsoba.astro";
+import { OSOBA } from "../../data/nav";
 import { properties, countries } from "../../data/properties";
 import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod, MISTNOSTI, mistnostFotky, posteleText, DETI, faqOf } from "../../data/extras";
 import type { Property } from "../../api/types";
@@ -34,6 +36,13 @@ const ovDatum = ov ? { cs: `${MESIC[Number(ov.checkedAt.slice(5, 7)) - 1]} ${ov.
 const loznice = (p.bedrooms ?? []).map((l, i) => ({ i, text: posteleText(l.beds), foto: l.photo != null ? p.photos[l.photo] : null }));
 const deti = p.kids ? DETI.filter((d) => (p.kids as Record<string, boolean | null | undefined>)[d.key] != null).map((d) => ({ ...d, ma: !!(p.kids as Record<string, boolean | null | undefined>)[d.key] })) : [];
 const faq = faqOf(p);
+// fotky a video od hostů a video od správce
+const koren = b.replace(/app\/$/, "");
+const media = (x: string) => (/^https?:/.test(x) ? x : koren + x);
+const hostMedia = p.guestMedia ?? [];
+const vid = p.managerVideo;
+const mesicT = (d: string) => ({ cs: `${MESIC[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`, en: `${MONTH[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}` });
+const delkaT = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const hodiSe = PRO.filter((g) => proP.includes(g.key)).map((g) => ({ g, d: proDuvod(p, g.key) }));
 const pes = p.amenities.includes("pes");
 const podobne = properties.filter((x) => x.slug !== p.slug).sort((a, z) => Number(z.country === p.country || z.amenities.some((v) => p.amenities.includes(v))) - Number(a.country === p.country || a.amenities.some((v) => p.amenities.includes(v)))).slice(0, 3);
@@ -165,6 +174,26 @@ const fakta = [
         </div>
       </section>
 
+      {(vid || hostMedia.length > 0) && <section id="od-hostu" aria-labelledby="oh-h">
+        <h2 id="oh-h" data-en="What it’s really like">Jak to tam vypadá doopravdy</h2>
+        <p class="oh-perex" data-en="No stock footage. A video we shot on site and photos guests took during their stay.">Žádné fotobanky. Video, které jsme natočili na místě, a fotky, které pořídili hosté během pobytu.</p>
+        {vid && <figure class="oh-video">
+          <video controls preload="none" playsinline poster={vid.poster ? media(vid.poster) : undefined} src={media(vid.src)}></video>
+          <figcaption><img src={u(OSOBA.foto)} alt="" width="240" height="240" loading="lazy"><span><b data-en={`${vid.author} filmed it on site`}>{`Natočila ${vid.author} na místě`}</b><small data-en={`${mesicT(vid.recordedAt).en} · ${delkaT(vid.duration)}`}>{`${mesicT(vid.recordedAt).cs} · ${delkaT(vid.duration)}`}</small></span></figcaption>
+        </figure>}
+        {hostMedia.length > 0 && <>
+          <h3 class="oh-h3" data-en="Photos from guests">Fotky od hostů</h3>
+          <ul class="oh-mrizka">{hostMedia.map((m, i) => <li><button type="button" class="oh-foto" data-oh-index={i} data-oh-text={`${m.author} · ${mesicT(m.date).cs}`} aria-label={`Fotka od hosta ${m.author}`} data-en-label={`Photo by guest ${m.author}`}><img src={m.src} alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor">{m.country && <svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${m.country}`)}/></svg>}<b>{m.author}</b><span data-en={mesicT(m.date).en}>{mesicT(m.date).cs}</span></p></li>)}</ul>
+          <p class="oh-nahrat"><Icon n="photo" s={18} /><span data-en="Stayed here? Add your photos in your account after your stay.">Byli jste tu? Po pobytu můžete přidat své fotky ve svém účtu.</span></p>
+        </>}
+        <dialog class="oh-dlg" data-oh-dlg aria-label="Fotka od hosta" data-en-label="Guest photo">
+          <button type="button" class="ikona-btn oh-zavrit" data-oh-zavrit aria-label="Zavřít" data-en-label="Close"><Icon n="close" s={22} /></button>
+          <img data-oh-img alt="">
+          <p data-oh-popis></p>
+        </dialog>
+      </section>}
+
       <section id="recenze" aria-labelledby="rec-h">
         <h2 id="rec-h" data-en="Guest reviews">Hodnocení hostů</h2>
         <div data-recenze><p class="nacitani" data-en="Loading reviews…">Načítám hodnocení…</p></div>
@@ -180,6 +209,7 @@ const fakta = [
       <section id="dotazy" aria-labelledby="faq-h">
         <h2 id="faq-h" data-en="Frequently asked questions">Časté dotazy</h2>
         <div class="faq2">{faq.map((f) => <details><summary><span data-en={f.q.en}>{f.q.cs}</span></summary><p data-en={f.a.en}>{f.a.cs}</p></details>)}</div>
+        <div class="d2-osoba"><KontaktOsoba nadpis={{ cs: "Nenašli jste odpověď?", en: "Didn’t find your answer?" }} text={{ cs: `Napište mi, ráda poradím s místem ${p.name.cs.split(",")[0]} i s cestou.`, en: `Message me, I’m happy to help with ${p.name.en.split(",")[0]} and getting there.` }} zprava={`Dobrý den, mám dotaz k ${p.name.cs}.`} /></div>
       </section>
 
       <section id="pravidla" aria-labelledby="prav-h">
@@ -393,3 +423,17 @@ const fakta = [
   onLang(prepocitej);
 </script>
 </Layout>
+<script>
+  // Fotky od hostů: zvětšení v dialogu
+  const dlg = document.querySelector<HTMLDialogElement>("[data-oh-dlg]");
+  if (dlg) {
+    const img = dlg.querySelector<HTMLImageElement>("[data-oh-img]")!, popis = dlg.querySelector<HTMLElement>("[data-oh-popis]")!;
+    document.querySelectorAll<HTMLButtonElement>("[data-oh-index]").forEach((btn) => btn.addEventListener("click", () => {
+      img.src = btn.querySelector("img")!.src;
+      popis.textContent = btn.dataset.ohText ?? "";
+      dlg.showModal();
+    }));
+    dlg.querySelector("[data-oh-zavrit]")!.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>

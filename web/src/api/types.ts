@@ -40,6 +40,10 @@ export interface Property {
   verification?: Verification; // Ověřeno Fragmentem (u vlastních nemovitostí vždy)
   bedrooms?: { beds: { type: "double" | "single" | "bunk" | "sofa"; count: number }[]; photo?: number | null }[];
   faq?: { q: T; a: T }[];
+  /** Fotky a videa, které nahráli hosté po pobytu (po schválení správcem). */
+  guestMedia?: GuestMedia[];
+  /** Krátké video od správce natočené na místě. */
+  managerVideo?: { src: string; poster?: string; duration: number; author: string; recordedAt: string };
   kids?: { cot?: boolean; highChair?: boolean; babyBath?: boolean; stairGate?: boolean; fencedPool?: boolean | null; toys?: boolean };
 }
 
@@ -182,3 +186,5 @@ export interface ReviewSummary {
 // AI průvodce k nemovitosti (POST /properties/{slug}/guide)
 export interface GuideMessage { role: "host" | "pruvodce"; text: string }
 export interface GuideReply { text: string; suggestions?: string[] }
+
+export interface GuestMedia { type: "photo" | "video"; src: string; poster?: string; author: string; country?: string; date: string }

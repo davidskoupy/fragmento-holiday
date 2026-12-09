@@ -75,6 +75,8 @@ function prevod(r: Raw): Property {
     photoAlts: (r.photos as { alt?: Lang3 }[]).map((f) => txt(f.alt)),
     verification: U[r.slug] ? { by: "fragmento", checkedAt: U[r.slug].overeno.kontrola, wifiMbps: U[r.slug].overeno.wifiMbps, mainBed: U[r.slug].overeno.hlavniPostel, keys: U[r.slug].overeno.klice } : undefined,
     bedrooms: U[r.slug]?.loznice.map((l) => ({ beds: l.postele.map((b) => ({ type: TYP_POSTELE[b.typ] ?? "double", count: b.pocet })), photo: l.foto })),
+    guestMedia: U[r.slug]?.odHostu.map((m) => ({ type: "photo" as const, src: r.photos[m.foto]?.src ?? "", author: m.autor, country: m.zeme, date: m.mesic })).filter((m) => m.src),
+    managerVideo: U[r.slug] ? { src: U[r.slug].videoSpravce.src, poster: U[r.slug].videoSpravce.nahled, duration: U[r.slug].videoSpravce.delka, author: U[r.slug].videoSpravce.autor, recordedAt: U[r.slug].videoSpravce.natoceno } : undefined,
     kids: U[r.slug] ? { cot: U[r.slug].deti.postylka, highChair: U[r.slug].deti.zidlicka, babyBath: U[r.slug].deti.vanicka, stairGate: U[r.slug].deti.zabranaSchody, fencedPool: U[r.slug].deti.oplocenyBazen, toys: U[r.slug].deti.hracky } : undefined,
     tags: ((r.tags as unknown as { cs?: { key: string }[] } | null)?.cs ?? []).map((t) => t.key),
     suitableFor: d.pro,
