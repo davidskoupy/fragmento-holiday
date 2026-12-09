@@ -22,6 +22,7 @@ export type Mena = "CZK" | "EUR";
 export const mena = (): Mena => (document.documentElement.dataset.mena === "EUR" ? "EUR" : "CZK");
 /** Text částky: „1 120 €“ / „€1,120“ / „28 000 Kč“ / „CZK 28,000“. */
 export const cenaText = (n: number, m: Mena = mena(), l: string = lang()) => {
+  if (m === "CZK") n = Math.round(n); // koruny bez haléřů
   const s = nf(l, Number.isInteger(n) ? 0 : 2).format(n);
   if (m === "EUR") return l === "en" ? `€${s}` : `${s}\u00a0€`;
   return l === "en" ? `CZK\u00a0${s}` : `${s}\u00a0Kč`;
