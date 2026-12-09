@@ -66,3 +66,29 @@ export function initPruvodce() {
   // inline průvodce na detailu
   document.querySelectorAll<HTMLElement>("[data-guide-inline]").forEach((el) => mountGuide(el, slug, intro, chips));
 }
+
+/** Bublina u plovoucího tlačítka: po chvíli nabídne pomoc, jde zavřít a do konce návštěvy se neukáže. */
+export function initBublina() {
+  const b = document.querySelector<HTMLElement>("[data-pruvodce-bublina]"); if (!b) return;
+  const KLIC = "fh-bublina-skryta";
+  if (sessionStorage.getItem(KLIC)) return;
+  const main = document.querySelector<HTMLElement>("main[data-slug]");
+  if (main) {
+    const jm = JSON.parse(main.dataset.jmeno || "{}") as { cs?: string; en?: string };
+    const n = b.querySelector<HTMLElement>("[data-pb-nadpis]")!, t = b.querySelector<HTMLElement>("[data-pb-text]")!;
+    const cs1 = "Máte otázku k tomuto místu?", en1 = "Questions about this place?";
+    const cs2 = `Zeptejte se na ${jm.cs?.split(",")[0] ?? "dům"}, okolí, výlety nebo cestu.`, en2 = `Ask about ${jm.en?.split(",")[0] ?? "the house"}, the area, day trips or getting there.`;
+    const en = document.documentElement.lang === "en";
+    n.dataset.cs = cs1; n.dataset.en = en1; n.textContent = en ? en1 : cs1;
+    t.dataset.cs = cs2; t.dataset.en = en2; t.textContent = en ? en2 : cs2;
+  }
+  const skryj = () => { b.hidden = true; sessionStorage.setItem(KLIC, "1"); };
+  // na mobilu až po odrolování, ať nezakrývá hledání v úvodu
+  const mobil = matchMedia("(max-width: 767px)").matches;
+  let cas = false;
+  const ukaz = () => { if (b.dataset.hotovo || sessionStorage.getItem(KLIC) || document.querySelector<HTMLDialogElement>("#pruvodce")?.open) return; if (cas && (!mobil || scrollY > 400)) { b.hidden = false; b.dataset.hotovo = "1"; } };
+  window.setTimeout(() => { cas = true; ukaz(); }, 3500);
+  if (mobil) addEventListener("scroll", ukaz, { passive: true });
+  b.querySelector("[data-pb-zavrit]")!.addEventListener("click", skryj);
+  document.querySelectorAll("[data-otevri-pruvodce]").forEach((x) => x.addEventListener("click", skryj));
+}
