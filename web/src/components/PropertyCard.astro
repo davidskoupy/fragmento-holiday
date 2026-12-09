@@ -24,7 +24,7 @@ const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, 
     </a>
     {badge && <span class="k2-stitek" data-en={badge.en}>{badge.cs}</span>}
     <span class="k2-stitek k2-pro-stitek" data-pro-stitek hidden></span>
-    <button type="button" class="k2-srdce" data-ulozit={p.slug} aria-pressed="false" aria-label="Uložit" data-en-label="Save"><Fragment set:html={iconSvg("heart", 20, 1.9)} /></button>
+    <button type="button" class="k2-srdce" data-ulozit={p.slug} aria-pressed="false" aria-label="Uložit" data-en-label="Save"><Fragment set:html={iconSvg("heart", 34, 1.7)} /></button>
     <span class="k2-tecky" aria-hidden="true">{fotky.map((_, i) => <i class={i === 0 ? "on" : ""}></i>)}</span>
   </div>
   <div class="k2-telo">
