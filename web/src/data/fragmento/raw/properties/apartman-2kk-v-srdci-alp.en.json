@@ -1,0 +1,256 @@
+{
+ "slug": "apartman-2kk-v-srdci-alp",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Modern one-bedroom apartment in the heart of the Alps",
+ "title": "One-bedroom apartment in the heart of the Alps",
+ "locationLabel": "Ponte di Legno, 25056 Brescia, Passo del Tonale",
+ "quote": null,
+ "destination": {
+  "key": "italy",
+  "name": "Italy",
+  "nameIn": "in Italy",
+  "slug": "italy",
+  "flag": "it",
+  "isoCountry": "IT",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Passo del Tonale",
+  "lat": 46.258,
+  "lng": 10.5818
+ },
+ "priceCzk": 1170000,
+ "priceEur": 48150,
+ "rooms": 2,
+ "bathrooms": 1,
+ "areaM2": 42,
+ "maxGuests": 4,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "mountain",
+   "label": "In the mountains",
+   "slug": "mountains",
+   "icon": "i-mountain"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/01.webp",
+   "alt": "Living room with a sofa, a stone fireplace and the dining area behind",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/02.webp",
+   "alt": "Stone fireplace with a wooden mantel beam and a TV",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/03.webp",
+   "alt": "Living room with a window and a view down the hallway to the bedroom",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/04.webp",
+   "alt": "Kitchenette and dining table by the window",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/05.webp",
+   "alt": "Dining area with a wooden table and an antler chandelier",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/06.webp",
+   "alt": "Kitchenette with a gas hob and an oven",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/07.webp",
+   "alt": "Kitchenette with a sink and a hob",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/08.webp",
+   "alt": "View from the dining area into the living room",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/uploads/2026/12/bff92b60b80b80410ab4a524.webp",
+   "alt": "Bedroom with a double bed, bedside tables and a wood-panelled wall",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/e028a381a9721eda47b7f94b.webp",
+   "alt": "Bedroom with a wooden wardrobe and a view through to the living room",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/3f5bfe58ed2ea15d3ce95bee.webp",
+   "alt": "Bathroom with a washbasin, a large mirror and a vanity top",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/96ccc7a61305a588ccf7850b.webp",
+   "alt": "Bathroom with a toilet, a bidet and a window",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/a222fe331540401b66532762.webp",
+   "alt": "Shower cubicle and washing machine in the bathroom",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/29869c342f1856982402f4d2.webp",
+   "alt": "Front door off a stone-paved terrace under a wooden balcony",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/88f6d6be5597b476fad952ba.webp",
+   "alt": "Covered stone walkway by the house, with a lawn and a view of the mountains",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/8e4e4e8771727bc5399496ea.webp",
+   "alt": "Parking space in the underground garage",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/1215bae582123d3c49c2eb6d.webp",
+   "alt": "Entering Ponte di Legno through the “Benvenuti in Pontedilegno” tunnel",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/923fab56f4c70e78365a7ba2.webp",
+   "alt": "The centre of Ponte di Legno in summer",
+   "width": 2400,
+   "height": 1800
+  }
+ ],
+ "imageCount": 18,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-03T16:26:02.561Z",
+ "description": [
+  "A modern one-bedroom apartment in the heart of the Alps, with garage parking and facilities for sports enthusiasts — ideal for year-round use!",
+  "Discover this well-designed 42 m² apartment in the heart of a picturesque Alpine region. It is an ideal retreat for mountain lovers in both winter and summer. Its peaceful location offers excellent access to all main amenities and attractions, with a pedestrian zone starting right outside the apartment.",
+  "**Layout and amenities**",
+  "The one-bedroom apartment is thoughtfully designed to accommodate up to four people. It comprises a cosy bedroom, a modern bathroom and a spacious living room with a fully equipped kitchenette and a sofa bed for occasional overnight stays.",
+  "The apartment also includes a garage parking space for hassle-free parking and a practical storage unit for personal belongings. A communal ski room provides secure storage for all your winter equipment.",
+  "Please contact us for more information or to arrange a viewing."
+ ],
+ "benefits": [
+  "Cycling and bike park",
+  "100 km of ski slopes",
+  "30 m from the ski bus",
+  "Groomed cross-country ski trails",
+  "Glacier skiing",
+  "Spa and wellness",
+  "Apartment in the village centre"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Price of a 1/8 co-ownership share, including furnishings and all costs associated with acquiring the share.",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-03T16:26:02.385Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "RESERVED",
+   "priceCzk": 1150000,
+   "priceEur": 47250
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 15,
+  "priceGrowthPct": 7,
+  "netYieldPct": 6,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 103.28354393355002
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

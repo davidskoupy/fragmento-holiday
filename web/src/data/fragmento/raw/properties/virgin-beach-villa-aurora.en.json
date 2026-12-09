@@ -1,0 +1,388 @@
+{
+ "slug": "virgin-beach-villa-aurora",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Virgin Beach villa Aurora",
+ "title": "Virgin Beach villa Aurora, two bedrooms",
+ "locationLabel": "Pertima | Karangasem | Bali",
+ "quote": "A few minutes' walk from the only white sand beach on this stretch of Bali's coast.",
+ "destination": {
+  "key": "bali",
+  "name": "Bali",
+  "nameIn": "in Bali",
+  "slug": "bali",
+  "flag": "id",
+  "isoCountry": "ID",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Virgin Beach",
+  "lat": -8.5005,
+  "lng": 115.611
+ },
+ "priceCzk": 753000,
+ "priceEur": 31000,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 70,
+ "maxGuests": 5,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "ocean",
+   "label": "Ocean",
+   "slug": "ocean",
+   "icon": "i-ocean"
+  },
+  {
+   "key": "nature",
+   "label": "In nature",
+   "slug": "nature",
+   "icon": "i-nature"
+  },
+  {
+   "key": "surf",
+   "label": "Surfing",
+   "slug": "surfing",
+   "icon": "i-surf"
+  },
+  {
+   "key": "culture",
+   "label": "Culture",
+   "slug": "culture",
+   "icon": "i-culture"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/11/e825264a5ce82baf6913d5d6.webp",
+   "alt": "Visualisation: dining table by the glass wall with a sea view",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/b594c1287b00d846e370b0cc.webp",
+   "alt": "Visualisation: living room with dining area and kitchen",
+   "width": 1179,
+   "height": 590
+  },
+  {
+   "src": "/media/uploads/2026/11/5d4291a778543d170cd6a241.webp",
+   "alt": "Visualisation: living room with sofa and green feature wall",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/ab92ea75949859e7d49ee711.webp",
+   "alt": "Visualisation: dining area looking into the living room",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/a025f43978a4c58f32aa4a02.webp",
+   "alt": "Visualisation: kitchen and dining table",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/ad8ec5121051610e6b5413f1.webp",
+   "alt": "Visualisation: bedroom with an ocean view",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/6e059d1b139f3cf6eb1eed0c.webp",
+   "alt": "Visualisation: bedroom looking out onto greenery",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/6d1bf0a890c1d4503965ec12.webp",
+   "alt": "Visualisation: bedroom with a glass wall",
+   "width": 1179,
+   "height": 884
+  },
+  {
+   "src": "/media/uploads/2026/11/3ad18b99d4545a2ddcddb0b0.webp",
+   "alt": "Visualisation: bathroom with a terrazzo washbasin",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/17618e63c21894569d690b56.webp",
+   "alt": "Visualisation: walk-in shower",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/06bd413a83b028970b2b6cfb.webp",
+   "alt": "Visualisation: cut-away of the villa showing bedrooms, bathrooms and living area",
+   "width": 1179,
+   "height": 590
+  },
+  {
+   "src": "/media/uploads/2026/11/9eae3063b322729b53b9d177.webp",
+   "alt": "Visualisation: yoga pavilion in the complex with a view of Mount Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/48c398588b4a7f6d5bd92e18.webp",
+   "alt": "Visualisation: gym overlooking rice fields and Mount Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/34424eeab6dd0bac09cebefd.webp",
+   "alt": "Visualisation: cinema in the complex with a view of Mount Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/63e50c84c3a6f097d645e542.webp",
+   "alt": "Visualisation: event space overlooking the tropical garden",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "imageCount": 15,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-11-09T09:52:06.355Z",
+ "description": [
+  "Virgin Beach villa Aurora is a modern two-bedroom villa with 70 m² of living space on the quiet east coast of Bali, in the Karangasem region. Its greatest asset is its location: Virgin Beach is about a seven-minute walk away, or two minutes by scooter.",
+  "**The only white beach around** The coast of East Bali is volcanic, and its beaches have dark or black sand. Virgin Beach is the exception: fine, bright white sand and turquoise, mostly calm water make it one of the most sought-after beaches in the area, and the main reason guests come here.",
+  "**Layout and interior** The villa has two bedrooms and a spacious living area with a kitchen and dining space. The interiors are designed in calm natural tones, with large glazed walls, stone and terrazzo. The villa looks out over Mount Agung, rice fields and the ocean.",
+  "**Shared facilities** The villa is part of a small complex with a gym, a yoga pavilion, a café, an outdoor cinema, an event space and a laundry service. A golf cart takes guests down to the beach.",
+  "**Construction and tenure** Construction began in April 2026 and completion is planned for May 2027. The land lies in a zone designated for tourism, so the villa may be let short-term. It is held on a 30-year lease until April 2055, with a guaranteed extension at the market price at the time of renewal."
+ ],
+ "benefits": [
+  "7 minutes' walk to Virgin Beach",
+  "The only white sand beach around",
+  "Views of Mount Agung, rice fields and the ocean",
+  "Gym, yoga, café and cinema on site"
+ ],
+ "locality": {
+  "heading": "Virgin Beach and East Bali",
+  "perex": "Karangasem is the quietest and least developed part of Bali. The sacred Mount Agung dominates the landscape, rice terraces cover its slopes, and the coast is lined with fishing villages and traditional jukung outrigger boats.",
+  "paragraphs": [
+   "**The area**",
+   "The villa stands near the bay of Virgin Beach on the east coast of Bali, far from the busy resorts of the island's south. The area has kept its rural character: rice fields, palm groves and small villages where daily life still follows the Balinese Hindu calendar.",
+   "Most beaches in East Bali are volcanic, with dark or black sand. Virgin Beach, known locally as Pasir Putih (white sand), is the exception: its fine white sand and clear turquoise water make it a rarity on this coast.",
+   "The resort town of Candidasa with its restaurants and shops is a few minutes' drive away, and the dive centres of Amed and Tulamben make an easy day trip.",
+   "**What to do nearby**"
+  ],
+  "attractions": [
+   "**Swimming and snorkelling:** Virgin Beach has calm, clear water for swimming. Small warungs on the beach serve fresh fish, and local fishermen offer boat trips along the coast.",
+   "**Diving in Amed and Tulamben:** Further north lie well-known dive sites with coral reefs and, off Tulamben, the wreck of the American ship USAT Liberty from the Second World War.",
+   "**Temples and palaces:** Nearby are the Tirta Gangga water palace, the Taman Ujung palace and Lempuyang Temple with its famous gate framing Mount Agung.",
+   "**A traditional village:** Tenganan is home to the Bali Aga, the island's original inhabitants, who keep their old customs and the hand-woven geringsing cloth.",
+   "**Mount Agung:** Bali's highest mountain is the island's holiest place. Climbing to the summit for sunrise is one of the great experiences of Bali."
+  ],
+  "blocks": [
+   {
+    "heading": "White sand among black beaches",
+    "text": "While the other beaches of East Bali are volcanic, with dark or black sand, Virgin Beach shines with white sand and turquoise water. It is the only such beach around, and the villa is just a few minutes' walk away.",
+    "mediaId": null
+   },
+   {
+    "heading": "The calm of East Bali",
+    "text": "Karangasem offers authentic Bali without the crowds: rice terraces, Mount Agung on the horizon and villages where traditional ceremonies are still held. An ideal place for guests looking for peace and nature.",
+    "mediaId": null
+   }
+  ]
+ },
+ "localityPhotos": [
+  null,
+  {
+   "src": "/media/uploads/2026/11/9eae3063b322729b53b9d177.webp",
+   "alt": "The calm of East Bali",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "climate": {
+  "months": [
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 396,
+    "sunHours": 6.5
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 289,
+    "sunHours": 6.7
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 222,
+    "sunHours": 7
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 125,
+    "sunHours": 7.9
+   },
+   {
+    "tempMaxC": 30.5,
+    "rainMm": 76,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 29.8,
+    "rainMm": 38,
+    "sunHours": 8
+   },
+   {
+    "tempMaxC": 28.9,
+    "rainMm": 27,
+    "sunHours": 8.5
+   },
+   {
+    "tempMaxC": 29,
+    "rainMm": 12,
+    "sunHours": 9.1
+   },
+   {
+    "tempMaxC": 29.9,
+    "rainMm": 30,
+    "sunHours": 8.9
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 74,
+    "sunHours": 9
+   },
+   {
+    "tempMaxC": 31.6,
+    "rainMm": 132,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 295,
+    "sunHours": 6.1
+   }
+  ],
+  "activity": "swim",
+  "activityMonths": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "source": "Denpasar Ngurah Rai (WMO 97230), 1991–2020, Meteostat",
+  "sourceUrl": "https://meteostat.net/en/station/97230"
+ },
+ "visitors": {
+  "years": [
+   {
+    "year": 2019,
+    "arrivals": 6275210
+   },
+   {
+    "year": 2022,
+    "arrivals": 2155747
+   },
+   {
+    "year": 2023,
+    "arrivals": 5273258
+   },
+   {
+    "year": 2024,
+    "arrivals": 6333360
+   },
+   {
+    "year": 2025,
+    "arrivals": 6948754
+   }
+  ],
+  "peakMonth": {
+   "year": 2025,
+   "month": 7,
+   "arrivals": 697110
+  },
+  "source": "BPS Provinsi Bali",
+  "sourceUrl": "https://bali.bps.go.id/en/news/2026/02/02/347/kunjungan-wisman-langsung-ke-bali-jan-des-2025-naik--dengan-australia-menjadi-negara-asal-terbanyak-.html"
+ },
+ "priceNote": "Price of a 1/8 share, including furnishing and all acquisition costs",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 0,
+  "priceGrowthPct": 10,
+  "netYieldPct": 11,
+  "rentGrowthPct": 8,
+  "fiveYearGainPct": 96.76140000000007
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

@@ -1,0 +1,152 @@
+{
+ "destinations": [
+  {
+   "key": "croatia",
+   "name": "Kroatien",
+   "nameIn": "in Kroatien",
+   "slug": "kroatien",
+   "flag": "hr",
+   "isoCountry": "HR",
+   "continent": "europe",
+   "propertyCount": 2
+  },
+  {
+   "key": "bali",
+   "name": "Bali",
+   "nameIn": "auf Bali",
+   "slug": "bali",
+   "flag": "id",
+   "isoCountry": "ID",
+   "continent": "asia",
+   "propertyCount": 5
+  },
+  {
+   "key": "italy",
+   "name": "Italien",
+   "nameIn": "in Italien",
+   "slug": "italien",
+   "flag": "it",
+   "isoCountry": "IT",
+   "continent": "europe",
+   "propertyCount": 1
+  },
+  {
+   "key": "spain",
+   "name": "Spanien",
+   "nameIn": "in Spanien",
+   "slug": "spanien",
+   "flag": "es",
+   "isoCountry": "ES",
+   "continent": "europe",
+   "propertyCount": 0
+  },
+  {
+   "key": "czech",
+   "name": "Tschechien",
+   "nameIn": "in Tschechien",
+   "slug": "tschechien",
+   "flag": "cz",
+   "isoCountry": "CZ",
+   "continent": "europe",
+   "propertyCount": 2
+  },
+  {
+   "key": "costarica",
+   "name": "Costa Rica",
+   "nameIn": "in Costa Rica",
+   "slug": "costa-rica",
+   "flag": "cr",
+   "isoCountry": "CR",
+   "continent": "america",
+   "propertyCount": 0
+  },
+  {
+   "key": "philippines",
+   "name": "Philippinen",
+   "nameIn": "auf den Philippinen",
+   "slug": "philippinen",
+   "flag": "ph",
+   "isoCountry": "PH",
+   "continent": "asia",
+   "propertyCount": 1
+  },
+  {
+   "key": "thailand",
+   "name": "Thailand",
+   "nameIn": "in Thailand",
+   "slug": "thailand",
+   "flag": "th",
+   "isoCountry": "TH",
+   "continent": "asia",
+   "propertyCount": 3
+  },
+  {
+   "key": "oman",
+   "name": "Oman",
+   "nameIn": "im Oman",
+   "slug": "oman",
+   "flag": "om",
+   "isoCountry": "OM",
+   "continent": "asia",
+   "propertyCount": 1
+  }
+ ],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "Am Meer",
+   "slug": "am-meer",
+   "icon": "i-sea",
+   "propertyCount": 6
+  },
+  {
+   "key": "ocean",
+   "label": "Ozean",
+   "slug": "am-ozean",
+   "icon": "i-ocean",
+   "propertyCount": 7
+  },
+  {
+   "key": "mountain",
+   "label": "In den Bergen",
+   "slug": "berge",
+   "icon": "i-mountain",
+   "propertyCount": 2
+  },
+  {
+   "key": "nature",
+   "label": "In der Natur",
+   "slug": "natur",
+   "icon": "i-nature",
+   "propertyCount": 6
+  },
+  {
+   "key": "surf",
+   "label": "Surfen",
+   "slug": "surfen",
+   "icon": "i-surf",
+   "propertyCount": 5
+  },
+  {
+   "key": "culture",
+   "label": "Kultur",
+   "slug": "kultur",
+   "icon": "i-culture",
+   "propertyCount": 7
+  },
+  {
+   "key": "village",
+   "label": "Im Dorf",
+   "slug": "dorf",
+   "icon": "i-village",
+   "propertyCount": 1
+  },
+  {
+   "key": "city",
+   "label": "In der Stadt",
+   "slug": "stadt",
+   "icon": "i-city",
+   "propertyCount": 2
+  }
+ ]
+}

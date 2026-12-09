@@ -1,0 +1,126 @@
+{
+ "slug": "lintaon-hills-filipiny",
+ "status": "COMING_SOON",
+ "offMarket": false,
+ "name": "Lintaon Hills",
+ "title": "Lintaon Hills",
+ "locationLabel": "Leyte",
+ "quote": null,
+ "destination": {
+  "key": "philippines",
+  "name": "Philippines",
+  "nameIn": "in the Philippines",
+  "slug": "philippines",
+  "flag": "ph",
+  "isoCountry": "PH",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Leyte",
+  "lat": 10.6778,
+  "lng": 124.7978
+ },
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": null,
+ "bathrooms": null,
+ "areaM2": null,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "nature",
+   "label": "In nature",
+   "slug": "nature",
+   "icon": "i-nature"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/01.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 1",
+   "width": 1440,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/02.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 2",
+   "width": 1440,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/03.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 3",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/04.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 4",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/05.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 5",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/06.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 6",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/07.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 7",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/lintaon-hills-filipiny/08.webp",
+   "alt": "Lintaon Hills, Lintaon Hills – fotografie 8",
+   "width": 1600,
+   "height": 1067
+  }
+ ],
+ "imageCount": 8,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-10-02T01:45:13.541Z",
+ "description": [],
+ "benefits": [],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": null,
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "PHASES",
+ "phases": [],
+ "slots": [],
+ "returnModel": null,
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

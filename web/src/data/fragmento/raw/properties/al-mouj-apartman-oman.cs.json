@@ -1,0 +1,268 @@
+{
+ "slug": "al-mouj-apartman-oman",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Apartmán 2+kk v rezidenci Al Mouj v Maskatu",
+ "title": "Apartmán 2+kk v rezidenci Al Mouj v Maskatu",
+ "locationLabel": "Al Mouj, Maskat",
+ "quote": "Apartmán 100 metrů od pláže v nejžádanější přímořské čtvrti Maskatu – a cenu podílu splácíte až do dokončení.",
+ "destination": {
+  "key": "oman",
+  "name": "Omán",
+  "nameIn": "v Ománu",
+  "slug": "oman",
+  "flag": "om",
+  "isoCountry": "OM",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Al Seeb",
+  "lat": 23.6703,
+  "lng": 58.1889
+ },
+ "priceCzk": 1053000,
+ "priceEur": 43300,
+ "rooms": 2,
+ "bathrooms": 1,
+ "areaM2": 78,
+ "maxGuests": 4,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "U moře",
+   "slug": "u-more",
+   "icon": "i-sea"
+  },
+  {
+   "key": "culture",
+   "label": "Za kulturou",
+   "slug": "s-kulturou",
+   "icon": "i-culture"
+  },
+  {
+   "key": "city",
+   "label": "Ve městě",
+   "slug": "ve-meste",
+   "icon": "i-city"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/11/b5a2a0f15cced33fa860dcdf.webp",
+   "alt": "Infinity bazén rezidence Al Mouj s výhledem na moře při západu slunce",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/8f4ea501f2c1c43e5c88f5e4.webp",
+   "alt": "Budova Al Mouj Residences s oblými balkony mezi palmami",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/86f49a5890faaf3d5c563da1.webp",
+   "alt": "Prosklené balkony s výhledem na Ománský záliv",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/225ddec0b4b267369a18ba20.webp",
+   "alt": "Obývací pokoj s kuchyní a barovým pultem v apartmánu typu A1",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/a0d96abd4fa742d754ef08bf.webp",
+   "alt": "Ložnice apartmánu typu A1 s velkým oknem do zahrady",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/12/5500f9631b49e9d57c54f7f4.webp",
+   "alt": "Půdorys apartmánu č. 324 typu A1: užitná plocha 78 m², balkon 6,2 m², 3. podlaží, 1 kryté parkovací stání; obývák s kuchyní, ložnice, šatna, koupelna a WC pro hosty",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/12/98c5f6c58b9fd7b181b4ea9d.webp",
+   "alt": "Platební kalendář podílu: záloha 40 % do 5 dnů od podpisu, 15 % do 15. 6. 2027, 15 % do 15. 6. 2028 a 30 % do 15. 6. 2029",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/462a28f55c43391ebd8d74b2.webp",
+   "alt": "Bazén a lehátka v tropické zahradě před budovou Al Mouj Residences",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/026dae1bee41d6315e3d3455.webp",
+   "alt": "Zahrada rezidence s fontánou a výhledem na moře",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/4e47558ba3a7f0f0c40aadeb.webp",
+   "alt": "Lounge pro rezidenty se sedacími soupravami a zelení",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/b4d6eb9416caebe9d597d5aa.webp",
+   "alt": "Fitness centrum s výhledem do zahrady",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/dbbcfde84a0e7f329f2fc21b.webp",
+   "alt": "Jógové studio s dřevěným stropem a výhledem k bazénu",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/61710e19bfe1f12d549e5886.webp",
+   "alt": "Dětské hřiště v zahradě rezidence",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/a675b2f24b8d066ad04b4f12.webp",
+   "alt": "Mapa čtvrti Al Mouj: pláž Azura 100 m, marína 400 m, promenáda The Walk 600 m, hotely voco a Kempinski 1,4 km, golf Al Mouj 5,8 km, letiště 10 minut autem",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/899902bd9ba883b0f496954b.webp",
+   "alt": "Projekt v číslech: 176 rezidencí, 100 m k pláži, 10 pater nad přízemím, dokončení ve 2. čtvrtletí 2029, 2 091 m² teras, 801 m² společných prostor",
+   "width": 2400,
+   "height": 1350
+  }
+ ],
+ "imageCount": 15,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-03T16:41:23.634Z",
+ "description": [
+  "**Apartmán u pláže v Al Mouj, Maskat**",
+  "Apartmán č. 324 typu A1 ve 3. podlaží rezidence Al Mouj Residences by Aurelian. Rezidence vzniká v Al Mouj, zavedené přímořské čtvrti Maskatu s marínou, golfovým hřištěm a promenádou, kde žije přes 19 000 obyvatel z celého světa. K pláži Azura je to 100 metrů. Apartmán je určený k pronájmu i k vlastním pobytům.",
+  "**Jednotka a dispozice.** Užitná plocha 78 m² a balkon 6,2 m². Obývací pokoj s kuchyní a barovým pultem, ložnice se šatnou a vlastní koupelnou, toaleta pro hosty a jedno kryté parkovací stání v budově. Interiéry navrhuje studio z Dubaje podle projektových standardů developera.",
+  "**Rezidence s resortovým zázemím.** Budova má přízemí, deset pater a 176 rezidencí. Rezidenti mají k dispozici infinity bazén s výhledem na moře, rekreační a dětský bazén, zahrady s pěšími cestami, altány u bazénu, fitness, jógové studio, lounge, hernu pro děti, recepci a ostrahu.",
+  "**Výstavba a předání.** Přípravné práce začínají v lednu 2027, výstavba potrvá zhruba 27 měsíců a předání je plánované na 2. čtvrtletí 2029. Projekt staví Aurelian Development, architekturu navrhlo norské studio Northstar."
+ ],
+ "benefits": [
+  "100 m od pláže Azura",
+  "Infinity bazén s výhledem na moře",
+  "Kryté parkovací stání",
+  "Fitness, jóga a lounge v budově",
+  "Splátky rozložené do roku 2029",
+  "Pěšky k maríně a promenádě The Walk"
+ ],
+ "locality": {
+  "heading": "Al Mouj: přímořská čtvrť Maskatu s marínou, golfem a plážemi",
+  "perex": "Al Mouj je hotová, živá čtvrť na pobřeží Ománského zálivu – s vlastní marínou, promenádou plnou restaurací, golfovým hřištěm a pětihvězdičkovými hotely. Rezidence v ní vzniká na jednom z posledních volných pozemků u moře.",
+  "paragraphs": [
+   "Al Mouj (arabsky „vlna“) je nejvyhledávanější přímořská adresa v Ománu. Žije tu přes 19 000 obyvatel z celého světa a podle developera jde o nejlikvidnější realitní trh v zemi.",
+   "**Všechno pěšky.** Pláž Azura je 100 metrů od domu, marína Al Mouj 400 metrů a promenáda The Walk s více než 80 obchody, kavárnami a restauracemi 600 metrů. Hotely voco a Kempinski jsou do 1,5 kilometru.",
+   "**Golf a sport.** Golfový klub Al Mouj s 18jamkovým hřištěm Grega Normana patří k nejlepším na Blízkém východě. V okolí jsou tenisové a padelové kurty, wellness centra a plážové kluby.",
+   "**Spojení se světem.** Mezinárodní letiště Maskat je 10 minut autem a létají z něj přímé linky do Evropy, Asie i zemí Perského zálivu. K Velké mešitě sultána Kábúse je to 17 minut, ke Královské opeře 25 minut.",
+   "**Proč Omán.** Omán je politicky neutrální a stabilní země bez daně z příjmu fyzických osob a s měnou pevně navázanou na americký dolar. Všechny tři hlavní ratingové agentury mu přiznávají investiční stupeň."
+  ],
+  "attractions": [
+   "Pláž Azura – 100 m",
+   "Marína Al Mouj – 400 m",
+   "Promenáda The Walk – 600 m",
+   "Golf Al Mouj – 5,8 km",
+   "Mezinárodní letiště Maskat – 10 minut autem",
+   "Velká mešita sultána Kábúse – 17 minut autem"
+  ],
+  "blocks": [
+   {
+    "heading": "Platební podmínky",
+    "text": "Cenu podílu neplatíte najednou. Při podpisu zaplatíte zálohu 40 % (do 5 dnů), dalších 15 % do 15. 6. 2027, 15 % do 15. 6. 2028 a zbývajících 30 % do 15. 6. 2029, kdy má být apartmán dokončený a předaný. Bez banky a bez úroků – 60 % ceny platíte až v průběhu výstavby."
+   }
+  ]
+ },
+ "localityPhotos": [
+  null
+ ],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": 6.2,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-03T16:41:23.601Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 3,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 40,
+  "priceGrowthPct": 10,
+  "netYieldPct": 8,
+  "rentGrowthPct": 7,
+  "fiveYearGainPct": 151.19060000000007
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

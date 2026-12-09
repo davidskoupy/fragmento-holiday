@@ -1,0 +1,388 @@
+{
+ "slug": "virgin-beach-villa-aurora",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Virgin Beach villa Aurora",
+ "title": "Virgin Beach villa Aurora 3+kk",
+ "locationLabel": "Pertima | Karangasem | Bali",
+ "quote": "Pár minut chůze od jediné pláže s bílým pískem na tomto pobřeží Bali.",
+ "destination": {
+  "key": "bali",
+  "name": "Bali",
+  "nameIn": "na Bali",
+  "slug": "bali",
+  "flag": "id",
+  "isoCountry": "ID",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Virgin Beach",
+  "lat": -8.5005,
+  "lng": 115.611
+ },
+ "priceCzk": 753000,
+ "priceEur": 31000,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 70,
+ "maxGuests": 5,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "ocean",
+   "label": "U oceánu",
+   "slug": "u-oceanu",
+   "icon": "i-ocean"
+  },
+  {
+   "key": "nature",
+   "label": "V přírodě",
+   "slug": "v-prirode",
+   "icon": "i-nature"
+  },
+  {
+   "key": "surf",
+   "label": "Pro surfaře",
+   "slug": "pro-surfare",
+   "icon": "i-surf"
+  },
+  {
+   "key": "culture",
+   "label": "Za kulturou",
+   "slug": "s-kulturou",
+   "icon": "i-culture"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/11/e825264a5ce82baf6913d5d6.webp",
+   "alt": "Vizualizace: jídelní stůl u prosklené stěny s výhledem na moře",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/b594c1287b00d846e370b0cc.webp",
+   "alt": "Vizualizace: obývací pokoj s jídelnou a kuchyní",
+   "width": 1179,
+   "height": 590
+  },
+  {
+   "src": "/media/uploads/2026/11/5d4291a778543d170cd6a241.webp",
+   "alt": "Vizualizace: obývací pokoj se sedačkou a zelenou stěnou",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/ab92ea75949859e7d49ee711.webp",
+   "alt": "Vizualizace: jídelna s pohledem do obývacího pokoje",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/a025f43978a4c58f32aa4a02.webp",
+   "alt": "Vizualizace: kuchyňská linka a jídelní stůl",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/ad8ec5121051610e6b5413f1.webp",
+   "alt": "Vizualizace: ložnice s výhledem na oceán",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/6e059d1b139f3cf6eb1eed0c.webp",
+   "alt": "Vizualizace: ložnice s výhledem do zeleně",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/6d1bf0a890c1d4503965ec12.webp",
+   "alt": "Vizualizace: ložnice s prosklenou stěnou",
+   "width": 1179,
+   "height": 884
+  },
+  {
+   "src": "/media/uploads/2026/11/3ad18b99d4545a2ddcddb0b0.webp",
+   "alt": "Vizualizace: koupelna s umyvadlem z teraca",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/17618e63c21894569d690b56.webp",
+   "alt": "Vizualizace: sprchový kout",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/06bd413a83b028970b2b6cfb.webp",
+   "alt": "Vizualizace: řez vilou s ložnicemi, koupelnami a obytným prostorem",
+   "width": 1179,
+   "height": 590
+  },
+  {
+   "src": "/media/uploads/2026/11/9eae3063b322729b53b9d177.webp",
+   "alt": "Vizualizace: jógový pavilon v areálu s výhledem na sopku Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/48c398588b4a7f6d5bd92e18.webp",
+   "alt": "Vizualizace: fitness centrum s výhledem na rýžová pole a sopku Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/34424eeab6dd0bac09cebefd.webp",
+   "alt": "Vizualizace: kino v areálu s výhledem na sopku Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/63e50c84c3a6f097d645e542.webp",
+   "alt": "Vizualizace: prostor pro akce s výhledem do tropické zahrady",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "imageCount": 15,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-11-09T09:52:06.355Z",
+ "description": [
+  "Virgin Beach villa Aurora je moderní vila s dispozicí 3+kk a 70 m² obytné plochy na klidném východním pobřeží Bali, v regionu Karangasem. Její největší předností je poloha: na pláž Virgin Beach dojdete pěšky zhruba za sedm minut, skútrem jste tam za dvě.",
+  "**Jediná bílá pláž v okolí** Pobřeží východního Bali je sopečného původu a zdejší pláže mají tmavý až černý písek. Virgin Beach je výjimkou: jemný, zářivě bílý písek a tyrkysová, většinou klidná voda z ní dělají jednu z nejvyhledávanějších pláží celé oblasti a hlavní důvod, proč sem hosté jezdí.",
+  "**Dispozice a vybavení** Vila má dvě ložnice a prostorný obývací prostor s kuchyní a jídelnou. Interiéry jsou navržené v klidných přírodních tónech, s velkými prosklenými stěnami, kamenem a teracem. Z vily je výhled na sopku Agung, rýžová pole a oceán.",
+  "**Zázemí areálu** Vila je součástí menšího areálu s fitness centrem, jógovým pavilonem, kavárnou, kinem pod širým nebem, prostorem pro akce a prádelnou. Na pláž hosty vozí golfový vozík.",
+  "**Stavba a vlastnictví** Stavba začala v dubnu 2026, dokončení je plánováno na květen 2027. Pozemek leží v zóně určené pro cestovní ruch, takže vilu lze krátkodobě pronajímat. Je pronajatý na 30 let, do dubna 2055, s garantovanou možností prodloužení za tržní cenu v době obnovy."
+ ],
+ "benefits": [
+  "7 minut chůze na Virgin Beach",
+  "Jediná pláž s bílým pískem v okolí",
+  "Výhled na sopku Agung, rýžová pole a oceán",
+  "Fitness, jóga, kavárna a kino v areálu"
+ ],
+ "locality": {
+  "heading": "Virgin Beach a východní Bali",
+  "perex": "Karangasem je nejklidnější a nejméně zastavěná část Bali. Krajině vévodí posvátná sopka Agung, svahy pokrývají rýžové terasy a pobřeží lemují rybářské vesnice s tradičními loďkami jukung.",
+  "paragraphs": [
+   "**Lokalita a charakteristika**",
+   "Vila stojí nedaleko zátoky Virgin Beach na východním pobřeží Bali, daleko od rušných turistických center na jihu ostrova. Okolí si zachovalo venkovský ráz: rýžová pole, palmové háje a malé vesnice, kde se každodenní život stále řídí balijským hinduistickým kalendářem.",
+   "Pláže východního Bali jsou z většiny sopečného původu, a proto mají tmavý až černý písek. Virgin Beach, místně zvaná také Pasir Putih (Bílý písek), je výjimkou: jemný bílý písek a průzračná tyrkysová voda z ní dělají vzácnost celého pobřeží.",
+   "Letovisko Candidasa s restauracemi a obchody je pár minut autem, potápěčská střediska Amed a Tulamben jsou na dosah na celodenní výlet.",
+   "**Co v okolí zažijete**"
+  ],
+  "attractions": [
+   "**Koupání a šnorchlování:** Virgin Beach má klidnou, čistou vodu vhodnou ke koupání. Na pláži jsou malé warungy s čerstvými rybami a místní rybáři nabízejí výlety lodí podél pobřeží.",
+   "**Potápění v Amedu a Tulambenu:** Severněji leží známá potápěčská místa s korálovými útesy a u Tulambenu vrak americké lodi USAT Liberty z druhé světové války.",
+   "**Chrámy a paláce:** Nedaleko je vodní palác Tirta Gangga, palác Taman Ujung a chrám Lempuyang s proslulou branou, v níž se rýsuje sopka Agung.",
+   "**Tradiční vesnice:** V Tengananu žijí Bali Aga, původní obyvatelé ostrova, kteří si zachovali staré zvyky i ruční tkaní látek geringsing.",
+   "**Sopka Agung:** Nejvyšší hora Bali je nejposvátnějším místem ostrova. Výstup na vrchol za svítání patří k nejsilnějším zážitkům na Bali."
+  ],
+  "blocks": [
+   {
+    "heading": "Bílý písek mezi černými plážemi",
+    "text": "Zatímco ostatní pláže východního Bali jsou sopečného původu s tmavým až černým pískem, Virgin Beach září bílým pískem a tyrkysovou vodou. Je to jediná taková pláž v okolí a vila je od ní jen pár minut chůze.",
+    "mediaId": null
+   },
+   {
+    "heading": "Klid východního Bali",
+    "text": "Karangasem nabízí autentické Bali bez davů: rýžové terasy, sopku Agung na obzoru a vesnice, kde se dodnes konají tradiční obřady. Ideální místo pro hosty, kteří hledají klid a přírodu.",
+    "mediaId": "cmw5fx4yt004a06p00vmjtgh7"
+   }
+  ]
+ },
+ "localityPhotos": [
+  null,
+  {
+   "src": "/media/uploads/2026/11/9eae3063b322729b53b9d177.webp",
+   "alt": "Klid východního Bali",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "climate": {
+  "months": [
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 396,
+    "sunHours": 6.5
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 289,
+    "sunHours": 6.7
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 222,
+    "sunHours": 7
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 125,
+    "sunHours": 7.9
+   },
+   {
+    "tempMaxC": 30.5,
+    "rainMm": 76,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 29.8,
+    "rainMm": 38,
+    "sunHours": 8
+   },
+   {
+    "tempMaxC": 28.9,
+    "rainMm": 27,
+    "sunHours": 8.5
+   },
+   {
+    "tempMaxC": 29,
+    "rainMm": 12,
+    "sunHours": 9.1
+   },
+   {
+    "tempMaxC": 29.9,
+    "rainMm": 30,
+    "sunHours": 8.9
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 74,
+    "sunHours": 9
+   },
+   {
+    "tempMaxC": 31.6,
+    "rainMm": 132,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 295,
+    "sunHours": 6.1
+   }
+  ],
+  "activity": "swim",
+  "activityMonths": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "source": "Denpasar Ngurah Rai (WMO 97230), 1991–2020, Meteostat",
+  "sourceUrl": "https://meteostat.net/en/station/97230"
+ },
+ "visitors": {
+  "years": [
+   {
+    "year": 2019,
+    "arrivals": 6275210
+   },
+   {
+    "year": 2022,
+    "arrivals": 2155747
+   },
+   {
+    "year": 2023,
+    "arrivals": 5273258
+   },
+   {
+    "year": 2024,
+    "arrivals": 6333360
+   },
+   {
+    "year": 2025,
+    "arrivals": 6948754
+   }
+  ],
+  "peakMonth": {
+   "year": 2025,
+   "month": 7,
+   "arrivals": 697110
+  },
+  "source": "BPS Provinsi Bali",
+  "sourceUrl": "https://bali.bps.go.id/en/news/2026/02/02/347/kunjungan-wisman-langsung-ke-bali-jan-des-2025-naik--dengan-australia-menjadi-negara-asal-terbanyak-.html"
+ },
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 0,
+  "priceGrowthPct": 10,
+  "netYieldPct": 11,
+  "rentGrowthPct": 8,
+  "fiveYearGainPct": 96.76140000000007
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

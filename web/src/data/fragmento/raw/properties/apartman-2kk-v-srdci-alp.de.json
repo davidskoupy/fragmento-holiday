@@ -1,0 +1,256 @@
+{
+ "slug": "apartman-2kk-v-srdci-alp",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Moderne 2-Zimmer-Wohnung mit offener Küche im Herzen der Alpen",
+ "title": "2-Zimmer-Wohnung mit offener Küche im Herzen der Alpen",
+ "locationLabel": "Ponte di Legno, 25056 Brescia, Passo del Tonale",
+ "quote": null,
+ "destination": {
+  "key": "italy",
+  "name": "Italien",
+  "nameIn": "in Italien",
+  "slug": "italien",
+  "flag": "it",
+  "isoCountry": "IT",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Passo del Tonale",
+  "lat": 46.258,
+  "lng": 10.5818
+ },
+ "priceCzk": 1170000,
+ "priceEur": 48150,
+ "rooms": 2,
+ "bathrooms": 1,
+ "areaM2": 42,
+ "maxGuests": 4,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "mountain",
+   "label": "In den Bergen",
+   "slug": "berge",
+   "icon": "i-mountain"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/01.webp",
+   "alt": "Wohnzimmer mit Sofa, Steinkamin und Essbereich im Hintergrund",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/02.webp",
+   "alt": "Steinkamin mit Holzbalken und Fernseher",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/03.webp",
+   "alt": "Wohnzimmer mit Fenster und Blick durch den Flur zum Schlafzimmer",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/04.webp",
+   "alt": "Küchenzeile und Esstisch am Fenster",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/05.webp",
+   "alt": "Essbereich mit Holztisch und Geweihleuchter",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/06.webp",
+   "alt": "Küchenzeile mit Gaskochfeld und Backofen",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/07.webp",
+   "alt": "Küchenzeile mit Spüle und Kochfeld",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/08.webp",
+   "alt": "Blick vom Essbereich ins Wohnzimmer",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/uploads/2026/12/bff92b60b80b80410ab4a524.webp",
+   "alt": "Schlafzimmer mit Doppelbett, Nachttischen und holzverkleideter Wand",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/e028a381a9721eda47b7f94b.webp",
+   "alt": "Schlafzimmer mit Holzkleiderschrank und Blick ins Wohnzimmer",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/3f5bfe58ed2ea15d3ce95bee.webp",
+   "alt": "Badezimmer mit Waschbecken, großem Spiegel und Ablagefläche",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/96ccc7a61305a588ccf7850b.webp",
+   "alt": "Badezimmer mit WC, Bidet und Fenster",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/a222fe331540401b66532762.webp",
+   "alt": "Duschkabine und Waschmaschine im Badezimmer",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/29869c342f1856982402f4d2.webp",
+   "alt": "Eingangstür an einer gepflasterten Terrasse unter einem Holzbalkon",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/88f6d6be5597b476fad952ba.webp",
+   "alt": "Überdachter Steinweg am Haus mit Rasen und Blick auf die Berge",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/8e4e4e8771727bc5399496ea.webp",
+   "alt": "Stellplatz in der Tiefgarage",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/1215bae582123d3c49c2eb6d.webp",
+   "alt": "Einfahrt nach Ponte di Legno durch den Tunnel „Benvenuti in Pontedilegno“",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/923fab56f4c70e78365a7ba2.webp",
+   "alt": "Das Zentrum von Ponte di Legno im Sommer",
+   "width": 2400,
+   "height": 1800
+  }
+ ],
+ "imageCount": 18,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-03T16:26:02.561Z",
+ "description": [
+  "Eine moderne 2-Zimmer-Wohnung mit offener Küche im Herzen der Alpen, mit Garagenstellplatz und Ausstattung für Sportbegeisterte — ideal für die ganzjährige Nutzung!",
+  "Wir stellen Ihnen eine durchdacht geschnittene Wohnung mit 42 m² im Herzen einer malerischen Alpenregion vor. Sie ist im Winter wie im Sommer ein idealer Rückzugsort für Bergliebhaber. Die ruhige Lage bietet hervorragenden Zugang zu allen wichtigen Einrichtungen und Attraktionen; die Fußgängerzone beginnt direkt vor der Wohnung.",
+  "**Grundriss und Ausstattung**",
+  "Die 2-Zimmer-Wohnung mit offener Küche ist für einen komfortablen Aufenthalt von bis zu vier Personen ausgelegt. Sie besteht aus einem gemütlichen Schlafzimmer, einem modernen Badezimmer und einem geräumigen Wohnzimmer mit voll ausgestatteter Küchenzeile und Schlafsofa für gelegentliche Übernachtungen.",
+  "Zur Wohnung gehören außerdem ein Garagenstellplatz für sorgenfreies Parken und ein praktischer Abstellraum für persönliche Gegenstände. In den Gemeinschaftsbereichen steht ein Skiraum zur sicheren Aufbewahrung Ihrer Winterausrüstung zur Verfügung.",
+  "Für weitere Informationen oder zur Vereinbarung einer Besichtigung kontaktieren Sie uns gerne."
+ ],
+ "benefits": [
+  "Radfahren und Bikepark",
+  "100 km Skipisten",
+  "30 m zum Skibus",
+  "Gepflegte Langlaufloipen",
+  "Gletscherskifahren",
+  "Spa und Wellness",
+  "Wohnung im Ortszentrum"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Preis für einen Miteigentumsanteil von 1/8 einschließlich Ausstattung und sämtlicher Kosten für den Erwerb des Anteils.",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-03T16:26:02.385Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "RESERVED",
+   "priceCzk": 1150000,
+   "priceEur": 47250
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 15,
+  "priceGrowthPct": 7,
+  "netYieldPct": 6,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 103.28354393355002
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

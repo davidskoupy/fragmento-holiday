@@ -1,0 +1,208 @@
+{
+ "slug": "designovy-apartman-3kk-spanelsko",
+ "status": "HIDDEN",
+ "offMarket": false,
+ "name": "Designer two-bedroom apartment with a garden",
+ "title": "Designer two-bedroom apartment with a garden",
+ "locationLabel": "Casares Costa, Costa del Sol | Spain",
+ "quote": null,
+ "destination": {
+  "key": "spain",
+  "name": "Spain",
+  "nameIn": "in Spain",
+  "slug": "spain",
+  "flag": "es",
+  "isoCountry": "ES",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Casares Costa",
+  "lat": 36.3813,
+  "lng": -5.2108
+ },
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": 3,
+ "bathrooms": 1,
+ "areaM2": 142,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "By the sea",
+   "slug": "by-the-sea",
+   "icon": "i-sea"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/01.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 1",
+   "width": 1000,
+   "height": 1000
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/02.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 2",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/03.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 3",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/04.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 4",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/05.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 5",
+   "width": 1000,
+   "height": 1000
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/06.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 6",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/07.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 7",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/08.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 8",
+   "width": 1600,
+   "height": 900
+  }
+ ],
+ "imageCount": 8,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-10-26T14:24:07.137Z",
+ "description": [
+  "**ARRECIFE RESIDENCIAL: Your apartment with a garden by the Mediterranean**",
+  "We present an exclusive opportunity to own a luxury ground-floor apartment with a private garden in the Arrecife residential complex, situated in one of the most sought-after parts of Spain's Costa del Sol. Arrecife is a modern, private residential development that lets you live in harmony with the sea and nature.",
+  "**Apartment description and design**",
+  "The apartment belongs to the “First Floor with Garden” category (ground floor with a garden) and offers two bedrooms, two terraces and a garden. It is ideal for those seeking space, privacy and direct access to greenery.",
+  "- **Design and architecture:** Arrecife pays tribute to contemporary architecture. Sophisticated design blends seamlessly with the surroundings to create intelligent, spacious areas.",
+  "- **Light and climate:** The apartment's south-eastern orientation ensures abundant natural light for much of the day. This position provides a pleasant climate in every season.",
+  "- **Premium specifications:** The building uses high-quality materials from leading brands.",
+  "- **Living comfort:** Excellent thermal and acoustic insulation makes your second home a peaceful retreat, protected from noise and comfortable in both summer and winter.",
+  "- **Bathroom and kitchen:** The apartment includes underfloor heating in the main bathroom and a designer kitchen fitted with modern appliances.",
+  "- **Parking and storage:** Every apartment comes with its own parking space and storage room.",
+  "- **Completion:** Q1 2027.",
+  "**Shared facilities and activities**",
+  "As a resident of Arrecife Resort, you have access to a wide range of luxury amenities that take seaside living to a new level:",
+  "- **Pools:** Two outdoor pools and one heated pool.",
+  "- **Wellness and work:** A fully equipped gym and a gourmet room / coworking space.",
+  "- **Relaxation:** Landscaped green areas and a children's playground.",
+  "**Please contact us for more information or to arrange a viewing.**"
+ ],
+ "benefits": [
+  "Storage room",
+  "Fitness and sauna",
+  "Garage parking",
+  "Golf courses within easy reach",
+  "Modern design",
+  "Close to the beach",
+  "Wide range of resort services",
+  "Sea view"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Price of a 1/8 co-ownership share, including furnishings and all costs associated with acquiring the share.",
+ "rentalProof": null,
+ "gardenM2": 23,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "RESERVED",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 25,
+  "priceGrowthPct": 7,
+  "netYieldPct": 6,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 94.23396633750005
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

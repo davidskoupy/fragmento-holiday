@@ -1,0 +1,242 @@
+{
+ "slug": "uluwatu-sun-vila-4kk",
+ "status": "SOLD",
+ "offMarket": false,
+ "name": "Uluwatu",
+ "title": "Sun vila 4+kk",
+ "locationLabel": "Pecatu | Uluwatu | Bali",
+ "quote": null,
+ "destination": {
+  "key": "bali",
+  "name": "Bali",
+  "nameIn": "auf Bali",
+  "slug": "bali",
+  "flag": "id",
+  "isoCountry": "ID",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Uluwatu",
+  "lat": -8.8283,
+  "lng": 115.0879
+ },
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": 4,
+ "bathrooms": null,
+ "areaM2": 209,
+ "maxGuests": 6,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "ocean",
+   "label": "Ozean",
+   "slug": "am-ozean",
+   "icon": "i-ocean"
+  },
+  {
+   "key": "surf",
+   "label": "Surfen",
+   "slug": "surfen",
+   "icon": "i-surf"
+  },
+  {
+   "key": "culture",
+   "label": "Kultur",
+   "slug": "kultur",
+   "icon": "i-culture"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/11/99d62200796852fbff9528be.webp",
+   "alt": "Vila s dřevěnými okenicemi v patře a soukromým bazénem před domem",
+   "width": 2400,
+   "height": 1610
+  },
+  {
+   "src": "/media/uploads/2026/11/ca4dc427f828ebd64199c96a.webp",
+   "alt": "Obývací prostor s pohovkou, betonovým schodištěm a kuchyní v pozadí",
+   "width": 2400,
+   "height": 1603
+  },
+  {
+   "src": "/media/uploads/2026/11/ea84d71079650ff7841f1a74.webp",
+   "alt": "Kuchyně s ostrůvkem, barovými židlemi a dřevěnými skříněmi",
+   "width": 2400,
+   "height": 1603
+  },
+  {
+   "src": "/media/uploads/2026/11/b7ddfd208dcf7ec67e8aee96.webp",
+   "alt": "Jídelní kout se stříbrným lustrem u prosklené stěny do zahrady",
+   "width": 2400,
+   "height": 1603
+  },
+  {
+   "src": "/media/uploads/2026/11/7f1179b95bb1e87f22935b21.webp",
+   "alt": "Ložnice s manželskou postelí, nočními lampami a modrým obrazem nad čelem",
+   "width": 2400,
+   "height": 1603
+  },
+  {
+   "src": "/media/uploads/2026/11/69e4991583ae549b4b3b82de.webp",
+   "alt": "Koupelna s betonovým dvojumyvadlem a výhledem do tropické zahrady",
+   "width": 2400,
+   "height": 1603
+  },
+  {
+   "src": "/media/uploads/2026/11/bb2854b7ff6de1395fccca70.webp",
+   "alt": "Venkovní volně stojící vana na dřevěné terase mezi zelení",
+   "width": 2400,
+   "height": 1603
+  }
+ ],
+ "imageCount": 7,
+ "sharesTotal": 8,
+ "isFallback": true,
+ "updatedAt": "2026-11-09T10:51:52.853Z",
+ "description": [],
+ "benefits": [
+  "Soukromý bazén 32 m²"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": {
+  "years": [
+   {
+    "year": 2019,
+    "arrivals": 6275210
+   },
+   {
+    "year": 2022,
+    "arrivals": 2155747
+   },
+   {
+    "year": 2023,
+    "arrivals": 5273258
+   },
+   {
+    "year": 2024,
+    "arrivals": 6333360
+   },
+   {
+    "year": 2025,
+    "arrivals": 6948754
+   }
+  ],
+  "peakMonth": {
+   "year": 2025,
+   "month": 7,
+   "arrivals": 697110
+  },
+  "source": "BPS Provinsi Bali",
+  "sourceUrl": "https://bali.bps.go.id/en/news/2026/02/02/347/kunjungan-wisman-langsung-ke-bali-jan-des-2025-naik--dengan-australia-menjadi-negara-asal-terbanyak-.html"
+ },
+ "priceNote": null,
+ "rentalProof": null,
+ "gardenM2": 397,
+ "terraceM2": null,
+ "bookingUrl": "https://www.booking.com/Share-hNUyYJ",
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ],
+ "returnModel": null,
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": [
+  {
+   "slug": "banga-vila-3kk",
+   "name": "Uluwatu",
+   "title": "Harmonia vila 3+kk",
+   "status": "AVAILABLE",
+   "areaM2": 127,
+   "rooms": 3,
+   "priceCzk": 1212000,
+   "priceEur": 50150
+  },
+  {
+   "slug": "uluwatu-bali-4kk",
+   "name": "Uluwatu",
+   "title": "Eclipse vila 4+kk",
+   "status": "AVAILABLE",
+   "areaM2": 209,
+   "rooms": 4,
+   "priceCzk": 1620000,
+   "priceEur": 66500
+  },
+  {
+   "slug": "uluwatu-moon-vila-4kk",
+   "name": "Uluwatu",
+   "title": "Moon vila 4+kk",
+   "status": "SOLD",
+   "areaM2": 209,
+   "rooms": 4,
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ]
+}
