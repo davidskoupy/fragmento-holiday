@@ -10,15 +10,18 @@ const tabulka = [
 ];
 const podminky = [
   ["Smlouva", "Contract", "Smlouva o ubytování vzniká zaplacením rezervace. Ubytovatelem je FRAGMENTO SE, IČO 21956839, Okružní 433/1, Brno.", "The accommodation contract is made when you pay for the booking. The provider is FRAGMENTO SE, reg. no. 21956839, Okružní 433/1, Brno."],
-  ["Cena a platba", "Price and payment", "Cena je konečná a zahrnuje ubytování, závěrečný úklid a povlečení. Platí se celá při rezervaci, v eurech.", "The price is final and includes the stay, final cleaning and linen. It is paid in full when you book, in euros."],
+  ["Cena a platba", "Price and payment", "Cena je konečná a zahrnuje ubytování, závěrečný úklid a povlečení. Platí se celá při rezervaci, v korunách, nebo v eurech, podle měny, kterou si zvolíte.", "The price is final and includes the stay, final cleaning and linen. It is paid in full when you book, in euros or Czech koruna, whichever you choose."],
+  ["Pobytová taxa", "Tourist tax", "Pobytovou taxu nebo poplatek z pobytu určuje obec. Není v ceně online a platí se na místě, její odhad vidíte v rozpisu před platbou.", "Tourist tax is set by the municipality. It isn’t part of the online price and is paid on site; you see an estimate in the breakdown before you pay."],
   ["Příjezd a odjezd", "Arrival and departure", "Příjezd od 15:00, odjezd do 10:00, pokud nemovitost neuvádí jinak. Pokyny k příjezdu pošleme 7 dní předem.", "Arrival from 3 pm, departure by 10 am unless the property says otherwise. We send arrival instructions 7 days ahead."],
   ["Počet hostů a registrace", "Guests and registration", "V nemovitosti může bydlet nejvýše tolik hostů, kolik je u ní uvedeno. Údaje hostů doplníte v účtu nejpozději 7 dní před příjezdem.", "No more guests than the property lists may stay. Add the guests’ details in your account at least 7 days before arrival."],
   ["Odstoupení od smlouvy", "Withdrawal", "U ubytování na konkrétní termín nelze od smlouvy odstoupit do 14 dnů bez udání důvodu. Platí storno podmínky výše.", "For accommodation on specific dates, the 14-day withdrawal right does not apply. The cancellation terms above apply."],
   ["Reklamace", "Complaints", "Když něco není v pořádku, dejte nám vědět hned na místě, ať to můžeme vyřešit. Písemnou reklamaci vyřídíme do 30 dnů.", "If something is wrong, tell us right away on site so we can fix it. We handle written complaints within 30 days."],
+  ["Mimosoudní řešení sporů", "Out-of-court dispute resolution", "Když se nedohodneme, můžete se obrátit na Českou obchodní inspekci (www.coi.cz), která spory se spotřebiteli řeší mimosoudně a zdarma.", "If we can’t agree, you can turn to the Czech Trade Inspection Authority (www.coi.cz), which resolves consumer disputes out of court and free of charge."],
+  ["Jazyk a rozhodné právo", "Language and governing law", "Smlouvu uzavíráme v češtině, nebo v angličtině, podle jazyka rezervace. Řídí se českým právem; tím nejsou dotčena práva, která vám dává právo země, kde žijete.", "The contract is made in Czech or English, depending on the language you book in. It is governed by Czech law, without affecting the rights you have under the law of the country where you live."],
   ["Osobní údaje", "Personal data", "Údaje zpracováváme jen k zajištění pobytu, ohlášení hostů podle zákona a věrnostnímu programu. Marketing jen se souhlasem, který kdykoli odvoláte.", "We process data only to arrange your stay, register guests as the law requires and run the loyalty programme. Marketing only with consent, which you can withdraw at any time."],
 ];
 ---
-<Layout title="Storno a podmínky" description="Storno podmínky, vrácení peněz, poplatky a obchodní podmínky Fragmento Holiday." css={["obsah"]} js={["objevovani"]} active="storno-a-podminky">
+<Layout title={{ cs: "Storno a podmínky", en: "Cancellation and terms" }} description={{ cs: "Storno podmínky, vrácení peněz, poplatky a obchodní podmínky Fragmento Holiday.", en: "Cancellation policy, refunds, fees and terms of Fragmento Holiday." }} css={["obsah"]} js={["objevovani"]} active="storno-a-podminky">
 <main id="obsah">
 <ObsahNav aktivni="storno-a-podminky" />
 <section class="sekce" aria-labelledby="osa-h"><div class="wrap">
@@ -30,7 +33,7 @@ const podminky = [
   </div></div>
 </div></section>
 <section class="sekce pas" aria-labelledby="kolik-h"><div class="wrap">
-  <div class="sekce-hlava"><div><h2 class="h2" id="kolik-h" data-en="How much we refund">Kolik vrátíme</h2><p class="perex" data-en="Amounts are in euros. We refund to the card you paid with within 14 days.">Částky jsou v eurech. Peníze vracíme na kartu, kterou jste platili, do 14 dnů.</p></div></div>
+  <div class="sekce-hlava"><div><h2 class="h2" id="kolik-h" data-en="How much we refund">Kolik vrátíme</h2><p class="perex" data-en="We refund in the currency you paid in, to the card or account you paid from, within 14 days.">Vracíme v měně, ve které jste platili, na kartu nebo účet, ze kterého platba přišla, do 14 dnů.</p></div></div>
   <div class="tab-wrap"><table class="tab"><caption class="sr" data-en="Refunds on cancellation">Vrácení peněz při stornu</caption>
     <thead><tr><th scope="col" data-en="When you cancel">Kdy zrušíte</th><th scope="col" data-en="What we refund">Co vrátíme</th><th scope="col" data-en="Note">Poznámka</th></tr></thead>
     <tbody>{tabulka.map(([k, ke, v, ve, p, pe]) => <tr><th scope="row" data-en={ke}>{k}</th><td><span class="mob" data-en="What we refund">Co vrátíme</span><span data-en={ve}>{v}</span></td><td><span class="mob" data-en="Note">Poznámka</span><span data-en={pe}>{p}</span></td></tr>)}</tbody>

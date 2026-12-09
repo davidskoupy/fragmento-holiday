@@ -4,7 +4,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const i = (id: string) => `${b}ikony.svg#${id}`;
 import Icon from "../../components/Icon.astro";
 ---
-<Layout title="Přihlášení" css={["ucet"]} active="ucet">
+<Layout title={{ cs: "Přihlášení", en: "Sign in" }} css={["ucet"]} active="ucet">
 <main id="obsah">
 <div class="prihl">
   <div class="prihl-foto" style={`background-image:url(${b}assets/img/ai-terasa-rano.webp)`} aria-hidden="true"><p><span data-en="Places we know inside out.">Místa, která známe do detailu.</span></p></div>
@@ -13,7 +13,7 @@ import Icon from "../../components/Icon.astro";
       <h1 data-prihl-nadpis data-en="Sign in without a password">Přihlášení bez hesla</h1>
       <p data-prihl-perex data-en="Enter the email you booked with. We’ll send you a link, and one tap gets you in.">Zadejte e-mail, na který jste rezervovali. Pošleme vám odkaz, jedním klepnutím jste uvnitř.</p>
       <ul class="reg-vyhody" data-reg-vyhody hidden>
-        <li><Icon n="check" s={22} w={2} /><span><b data-en="Points for every stay">Body za každý pobyt</b><span data-en="1 point per 1 €, to use on your next trip">1 bod za 1 €, použijete je na další cestu</span></span></li>
+        <li><Icon n="check" s={22} w={2} /><span><b data-en="Points for every stay">Body za každý pobyt</b><span data-en="1 point per €1, to use on your next trip">1 bod za 25 Kč, použijete je na další cestu</span></span></li>
         <li><Icon n="clock" s={22} w={2} /><span><b data-en="Members-only last minute">Last minute jen pro členy</b><span data-en="Free dates at a lower price before anyone else">Volné termíny za nižší cenu dřív než ostatní</span></span></li>
         <li><Icon n="key" s={22} w={2} /><span><b data-en="New places first">Nová místa dřív</b><span data-en="Hear about every new apartment first">O každém novém apartmánu víte jako první</span></span></li>
         <li><Icon n="heart" s={22} w={2} /><span><b data-en="Saved places on every device">Uložená místa na všech zařízeních</b><span data-en="Your shortlist goes with you">Váš výběr máte všude s sebou</span></span></li>

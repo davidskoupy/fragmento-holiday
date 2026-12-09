@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import UcetTaby from "../../components/UcetTaby.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Layout title="Můj účet" css={["ucet"]} active="ucet">
+<Layout title={{ cs: "Můj účet", en: "My account" }} css={["ucet"]} active="ucet">
 <main id="obsah">
 <div class="ucet-wrap ucet">
   <header class="ucet-hlava">

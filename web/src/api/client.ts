@@ -20,6 +20,9 @@ async function http<R>(method: string, path: string, body?: unknown, headers: Re
 }
 
 const live = !!API;
+// Měna a jazyk hosta jdou s každým dotazem na ceny (backend drží ceník v CZK i EUR).
+const cur = () => mock.currency();
+const jaz = () => (document.documentElement.lang === "en" ? "en" : "cs");
 
 export const api = {
   live,
@@ -27,18 +30,18 @@ export const api = {
   listProperties: (): Promise<Property[]> => (live ? http("GET", "/properties") : mock.listProperties()),
   getProperty: (slug: string): Promise<Property> => (live ? http("GET", `/properties/${slug}`) : mock.getProperty(slug)),
   availability: (slug: string, from: string, days: number): Promise<AvailabilityDay[]> =>
-    live ? http("GET", `/properties/${slug}/availability?from=${from}&days=${days}`) : mock.getAvailability(slug, from, days),
+    live ? http("GET", `/properties/${slug}/availability?from=${from}&days=${days}&currency=${cur()}`) : mock.getAvailability(slug, from, days),
   // nejnižší cena za noc po dnech napříč nabídkou (kalendář v hledání)
   cheapest: (from: string, days: number, zeme: string[] = []): Promise<AvailabilityDay[]> =>
-    live ? http("GET", `/availability/cheapest?from=${from}&days=${days}${zeme.length ? `&zeme=${zeme.join(",")}` : ""}`) : mock.getCheapest(from, days, zeme),
+    live ? http("GET", `/availability/cheapest?from=${from}&days=${days}&currency=${cur()}${zeme.length ? `&zeme=${zeme.join(",")}` : ""}`) : mock.getCheapest(from, days, zeme),
   reviews: (slug: string): Promise<ReviewSummary> => (live ? http("GET", `/properties/${slug}/reviews`) : mock.getReviews(slug)),
   // AI průvodce: se slugem odpovídá o dané nemovitosti a okolí, bez slugu radí s výběrem
   guide: (slug: string, message: string, history: GuideMessage[] = []): Promise<GuideReply> =>
     live ? http("POST", slug ? `/properties/${slug}/guide` : "/guide", { message, history }) : mock.askGuide(slug, message, history, document.documentElement.lang === "en" ? "en" : "cs"),
-  quote: (r: QuoteRequest): Promise<Quote> => (live ? http("POST", "/quotes", r) : mock.createQuote(r)),
+  quote: (r: QuoteRequest): Promise<Quote> => (live ? http("POST", "/quotes", { currency: cur(), ...r }) : mock.createQuote(r)),
 
   // rezervace
-  startBooking: (r: QuoteRequest): Promise<Booking> => (live ? http("POST", "/bookings", r) : mock.startBooking(r)),
+  startBooking: (r: QuoteRequest): Promise<Booking> => (live ? http("POST", "/bookings", { currency: cur(), lang: jaz(), ...r }) : mock.startBooking(r)),
   draft: (): Booking | null => mock.draft(), // rozpracovaná rezervace se drží v prohlížeči i s backendem (id + kalkulace)
   updateDraft: (p: { contact?: Contact; usePoints?: boolean }): Promise<Booking> =>
     live ? http("PATCH", `/bookings/${mock.draft()?.id}`, p) : mock.updateDraft(p),

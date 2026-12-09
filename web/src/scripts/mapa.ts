@@ -3,6 +3,7 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { bySlug } from "../data/properties";
+import { cenaText, mena } from "./ui";
 import { iconSvg } from "../data/icons";
 
 const TILES = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
@@ -27,7 +28,7 @@ export function mapaVysledku(el: HTMLElement, onVyber: (slug: string) => void): 
     karty.forEach((k) => {
       const p = bySlug(k.dataset.slug!); if (!p) return;
       const cena = Number(k.dataset.cena || 0);
-      const label = cena ? `${cena.toLocaleString("cs-CZ")} €` : `${p.nightly} €`;
+      const label = cena ? cenaText(cena) : cenaText(mena() === "CZK" ? p.nightlyCzk : p.nightly);
       const ico = L.divIcon({ className: "mapa-cena", html: `<span>${label}</span>`, iconSize: undefined as unknown as L.PointExpression });
       const mk = L.marker(p.geo, { icon: ico, title: p.name.cs, keyboard: true }).addTo(vrstva);
       const en = document.documentElement.lang === "en";

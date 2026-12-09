@@ -17,10 +17,20 @@ export const t = (cs: string, enText: string, tag = "span", attrs = "") =>
 export const tt = (x: T, tag = "span", attrs = "") => t(esc(x.cs), esc(x.en), tag, attrs);
 
 const nf = (l: string, d = 0) => new Intl.NumberFormat(l === "en" ? "en-GB" : "cs-CZ", { minimumFractionDigits: d, maximumFractionDigits: d });
-const eurStr = (n: number, l: string) => `${nf(l, Number.isInteger(n) ? 0 : 2).format(n)} €`;
-export const eur = (n: number) => t(eurStr(n, "cs"), eurStr(n, "en"));
+export type Mena = "CZK" | "EUR";
+/** Měna, kterou si host zvolil (výchozí: česká verze CZK, anglická EUR). */
+export const mena = (): Mena => (document.documentElement.dataset.mena === "EUR" ? "EUR" : "CZK");
+/** Text částky: „1 120 €“ / „€1,120“ / „28 000 Kč“ / „CZK 28,000“. */
+export const cenaText = (n: number, m: Mena = mena(), l: string = lang()) => {
+  const s = nf(l, Number.isInteger(n) ? 0 : 2).format(n);
+  if (m === "EUR") return l === "en" ? `€${s}` : `${s}\u00a0€`;
+  return l === "en" ? `CZK\u00a0${s}` : `${s}\u00a0Kč`;
+};
+/** Částka v měně hosta (kalkulace z API už v ní je). */
+export const cena = (n: number, m: Mena = mena()) => t(cenaText(n, m, "cs"), cenaText(n, m, "en"));
 export const num = (n: number) => t(nf("cs").format(n), nf("en").format(n));
-export const czk = (n: number) => `≈ ${nf("cs").format(n)} Kč`;
+/** Hodnota bodů: 100 bodů = 3 € = 75 Kč. */
+export const bodyHodnota = (body: number, m: Mena = mena()) => Math.round(body * (m === "EUR" ? 0.03 : 0.75) * 100) / 100;
 
 const MES = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

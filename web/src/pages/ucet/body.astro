@@ -4,10 +4,10 @@ import UcetTaby from "../../components/UcetTaby.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const filtry = [["vse", "Vše", "All"], ["pripsano", "Připsané", "Added"], ["ceka", "Čekající", "Pending"], ["pouzito", "Použité", "Used"]];
 ---
-<Layout title="Body a úroveň" css={["ucet"]} active="ucet">
+<Layout title={{ cs: "Body a úroveň", en: "Points and level" }} css={["ucet"]} active="ucet">
 <main id="obsah">
 <div class="ucet-wrap ucet">
-  <header class="ucet-hlava"><h1 data-en="Points and level">Body a úroveň</h1><p data-en="1 point for every 1 € you spend. 100 points take 3 € off your next stay.">Za každé utracené 1 € dostanete 1 bod. 100 bodů = 3 € sleva na další pobyt.</p></header>
+  <header class="ucet-hlava"><h1 data-en="Points and level">Body a úroveň</h1><p data-en="1 point for every €1 you spend. 100 points take €3 off your next stay.">Za každých utracených 25 Kč dostanete 1 bod. 100 bodů = 75 Kč sleva na další pobyt.</p></header>
   <UcetTaby aktivni="body" />
   <section class="blok" aria-labelledby="h-zu">
     <h2 class="sr" id="h-zu" data-en="Balance">Zůstatek</h2>
@@ -26,8 +26,8 @@ const filtry = [["vse", "Vše", "All"], ["pripsano", "Připsané", "Added"], ["c
   <section class="blok" aria-labelledby="h-prav">
     <header><h2 id="h-prav" data-en="How points work">Jak body fungují</h2></header>
     <div class="pravidla-mr">
-      <div class="panel ploche pravidlo"><h3 data-en="Earning">Získání</h3><p data-en="1 point per 1 € of the stay price, added after check-out.">1 bod za 1 € z ceny pobytu, připíšeme po odjezdu.</p></div>
-      <div class="panel ploche pravidlo"><h3 data-en="Using">Uplatnění</h3><p data-en="When paying for your next stay, 100 points = 3 €.">Při platbě dalšího pobytu, 100 bodů = 3 €.</p></div>
+      <div class="panel ploche pravidlo"><h3 data-en="Earning">Získání</h3><p data-en="1 point per €1 of the stay price, added after check-out.">1 bod za 25 Kč z ceny pobytu, připíšeme po odjezdu.</p></div>
+      <div class="panel ploche pravidlo"><h3 data-en="Using">Uplatnění</h3><p data-en="When paying for your next stay, 100 points = €3.">Při platbě dalšího pobytu, 100 bodů = 75 Kč.</p></div>
       <div class="panel ploche pravidlo"><h3 data-en="Validity">Platnost</h3><p data-en="Points are valid for 24 months from the day they’re added.">Body platí 24 měsíců ode dne připsání.</p></div>
     </div>
     <p class="fine"><a class="odkaz" href={b + "vernostni-program/"} data-en="Full loyalty programme rules">Celá pravidla věrnostního programu</a></p>

@@ -6,12 +6,13 @@
 import type { Amenity, Property, T } from "../api/types";
 import data from "./fragmento/rentals.json";
 import doplnky from "./fragmento/doplnky.json";
+import prekladyEn from "./fragmento/preklady-en.json";
 // Ukázková data, která zatím backend neposílá (ověření, ložnice, dětská výbava). Viz scripts/ukazkova_data.mjs.
 import ukazka from "./fragmento/ukazkova-data.json";
 
 type Lang3 = { cs: string | null; en: string | null; de?: string | null };
 interface Doplnek {
-  type: "apartman" | "vila"; nightly: number; minNights: number; rating?: number | null; reviews?: number | null; maxGuests: number;
+  type: "apartman" | "vila"; nightly: number; nightlyCzk?: number; minNights: number; rating?: number | null; reviews?: number | null; maxGuests: number;
   amenities: Amenity[]; name?: T; place?: T; perex?: T; highlights?: { cs?: string[]; en?: string[] };
   rooms?: number; bathrooms?: number; area?: number; geo?: [number, number]; pro?: string[];
 }
@@ -23,15 +24,38 @@ interface Ukazka {
 }
 const U = ukazka as unknown as Record<string, Ukazka>;
 const TYP_POSTELE: Record<string, "double" | "single" | "bunk" | "sofa"> = { manzelska: "double", samostatna: "single", palanda: "bunk", gauc: "sofa" };
+// Časové pásmo a pobytová taxa podle země nemovitosti, dokud je nedodá backend
+// (pole timezone a touristTax). Taxa je odhad, přesnou částku určuje obec.
+const PASMO: Record<string, string> = { hr: "Europe/Zagreb", it: "Europe/Rome", cz: "Europe/Prague", es: "Europe/Madrid", th: "Asia/Bangkok", id: "Asia/Makassar", om: "Asia/Muscat", ph: "Asia/Manila" };
+const TAXA: Record<string, Property["touristTax"]> = {
+  hr: { perPersonNight: { EUR: 2, CZK: 50 }, childrenFreeUnder: 12, note: { cs: "Pobytová taxa v Chorvatsku je asi 2 € za osobu a noc, děti do 12 let neplatí. Platí se na místě.", en: "Croatian tourist tax is about €2 per person per night; children under 12 are exempt. Paid on site." } },
+  it: { perPersonNight: { EUR: 2, CZK: 50 }, childrenFreeUnder: 14, note: { cs: "Imposta di soggiorno je asi 2 € za osobu a noc, děti do 14 let neplatí. Platí se na místě.", en: "The Italian imposta di soggiorno is about €2 per person per night; children under 14 are exempt. Paid on site." } },
+  cz: { perPersonNight: { EUR: 2, CZK: 50 }, childrenFreeUnder: 18, note: { cs: "Poplatek z pobytu je nejvýš 50 Kč za osobu a noc, děti do 18 let neplatí. Platí se na místě.", en: "The Czech local fee is at most CZK 50 per person per night; under-18s are exempt. Paid on site." } },
+};
+/** Ceník v Kč, dokud ho nedodá backend: vlastní částka z doplnky.json, jinak zaokrouhlená ukázka. */
+const cenaKc = (eur: number) => Math.round((eur * 24.5) / 50) * 50;
 const KONTINENT: Record<string, string> = { europe: "evropa", asia: "asie", america: "amerika", africa: "afrika", oceania: "oceanie" };
 
 // Obchodní věty (prodej podílů) do textů pro hosty nepatří.
 const OBCHOD = /vlastn[ií]ctv|spoluvlast|investi|výnos|podíl|zhodnoc|prodej|splátk|nabízíme podíl|cenu pod/i;
-const cisty = (t: string) => t.replace(/^\s*-\s*/, "").replace(/\*\*/g, "").trim();
-const odstavce = (a: string[] | null | undefined) => (a ?? []).filter((t) => t && !/^\*\*[^*]+\*\*$/.test(t.trim()) && !OBCHOD.test(t) && cisty(t).length > 50).map(cisty);
+// Věty z prodeje a ze stavby, které hostům nedávají smysl (vyřazují se po větách, ne celé odstavce).
+const PRODEJNI_VETA = /prohlídk|viewing|společník|as a resident|second home|druhý domov|zkolaudovan|provoz spustíme|dokončujeme interiér|v ceně je už zahrnut|rekreačním pronájmu|Chcete vědět víc|contact us for more/i;
+const bezProdeje = (t: string) => (t.match(/[^.!?…]+[.!?…]*\s*/g) ?? [t]).filter((v) => !PRODEJNI_VETA.test(v)).join("").trim();
+const cisty = (t: string) => bezProdeje(t.replace(/^\s*-\s*/, "").replace(/\*\*/g, "").trim());
+const odstavce = (a: string[] | null | undefined) => (a ?? []).filter((t) => t && !/^\*\*[^*]+\*\*$/.test(t.trim()) && !OBCHOD.test(t)).map(cisty).filter((t) => t.length > 50);
+type PrekladEn = { description?: string[]; locality?: { heading: string; perex: string; attractions: string[] } };
+const PREKLAD = (prekladyEn as { properties: Record<string, PrekladEn> }).properties;
+const ALTY_EN = (prekladyEn as { alts: Record<string, string> }).alts;
 const txt = (v: Lang3 | null | undefined, fb = ""): T => ({ cs: v?.cs ?? fb, en: v?.en ?? v?.cs ?? fb });
 
 type Raw = (typeof data.properties)[number];
+// Počet ložnic: české „3+kk“ znamená 3 obytné místnosti včetně obýváku s kuchyní,
+// tedy 2 ložnice. Kde popis uvádí jinak (Moon a Sun mají 4 ložnice), platí výjimka.
+const LOZNICE: Record<string, number> = { "uluwatu-moon-vila-4kk": 4, "uluwatu-sun-vila-4kk": 4 };
+function pocetLoznic(slug: string, titulek: string, mistnosti: number) {
+  if (LOZNICE[slug]) return LOZNICE[slug];
+  return /\d\+kk/i.test(titulek) ? Math.max(1, mistnosti - 1) : mistnosti;
+}
 function prevod(r: Raw): Property {
   const d = D[r.slug];
   const dest = r.destination as unknown as { cs: { flag: string; name: string; continent: string }; en: { name: string } };
@@ -39,7 +63,8 @@ function prevod(r: Raw): Property {
   const benefityEn = (r.benefits?.en ?? []).filter((b: string) => !OBCHOD.test(b));
   const popisCs = odstavce(r.description?.cs as string[]);
   const prelozeno = (r.translatedTo as string[]).includes("en");
-  const popisEn = prelozeno ? odstavce(r.description?.en as string[]) : popisCs;
+  const pre = PREKLAD[r.slug];
+  const popisEn = prelozeno ? odstavce(r.description?.en as string[]) : pre?.description ?? popisCs;
   const loc = r.locality as unknown as { cs: { heading: string; perex: string | null; paragraphs: string[]; attractions: string[] }; en: { heading: string; perex: string | null; attractions: string[] } } | null;
   const misto = (r.locationLabel?.cs ?? "").split("|")[0].trim();
   const perexCs = d.perex?.cs ?? popisCs[0] ?? r.quote?.cs ?? "";
@@ -63,18 +88,27 @@ function prevod(r: Raw): Property {
     perex: { cs: perexCs, en: d.perex?.en ?? (prelozeno ? popisEn[0] ?? perexCs : perexCs) },
     description: popisCs.length > 1 ? { cs: popisCs, en: popisEn } : undefined,
     locality: loc && loc.cs.attractions?.length ? {
-      heading: { cs: loc.cs.heading, en: loc.en.heading },
-      perex: txt({ cs: loc.cs.perex, en: loc.en.perex }),
-      attractions: { cs: loc.cs.attractions.map(cisty), en: (prelozeno ? loc.en.attractions : loc.cs.attractions).map(cisty) },
+      heading: { cs: loc.cs.heading, en: prelozeno ? loc.en.heading : pre?.locality?.heading ?? loc.cs.heading },
+      perex: prelozeno ? txt({ cs: loc.cs.perex, en: loc.en.perex }) : { cs: loc.cs.perex ?? "", en: pre?.locality?.perex ?? loc.cs.perex ?? "" },
+      attractions: { cs: loc.cs.attractions.map(cisty), en: (prelozeno ? loc.en.attractions : pre?.locality?.attractions ?? loc.cs.attractions).map(cisty) },
     } : undefined,
     photos: (r.photos as { src: string }[]).map((f) => f.src),
     nightly: d.nightly,
+    nightlyCzk: d.nightlyCzk ?? cenaKc(d.nightly),
+    timezone: PASMO[dest.cs.flag],
+    touristTax: TAXA[dest.cs.flag],
     minNights: d.minNights,
     rating: d.rating ?? undefined,
     reviews: d.reviews ?? undefined,
-    photoAlts: (r.photos as { alt?: Lang3 }[]).map((f) => txt(f.alt)),
+    // Popisky fotek: anglicky z katalogu, jinak z preklady-en.json, obecné „fotografie N“ jako „photo N“.
+    photoAlts: (r.photos as { alt?: Lang3 }[]).map((f, i) => {
+      const cs = f.alt?.cs ?? "";
+      const en = f.alt?.en && f.alt.en !== cs ? f.alt.en : ALTY_EN[cs] ?? (/fotografie \d+$/.test(cs) ? `${(d.name ?? { en: r.name.en }).en}, photo ${i + 1}` : cs);
+      return { cs, en };
+    }),
     verification: U[r.slug] ? { by: "fragmento", checkedAt: U[r.slug].overeno.kontrola, wifiMbps: U[r.slug].overeno.wifiMbps, mainBed: U[r.slug].overeno.hlavniPostel, keys: U[r.slug].overeno.klice } : undefined,
-    bedrooms: U[r.slug]?.loznice.map((l) => ({ beds: l.postele.map((b) => ({ type: TYP_POSTELE[b.typ] ?? "double", count: b.pocet })), photo: l.foto })),
+    bedroomCount: pocetLoznic(r.slug, `${r.title.cs} ${r.slug}`, d.rooms ?? r.rooms ?? 2),
+    bedrooms: U[r.slug]?.loznice.slice(0, pocetLoznic(r.slug, `${r.title.cs} ${r.slug}`, d.rooms ?? r.rooms ?? 2)).map((l) => ({ beds: l.postele.map((b) => ({ type: TYP_POSTELE[b.typ] ?? "double", count: b.pocet })), photo: l.foto })),
     kids: U[r.slug] ? { cot: U[r.slug].deti.postylka, highChair: U[r.slug].deti.zidlicka, babyBath: U[r.slug].deti.vanicka, stairGate: U[r.slug].deti.zabranaSchody, fencedPool: U[r.slug].deti.oplocenyBazen, toys: U[r.slug].deti.hracky } : undefined,
     tags: ((r.tags as unknown as { cs?: { key: string }[] } | null)?.cs ?? []).map((t) => t.key),
     suitableFor: d.pro,

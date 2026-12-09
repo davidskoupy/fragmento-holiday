@@ -2,7 +2,7 @@
 import type { Booking } from "../api/types";
 import { bySlug, countries } from "../data/properties";
 import { iso, addDays } from "../api/mock";
-import { t, tt, esc, icon, url, dayShort, nightsWord, guestsWord, eur, pointsWord, dateNum } from "./ui";
+import { t, tt, esc, icon, url, dayShort, nightsWord, guestsWord, cena, pointsWord, dateNum } from "./ui";
 
 export const stavPobytu = (b: Booking) => {
   const dnes = iso(new Date());
@@ -47,7 +47,7 @@ export function pobytHlavni(b: Booking) {
         <div class="ph-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${q.guests}" aria-valuenow="${Math.min(hoste, q.guests)}" style="--v:${Math.round((Math.min(hoste, q.guests) / q.guests) * 100)}%"><i style="width:${Math.round((Math.min(hoste, q.guests) / q.guests) * 100)}%"></i></div>
       </div>
       <div class="tlacitka"><a class="btn" href="${detail}#hoste">${t("Doplnit údaje hostů", "Add guest details")}</a><a class="btn ghost" href="${detail}">${t("Detail pobytu", "Stay details")}</a></div>
-      <div><p class="fine" style="color:var(--text-2)">${t("Rezervace", "Booking")} ${esc(b.id)} · ${t("celkem", "total")} ${eur(q.toPay)}${q.pointsUsed ? t(`, z toho ${q.pointsUsed} bodů`, `, of which ${q.pointsUsed} points`) : ""}</p>
+      <div><p class="fine" style="color:var(--text-2)">${t("Rezervace", "Booking")} ${esc(b.id)} · ${t("celkem", "total")} ${cena(q.toPay, q.currency)}${q.pointsUsed ? t(`, z toho ${q.pointsUsed} bodů`, `, of which ${q.pointsUsed} points`) : ""}</p>
         <p class="radek-body">${icon("i-body")}${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b>`, `You’ll earn <b>${q.pointsEarned} points</b> for this stay`)}</p></div>
     </div></article>`;
 }

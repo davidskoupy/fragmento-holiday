@@ -10,14 +10,14 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
 ---
-<Layout title="Hledat pobyt" css={["objevovani"]} js={["objevovani"]} active="hledani">
+<Layout title={{ cs: "Hledat pobyt", en: "Find a stay" }} css={["objevovani"]} js={["objevovani"]} active="hledani">
 <main id="obsah" class="wrap">
   <h1 class="sr" data-en="Available stays">Volné pobyty</h1>
   <div class="hledani-hlava">
     <button type="button" class="souhrn" data-otevri="hledat" aria-haspopup="dialog" aria-label="Upravit hledání" data-en-label="Edit search"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><b><span data-hl-souhrn-kam>Kdekoli</span> · <span data-hl-souhrn-kdy>Přidat termín</span></b><small data-hl-souhrn-kdo>2 hosté</small></span><i><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg></i></button>
     <div class="nastroje">
       <p class="pocet-vysl" aria-live="polite"><b data-pocet-vysl>{properties.length}</b> <span data-pocet-slovo>nemovitostí volných</span> <span data-termin-slovo data-en="on your dates">ve vašem termínu</span></p>
-      <button type="button" class="btn-filtry" data-filtry="otevrit" aria-controls="filtry"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg><span data-en="Filters">Filtry</span><span class="odznak" aria-label="aktivní"></span></button>
+      <button type="button" class="btn-filtry" data-filtry="otevrit" aria-controls="filtry"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg><span data-en="Filters">Filtry</span><span class="odznak" aria-label="aktivní" data-en-label="active"></span></button>
       <div class="pohled-prepinac" role="group" aria-label="Zobrazení" data-en-label="View">
         <button type="button" data-pohled="seznam" aria-pressed="true"><Icon n="list" s={18} /><span data-en="List">Seznam</span></button>
         <button type="button" data-pohled="mapa" aria-pressed="false"><Icon n="map" s={18} /><span data-en="Map">Mapa</span></button>
@@ -53,8 +53,8 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
         </div></fieldset>
         <fieldset class="filtr"><legend data-en="Total price for the stay">Celková cena za pobyt</legend>
           <div class="cena-rozsah">
-            <div class="pole"><label for="cena-od" data-en="From (€)">Od (€)</label><input id="cena-od" class="vstup" inputmode="numeric" placeholder="0"></div>
-            <div class="pole"><label for="cena-do" data-en="To (€)">Do (€)</label><input id="cena-do" class="vstup" inputmode="numeric" placeholder="5000"></div>
+            <div class="pole"><label for="cena-od"><span data-en="From">Od</span> (<span class="m-czk">Kč</span><span class="m-eur">€</span>)</label><input id="cena-od" class="vstup" inputmode="numeric" placeholder="0"></div>
+            <div class="pole"><label for="cena-do"><span data-en="To">Do</span> (<span class="m-czk">Kč</span><span class="m-eur">€</span>)</label><input id="cena-do" class="vstup" inputmode="numeric" placeholder="5000"></div>
           </div>
           <p class="fine" data-en="Price for the whole stay including cleaning.">Cena za celý pobyt včetně úklidu.</p>
         </fieldset>

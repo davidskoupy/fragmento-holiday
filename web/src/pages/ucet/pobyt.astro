@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const i = (id: string) => `${b}ikony.svg#${id}`;
 ---
-<Layout title="Detail pobytu" css={["ucet"]} active="ucet">
+<Layout title={{ cs: "Detail pobytu", en: "Stay details" }} css={["ucet"]} active="ucet">
 <main id="obsah">
 <div class="ucet-wrap ucet pobyt-det">
   <a class="zpet" href={b + "ucet/"}><svg class="ico" aria-hidden="true"><use href={i("i-vlevo")}/></svg><span data-en="My stays">Moje pobyty</span></a>
@@ -22,7 +22,7 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
   import { addDays, iso } from "../../api/mock";
   import { bySlug, countries } from "../../data/properties";
   import { stavPobytu, jeNadchazejici } from "../../scripts/ucet";
-  import { $, $$, t, tt, esc, eur, icon, url, qs, dayShort, dateLong, dateNum, nightsWord, guestsWord, pointsWord } from "../../scripts/ui";
+  import { $, $$, t, tt, esc, cena, icon, url, qs, dayShort, dateLong, dateNum, nightsWord, guestsWord, pointsWord } from "../../scripts/ui";
   import type { Booking } from "../../api/types";
 
   type Host = { jm: string; pr: string; nar: string; stat: string };
@@ -92,18 +92,18 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
             <ul class="hoste">${hosteHtml.join("")}</ul></div></section>` : ""}
       </div><aside class="pd-sloupec">
         <section class="blok" aria-labelledby="h-platba"><header><h2 id="h-platba">${t("Platba", "Payment")}</h2></header>
-          <div class="panel"><dl class="rozpis">${q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${eur(l.amount)}</dd></div>`).join("")}
-            ${q.pointsUsed ? `<div><dt>${t(`Body (${q.pointsUsed})`, `Points (${q.pointsUsed})`)}</dt><dd>−${eur(q.pointsDiscount)}</dd></div>` : ""}
-            <div><dt><b>${t("Zaplaceno", "Paid")}</b></dt><dd><b>${eur(q.toPay)}</b></dd></div></dl>
+          <div class="panel"><dl class="rozpis">${q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${cena(l.amount, q.currency)}</dd></div>`).join("")}
+            ${q.pointsUsed ? `<div><dt>${t(`Body (${q.pointsUsed})`, `Points (${q.pointsUsed})`)}</dt><dd>−${cena(q.pointsDiscount, q.currency)}</dd></div>` : ""}
+            <div><dt><b>${t("Zaplaceno", "Paid")}</b></dt><dd><b>${cena(q.toPay, q.currency)}</b></dd></div></dl>
             <p class="radek-body">${icon("i-body")}<span>${zru ? t("Body za tento pobyt jsme odečetli", "We’ve taken back the points for this stay") : `${pointsWord(q.pointsEarned)} ${nad ? t("připíšeme po odjezdu", "added after check-out") : t("připsáno", "added")}`}</span></p>
             <p><a class="odkaz" href="${url("ucet/doklady/")}">${t("Doklady k pobytu", "Stay documents")}</a></p></div></section>
         <section class="blok" aria-labelledby="h-kontakt"><header><h2 id="h-kontakt">${t("Potřebujete poradit?", "Need help?")}</h2></header>
-          <div class="panel"><p>${t("Volejte nebo pište, odpovídáme v pracovní dny.", "Call or write, we reply on working days.")}</p><p><a class="odkaz" href="tel:+420604827601">+420 604 827 601</a><br><a class="odkaz" href="mailto:info@fragmento.cz">info@fragmento.cz</a></p></div></section>
+          <div class="panel"><p>${t("Volejte nebo pište, telefon Po–Pá 9:00–18:00 (český čas). Během pobytu se obraťte na místní kontakt z pokynů k příjezdu.", "Call or write; phone Mon–Fri 9 am–6 pm (Central European Time). During your stay, use the local contact in your arrival instructions.")}</p><p><a class="odkaz" href="tel:+420604827601">+420 604 827 601</a><br><a class="odkaz" href="mailto:info@fragmento.cz">info@fragmento.cz</a></p></div></section>
         ${nad && !zru ? `<section class="blok" aria-labelledby="h-storno"><header><h2 id="h-storno">${t("Zrušení", "Cancellation")}</h2></header>
           <div class="panel"><p>${q.freeCancelUntil >= iso(new Date()) ? t(`Zdarma zrušíte do ${dateNum(q.freeCancelUntil)}.`, `Free cancellation until ${dateNum(q.freeCancelUntil)}.`) : t("Termín pro zrušení zdarma už uplynul.", "The free cancellation period has ended.")}</p>
           <button type="button" class="btn ghost" data-otevri-storno>${t("Zrušit rezervaci", "Cancel booking")}</button></div></section>` : ""}
       </aside></div>`;
-    $("[data-storno-text]")!.innerHTML = `${v.txt}: <b>${eur(v.cast)}</b>.`;
+    $("[data-storno-text]")!.innerHTML = `${v.txt}: <b>${cena(v.cast, bk.quote.currency)}</b>.`;
     $("[data-otevri-storno]")?.addEventListener("click", () => $<HTMLDialogElement>("#storno-dlg")!.showModal());
     $$<HTMLFormElement>("[data-host]").forEach((f) => f.addEventListener("submit", (e) => {
       e.preventDefault(); const d = new FormData(f);

@@ -4,7 +4,7 @@ import RezKroky from "../../components/RezKroky.astro";
 import RezSouhrn from "../../components/RezSouhrn.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
-<Layout title="Rezervace: termín a hosté" css={["rezervace"]} header="rez">
+<Layout title={{ cs: "Rezervace: termín a hosté", en: "Booking: dates and guests" }} css={["rezervace"]} header="rez">
 <main id="obsah" class="rez">
 <div class="wrap">
   <RezKroky krok={1} />
@@ -53,7 +53,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   import { vyplnSouhrn, hlaska } from "../../scripts/souhrn";
   import { bySlug } from "../../data/properties";
   import { nightsBetween } from "../../api/mock";
-  import { $, t, eur, nightsWord, url, qs, onLang } from "../../scripts/ui";
+  import { $, t, cena, nightsWord, url, qs, onLang } from "../../scripts/ui";
   import type { ApiError } from "../../api/types";
 
   const q = qs(); const d = api.draft();
@@ -86,7 +86,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     if (!(od && doo) || ch) return;
     const qt = await api.quote({ slug: slug!, checkIn: od, checkOut: doo, adults: dosp(), children: deti() });
     vyplnSouhrn(qt);
-    $("[data-ak-cena]")!.innerHTML = eur(qt.total);
+    $("[data-ak-cena]")!.innerHTML = cena(qt.total, qt.currency);
     $("[data-ak-popis]")!.innerHTML = `${nightsWord(qt.nights)} · ${t("celková cena", "total price")}`;
   }
   document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-pocet]")) setTimeout(prepocitej, 0); });
