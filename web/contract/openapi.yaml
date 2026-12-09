@@ -155,6 +155,15 @@ paths:
         "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Booking" } } } }
         "402": { description: PAYMENT_DECLINED, content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }
         "410": { description: HOLD_EXPIRED, content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }
+  /auth/oauth/{provider}/start:
+    get:
+      summary: Přihlášení nebo registrace přes externího poskytovatele (Google, Apple, Seznam, Facebook)
+      description: Přesměruje na poskytovatele. Po návratu backend spáruje účet podle ověřeného e-mailu (stejný účet jako přes magic link) a přesměruje na redirect s ?token=…, který frontend ověří přes /auth/verify.
+      parameters:
+        - { name: provider, in: path, required: true, schema: { type: string, enum: [google, apple, seznam, facebook] } }
+        - { name: redirect, in: query, required: true, schema: { type: string, format: uri } }
+      responses:
+        "302": { description: Přesměrování na poskytovatele }
   /auth/magic-link:
     post:
       tags: [ucet]

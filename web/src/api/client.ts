@@ -49,6 +49,11 @@ export const api = {
 
   // účet
   session: (): Guest | null => mock.session(),
+  /** Přihlášení přes Google, Apple, Seznam nebo Facebook. Backend přesměruje na poskytovatele a zpět s ?token=… */
+  oauthStart: (provider: "google" | "apple" | "seznam" | "facebook", zpet: string) => {
+    if (live) { location.href = `${API}/auth/oauth/${provider}/start?redirect=${encodeURIComponent(zpet)}`; return; }
+    mock.signInAs(mock.DEMO_EMAIL); location.href = zpet;
+  },
   requestMagicLink: (email: string) => (live ? http("POST", "/auth/magic-link", { email }) : mock.requestMagicLink(email)),
   // Odkaz z e-mailu vede na ucet/prihlaseni/?token=…; backend nastaví session cookie a vrátí hosta.
   verifyMagicLink: (expired = false): Promise<Guest> => (live

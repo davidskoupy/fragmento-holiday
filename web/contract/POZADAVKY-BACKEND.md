@@ -41,6 +41,13 @@ Ruční FAQ od správce má přednost.
 Pole klíčů `pary`, `rodiny`, `lyze`, `parta`, `surf`. Když chybí, odvodí se z parametrů.
 Hledání přijímá `?pro=klíč`.
 
+## 7. Přihlášení přes Google, Apple, Seznam a Facebook
+`GET /auth/oauth/{provider}/start?redirect=…` (provider: google, apple, seznam, facebook).
+Po návratu od poskytovatele spárovat účet podle ověřeného e-mailu, aby host přes Google
+a přes magic link skončil ve stejném účtu. Pak přesměrovat na `redirect?token=…`, frontend
+token ověří stejně jako magic link (`/auth/verify`). Seznam: přihlášení přes Seznam.cz (OAuth 2.0).
+Apple: pozor na skrytý e-mail (privaterelay), účet párovat i podle Apple ID.
+
 ## Co je dnes ukázkové
 Ceny, dostupnost a hodnocení (doplnky.json) a vše v bodech 1 až 5 (ukazkova-data.json).
 Nemovitosti, fotky a popisy jsou skutečné z produkčního katalogu fragmento.cz.
