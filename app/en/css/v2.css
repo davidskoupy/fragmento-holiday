@@ -1164,3 +1164,5 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
 .filtr-kont.je-prazdny > summary { color: var(--text-3); }
 .filtry .chip .pocet { font-variant-numeric: tabular-nums; }
 .pohled-mapa .hledani-odkazy { display: none; }
+.hledani-perex { max-width: 68ch; margin-top: var(--m-2); color: var(--text-2); font-size: var(--t3); }
+.hledani-perex:empty { display: none; }

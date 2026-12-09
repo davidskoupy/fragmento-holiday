@@ -28,12 +28,12 @@ const HUB = {
 };
 const ja = stranka ?? HUB;
 // Stránky podle klíče stavu, aby skript uměl přepnout adresu, nadpis a titulek
-const mapa = Object.fromEntries([["", HUB], ...vsechny.map((s) => [insKlic(s.rubrika, s.zeme), { cesta: s.cesta, h1: s.h1, perex: s.perex, titulek: s.titulek }])]);
+const mapa = Object.fromEntries([["", HUB], ...vsechny.map((s) => [insKlic(s.rubrika, s.zeme), { cesta: s.cesta, h1: s.h1, perex: s.perex, titulek: s.titulek, drobek: s.drobek }])]);
 // Odkaz volby: stránka pro tuto hodnotu + aktuální hodnotu druhé skupiny (když existuje)
 const odkaz = (r?: string, z?: string) => b + (mapa[insKlic(r, z)]?.cesta ?? mapa[insKlic(r, undefined)]?.cesta ?? mapa[insKlic(undefined, z)]?.cesta ?? HUB.cesta);
 const pocet = (r?: string, z?: string) => CLANKY.filter((c) => (!r || c.rubrika === r) && (!z || zemeClanku(c) === z)).length;
 const pr = stranka?.rubrika, pz = stranka?.zeme;
-const drobky = [{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: HUB.h1, cesta: HUB.cesta }, ...(stranka ? [{ nazev: stranka.h1, cesta: stranka.cesta }] : [])];
+const drobky = [{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: HUB.h1, cesta: HUB.cesta }, ...(stranka ? [{ nazev: stranka.drobek, cesta: stranka.cesta }] : [])];
 const seznam = stranka ? { "@type": "ItemList", itemListElement: stranka.clanky.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`inspirace/${c.slug}/`), name: txt(c.nazev) })) } : null;
 const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde máme vlastní apartmány a vily: Zadar, Krušné hory, Alpy, Bali, Ko Samui a další.", en: "Tips, plans and seasons for the places where we have our own apartments and villas: Zadar, the Ore Mountains, the Alps, Bali, Koh Samui and more." };
 ---
@@ -43,7 +43,7 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
   <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
     <li><a href={b} data-en="Home">Domů</a></li>
     <li data-drobek-hub aria-current={stranka ? undefined : "page"}>{stranka ? <a href={b + HUB.cesta} data-en="Journal">Inspirace</a> : <span data-en="Journal">Inspirace</span>}</li>
-    <li data-drobek-filtr aria-current="page" hidden={!stranka}><span data-ins-drobek data-en={stranka?.h1.en}>{stranka?.h1.cs}</span></li>
+    <li data-drobek-filtr aria-current="page" hidden={!stranka}><span data-ins-drobek data-en={stranka?.drobek.en}>{stranka?.drobek.cs}</span></li>
   </ol></div></nav>
   <section class="wrap ins-hlava">
     {stranka && <p class="ins-nadtitul" data-ins-nadtitul data-en="Journal">Inspirace</p>}
@@ -85,7 +85,7 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
   // Rychlý filtr nad odkazy. Stav: v každé skupině množina hodnot.
   // Adresa: když je v každé skupině nejvýš jedna hodnota a kombinace má vlastní stránku,
   // přepne se na ni (nadpis, perex, titulek se vymění); jinak ?rubrika=a,b&zeme=hr,it.
-  type Str = { cesta: string; h1: { cs: string; en: string }; perex: { cs: string; en: string }; titulek: { cs: string; en: string } };
+  type Str = { cesta: string; h1: { cs: string; en: string }; perex: { cs: string; en: string }; titulek: { cs: string; en: string }; drobek?: { cs: string; en: string } };
   const root = document.querySelector<HTMLElement>("[data-ins-root]")!;
   const MAPA = JSON.parse(document.querySelector("[data-ins-mapa]")!.textContent!) as Record<string, Str>;
   const base = root.dataset.base!;
@@ -137,13 +137,13 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
     if (s) url = base + s.cesta;
     else { const q = new URLSearchParams(); SK.forEach((g) => stav[g].size && q.set(g, [...stav[g]].join(","))); url = base + "inspirace/" + (q.toString() ? "?" + q : ""); }
     history.replaceState(null, "", url);
-    const ja = s ?? (zapnuto ? { ...hub, h1: { cs: "Vybrané články", en: "Selected articles" }, titulek: { cs: "Vybrané články · Inspirace", en: "Selected articles · Journal" } } : hub);
+    const ja = s ?? (zapnuto ? { ...hub, h1: { cs: "Vybrané články", en: "Selected articles" }, perex: { cs: "Články podle témat a zemí, které jste zvolili.", en: "Articles for the topics and countries you picked." }, drobek: { cs: "Výběr", en: "Selection" }, titulek: { cs: "Vybrané články · Inspirace", en: "Selected articles · Journal" } } : hub);
     root.querySelector("[data-ins-h1]")!.textContent = t(ja.h1);
     root.querySelector("[data-ins-perex]")!.textContent = t(ja.perex);
     document.title = `${t(ja.titulek)} · ${root.dataset.znacka}`;
     const drobek = root.querySelector<HTMLElement>("[data-drobek-filtr]")!;
     drobek.hidden = !zapnuto;
-    root.querySelector("[data-ins-drobek]")!.textContent = t(ja.h1);
+    root.querySelector("[data-ins-drobek]")!.textContent = t(ja.drobek ?? ja.h1);
     const hubLi = root.querySelector<HTMLElement>("[data-drobek-hub]")!;
     if (zapnuto) { hubLi.removeAttribute("aria-current"); if (!hubLi.querySelector("a")) hubLi.innerHTML = `<a href="${base}inspirace/">${t(hub.h1)}</a>`; }
     const nad = root.querySelector<HTMLElement>("[data-ins-nadtitul]"); if (nad) nad.hidden = !zapnuto;
