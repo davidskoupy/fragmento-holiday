@@ -6,7 +6,7 @@ import type {
   AvailabilityDay, Booking, Config, Contact, DocumentItem, Guest, PointsAccount,
   Property, Quote, QuoteRequest, Tier, ApiError, ReviewSummary, Review, GuideReply, GuideMessage,
 } from "./types";
-import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText } from "../data/extras";
+import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText, TEPLO_V_ZIME } from "../data/extras";
 
 export const config: Config = {
   phase: 1,
@@ -307,7 +307,7 @@ function generalGuide(q: string, L: (cs: string, en: string) => string, lang: "c
   let text: string;
   if (/hor|lyž|lyz|sníh|snih|ski|mountain|snow/.test(q)) text = L(`Na hory máme: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}. Lyže od dveří nabízí Apartmán Na sjezdovce v Krušných horách.`, `For the mountains: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}.`);
   else if (/moř|mor|pláž|plaz|sea|beach/.test(q)) text = L(`K moři: ${pick((x) => x.amenities.includes("more"))}. Jadran je nejblíž autem, Thajsko a Bali jsou ideální v zimě.`, `By the sea: ${pick((x) => x.amenities.includes("more"))}. The Adriatic is closest by car; Thailand and Bali are best in winter.`);
-  else if (/tepl|zim|tropy|warm|winter|tropic/.test(q)) text = L(`Když u nás sněží, doporučujeme vily v Thajsku a na Bali: ${pick((x) => ["th", "id"].includes(x.country))}.`, `When it snows here, try our villas in Thailand and Bali: ${pick((x) => ["th", "id"].includes(x.country))}.`);
+  else if (/tepl|zim|tropy|warm|winter|tropic/.test(q)) text = L(`Když u nás sněží, doporučujeme vily v Thajsku a na Bali: ${pick((x) => TEPLO_V_ZIME.includes(x.country))}.`, `When it snows here, try our villas in Thailand and Bali: ${pick((x) => TEPLO_V_ZIME.includes(x.country))}.`);
   else if (/dět|det|rodin|kid|family/.test(q)) text = L(`Pro rodiny se hodí místa s bazénem a víc pokoji: ${pick((x) => x.maxGuests >= 6)}.`, `Good for families: ${pick((x) => x.maxGuests >= 6)}.`);
   else if (/cen|levn|booking|airbnb|price|cheap/.test(q)) text = L("Napřímo u nás je pobyt vždy levnější než na Bookingu nebo Airbnb, protože neplatíme provizi platformám. Cena je celková, úklid i prádlo jsou v ceně.", "Booking direct is always cheaper than Booking or Airbnb because there is no platform commission. Prices are all-in, cleaning and linen included.");
   else if (/storno|zruš|zrus|cancel/.test(q)) text = L("Do 30 dnů před příjezdem zrušíte zdarma, od 30 do 8 dnů vracíme 50 %.", "Free cancellation up to 30 days before arrival; 50 % refund from 30 to 8 days.");

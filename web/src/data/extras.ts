@@ -4,6 +4,7 @@
 // Vybavení vychází z výhod v katalogu fragmento.cz; backend ho může vracet
 // v poli `features` a `nearby` (viz contract/openapi.yaml).
 import type { T } from "../api/types";
+import { properties } from "./properties";
 
 export interface Feature { icon: string; cs: string; en: string; group: "venku" | "uvnitr" | "sluzby" }
 export const FEATURES: Record<string, Feature> = {
@@ -140,24 +141,46 @@ export const CATEGORIES: Category[] = [
   { key: "more", icon: "beach", label: { cs: "U moře", en: "By the sea" }, test: (p) => p.amenities.includes("more") },
   { key: "bazen", icon: "pool", label: { cs: "Bazén", en: "Pool" }, test: (p) => p.amenities.includes("bazen") },
   { key: "wellness", icon: "sauna", label: { cs: "Wellness", en: "Wellness" }, test: (p) => p.amenities.includes("wellness") },
-  { key: "tropy", icon: "moon", label: { cs: "Tropy v zimě", en: "Tropics in winter" }, test: (p) => ["th", "id"].includes(p.country) },
+  { key: "tropy", icon: "moon", label: { cs: "Tropy v zimě", en: "Tropics in winter" }, test: (p) => TEPLO_V_ZIME.includes(p.country) },
 ];
 
 // Údaje z backendu mají přednost, jinak doplněk z tohoto souboru
-export const featuresOf = (p: { slug: string; features?: string[] }) => (p.features ?? featuresBySlug[p.slug] ?? []).filter((k) => FEATURES[k]);
+// Bez ručního seznamu odvodíme vybavení z hlavních předností a parametrů.
+const KLICOVA: [RegExp, string][] = [
+  [/výhled.*moř|moř.*výhled|sea view/i, "vyhled_more"], [/výhled.*hor|alp/i, "vyhled_hory"], [/západ/i, "zapad"],
+  [/vyhřívan/i, "bazen_vyhr"], [/bazén|pool/i, "bazen"], [/střešn/i, "stresni_terasa"], [/teras/i, "terasa"],
+  [/zahrad/i, "zahrada"], [/sauna/i, "sauna"], [/vířivk/i, "virivka"], [/fitness|posilovn|gym/i, "fitness"],
+  [/spa|lázn|wellness/i, "spa"], [/resort|areál/i, "resort"], [/parkov|garáž/i, "parkovani"], [/design/i, "design"], [/kino/i, "kino"], [/skibus/i, "skibus"],
+];
+export const featuresOf = (p: { slug: string; features?: string[]; highlights?: { cs: string[] }; terrace?: number; garden?: number; amenities?: string[] }) => {
+  const rucne = p.features ?? featuresBySlug[p.slug];
+  if (rucne) return rucne.filter((k) => FEATURES[k]);
+  const text = (p.highlights?.cs ?? []).join(" · ");
+  const f = new Set<string>();
+  KLICOVA.forEach(([re, k]) => { if (re.test(text)) f.add(k); });
+  if (f.has("bazen_vyhr")) f.delete("bazen");
+  if (f.has("stresni_terasa")) f.delete("terasa");
+  if (p.terrace && !f.has("stresni_terasa")) f.add("terasa");
+  if (p.garden) f.add("zahrada");
+  if (p.amenities?.includes("bazen") && !f.has("bazen_vyhr")) f.add("bazen");
+  ["wifi", "klima", "kuchyn", "pradlo", "uklid"].forEach((k) => f.add(k));
+  return [...f].filter((k) => FEATURES[k]);
+};
 export const nearbyOf = (p: { slug: string; nearby?: Nearby[] }) => p.nearby ?? nearbyBySlug[p.slug] ?? [];
 export const tipsOf = (p: { slug: string; tips?: Tip[] }) => p.tips ?? tipsBySlug[p.slug] ?? [];
 
-// Země a kontinenty pro karty, filtr a megamenu
-export const COUNTRY_INFO: Record<string, { name: T; continent: string }> = {
-  hr: { name: { cs: "Chorvatsko", en: "Croatia" }, continent: "evropa" },
-  it: { name: { cs: "Itálie", en: "Italy" }, continent: "evropa" },
-  cz: { name: { cs: "Česko", en: "Czechia" }, continent: "evropa" },
-  th: { name: { cs: "Thajsko", en: "Thailand" }, continent: "asie" },
-  id: { name: { cs: "Indonésie", en: "Indonesia" }, continent: "asie" },
-};
+// Země a kontinenty pro karty, filtr a megamenu (z dat nemovitostí)
 export const CONTINENTS: Record<string, T> = {
   evropa: { cs: "Evropa", en: "Europe" },
   asie: { cs: "Asie", en: "Asia" },
+  amerika: { cs: "Amerika", en: "Americas" },
+  afrika: { cs: "Afrika", en: "Africa" },
 };
-export const countryOf = (code: string) => COUNTRY_INFO[code] ?? { name: { cs: code.toUpperCase(), en: code.toUpperCase() }, continent: "" };
+export const countryOf = (code: string) => {
+  const p = properties.find((x) => x.country === code);
+  return { name: p?.countryName ?? { cs: code.toUpperCase(), en: code.toUpperCase() }, continent: p?.continent ?? "" };
+};
+/** Kontinenty, na kterých máme aspoň jedno místo */
+export const continentsInUse = () => Object.entries(CONTINENTS).filter(([k]) => properties.some((p) => p.continent === k));
+/** Teplo i v zimě (tropy a Omán) */
+export const TEPLO_V_ZIME = ["th", "id", "ph", "om", "cr"];

@@ -1,0 +1,256 @@
+{
+ "slug": "vila-dokola-korenec",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Vila Dokola – Golfové domy Kořenec",
+ "title": "Vila Dokola",
+ "locationLabel": "Kořenec",
+ "quote": null,
+ "destination": {
+  "key": "czech",
+  "name": "Česko",
+  "nameIn": "v Česku",
+  "slug": "cesko",
+  "flag": "cz",
+  "isoCountry": "CZ",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Kořenec",
+  "lat": 49.53,
+  "lng": 16.7538
+ },
+ "priceCzk": 1649750,
+ "priceEur": null,
+ "rooms": 4,
+ "bathrooms": 3,
+ "areaM2": 154,
+ "maxGuests": null,
+ "isRented": true,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "nature",
+   "label": "V přírodě",
+   "slug": "v-prirode",
+   "icon": "i-nature"
+  },
+  {
+   "key": "village",
+   "label": "Na vesnici",
+   "slug": "na-vesnici",
+   "icon": "i-village"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/vila-dokola-korenec/01.webp",
+   "alt": "Oblá dřevěná vila s prosklenou stěnou a terasou do zahrady",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/vila-dokola-korenec/06.webp",
+   "alt": "Vila ze zahrady, terasa s jídelním stolem a grilem",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/uploads/2026/12/ffcee456e76b5c4e71356735.webp",
+   "alt": "Obývací pokoj s rohovou sedačkou a velkými okny do krajiny",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/4f75baf28425cb02876ccbff.webp",
+   "alt": "Kuchyně s ostrůvkem a barovými židlemi",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/db99f439ad9e78a686e2d168.webp",
+   "alt": "Jídelní stůl v otevřeném prostoru mezi kuchyní a obývacím pokojem",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/8ddda2367102e45c5bacc1f4.webp",
+   "alt": "Ložnice s manželskou postelí a dřevěnou stěnou za čelem",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/0d3a8b971076f5b66d437805.webp",
+   "alt": "Koupelna se sprchovým koutem a WC",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/a26b46802667d83d9546bc86.webp",
+   "alt": "Vířivka v atriu obklopeném prosklenými stěnami",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/properties/vila-dokola-korenec/05.webp",
+   "alt": "Dřevěná sauna s terasou z prken",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/uploads/2026/12/3b6ad8cf06cdfc0bf0221f2e.webp",
+   "alt": "Sauna s výhledem na golfový green",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/properties/vila-dokola-korenec/04.webp",
+   "alt": "Jezírko s vodopádem u sauny",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/vila-dokola-korenec/02.webp",
+   "alt": "Sauna nad kamennou zídkou jezírka",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/vila-dokola-korenec/07.webp",
+   "alt": "Terasa s posezením, grilem a rozkvetlou zahradou",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/vila-dokola-korenec/03.webp",
+   "alt": "Ohniště s lavicemi, v pozadí golfové domy",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/uploads/2026/12/c8373a057e77f83a48295803.webp",
+   "alt": "Golfový green s jamkou a výhledem do krajiny",
+   "width": 1600,
+   "height": 1200
+  },
+  {
+   "src": "/media/uploads/2026/12/343b94a78bc830db8512acab.webp",
+   "alt": "Zasněžená zahrada s výhledem do krajiny",
+   "width": 2400,
+   "height": 1800
+  }
+ ],
+ "imageCount": 16,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-10-27T12:45:25.122Z",
+ "description": [
+  "Vila byla navržena architektem Františkem Šmédkem tak, aby splňovala požadavky i těch nejnáročnějších klientů. Moderní interiér, privátní spa a neotřelý design vás zaručeně uchvátí.",
+  "Oblé tvary domů zajišťují dostatek slunečního světla po celý den, panoramatický výhled do krajiny a snadný bezbariérový přístup do jednotlivých místností.",
+  "Vila s dispozicí 4+kk má prostorný obývací pokoj s plně vybavenou kuchyní a tři ložnice, každou s vlastní koupelnou a šatnou. Dům je kompletně vybavený a v ceně je už zahrnutá i částečná rekonstrukce a nové vybavení.",
+  "V celém objektu je položena velkoformátová dlažba.",
+  "Koupelny jsou vybaveny sprchovým koutem a WC. Z obývacího pokoje je přímý vstup na prostornou slunnou terasu. Na zahradě naleznete také jezírko a saunu s odpočívárnou. V atriu na vás čeká vlastní vířivka Jacuzzi. Díky luxusnímu vybavení si budete připadat jako v ráji.",
+  "Vila stojí v malebné obci Kořenec. Kolem se rozprostírá Drahanská vrchovina, ve které je elegantně zasazeno golfové hřiště. Na své si jistě přijdou milovníci cyklistiky a běžkování. Možná se vám z vašeho golfového domku ani nebude chtít odjíždět…",
+  "**Co dělat v okolí**",
+  "- golf",
+  "- cyklistika",
+  "- wellness",
+  "- běžky",
+  "- turistika"
+ ],
+ "benefits": [
+  "Privátní zahrada",
+  "Golfová hřiště na dosah ruky",
+  "Privátní vířivka",
+  "Moderní a jedinečná nemovitost",
+  "Jezírko",
+  "Sauna",
+  "Udržované běžkařské tratě",
+  "Spa a relaxace",
+  "Krásný výhled na západy slunce"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": 1864,
+ "terraceM2": 26,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-10-26T14:24:06.531Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "AVAILABLE",
+   "priceCzk": 1649750,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "AVAILABLE",
+   "priceCzk": 1649750,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": 1683500,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 1683500,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1683500,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1717250,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1717250,
+   "priceEur": null
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": null,
+  "priceGrowthPct": 7,
+  "netYieldPct": 5,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 67.88332932000004
+ },
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": []
+}

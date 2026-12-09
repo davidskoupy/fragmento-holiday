@@ -1,0 +1,291 @@
+{
+ "slug": "apartina-3kk",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Apartina",
+ "title": "Apartmán 3+kk",
+ "locationLabel": "Rtina (Ražanac) u Zadaru | Chorvatsko",
+ "quote": null,
+ "destination": {
+  "key": "croatia",
+  "name": "Chorvatsko",
+  "nameIn": "v Chorvatsku",
+  "slug": "chorvatsko",
+  "flag": "hr",
+  "isoCountry": "HR",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Rtina",
+  "lat": 44.29903771526472,
+  "lng": 15.292444354647436
+ },
+ "priceCzk": 2150000,
+ "priceEur": 88400,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 84,
+ "maxGuests": null,
+ "isRented": true,
+ "rentedOn": [
+  "booking",
+  "airbnb"
+ ],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "U moře",
+   "slug": "u-more",
+   "icon": "i-sea"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/apartina-3kk/01.webp",
+   "alt": "Obývací pokoj s jídelním stolem a výhledem na moře",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/02.webp",
+   "alt": "Obývací pokoj s rohovou sedačkou a prosklenými stěnami",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/03.webp",
+   "alt": "Sedací souprava a televizní stěna, za oknem moře",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/04.webp",
+   "alt": "Jídelní stůl u prosklené stěny s výhledem na moře",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/05.webp",
+   "alt": "Otevřený obývací prostor s kuchyní a barovým ostrůvkem",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/06.webp",
+   "alt": "Kuchyň s mramorovým ostrůvkem a barovými židlemi",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/07.webp",
+   "alt": "Terasa s posezením a výhledem na moře",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-3kk/08.webp",
+   "alt": "Terasa se skleněným zábradlím a výhledem na moře",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/uploads/2026/12/d745585fb80ef69bf320efe6.webp",
+   "alt": "Hlavní ložnice s rohovým prosklením a výhledem na moře",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/e95cf76f5e2da2ed2aff974c.webp",
+   "alt": "Hlavní ložnice se šatnou, trezorem a toaletním stolkem",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/c2f59807ca58a56d00a34326.webp",
+   "alt": "Hlavní ložnice s velkým oknem na terasu a výhledem na moře",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/dca29dd18b6bac0d675f90d9.webp",
+   "alt": "Koupelna u hlavní ložnice se sprchovým koutem a závěsným WC",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/786870e75e45a46cf8cb4065.webp",
+   "alt": "Koupelna propojená posuvnými dveřmi s hlavní ložnicí",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/98a890a497d0e088209951ac.webp",
+   "alt": "Chodba k druhé ložnici s výhledem na moře",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/fa1a84e7c2232d36ac674f57.webp",
+   "alt": "Druhá ložnice s manželskou postelí a výhledem na moře",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/244ed5a638670e3e326f0361.webp",
+   "alt": "Druhá ložnice s vestavěnými skříněmi a klimatizací",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/36195f94f502fb366c1efcc2.webp",
+   "alt": "Pohled z chodby do druhé ložnice a koupelny",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/c1365acddaca85bb82ff4637.webp",
+   "alt": "Druhá koupelna se sprchovým koutem a závěsným WC",
+   "width": 2400,
+   "height": 1600
+  },
+  {
+   "src": "/media/uploads/2026/12/0a033dd06688f13bda9bd4f8.webp",
+   "alt": "Samostatné WC s umývátkem",
+   "width": 2400,
+   "height": 1600
+  }
+ ],
+ "imageCount": 19,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-03T17:12:22.072Z",
+ "description": [
+  "Apartmány v butikovém domě Apartina jsou nové, plně zařízené a pár set metrů od moře.",
+  "**Osobní ráj, každý den**",
+  "Apartina nabízí nadstandardní zázemí, které dalece přesahuje běžné chorvatské standardy:",
+  "- **Pocit domova a výhledy:** Zažijte pravý luxus: klid. Obklopí vás ve chvíli, kdy se probudíte a podíváte se panoramatickými okny na Jaderské moře a okolní krajinu.",
+  "- **Wellness a fitness:** Začněte den aktivně v našem plně vybaveném fitness studiu. Poté se ponořte do osvěžujícího Jaderského moře nebo si užijte klidné chvíle u vyhřívaného bazénu. Dokonalé zakončení dne najdete v sauně, kde se můžete uvolnit a zregenerovat.",
+  "- **Romantika s výhledem:** Večery si vychutnejte na střešní terase s koktejlem a relaxační hudbou při západu slunce. Vybrané apartmány navíc nabízejí designové volně stojící vany v ložnici s výhledem na západy slunce.",
+  "**Nadstandardní servis bez starostí**",
+  "Jako společník Fragmenta získáváte exkluzivní služby:",
+  "- **Osobní concierge:** Náš concierge vám pomůže naplánovat celou dovolenou – od transferů a pronájmu čtyřkolek až po organizaci výletů na Plitvická jezera a další místní atrakce.",
+  "- **Inspirace:** K dispozici je magazín Apartina, plný tipů na nejlepší lokální restaurace, skryté pláže a kulturní akce, které vám zajistí autentický zážitek z Chorvatska.",
+  "**Beze starostí:**",
+  "Zajišťujeme kompletní údržbu, úklid a správu, takže vám zbude čas jen na odpočinek a zážitky."
+ ],
+ "benefits": [
+  "Fitness a sauna",
+  "Moderní design",
+  "Kousek od pláže",
+  "Vlastní parkovací stání",
+  "Vyhřívaný bazén",
+  "Panoramatická střešní terasa",
+  "Výhled na moře"
+ ],
+ "locality": {
+  "heading": "Apartina",
+  "perex": null,
+  "paragraphs": [
+   "Apartina vám nabízí kousek Jaderského moře s prémiovým servisem a bezstarostným vlastnictvím.",
+   "**Popis aktivit v okolí**"
+  ],
+  "attractions": [
+   "moře",
+   "sport: fitness, paddleboard a další",
+   "wellness",
+   "turistika, treking a cyklistika",
+   "nespočet možností na výlety",
+   "dobré restaurace",
+   "ochutnávky místních vín a specialit"
+  ],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": "Hosté nás hned v první sezóně hodnotili 9,8 z 10.",
+ "gardenM2": null,
+ "terraceM2": 45,
+ "bookingUrl": "https://www.booking.com/Share-V9bM2tQ",
+ "airbnbUrl": "https://www.airbnb.com/rooms/1454967966221853269",
+ "websiteUrl": "https://apartina.hr/",
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-03T17:12:22.037Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 2150000,
+   "priceEur": 88400
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 2150000,
+   "priceEur": 88400
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 2150000,
+   "priceEur": 88400
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 2150000,
+   "priceEur": 88400
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": null,
+  "priceGrowthPct": 6,
+  "netYieldPct": 4,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 55.92508276000002
+ },
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": [
+  {
+   "slug": "apartina-2kk",
+   "name": "Apartina",
+   "title": "Apartmán 2+kk",
+   "status": "SOLD",
+   "areaM2": 49,
+   "rooms": 2,
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ]
+}

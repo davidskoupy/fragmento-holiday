@@ -1,0 +1,268 @@
+{
+ "slug": "al-mouj-apartman-oman",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "1-bedroom apartment at Al Mouj Residences, Muscat",
+ "title": "1-bedroom apartment at Al Mouj Residences, Muscat",
+ "locationLabel": "Al Mouj, Muscat",
+ "quote": "An apartment 100 metres from the beach in Muscat's most sought-after seaside district – paid in instalments until completion.",
+ "destination": {
+  "key": "oman",
+  "name": "Oman",
+  "nameIn": "in Oman",
+  "slug": "oman",
+  "flag": "om",
+  "isoCountry": "OM",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Al Seeb",
+  "lat": 23.6703,
+  "lng": 58.1889
+ },
+ "priceCzk": 1053000,
+ "priceEur": 43300,
+ "rooms": 2,
+ "bathrooms": 1,
+ "areaM2": 78,
+ "maxGuests": 4,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "By the sea",
+   "slug": "by-the-sea",
+   "icon": "i-sea"
+  },
+  {
+   "key": "culture",
+   "label": "Culture",
+   "slug": "culture",
+   "icon": "i-culture"
+  },
+  {
+   "key": "city",
+   "label": "In the city",
+   "slug": "city",
+   "icon": "i-city"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/11/b5a2a0f15cced33fa860dcdf.webp",
+   "alt": "The Al Mouj Residences infinity pool overlooking the sea at sunset",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/8f4ea501f2c1c43e5c88f5e4.webp",
+   "alt": "The Al Mouj Residences building with curved balconies among palm trees",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/86f49a5890faaf3d5c563da1.webp",
+   "alt": "Glazed balconies looking out over the Gulf of Oman",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/225ddec0b4b267369a18ba20.webp",
+   "alt": "Living room with open kitchen and breakfast bar in a type A1 apartment",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/a0d96abd4fa742d754ef08bf.webp",
+   "alt": "Bedroom of a type A1 apartment with a large window onto the garden",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/12/5500f9631b49e9d57c54f7f4.webp",
+   "alt": "Floor plan of apartment no. 324, type A1: 78 m² floor area, 6.2 m² balcony, third floor, one covered parking space; living room with kitchen, bedroom, walk-in wardrobe, bathroom and guest toilet",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/12/98c5f6c58b9fd7b181b4ea9d.webp",
+   "alt": "Payment schedule for a share: 40% deposit within 5 days of signing, 15% by 15 June 2027, 15% by 15 June 2028 and 30% by 15 June 2029",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/462a28f55c43391ebd8d74b2.webp",
+   "alt": "Pool and sun loungers in the tropical garden in front of the Al Mouj Residences building",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/026dae1bee41d6315e3d3455.webp",
+   "alt": "The residence garden with a fountain and a view of the sea",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/4e47558ba3a7f0f0c40aadeb.webp",
+   "alt": "Residents' lounge with sofas and greenery",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/b4d6eb9416caebe9d597d5aa.webp",
+   "alt": "Gym with a view of the garden",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/dbbcfde84a0e7f329f2fc21b.webp",
+   "alt": "Yoga studio with a wooden ceiling and a view of the pool",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/61710e19bfe1f12d549e5886.webp",
+   "alt": "Children's playground in the residence garden",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/a675b2f24b8d066ad04b4f12.webp",
+   "alt": "Map of Al Mouj: Azura Beach 100 m, marina 400 m, The Walk promenade 600 m, voco and Kempinski hotels 1.4 km, Al Mouj Golf 5.8 km, airport 10 minutes by car",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/11/899902bd9ba883b0f496954b.webp",
+   "alt": "The project in numbers: 176 residences, 100 m to the beach, 10 floors above ground, completion in Q2 2029, 2,091 m² of terraces, 801 m² of shared amenities",
+   "width": 2400,
+   "height": 1350
+  }
+ ],
+ "imageCount": 15,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-03T16:41:23.634Z",
+ "description": [
+  "**A beachside apartment in Al Mouj, Muscat**",
+  "Apartment no. 324, type A1, on the third floor of Al Mouj Residences by Aurelian. The residence is being built in Al Mouj, Muscat's established seaside district with a marina, a golf course and a promenade, home to more than 19,000 residents from around the world. Azura Beach is 100 metres away. The apartment is meant both for rental and for your own stays.",
+  "**The unit.** 78 m² of floor area and a 6.2 m² balcony: a living room with an open kitchen and breakfast bar, a bedroom with a walk-in wardrobe and en-suite bathroom, a guest toilet and one covered parking space in the building. The interiors are designed by a Dubai studio to the developer's project standard.",
+  "**A residence with resort amenities.** The building has a ground floor, ten storeys and 176 residences. Residents have an infinity pool overlooking the sea, a leisure pool and a kids' pool, gardens with walking paths, poolside cabanas, a gym, a yoga studio, a lounge, an indoor kids' area, a reception and security.",
+  "**Construction and handover.** Enabling works start in January 2027, construction is expected to take about 27 months and handover is planned for the second quarter of 2029. The developer is Aurelian Development; the architecture is by the Norwegian studio Northstar."
+ ],
+ "benefits": [
+  "100 m from Azura Beach",
+  "Infinity pool with a sea view",
+  "Covered parking space",
+  "Gym, yoga and lounge in the building",
+  "Instalments spread until 2029",
+  "Walk to the marina and The Walk promenade"
+ ],
+ "locality": {
+  "heading": "Al Mouj: Muscat's seaside district with a marina, golf and beaches",
+  "perex": "Al Mouj is a finished, lively district on the Gulf of Oman – with its own marina, a promenade full of restaurants, a golf course and five-star hotels. The residence is being built on one of the last free plots by the sea.",
+  "paragraphs": [
+   "Al Mouj (Arabic for “the wave”) is Oman's most sought-after seaside address. More than 19,000 residents from around the world live here, and according to the developer it is the country's most liquid property market.",
+   "**Everything within walking distance.** Azura Beach is 100 metres from the building, Al Mouj Marina 400 metres and The Walk promenade, with more than 80 shops, cafés and restaurants, 600 metres. The voco and Kempinski hotels are within 1.5 kilometres.",
+   "**Golf and sport.** The Al Mouj Golf Club with its 18-hole Greg Norman course ranks among the best in the Middle East. Tennis and padel courts, wellness centres and beach clubs are close by.",
+   "**Connected to the world.** Muscat International Airport is 10 minutes by car, with direct flights to Europe, Asia and the Gulf. The Sultan Qaboos Grand Mosque is 17 minutes away and the Royal Opera House 25 minutes.",
+   "**Why Oman.** Oman is a politically neutral and stable country with no personal income tax and a currency pegged to the US dollar. All three major rating agencies rate it investment grade."
+  ],
+  "attractions": [
+   "Azura Beach – 100 m",
+   "Al Mouj Marina – 400 m",
+   "The Walk promenade – 600 m",
+   "Al Mouj Golf – 5.8 km",
+   "Muscat International Airport – 10 minutes by car",
+   "Sultan Qaboos Grand Mosque – 17 minutes by car"
+  ],
+  "blocks": [
+   {
+    "heading": "Payment terms",
+    "text": "You do not pay for your share all at once. On signing you pay a 40% deposit (within 5 days), a further 15% by 15 June 2027, 15% by 15 June 2028 and the remaining 30% by 15 June 2029, when the apartment is due to be completed and handed over. No bank and no interest – 60% of the price is paid only as construction progresses."
+   }
+  ]
+ },
+ "localityPhotos": [
+  null
+ ],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Price of a 1/8 share including furnishings and all acquisition costs",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": 6.2,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-03T16:41:23.601Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 3,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1053000,
+   "priceEur": 43300
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 40,
+  "priceGrowthPct": 10,
+  "netYieldPct": 8,
+  "rentGrowthPct": 7,
+  "fiveYearGainPct": 151.19060000000007
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

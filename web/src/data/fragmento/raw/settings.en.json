@@ -1,0 +1,88 @@
+{
+ "contact": {
+  "companyName": "FRAGMENTO SE",
+  "phone": "+420 604 827 601",
+  "email": "info@fragmento.cz",
+  "companyId": "21956839",
+  "street": "Okružní 433/1, Lesná",
+  "city": "Brno",
+  "postalCode": "638 00",
+  "registration": "zapsaná v obchodním rejstříku vedeném Krajským soudem v Brně, oddíl H, vložka 737"
+ },
+ "social": {
+  "instagram": "https://www.instagram.com/fragmento_cz/",
+  "facebook": "https://www.facebook.com/Fragmento.cz",
+  "youtube": "https://www.youtube.com/@Fragmento-cz",
+  "tiktok": "https://www.tiktok.com/@fragmento_cz",
+  "pinterest": "https://cz.pinterest.com/fragmentocz/"
+ },
+ "product": {
+  "nightsPerYear": 44,
+  "monthlyFeeEur": 70,
+  "monthlyFeeCzk": 1700,
+  "shareFraction": "1/8",
+  "sharesPerProperty": 8,
+  "reservationHoldDays": 7,
+  "depositPct": 10,
+  "balanceDueDays": 30
+ },
+ "installments": {
+  "enabled": false,
+  "provider": "Essox",
+  "maxFinancedPct": 80,
+  "interestPct": 7,
+  "maxYears": 10
+ },
+ "bookings": {
+  "lateChangeDays": 30,
+  "publicBookingFrom": "2026-12-01"
+ },
+ "header": {
+  "cta": {
+   "label": "I'm interested",
+   "href": "/inquiry"
+  }
+ },
+ "hero": {
+  "label": "Nejedete do hotelu. Vracíte se na svoje.",
+  "heading": "Nemovitosti za zlomek jejich ceny",
+  "perex": "Dům, kde děti znají cestu k vodě poslepu a soused vás zdraví jménem. A je opravdu váš – ne na týden jako u timeshare, ale díky skutečnému podílu ve firmě, která ho vlastní.",
+  "primaryCta": {
+   "label": "Prohlédnout nemovitosti",
+   "href": "/properties"
+  },
+  "secondaryCta": {
+   "label": "Jak to funguje",
+   "href": "/how-it-works"
+  }
+ },
+ "heroMedia": {
+  "video": "video/hero.mp4",
+  "propertySlug": "uluwatu-bali-4kk"
+ },
+ "megamenu": {
+  "primary": {
+   "label": "How it works",
+   "href": "/how-it-works"
+  },
+  "secondary": {
+   "label": "I'm interested",
+   "href": "/inquiry"
+  }
+ },
+ "offer": {
+  "homepageProperties": [
+   "apartina-3kk",
+   "uluwatu-bali-4kk",
+   "apartman-2kk-v-srdci-alp",
+   "vila-dokola-korenec",
+   "lintaon-hills-filipiny"
+  ],
+  "homepageCount": 6,
+  "homepageSeed": 2026,
+  "megamenuProperties": [
+   "uluwatu-bali-4kk",
+   "apartina-3kk"
+  ]
+ }
+}

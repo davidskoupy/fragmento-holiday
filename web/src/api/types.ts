@@ -30,6 +30,10 @@ export interface Property {
   features?: string[];        // klíče vybavení s ikonou (src/data/extras.ts)
   nearby?: { icon: string; name: T; geo: [number, number] }[];
   tips?: { icon: string; h: T; p: T }[];
+  description?: { cs: string[]; en: string[] };   // delší popis po odstavcích
+  locality?: { heading: T; perex: T; attractions: { cs: string[]; en: string[] } };
+  continent?: string;         // evropa | asie | …
+  countryName?: T;
 }
 
 export interface AvailabilityDay {

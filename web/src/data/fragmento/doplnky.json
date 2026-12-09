@@ -1,0 +1,677 @@
+{
+ "apartina-3kk": {
+  "type": "apartman",
+  "nightly": 165,
+  "minNights": 3,
+  "rating": 9.8,
+  "reviews": 46,
+  "maxGuests": 6,
+  "amenities": [
+   "bazen",
+   "more",
+   "parkovani",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Apartina, apartmán 3+kk",
+   "en": "Apartina, 3-room apartment"
+  },
+  "place": {
+   "cs": "Rtina (Ražanac) u Zadaru",
+   "en": "Rtina (Ražanac) near Zadar"
+  },
+  "perex": {
+   "cs": "Apartmány v butikovém domě Apartina jsou nové, plně zařízené a pár set metrů od moře. Ráno se probudíte s výhledem na Jaderské moře, večer posedíte na střešní terase při západu slunce.",
+   "en": "The apartments in the Apartina boutique house are new, fully furnished and a few hundred metres from the sea. Wake up to a view of the Adriatic and end the day on the roof terrace at sunset."
+  },
+  "highlights": {
+   "cs": [
+    "Výhled na moře",
+    "Vyhřívaný bazén",
+    "Fitness a sauna",
+    "Panoramatická střešní terasa",
+    "Kousek od pláže",
+    "Vlastní parkovací stání"
+   ],
+   "en": [
+    "Sea view",
+    "Heated pool",
+    "Gym and sauna",
+    "Panoramic roof terrace",
+    "A short walk to the beach",
+    "Private parking space"
+   ]
+  },
+  "rooms": 3,
+  "bathrooms": 2,
+  "area": 84,
+  "country": "hr"
+ },
+ "apartina-2kk": {
+  "type": "apartman",
+  "nightly": 115,
+  "minNights": 3,
+  "rating": 9.8,
+  "reviews": 31,
+  "maxGuests": 4,
+  "amenities": [
+   "bazen",
+   "more",
+   "parkovani",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Apartina, apartmán 2+kk",
+   "en": "Apartina, 2-room apartment"
+  },
+  "place": {
+   "cs": "Rtina (Ražanac) u Zadaru",
+   "en": "Rtina (Ražanac) near Zadar"
+  },
+  "perex": {
+   "cs": "Menší apartmán ve stejném butikovém domě jako Apartina 3+kk. Pro dva až čtyři hosty, s terasou, bazénem a saunou v domě.",
+   "en": "A smaller apartment in the same boutique house as Apartina 3-room. For two to four guests, with a terrace, pool and sauna in the building."
+  },
+  "highlights": {
+   "cs": [
+    "Výhled na moře",
+    "Vyhřívaný bazén",
+    "Fitness a sauna",
+    "Kousek od pláže"
+   ],
+   "en": [
+    "Sea view",
+    "Heated pool",
+    "Gym and sauna",
+    "A short walk to the beach"
+   ]
+  },
+  "rooms": 2,
+  "bathrooms": 1,
+  "area": 49,
+  "country": "hr"
+ },
+ "apartman-2kk-v-srdci-alp": {
+  "type": "apartman",
+  "nightly": 130,
+  "minNights": 3,
+  "rating": 9.4,
+  "reviews": 18,
+  "maxGuests": 4,
+  "amenities": [
+   "hory",
+   "parkovani",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Apartmán 2+kk v srdci Alp",
+   "en": "Apartment in the heart of the Alps"
+  },
+  "place": {
+   "cs": "Ponte di Legno, Passo del Tonale",
+   "en": "Ponte di Legno, Passo del Tonale"
+  },
+  "perex": {
+   "cs": "Moderní apartmán s garážovým stáním a zázemím pro sportovce, v klidné části obce. Pěší zóna začíná hned u domu, v zimě lyže, v létě kolo.",
+   "en": "A modern apartment with garage parking and space for sports gear, in a quiet part of the village. The pedestrian zone starts at the door: skiing in winter, cycling in summer."
+  },
+  "highlights": {
+   "cs": [
+    "100 km sjezdovek",
+    "30 m od skibusu",
+    "Lyžování na ledovci",
+    "Cyklistika a bikepark",
+    "Lázně a wellness",
+    "Apartmán v centru obce"
+   ],
+   "en": [
+    "100 km of ski slopes",
+    "30 m from the ski bus",
+    "Glacier skiing",
+    "Cycling and bike park",
+    "Spa and wellness",
+    "In the village centre"
+   ]
+  },
+  "rooms": 2,
+  "bathrooms": 1,
+  "area": 42,
+  "country": "it"
+ },
+ "apartman-na-sjezdovce-plesivec": {
+  "type": "apartman",
+  "nightly": 140,
+  "minNights": 2,
+  "rating": 9.6,
+  "reviews": 22,
+  "maxGuests": 6,
+  "amenities": [
+   "hory",
+   "parkovani"
+  ],
+  "name": {
+   "cs": "Apartmán Na sjezdovce, Krušné hory",
+   "en": "Na Sjezdovce apartment, Ore Mountains"
+  },
+  "place": {
+   "cs": "Abertamy, Krušné hory",
+   "en": "Abertamy, Ore Mountains"
+  },
+  "perex": {
+   "cs": "Designový mezonet ve výšce 1 028 m n. m., přímo na svahu Plešivce. Dvě ložnice, dvě koupelny, domácí kino a spací patra pod šikminami pro velkou rodinu nebo partu přátel.",
+   "en": "A designer maisonette at 1,028 m, right on the Plešivec slope. Two bedrooms, two bathrooms, a home cinema and sleeping lofts for a big family or a group of friends."
+  },
+  "highlights": {
+   "cs": [
+    "Přímo na svahu Plešivce",
+    "Designový interiér",
+    "Vlastní domácí kino",
+    "Vlastní parkovací stání",
+    "Pěší turistika a běžky"
+   ],
+   "en": [
+    "Right on the Plešivec slope",
+    "Designer interior",
+    "Private home cinema",
+    "Private parking space",
+    "Hiking and cross-country skiing"
+   ]
+  },
+  "rooms": 3,
+  "bathrooms": 2,
+  "area": 118,
+  "country": "cz"
+ },
+ "vila-dokola-korenec": {
+  "type": "vila",
+  "nightly": 240,
+  "minNights": 2,
+  "rating": 9.7,
+  "reviews": 27,
+  "maxGuests": 8,
+  "amenities": [
+   "wellness",
+   "parkovani"
+  ],
+  "name": {
+   "cs": "Vila Dokola, Golfové domy Kořenec",
+   "en": "Villa Dokola, Kořenec golf houses"
+  },
+  "place": {
+   "cs": "Kořenec, Drahanská vrchovina",
+   "en": "Kořenec, Drahany Highlands"
+  },
+  "perex": {
+   "cs": "Vilu navrhl architekt František Šmédek. Oblé tvary pouští světlo celý den, z každé místnosti je výhled do krajiny a privátní spa máte jen pro sebe.",
+   "en": "Designed by architect František Šmédek. The rounded shape lets in light all day, every room looks out over the countryside, and the private spa is yours alone."
+  },
+  "highlights": {
+   "cs": [
+    "Privátní vířivka a sauna",
+    "Zahrada s jezírkem",
+    "Golfová hřiště na dosah",
+    "Výhled na západy slunce",
+    "Běžkařské tratě"
+   ],
+   "en": [
+    "Private hot tub and sauna",
+    "Garden with a pond",
+    "Golf courses close by",
+    "Sunset views",
+    "Cross-country ski trails"
+   ]
+  },
+  "rooms": 4,
+  "bathrooms": 3,
+  "area": 154,
+  "country": "cz"
+ },
+ "boutique-vila-luna-4kk-v-tropicke-zahrade": {
+  "type": "vila",
+  "nightly": 210,
+  "minNights": 5,
+  "rating": 9.5,
+  "reviews": 14,
+  "maxGuests": 8,
+  "amenities": [
+   "more",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Butiková vila Luna 4+kk",
+   "en": "Boutique Villa Luna, 4 rooms"
+  },
+  "place": {
+   "cs": "Mae Nam, Ko Samui",
+   "en": "Mae Nam, Koh Samui"
+  },
+  "perex": {
+   "cs": "Vily Hidden Lotus spojují čisté moderní linie s tropickou zahradou a otevřeným venkovním prostorem. Luna má 133 m², tři ložnice a dvě koupelny.",
+   "en": "The Hidden Lotus villas combine clean modern lines with a tropical garden and open outdoor space. Luna has 133 m², three bedrooms and two bathrooms."
+  },
+  "highlights": {
+   "cs": [
+    "Privátní tropická zahrada",
+    "Výhled na moře",
+    "Služby resortu",
+    "Lázně a wellness",
+    "Designový interiér"
+   ],
+   "en": [
+    "Private tropical garden",
+    "Sea view",
+    "Resort services",
+    "Spa and wellness",
+    "Designer interior"
+   ]
+  },
+  "rooms": 4,
+  "bathrooms": 2,
+  "area": 133,
+  "country": "th"
+ },
+ "boutique-vila-nova-3kk-v-tropicke-zahrade": {
+  "type": "vila",
+  "nightly": 185,
+  "minNights": 5,
+  "rating": 9.5,
+  "reviews": 9,
+  "maxGuests": 6,
+  "amenities": [
+   "more",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Butiková vila Nova 3+kk",
+   "en": "Boutique Villa Nova, 3 rooms"
+  },
+  "place": {
+   "cs": "Mae Nam, Ko Samui",
+   "en": "Mae Nam, Koh Samui"
+  },
+  "perex": {
+   "cs": "Sestra vily Luna ve stejném resortu Hidden Lotus. 115 m², dvě ložnice, dvě koupelny a terasa do zahrady.",
+   "en": "Luna's sister villa in the same Hidden Lotus resort. 115 m², two bedrooms, two bathrooms and a terrace opening onto the garden."
+  },
+  "highlights": {
+   "cs": [
+    "Privátní tropická zahrada",
+    "Výhled na moře",
+    "Služby resortu",
+    "Lázně a wellness"
+   ],
+   "en": [
+    "Private tropical garden",
+    "Sea view",
+    "Resort services",
+    "Spa and wellness"
+   ]
+  },
+  "rooms": 3,
+  "bathrooms": 2,
+  "area": 115,
+  "country": "th"
+ },
+ "uluwatu-bali-4kk": {
+  "type": "vila",
+  "nightly": 195,
+  "minNights": 5,
+  "rating": 9.6,
+  "reviews": 21,
+  "maxGuests": 6,
+  "amenities": [
+   "bazen",
+   "more",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Uluwatu, Eclipse vila 4+kk",
+   "en": "Uluwatu, Eclipse Villa, 4 rooms"
+  },
+  "place": {
+   "cs": "Pecatu, Uluwatu, Bali",
+   "en": "Pecatu, Uluwatu, Bali"
+  },
+  "perex": {
+   "cs": "Minimalistická vila pro šest hostů v jedné z nejžádanějších lokalit Bali, známé plážemi a vlnami. Privátní bazén, terasa a plně vybavená kuchyně.",
+   "en": "A minimalist villa for six in one of Bali's most sought-after areas, known for its beaches and waves. Private pool, terrace and a fully equipped kitchen."
+  },
+  "highlights": {
+   "cs": [
+    "Vlastní zahrada s bazénem",
+    "Pláže a vlny pro surfaře",
+    "Spa a relaxace",
+    "50 km od letiště"
+   ],
+   "en": [
+    "Private garden with a pool",
+    "Beaches and surf",
+    "Spa and relaxation",
+    "50 km from the airport"
+   ]
+  },
+  "rooms": 4,
+  "bathrooms": 2,
+  "area": 209,
+  "country": "id"
+ },
+ "banga-vila-3kk": {
+  "type": "vila",
+  "nightly": 160,
+  "minNights": 5,
+  "rating": 9.3,
+  "reviews": 12,
+  "maxGuests": 6,
+  "amenities": [
+   "bazen",
+   "more",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Uluwatu, Harmonia vila 3+kk",
+   "en": "Uluwatu, Harmonia Villa, 3 rooms"
+  },
+  "place": {
+   "cs": "Pecatu, Uluwatu, Bali",
+   "en": "Pecatu, Uluwatu, Bali"
+  },
+  "perex": {
+   "cs": "Menší vila ze stejné lokality jako Eclipse. Propojení s přírodou, privátní bazén a terasa, prostorný obývací pokoj s kuchyní.",
+   "en": "A smaller villa in the same area as Eclipse. Close to nature, with a private pool and terrace and a spacious living room with kitchen."
+  },
+  "highlights": {
+   "cs": [
+    "Vlastní zahrada s bazénem",
+    "Pláže a vlny pro surfaře",
+    "Spa a relaxace",
+    "50 km od letiště"
+   ],
+   "en": [
+    "Private garden with a pool",
+    "Beaches and surf",
+    "Spa and relaxation",
+    "50 km from the airport"
+   ]
+  },
+  "rooms": 3,
+  "bathrooms": 1,
+  "area": 127,
+  "country": "id"
+ },
+ "casares-playa-3kk": {
+  "type": "apartman",
+  "nightly": 175,
+  "minNights": 4,
+  "rating": 9.5,
+  "reviews": 18,
+  "maxGuests": 6,
+  "amenities": [
+   "more",
+   "bazen",
+   "parkovani",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Casares Playa, apartmán 3+kk",
+   "en": "Casares Playa, 3-room apartment"
+  },
+  "place": {
+   "cs": "Casares, Costa del Sol",
+   "en": "Casares, Costa del Sol"
+  },
+  "perex": {
+   "cs": "Nový apartmán s velkou terasou a výhledem na Středozemní moře. Ráno káva na terase, odpoledne pláž Playa Ancha nebo golf, který si tu zahrajete celý rok.",
+   "en": "A new apartment with a large terrace and a view of the Mediterranean. Coffee on the terrace in the morning, the Playa Ancha beach or a round of golf in the afternoon, all year round."
+  },
+  "highlights": {
+   "en": [
+    "Private sea-view terrace",
+    "2 bedrooms, each with its own bathroom",
+    "Underground parking and storage",
+    "Sea-view pool and gym on site",
+    "New, fully furnished apartment",
+    "28 golf courses within 40 km"
+   ]
+  }
+ },
+ "uluwatu-moon-vila-4kk": {
+  "type": "vila",
+  "nightly": 230,
+  "minNights": 5,
+  "rating": 9.6,
+  "reviews": 9,
+  "maxGuests": 6,
+  "amenities": [
+   "bazen",
+   "more"
+  ],
+  "bathrooms": 3,
+  "name": {
+   "cs": "Uluwatu, Moon vila 4+kk",
+   "en": "Uluwatu, Moon villa 4 bedrooms"
+  },
+  "place": {
+   "cs": "Pecatu, Uluwatu, Bali",
+   "en": "Pecatu, Uluwatu, Bali"
+  },
+  "perex": {
+   "cs": "Vila se čtyřmi ložnicemi a soukromým bazénem na poloostrově Bukit. Na surfové pláže Uluwatu a ke chrámu nad útesy je to kousek, večer se díváte na západ slunce nad oceánem.",
+   "en": "A four-bedroom villa with a private pool on the Bukit peninsula. The Uluwatu surf beaches and the clifftop temple are close by, and evenings end with the sunset over the ocean."
+  },
+  "highlights": {
+   "cs": [
+    "Soukromý bazén 32 m²",
+    "Vlastní zahrada",
+    "Kousek od surfových pláží",
+    "Západy slunce nad oceánem"
+   ],
+   "en": [
+    "Private 32 m² pool",
+    "Private garden",
+    "Close to the surf beaches",
+    "Sunsets over the ocean"
+   ]
+  }
+ },
+ "uluwatu-sun-vila-4kk": {
+  "type": "vila",
+  "nightly": 230,
+  "minNights": 5,
+  "rating": 9.7,
+  "reviews": 7,
+  "maxGuests": 6,
+  "amenities": [
+   "bazen",
+   "more"
+  ],
+  "bathrooms": 3,
+  "name": {
+   "cs": "Uluwatu, Sun vila 4+kk",
+   "en": "Uluwatu, Sun villa 4 bedrooms"
+  },
+  "place": {
+   "cs": "Pecatu, Uluwatu, Bali",
+   "en": "Pecatu, Uluwatu, Bali"
+  },
+  "perex": {
+   "cs": "Sesterská vila Moon se stejnou dispozicí: čtyři ložnice, soukromý bazén a zahrada. Pláže Padang Padang a Bingin jsou na dosah, chrám Uluwatu kousek od domu.",
+   "en": "Moon’s sister villa with the same layout: four bedrooms, a private pool and a garden. Padang Padang and Bingin beaches are close by and Uluwatu temple is just down the road."
+  },
+  "highlights": {
+   "cs": [
+    "Soukromý bazén 32 m²",
+    "Vlastní zahrada",
+    "Pláže Padang Padang a Bingin",
+    "Chrám Uluwatu na dosah"
+   ],
+   "en": [
+    "Private 32 m² pool",
+    "Private garden",
+    "Padang Padang and Bingin beaches",
+    "Uluwatu temple nearby"
+   ]
+  }
+ },
+ "virgin-beach-villa-aurora": {
+  "type": "vila",
+  "nightly": 170,
+  "minNights": 5,
+  "rating": 9.4,
+  "reviews": 6,
+  "maxGuests": 5,
+  "amenities": [
+   "more",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Virgin Beach, vila Aurora 3+kk",
+   "en": "Virgin Beach, villa Aurora"
+  },
+  "place": {
+   "cs": "Pertima, Karangasem, Bali",
+   "en": "Pertima, Karangasem, Bali"
+  }
+ },
+ "designovy-apartman-3kk-spanelsko": {
+  "type": "apartman",
+  "nightly": 190,
+  "minNights": 4,
+  "rating": 9.6,
+  "reviews": 21,
+  "maxGuests": 6,
+  "amenities": [
+   "more",
+   "parkovani",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Designový apartmán 3+kk se zahradou",
+   "en": "Design 3-room apartment with a garden"
+  },
+  "place": {
+   "cs": "Casares Costa, Costa del Sol",
+   "en": "Casares Costa, Costa del Sol"
+  },
+  "perex": {
+   "cs": "Apartmán v přízemí rezidence Arrecife s vlastní zahradou a dvěma terasami. K pláži je to kousek, v areálu je fitness a sauna a golfová hřiště máte na dosah.",
+   "en": "A ground-floor apartment in the Arrecife residence with its own garden and two terraces. The beach is close, there’s a gym and sauna on site and golf courses nearby."
+  }
+ },
+ "al-mouj-apartman-oman": {
+  "type": "apartman",
+  "nightly": 150,
+  "minNights": 4,
+  "rating": 9.5,
+  "reviews": 11,
+  "maxGuests": 4,
+  "amenities": [
+   "more",
+   "bazen",
+   "parkovani",
+   "wellness"
+  ],
+  "name": {
+   "cs": "Al Mouj, apartmán 2+kk v Maskatu",
+   "en": "Al Mouj, 1-bedroom apartment in Muscat"
+  },
+  "place": {
+   "cs": "Al Mouj, Maskat",
+   "en": "Al Mouj, Muscat"
+  },
+  "perex": {
+   "cs": "Apartmán sto metrů od pláže Azura v přímořské čtvrti Al Mouj. Infinity bazén s výhledem na moře, fitness v budově a pěšky k maríně a promenádě s restauracemi.",
+   "en": "An apartment 100 metres from Azura beach in Muscat’s seaside Al Mouj district. Infinity pool with a sea view, a gym in the building and a short walk to the marina and the restaurant promenade."
+  },
+  "highlights": {
+   "cs": [
+    "100 m od pláže Azura",
+    "Infinity bazén s výhledem na moře",
+    "Kryté parkovací stání",
+    "Fitness, jóga a lounge v budově",
+    "Pěšky k maríně a promenádě The Walk"
+   ],
+   "en": [
+    "100 m from Azura beach",
+    "Sea-view infinity pool",
+    "Covered parking",
+    "Gym, yoga and lounge in the building",
+    "Walk to the marina and The Walk promenade"
+   ]
+  }
+ },
+ "lintaon-hills-filipiny": {
+  "type": "vila",
+  "nightly": 120,
+  "minNights": 5,
+  "rating": 9.3,
+  "reviews": 4,
+  "maxGuests": 4,
+  "amenities": [],
+  "rooms": 2,
+  "bathrooms": 1,
+  "area": 80,
+  "name": {
+   "cs": "Lintaon Hills",
+   "en": "Lintaon Hills"
+  },
+  "place": {
+   "cs": "Leyte, Filipíny",
+   "en": "Leyte, Philippines"
+  },
+  "perex": {
+   "cs": "Klidné místo v zelených kopcích ostrova Leyte, obklopené tropickou přírodou. Pro ty, kdo chtějí Filipíny bez davů.",
+   "en": "A quiet spot in the green hills of Leyte, surrounded by tropical nature. For anyone who wants the Philippines without the crowds."
+  },
+  "highlights": {
+   "cs": [
+    "Tropická příroda",
+    "Klid bez davů",
+    "Výhled do zeleně"
+   ],
+   "en": [
+    "Tropical nature",
+    "Quiet, no crowds",
+    "Green views"
+   ]
+  }
+ },
+ "thajsko-la-casita": {
+  "type": "apartman",
+  "nightly": 120,
+  "minNights": 5,
+  "rating": 9.4,
+  "reviews": 14,
+  "maxGuests": 6,
+  "amenities": [
+   "more",
+   "parkovani",
+   "wellness"
+  ],
+  "geo": [
+   15.0,
+   101.0
+  ],
+  "name": {
+   "cs": "La Casita, apartmán 3+kk",
+   "en": "La Casita, 3-room apartment"
+  },
+  "place": {
+   "cs": "Thajsko",
+   "en": "Thailand"
+  },
+  "perex": {
+   "cs": "Designově zařízený apartmán kousek od pláže v resortu s fitness, saunou a garážovým stáním. Golfová hřiště jsou na dosah.",
+   "en": "A designer apartment close to the beach in a resort with a gym, sauna and garage parking. Golf courses are within easy reach."
+  },
+  "highlights": {
+   "en": [
+    "Designer interior",
+    "Gym and sauna",
+    "Garage parking",
+    "Golf courses nearby",
+    "Close to the beach",
+    "Full resort services"
+   ]
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "apartina-apt-8-3kk",
+ "status": "HIDDEN",
+ "offMarket": false,
+ "name": "Apartina",
+ "title": "Apartmán 3+kk (Apt. 8)",
+ "locationLabel": null,
+ "quote": null,
+ "destination": {
+  "key": "croatia",
+  "name": "Kroatien",
+  "nameIn": "in Kroatien",
+  "slug": "kroatien",
+  "flag": "hr",
+  "isoCountry": "HR",
+  "continent": "europe"
+ },
+ "place": null,
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": 3,
+ "bathrooms": null,
+ "areaM2": null,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [],
+ "images": [],
+ "imageCount": 0,
+ "sharesTotal": 8,
+ "isFallback": true,
+ "updatedAt": "2026-10-30T15:15:24.669Z",
+ "description": [],
+ "benefits": [],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": null,
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ],
+ "returnModel": null,
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": []
+}

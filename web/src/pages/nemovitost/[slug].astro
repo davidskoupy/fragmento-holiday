@@ -12,7 +12,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const pokoje = (n: number) => (n === 1 ? "ložnice" : n < 5 ? "ložnice" : "ložnic");
 const koup = (n: number) => (n === 1 ? "koupelna" : n < 5 ? "koupelny" : "koupelen");
-const zeme = countries[p.country];
+const zeme = p.countryName ?? countries[p.country];
 const misto = p.place.cs.split(",")[0];
 const hodn = p.rating ? String(p.rating).replace(".", ",") : "";
 const feats = featuresOf(p);
@@ -81,6 +81,10 @@ const fakta = [
           {fakta.map((f) => <li><Icon n={f.i} s={26} w={1.6} /><span><b data-en={f.en}>{f.cs}</b><small data-en={f.se}>{f.s}</small></span></li>)}
         </ul>
         <p class="d2-perex" data-en={p.perex.en}>{p.perex.cs}</p>
+        {p.description && p.description.cs.length > 1 && <details class="d2-popis">
+          <summary><span data-en="Read the full description">Celý popis</span></summary>
+          {p.description.cs.slice(1).map((t, i) => <p data-en={p.description!.en[i + 1] ?? t}>{t}</p>)}
+        </details>}
       </section>
 
       <section id="vybaveni" aria-labelledby="vyb-h">
@@ -99,10 +103,15 @@ const fakta = [
       <section id="okoli" aria-labelledby="okoli-h">
         <h2 id="okoli-h" data-en="Area and map">Okolí a mapa</h2>
         <div class="d2-mapa" data-d2-mapa role="application" aria-label={`Mapa okolí: ${misto}`} data-en-label="Map of the area"></div>
-        <ul class="okoli2">
+        {okoli.length > 0 && <ul class="okoli2">
           {okoli.map((n) => <li><Icon n={n.icon} s={22} /><span data-en={n.name.en}>{n.name.cs}</span><b>{kmText(n.d)}</b></li>)}
-        </ul>
-        <p class="d2-pozn" data-en="Distances are as the crow flies. We send the exact address and arrival instructions after you book.">Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a pokyny k příjezdu pošleme po rezervaci.</p>
+        </ul>}
+        {p.locality && <>
+          <h3 data-en="What to do nearby">Co dělat v okolí</h3>
+          {p.locality.perex.cs && <p data-en={p.locality.perex.en}>{p.locality.perex.cs}</p>}
+          <ul class="okoli-aktivity">{p.locality.attractions.cs.map((a, i) => <li><Icon n="check" s={18} w={2} /><span data-en={p.locality!.attractions.en[i] ?? a}>{a}</span></li>)}</ul>
+        </>}
+        <p class="d2-pozn" data-en={okoli.length ? "Distances are as the crow flies. We send the exact address and arrival instructions after you book." : "We send the exact address and arrival instructions after you book."}>{okoli.length ? "Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a pokyny k příjezdu pošleme po rezervaci." : "Přesnou adresu a pokyny k příjezdu pošleme po rezervaci."}</p>
       </section>
 
       <section id="pruvodce-misto" aria-labelledby="pm-h">
