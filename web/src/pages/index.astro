@@ -61,7 +61,7 @@ const vyber = ["apartina-3kk", "apartman-2kk-v-srdci-alp", "vila-dokola-korenec"
       <button type="button" class="napad" data-napad="Je nás šest, v únoru chceme sníh a lyžování."><span data-en="Winter, snow, six people">Zima, sníh, šest lidí</span></button>
       <button type="button" class="napad" data-napad="V lednu chceme teplo a delší pobyt, ve dvou."><span data-en="Warm in January, a longer stay">Teplo v lednu, delší pobyt</span></button>
     </div>
-    <p class="poradce-info" data-en="In this template the advisor picks from the catalogue by keywords. In production it will be AI that only offers properties and dates we really have.">V šabloně poradce vybírá z katalogu podle klíčových slov. V ostrém provozu to bude umělá inteligence, která nabízí jen nemovitosti a termíny, které opravdu máme.</p>
+    <p class="poradce-info" data-en="The advisor only offers properties and dates we really have.">Poradce nabízí jen nemovitosti a termíny, které opravdu máme.</p>
   </div>
 </div>
 
@@ -73,7 +73,6 @@ const vyber = ["apartina-3kk", "apartman-2kk-v-srdci-alp", "vila-dokola-korenec"
           <p class="perex" data-en="Apartments and villas managed by Fragmento. We know each one, from the kitchen to check-in.">Apartmány a vily, které Fragmento spravuje. Každou známe od kuchyně po příjezd.</p></div>
         <a class="odkaz" href={u("hledani/")} data-en="All properties">Všechny nemovitosti</a>
       </div>
-      <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="Properties, photos and descriptions are from the fragmento.cz catalogue. Prices, availability and points are sample data.">Nemovitosti, fotky a popisy jsou z katalogu fragmento.cz. Ceny, dostupnost a body jsou ukázková data.</p></div>
       <div class="vyber" role="list">
         {vyber.map((p) => <PropertyCard p={p} />)}
       </div>

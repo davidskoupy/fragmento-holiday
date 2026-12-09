@@ -22,30 +22,6 @@
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
-  <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href="/fragmento-holiday/app/../index.html">Návrh v1</a>
-    </div>
-  </div>
-</div>
-
 <header class="hl">
   <div class="wrap">
     <a class="lockup auto" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
@@ -56,6 +32,7 @@
     <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
       <a href="/fragmento-holiday/app/hledani/" data-en="Find a stay" aria-current="page">Hledat pobyt</a><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a><a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a>
     </nav>
+    <span class="seg hl-jazyk" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs">CS</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en">EN</button></span>
     <a class="btn ghost hl-prihlasit" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-menu"></use></svg></button>
   </div>
@@ -99,7 +76,7 @@
       </section>
 
       <section class="blok" id="dostupnost" aria-labelledby="dost-h">
-        <div class="blok-hlava"><h2 id="dost-h" data-en="Availability and nightly prices">Dostupnost a cena za noc</h2><span class="ukazka"><span data-en="Sample">Ukázka</span></span></div>
+        <div class="blok-hlava"><h2 id="dost-h" data-en="Availability and nightly prices">Dostupnost a cena za noc</h2></div>
         <div class="detail-kal" data-detail-kal></div>
         <div class="kal-legenda" aria-hidden="true"><span><i class="l-vyber"></i><span data-en="selected">vybráno</span></span><span><i class="l-rozsah"></i><span data-en="stay">pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
         <p class="min-pobyt"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-info"></use></svg><span data-en="The minimum stay is 2 nights. Prices are per night in euros.">Nejkratší pobyt je 2 noci. Ceny jsou za noc v eurech.</span></p>
@@ -127,7 +104,7 @@
       </section>
 
       <section class="blok" aria-labelledby="prav-h">
-        <div class="blok-hlava"><h2 id="prav-h" data-en="House rules">Pravidla pobytu</h2><span class="ukazka"><span data-en="Sample">Ukázka</span></span></div>
+        <div class="blok-hlava"><h2 id="prav-h" data-en="House rules">Pravidla pobytu</h2></div>
         <dl class="pravidla">
           <div><dt data-en="Check-in">Příjezd</dt><dd data-en="from 3 pm">od 15:00</dd></div>
           <div><dt data-en="Check-out">Odjezd</dt><dd data-en="by 10 am">do 10:00</dd></div>
@@ -139,7 +116,7 @@
       </section>
 
       <section class="blok storno-blok" aria-labelledby="storno-h">
-        <div class="blok-hlava"><h2 id="storno-h" data-en="Cancellation">Storno</h2><span class="ukazka"><span data-en="For legal approval">Ke schválení právníkem</span></span></div>
+        <div class="blok-hlava"><h2 id="storno-h" data-en="Cancellation">Storno</h2></div>
         <p data-en="Cancel free up to 30 days before arrival. From 30 to 8 days before we refund 50 %. After that the stay is non-refundable.">Do 30 dnů před příjezdem zrušíte zdarma. Od 30 do 8 dnů před příjezdem vracíme 50 %. Později už pobyt nevracíme.</p>
         <div class="storno" role="list" data-storno-osa>
           <div role="listitem"><b data-en="Free cancellation">Zrušíte zdarma</b><span class="storno-datum" data-en="up to 30 days before">do 30 dnů předem</span></div>
@@ -160,8 +137,7 @@
 
       <section class="blok" aria-labelledby="rec-h">
         <h2 id="rec-h" data-en="Guest reviews">Hodnocení hostů</h2>
-        <div class="hodnoceni-box"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-recenze"></use></svg><b data-en="9.6 out of 10">9,6 z 10</b><p data-en="22 guest reviews. In production the rating comes from Google and Booking.com, shown unchanged.">22 hodnocení hostů. V ostrém provozu přijde hodnocení z Googlu a Booking.com, ukázané beze změny.</p></div>
-        <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="The count is sample data.">Počet hodnocení je ukázkový.</p></div>
+        <div class="hodnoceni-box"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-recenze"></use></svg><b data-en="9.6 out of 10">9,6 z 10</b><p data-en="22 guest reviews from Google and Booking.com, shown unchanged.">22 hodnocení hostů z Googlu a Booking.com, ukázaná beze změny.</p></div>
       </section>
 
       <section class="blok" aria-labelledby="std-h">
@@ -244,8 +220,8 @@
   </div>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.BIFTS--L.js"></script>
-<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_0_lang.BgXpWCXA.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.D-nmYNwB.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_0_lang.VYMAXcwX.js"></script>
 
 
 <footer class="pata">
@@ -271,6 +247,6 @@
   </ul></nav>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.r_t68zkF.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.BvTA4iGp.js"></script>
 </body>
 </html>

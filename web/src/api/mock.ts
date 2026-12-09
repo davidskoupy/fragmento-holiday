@@ -200,6 +200,7 @@ export async function verifyMagicLink(expired = false) {
   await net(); if (expired) fail("LINK_EXPIRED", "Odkaz vypršel.");
   const l = store.get<{ email: string } | null>("fh-odkaz", null); return signInAs(l?.email ?? demoEmail);
 }
+export async function verifyCode(email: string) { await net(); return signInAs(email); }
 export function signOut() { store.del(SESSION); }
 export async function updateMe(patch: Partial<Guest>) { await net(); const g = session(); if (!g) return null; Object.assign(g, patch); store.set(SESSION, g); return g; }
 

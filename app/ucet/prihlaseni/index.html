@@ -22,30 +22,6 @@
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
-  <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href="/fragmento-holiday/app/../index.html">Návrh v1</a>
-    </div>
-  </div>
-</div>
-
 <header class="hl">
   <div class="wrap">
     <a class="lockup auto" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
@@ -56,6 +32,7 @@
     <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
       <a href="/fragmento-holiday/app/hledani/" data-en="Find a stay">Hledat pobyt</a><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a><a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a>
     </nav>
+    <span class="seg hl-jazyk" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs">CS</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en">EN</button></span>
     <a class="btn ghost hl-prihlasit" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-menu"></use></svg></button>
   </div>
@@ -76,8 +53,6 @@
           <p class="hlaska-pole" id="email-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-chyba"></use></svg><span data-en="Please check the email, it needs an @.">Zkontrolujte e-mail, chybí v něm zavináč.</span></p></div>
         <button type="submit" class="btn wide"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-email"></use></svg><span data-en="Send the link">Poslat odkaz</span></button>
       </form>
-      <div class="deli"><span data-en="or try the sample">nebo vyzkoušejte ukázku</span></div>
-      <button type="button" class="btn ghost wide" data-demo><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-klic"></use></svg><span data-en="Sign in as a sample regular guest">Přihlásit se jako ukázkový stálý host</span></button>
       <ul class="duvera">
         <li><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zamek"></use></svg><span data-en="No password. Your bookings and points are matched by email.">Žádné heslo. Rezervace a body se přiřadí podle e-mailu.</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-cas"></use></svg><span data-en="The link is valid for 15 minutes and opens only once.">Odkaz platí 15 minut a otevře se jen jednou.</span></li>
@@ -88,14 +63,18 @@
       <h1 tabindex="-1" data-en="Check your email">Zkontrolujte e-mail</h1>
       <p><span data-en="We’ve sent a link to">Poslali jsme odkaz na</span> <b data-adresa></b>.</p>
       <p class="maly-odkaz"><span data-en="Open it on this device and you’re signed in. Didn’t arrive? Check your spam folder.">Otevřete ho na tomto zařízení a jste přihlášení. Nedorazil? Zkontrolujte složku s nevyžádanou poštou.</span></p>
-      <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-info"></use></svg><b><span data-en="Sample: no email is sent">Ukázka: žádný e-mail neodchází</span></b><p data-en="Use the buttons below to simulate opening the link.">Otevření odkazu nasimulujete tlačítky níže.</p>
-        <div class="akce"><button type="button" class="btn" data-otevrit><span data-en="Open the link from the email">Otevřít odkaz z e-mailu</span></button><a class="btn ghost" href="/fragmento-holiday/app/ucet/odkaz-vyprsel/" data-en="Open an expired link">Otevřít vypršelý odkaz</a></div></div>
-      <div class="tlacitka"><button type="button" class="btn ghost" data-zmenit-email><span data-en="Use another email">Jiný e-mail</span></button></div>
+      <div class="deli"><span data-en="or enter the code">nebo zadejte kód</span></div>
+      <form class="forma" id="prihl-kod" novalidate>
+        <div class="pole"><label for="kod"><span data-en="Code from the email">Kód z e-mailu</span></label><input class="vstup kod-pole" id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-describedby="kod-n">
+          <p class="hlaska-pole" id="kod-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-chyba"></use></svg><span data-en="The code has 6 digits.">Kód má 6 číslic.</span></p></div>
+        <button type="submit" class="btn wide"><span data-en="Sign in">Přihlásit se</span></button>
+      </form>
+      <div class="tlacitka"><button type="button" class="btn ghost" data-zmenit-email><span data-en="Use another email">Jiný e-mail</span></button><button type="button" class="btn ghost" data-znovu><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-obnovit"></use></svg><span data-en="Send again">Poslat znovu</span></button></div>
     </div>
   </div>
 </div>
 </main>
-<script type="module" src="/fragmento-holiday/app/_astro/prihlaseni.astro_astro_type_script_index_0_lang.Btft5pAj.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/prihlaseni.astro_astro_type_script_index_0_lang.D4Iga720.js"></script>
 
 
 <footer class="pata">
@@ -121,6 +100,6 @@
   </ul></nav>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.r_t68zkF.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.BvTA4iGp.js"></script>
 </body>
 </html>

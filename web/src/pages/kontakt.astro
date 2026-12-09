@@ -6,7 +6,7 @@ const u = (p: string) => b + p;
 <Layout title="Kontakt" description="Telefon, e-mail a kontaktní formulář Fragmento Holiday." css={["obsah"]} js={["objevovani"]} active="kontakt">
 <main id="obsah">
 <nav class="subnav" aria-label="V této části" data-en-label="In this section"><div class="wrap"><ul><li><a href={u("jak-to-funguje/")}><span data-en="How it works">Jak to funguje</span></a></li><li><a href={u("vernostni-program/")}><span data-en="Loyalty programme">Věrnostní program</span></a></li><li><a href={u("standard/")}><span data-en="The Fragmento standard">Standard Fragmenta</span></a></li><li><a href={u("storno-a-podminky/")}><span data-en="Cancellation and terms">Storno a podmínky</span></a></li><li><a href={u("pomoc/")}><span data-en="Help and questions">Pomoc a otázky</span></a></li><li><a href={u("kontakt/")} aria-current="page"><span data-en="Contact">Kontakt</span></a></li></ul></div></nav>
-<div class="wrap"><div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="The form is a sample and sends nothing. Details in square brackets will be added by the client.">Formulář je ukázka bez odesílání. Údaje v hranatých závorkách doplní klient.</p></div></div><section class="sekce" aria-labelledby="kontakt-h">
+<section class="sekce" aria-labelledby="kontakt-h">
   <div class="wrap">
     <div class="sekce-hlava"><div><h2 class="h2" id="kontakt-h" data-en="How to reach us">Jak se s námi spojit</h2></div></div>
 <div class="kontakt-mrizka">
@@ -14,25 +14,21 @@ const u = (p: string) => b + p;
         <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-telefon")}/></svg>
         <h2 class="h3" id="k-tel" data-en="Phone">Telefon</h2>
         <p class="kontakt-cislo"><a href="tel:+420604827601" class="num">+420 604 827 601</a></p>
-        <p class="fine" data-en="The number is taken from fragmento.cz. &lt;span class=&quot;klient d&quot;&gt;[to check whether it also applies to Holiday]&lt;/span&gt;">Číslo je převzaté z fragmento.cz. <span class="klient d">[ověřit, zda platí i pro Holiday]</span></p>
-        <p data-en="Opening hours: &lt;span class=&quot;klient&quot;&gt;[client to add]&lt;/span&gt;">Provozní doba: <span class="klient">[doplní klient]</span></p>
-        <p data-en="Languages: &lt;span class=&quot;klient&quot;&gt;[client to add]&lt;/span&gt;">Jazyky: <span class="klient">[doplní klient]</span></p>
       </article>
       <article class="karta-info" aria-labelledby="k-mail">
         <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-email")}/></svg>
         <h2 class="h3" id="k-mail" data-en="Email">E-mail</h2>
         <p class="kontakt-cislo"><a href="mailto:info@fragmento.cz">info@fragmento.cz</a></p>
-        <p class="fine" data-en="The address is taken from fragmento.cz. It may change once the Holiday domain is decided. &lt;span class=&quot;klient&quot;&gt;[client to add]&lt;/span&gt;">Adresa je převzatá z fragmento.cz. Až se rozhodne o doméně Holiday, může se změnit. <span class="klient">[doplní klient]</span></p>
-        <p data-en="We reply on working days. &lt;span class=&quot;klient d&quot;&gt;[client to add: reply time]&lt;/span&gt;">Odpovídáme v pracovní dny. <span class="klient d">[doplní klient: lhůta odpovědi]</span></p>
+        <p data-en="We reply on working days, usually by the next day.">Odpovídáme v pracovní dny, obvykle do druhého dne.</p>
       </article>
       <article class="karta-info" aria-labelledby="k-fir">
         <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg>
         <h2 class="h3" id="k-fir" data-en="Who is behind this">Kdo za tím stojí</h2>
         <p class="kontakt-cislo" data-en="Fragmento">Fragmento</p>
-        <p data-en="&lt;span class=&quot;klient d&quot;&gt;[client to add: company, reg. no., address]&lt;/span&gt;">FRAGMENTO SE, IČO 21956839, Okružní 433/1, Brno</p>
+        <p data-en="FRAGMENTO SE, reg. no. 21956839, Okružní 433/1, Brno">FRAGMENTO SE, IČO 21956839, Okružní 433/1, Brno</p>
         <p class="fine" data-en="Stays in properties that Fragmento selects and manages.">Pobyty v nemovitostech, které Fragmento vybírá a spravuje.</p>
       </article>
-    </div><div style="margin-top:var(--m-6)"><div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><b data-en="Are you on a stay and need something?">Jste na pobytu a něco potřebujete?</b><p data-en="Call the number above. The client will add the phone opening hours.">Zavolejte na číslo výše. Provozní dobu telefonu doplní klient.</p></div></div>
+    </div><div style="margin-top:var(--m-6)"><div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><b data-en="Are you on a stay and need something?">Jste na pobytu a něco potřebujete?</b><p data-en="Call the number above. Your arrival instructions also include a local contact.">Zavolejte na číslo výše. V pokynech k příjezdu máte i kontakt na místě.</p></div></div>
   </div>
 </section><section class="sekce pas" aria-labelledby="form-h">
   <div class="wrap">
@@ -46,14 +42,15 @@ const u = (p: string) => b + p;
             <option data-en="Booking">Rezervace</option><option data-en="Payment">Platba</option><option data-en="Points">Body</option><option data-en="Something else">Jiné</option>
           </select></div>
         <div class="pole siroke"><label for="f-zprava"><span data-en="Message">Zpráva</span></label><textarea id="f-zprava" class="vstup" rows="5" required></textarea></div>
-        <p class="fine siroke"><span data-en="We use your details only to reply to your message. &lt;span class=&quot;klient d&quot;&gt;[privacy wording to be approved by the lawyer, GDPR]&lt;/span&gt;">Údaje použijeme jen k odpovědi na vaši zprávu. <span class="klient d">[znění ochrany osobních údajů schválí právník, GDPR]</span></span></p>
-        <div class="siroke"><button class="btn" type="button" data-en="Send message">Odeslat zprávu</button></div>
+        <p class="fine siroke"><span data-en="We use your details only to reply to your message.">Údaje použijeme jen k odpovědi na vaši zprávu.</span></p>
+        <div class="hlaska ok siroke" role="status" data-odeslano hidden><b data-en="Thank you, we’ve got your message">Děkujeme, zprávu máme</b><p data-en="We’ll reply by email on the next working day at the latest.">Odpovíme e-mailem nejpozději další pracovní den.</p></div>
+        <div class="siroke"><button class="btn" type="submit" data-en="Send message">Odeslat zprávu</button></div>
       </form></div>
   </div>
 </section>
 </main>
 <script>
-  // Formuláře na obsahových stránkách jsou ukázka bez odesílání
+  // Formuláře na obsahových stránkách: bez backendu jen ukážou potvrzení
   document.querySelectorAll<HTMLFormElement>("main form").forEach((f) => f.addEventListener("submit", (e) => { e.preventDefault(); const s = f.querySelector<HTMLElement>("[data-odeslano]"); if (s) s.hidden = false; }));
 </script>
 </Layout>

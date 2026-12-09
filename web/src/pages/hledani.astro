@@ -54,7 +54,6 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     </aside>
 
     <div class="vysledky pohled-seznam">
-      <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="Properties are from the fragmento.cz catalogue. Prices and availability are sample data.">Nemovitosti jsou z katalogu fragmento.cz. Ceny a dostupnost jsou ukázková data.</p></div>
       <div class="vysl-mrizka">
         {properties.map((p, i) => <PropertyCard p={p} eager={i < 3} />)}
       </div>

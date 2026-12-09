@@ -22,30 +22,6 @@
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
-  <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href="/fragmento-holiday/app/../index.html">Návrh v1</a>
-    </div>
-  </div>
-</div>
-
 <header class="hl">
   <div class="wrap">
     <a class="lockup auto" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
@@ -56,6 +32,7 @@
     <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
       <a href="/fragmento-holiday/app/hledani/" data-en="Find a stay">Hledat pobyt</a><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a><a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a>
     </nav>
+    <span class="seg hl-jazyk" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs">CS</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en">EN</button></span>
     <a class="btn ghost hl-prihlasit" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-menu"></use></svg></button>
   </div>
@@ -69,8 +46,8 @@
   <nav class="ztab" aria-label="Účet" data-en-label="Account"><ul>
   <li><a href="/fragmento-holiday/app/ucet/"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-kalendar"></use></svg><span data-en="Stays">Pobyty</span></a></li><li><a href="/fragmento-holiday/app/ucet/body/" aria-current="page"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-body"></use></svg><span data-en="Points and level">Body a úroveň</span></a></li><li><a href="/fragmento-holiday/app/ucet/doklady/"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-dokument"></use></svg><span data-en="Documents and profile">Doklady a profil</span></a></li>
 </ul></nav>
-<script type="module" src="/fragmento-holiday/app/_astro/UcetTaby.astro_astro_type_script_index_0_lang.CQs3iKCr.js"></script>
-  <div class="hlaska info" role="note" data-phase="1-only"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-info"></use></svg><b><span data-en="Phase 1: everyone earns 1 point per 1 €">Fáze 1: všichni dostávají 1 bod za 1 €</span></b><p data-en="Multipliers for higher levels start in phase 2. Switch the phase in the design bar to preview it.">Násobiče pro vyšší úrovně začnou platit ve fázi 2. Náhled přepnete v liště návrhu.</p></div>
+<script type="module" src="/fragmento-holiday/app/_astro/UcetTaby.astro_astro_type_script_index_0_lang.QNp6PJp8.js"></script>
+  <div class="hlaska info" role="note" data-phase="1-only"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-info"></use></svg><b><span data-en="Right now everyone earns 1 point per 1 €">Zatím všichni dostávají 1 bod za 1 €</span></b><p data-en="Higher levels with more points per euro are on the way.">Vyšší úrovně s více body za euro připravujeme.</p></div>
   <section class="blok" aria-labelledby="h-u"><h2 class="sr" id="h-u" data-en="Levels">Úrovně</h2>
     <div class="urovne">
       <section class="uroven-k" data-uroven="host">
@@ -93,12 +70,11 @@
           <p class="fine je-moje-txt" hidden><span class="stav program je-moje" data-en="Your level">Vaše úroveň</span></p>
         </section>
     </div>
-    <p class="fine" data-en="Sample: the benefits of higher levels are a proposal and still need to be approved.">Ukázka: výhody vyšších úrovní jsou návrh a čekají na schválení.</p>
   </section>
   <section class="blok is-phase2" aria-labelledby="h-post"><header><h2 id="h-post" data-en="Your progress">Váš postup</h2></header><div class="panel" data-postup></div></section>
 </div>
 </main>
-<script type="module" src="/fragmento-holiday/app/_astro/uroven.astro_astro_type_script_index_0_lang.D8JVWeqf.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/uroven.astro_astro_type_script_index_0_lang.DYF2AqBM.js"></script>
 
 
 <footer class="pata">
@@ -124,6 +100,6 @@
   </ul></nav>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.r_t68zkF.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.BvTA4iGp.js"></script>
 </body>
 </html>

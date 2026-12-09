@@ -47,6 +47,10 @@ export const api = {
   verifyMagicLink: (expired = false): Promise<Guest> => (live
     ? http<Guest>("POST", "/auth/verify", { token: new URLSearchParams(location.search).get("token") }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
     : mock.verifyMagicLink(expired)),
+  // Kód z e-mailu (6 číslic) jako náhrada odkazu, když host otevře e-mail na jiném zařízení
+  verifyCode: (email: string, code: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/verify", { email, code }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : mock.verifyCode(email)),
   signOut: () => { if (live) void http("POST", "/auth/logout").catch(() => undefined); mock.signOut(); },
   updateMe: (p: Partial<Guest>) => (live ? http("PATCH", "/me", p) : mock.updateMe(p)),
   myBookings: (): Promise<Booking[]> => (live ? http("GET", "/me/bookings") : mock.myBookings()),

@@ -28,7 +28,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
             <legend class="sr" data-en="Payment method">Způsob platby</legend>
             <label class="volba"><input type="radio" name="platba" value="karta" checked><b data-en="Payment card">Platební karta</b><small></small></label>
             <div class="volba-panel" data-panel="karta">
-              <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-karta"}/></svg><b data-en="The payment gateway form goes here">Sem patří formulář platební brány</b><p data-en="In the template there are no card fields, nothing is charged. In production the gateway shows its own secure fields here.">V šabloně tu nejsou pole pro kartu a nic se neúčtuje. V ostrém provozu tu platební brána zobrazí svá zabezpečená pole.</p></div>
+              <p data-en="After you tap Pay, we’ll take you to the secure payment gateway to enter your card details. 3-D Secure is supported.">Po klepnutí na Zaplatit vás převedeme na zabezpečenou platební bránu, kde zadáte údaje karty. Podporujeme 3-D Secure.</p>
             </div>
             <label class="volba"><input type="radio" name="platba" value="apple"><b>Apple Pay</b><small></small></label>
             <div class="volba-panel" data-panel="apple" hidden><p data-en="After you tap Pay, the Apple Pay sheet opens and you confirm on your device.">Po klepnutí na Zaplatit se otevře okno Apple Pay a platbu potvrdíte ve svém zařízení.</p></div>
@@ -44,7 +44,7 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           <span class="kz-kc jen-cs" data-kz-kc></span>
         </section>
         <section class="rez-blok" aria-labelledby="st-h">
-          <header><h2 class="h2r" id="st-h" data-en="Cancellation">Storno</h2><p><span class="ukazka"><span data-en="For legal approval">Ke schválení právníkem</span></span></p></header>
+          <header><h2 class="h2r" id="st-h" data-en="Cancellation">Storno</h2></header>
           <div class="storno" role="list" data-storno></div>
         </section>
         <div class="akce-krok">

@@ -124,10 +124,15 @@ paths:
   /auth/verify:
     post:
       tags: [ucet]
-      summary: Ověří token z odkazu, nastaví session cookie a vrátí hosta
+      summary: Ověří token z odkazu, nebo e-mail a 6místný kód z téhož e-mailu; nastaví session cookie a vrátí hosta
       requestBody:
         required: true
-        content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } }
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - { type: object, required: [token], properties: { token: { type: string } } }
+                - { type: object, required: [email, code], properties: { email: { type: string, format: email }, code: { type: string, pattern: "^[0-9]{6}$" } } }
       responses:
         "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Guest" } } } }
         "410": { description: LINK_EXPIRED, content: { application/json: { schema: { $ref: "#/components/schemas/ApiError" } } } }

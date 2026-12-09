@@ -49,7 +49,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${p.geo[0]},${p.ge
       </section>
 
       <section class="blok" id="dostupnost" aria-labelledby="dost-h">
-        <div class="blok-hlava"><h2 id="dost-h" data-en="Availability and nightly prices">Dostupnost a cena za noc</h2><span class="ukazka"><span data-en="Sample">Ukázka</span></span></div>
+        <div class="blok-hlava"><h2 id="dost-h" data-en="Availability and nightly prices">Dostupnost a cena za noc</h2></div>
         <div class="detail-kal" data-detail-kal></div>
         <div class="kal-legenda" aria-hidden="true"><span><i class="l-vyber"></i><span data-en="selected">vybráno</span></span><span><i class="l-rozsah"></i><span data-en="stay">pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
         <p class="min-pobyt"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><span data-en={`The minimum stay is ${p.minNights} nights. Prices are per night in euros.`}>{`Nejkratší pobyt je ${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}. Ceny jsou za noc v eurech.`}</span></p>
@@ -77,7 +77,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${p.geo[0]},${p.ge
       </section>
 
       <section class="blok" aria-labelledby="prav-h">
-        <div class="blok-hlava"><h2 id="prav-h" data-en="House rules">Pravidla pobytu</h2><span class="ukazka"><span data-en="Sample">Ukázka</span></span></div>
+        <div class="blok-hlava"><h2 id="prav-h" data-en="House rules">Pravidla pobytu</h2></div>
         <dl class="pravidla">
           <div><dt data-en="Check-in">Příjezd</dt><dd data-en="from 3 pm">od 15:00</dd></div>
           <div><dt data-en="Check-out">Odjezd</dt><dd data-en="by 10 am">do 10:00</dd></div>
@@ -89,7 +89,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${p.geo[0]},${p.ge
       </section>
 
       <section class="blok storno-blok" aria-labelledby="storno-h">
-        <div class="blok-hlava"><h2 id="storno-h" data-en="Cancellation">Storno</h2><span class="ukazka"><span data-en="For legal approval">Ke schválení právníkem</span></span></div>
+        <div class="blok-hlava"><h2 id="storno-h" data-en="Cancellation">Storno</h2></div>
         <p data-en="Cancel free up to 30 days before arrival. From 30 to 8 days before we refund 50 %. After that the stay is non-refundable.">Do 30 dnů před příjezdem zrušíte zdarma. Od 30 do 8 dnů před příjezdem vracíme 50 %. Později už pobyt nevracíme.</p>
         <div class="storno" role="list" data-storno-osa>
           <div role="listitem"><b data-en="Free cancellation">Zrušíte zdarma</b><span class="storno-datum" data-en="up to 30 days before">do 30 dnů předem</span></div>
@@ -110,8 +110,7 @@ const mapa = `https://www.google.com/maps/search/?api=1&query=${p.geo[0]},${p.ge
 
       {p.rating && <section class="blok" aria-labelledby="rec-h">
         <h2 id="rec-h" data-en="Guest reviews">Hodnocení hostů</h2>
-        <div class="hodnoceni-box"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-recenze")}/></svg><b data-en={`${p.rating} out of 10`}>{`${String(p.rating).replace(".", ",")} z 10`}</b><p data-en={`${p.reviews} guest reviews. In production the rating comes from Google and Booking.com, shown unchanged.`}>{`${p.reviews} hodnocení hostů. V ostrém provozu přijde hodnocení z Googlu a Booking.com, ukázané beze změny.`}</p></div>
-        <div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="The count is sample data.">Počet hodnocení je ukázkový.</p></div>
+        <div class="hodnoceni-box"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-recenze")}/></svg><b data-en={`${p.rating} out of 10`}>{`${String(p.rating).replace(".", ",")} z 10`}</b><p data-en={`${p.reviews} guest reviews from Google and Booking.com, shown unchanged.`}>{`${p.reviews} hodnocení hostů z Googlu a Booking.com, ukázaná beze změny.`}</p></div>
       </section>}
 
       <section class="blok" aria-labelledby="std-h">

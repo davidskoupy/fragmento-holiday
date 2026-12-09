@@ -22,30 +22,6 @@
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
-  <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href="/fragmento-holiday/app/../index.html">Návrh v1</a>
-    </div>
-  </div>
-</div>
-
 
 <header class="hl">
   <div class="wrap">
@@ -55,6 +31,7 @@
       <span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span>
     </a>
     <p class="hl-bezpecne fine"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zamek"></use></svg><span data-en="Secure booking directly with Fragmento">Bezpečná rezervace přímo u Fragmenta</span></p>
+    <span class="seg hl-jazyk" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs">CS</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en">EN</button></span>
   </div>
 </header>
 
@@ -102,7 +79,7 @@
             <legend class="sr" data-en="Payment method">Způsob platby</legend>
             <label class="volba"><input type="radio" name="platba" value="karta" checked><b data-en="Payment card">Platební karta</b><small></small></label>
             <div class="volba-panel" data-panel="karta">
-              <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-karta"></use></svg><b data-en="The payment gateway form goes here">Sem patří formulář platební brány</b><p data-en="In the template there are no card fields, nothing is charged. In production the gateway shows its own secure fields here.">V šabloně tu nejsou pole pro kartu a nic se neúčtuje. V ostrém provozu tu platební brána zobrazí svá zabezpečená pole.</p></div>
+              <p data-en="After you tap Pay, we’ll take you to the secure payment gateway to enter your card details. 3-D Secure is supported.">Po klepnutí na Zaplatit vás převedeme na zabezpečenou platební bránu, kde zadáte údaje karty. Podporujeme 3-D Secure.</p>
             </div>
             <label class="volba"><input type="radio" name="platba" value="apple"><b>Apple Pay</b><small></small></label>
             <div class="volba-panel" data-panel="apple" hidden><p data-en="After you tap Pay, the Apple Pay sheet opens and you confirm on your device.">Po klepnutí na Zaplatit se otevře okno Apple Pay a platbu potvrdíte ve svém zařízení.</p></div>
@@ -118,7 +95,7 @@
           <span class="kz-kc jen-cs" data-kz-kc></span>
         </section>
         <section class="rez-blok" aria-labelledby="st-h">
-          <header><h2 class="h2r" id="st-h" data-en="Cancellation">Storno</h2><p><span class="ukazka"><span data-en="For legal approval">Ke schválení právníkem</span></span></p></header>
+          <header><h2 class="h2r" id="st-h" data-en="Cancellation">Storno</h2></header>
           <div class="storno" role="list" data-storno></div>
         </section>
         <div class="akce-krok">
@@ -131,7 +108,7 @@
   </div>
 </div>
 </main>
-<script type="module" src="/fragmento-holiday/app/_astro/platba.astro_astro_type_script_index_0_lang.wXTDXCoP.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/platba.astro_astro_type_script_index_0_lang.DycLL-gq.js"></script>
 
 
 <footer class="pata-rez"><div class="wrap fine"><span data-en="Booking directly with FRAGMENTO SE, Reg. no. 21956839.">Rezervujete přímo u FRAGMENTO SE, IČO 21956839.</span> <a href="/fragmento-holiday/app/storno-a-podminky/" data-en="Cancellation and terms">Storno a podmínky</a> · <a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a></div></footer>
@@ -146,6 +123,6 @@
   </ul></nav>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.r_t68zkF.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.BvTA4iGp.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 ---
-// Společná kostra stránky: hlavička, patička, nabídka a lišta ukázky.
+// Společná kostra stránky: hlavička, patička, nabídka, přepínač jazyka.
 interface Props {
   title: string;
   description?: string;
@@ -42,30 +42,6 @@ const nav = [
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
-  <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href={b + "../index.html"}>Návrh v1</a>
-    </div>
-  </div>
-</div>
-
 {header === "normal" && (
 <header class="hl">
   <div class="wrap">
@@ -77,6 +53,7 @@ const nav = [
     <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
       {nav.map((n) => <a href={u(n.href)} data-en={n.en} aria-current={active === n.k ? "page" : undefined}>{n.cs}</a>)}
     </nav>
+    <span class="seg hl-jazyk" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs">CS</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en">EN</button></span>
     <a class="btn ghost hl-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-menu")}/></svg></button>
   </div>
@@ -91,6 +68,7 @@ const nav = [
       <span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span>
     </a>
     <p class="hl-bezpecne fine"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zamek")}/></svg><span data-en="Secure booking directly with Fragmento">Bezpečná rezervace přímo u Fragmenta</span></p>
+    <span class="seg hl-jazyk" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs">CS</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en">EN</button></span>
   </div>
 </header>
 )}
@@ -125,14 +103,9 @@ const nav = [
 </dialog>
 
 <script>
-  import { setScenario, scenario, session } from "../api/mock";
-  // Lišta ukázky: scénář chyb a vymazání uložených dat
-  const sel = document.getElementById("scenar") as HTMLSelectElement | null;
-  if (sel) { sel.value = scenario(); sel.addEventListener("change", () => setScenario(sel.value as never)); }
-  document.getElementById("reset-ukazky")?.addEventListener("click", () => {
-    Object.keys(localStorage).filter((k) => k.startsWith("fh-") && !["fh-rezim", "fh-jazyk", "fh-faze"].includes(k)).forEach((k) => localStorage.removeItem(k));
-    location.reload();
-  });
+  import { setScenario, session } from "../api/mock";
+  // Testování chybových stavů bez backendu: ?scenar=platba_selhala | 3ds | obsazeno | vyprselo | sit | normal
+  const sc = new URLSearchParams(location.search).get("scenar"); if (sc) setScenario(sc as never);
   // Přihlášený host: v hlavičce „Můj účet“ místo „Přihlásit se“
   const g = session();
   document.querySelectorAll<HTMLAnchorElement>("[data-ucet-odkaz]").forEach((a) => {
