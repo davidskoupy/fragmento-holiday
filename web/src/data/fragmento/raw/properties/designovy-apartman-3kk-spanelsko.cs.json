@@ -1,0 +1,208 @@
+{
+ "slug": "designovy-apartman-3kk-spanelsko",
+ "status": "HIDDEN",
+ "offMarket": false,
+ "name": "Designový apartmán 3+kk se zahradou",
+ "title": "Designový apartmán 3+kk se zahradou",
+ "locationLabel": "Casares Costa, Costa del Sol | Španělsko",
+ "quote": null,
+ "destination": {
+  "key": "spain",
+  "name": "Španělsko",
+  "nameIn": "ve Španělsku",
+  "slug": "spanelsko",
+  "flag": "es",
+  "isoCountry": "ES",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Casares Costa",
+  "lat": 36.3813,
+  "lng": -5.2108
+ },
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": 3,
+ "bathrooms": 1,
+ "areaM2": 142,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "U moře",
+   "slug": "u-more",
+   "icon": "i-sea"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/01.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 1",
+   "width": 1000,
+   "height": 1000
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/02.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 2",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/03.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 3",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/04.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 4",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/05.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 5",
+   "width": 1000,
+   "height": 1000
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/06.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 6",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/07.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 7",
+   "width": 1600,
+   "height": 900
+  },
+  {
+   "src": "/media/properties/designovy-apartman-3kk-spanelsko/08.webp",
+   "alt": "Designový apartmán 3+kk se zahradou, Designový apartmán 3+kk se zahradou – fotografie 8",
+   "width": 1600,
+   "height": 900
+  }
+ ],
+ "imageCount": 8,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-10-26T14:24:07.137Z",
+ "description": [
+  "**Arrecife Residencial: váš apartmán se zahradou u Středozemního moře**",
+  "Nabízíme podíl v apartmánu v přízemí se soukromou zahradou v rezidenčním komplexu Arrecife, který se nachází v nejžádanější části španělského Costa del Sol. Arrecife je moderní, soukromý rezidenční projekt, který vám umožní žít v dokonalé harmonii s mořem a přírodou.",
+  "**Popis apartmánu a design**",
+  "Apartmán je v přízemí, má vlastní zahradu, dvě ložnice a dvě terasy. Je ideální pro ty, kteří vyžadují prostor, soukromí a přímý vstup do zeleně.",
+  "- **Design a architektura:** Rezidence Arrecife vzdává hold současné architektuře. Sofistikovaný design se plynule snoubí s okolím a vytváří chytře řešené a prostorné interiéry.",
+  "- **Světlo a klima:** Apartmán s orientací na jihovýchod zajišťuje hojné přirozené světlo po většinu dne. Toto umístění poskytuje ideální klima v jakoukoli roční dobu.",
+  "- **Nadstandardní vybavení:** Dům je postaven z vysoce kvalitních materiálů od špičkových značek.",
+  "- **Kvalita bydlení:** Perfektní systém tepelné a akustické izolace vytvoří z vašeho druhého domova oázu klidu, chráněnou před hlukem a udržující příjemné prostředí v létě i v zimě.",
+  "- **Koupelna a kuchyně:** Apartmán zahrnuje podlahové vytápění v hlavní koupelně a designovou kuchyň vybavenou moderními spotřebiči.",
+  "- **Parkování a skladování:** Ke každému apartmánu náleží vlastní parkovací místo a skladovací místnost.",
+  "- **Dokončení:** 1. čtvrtletí 2027.",
+  "**Společné prostory a aktivity**",
+  "Během pobytu můžete využívat společné zázemí rezidence Arrecife:",
+  "- **Bazény:** Dva venkovní bazény a jeden vyhřívaný bazén.",
+  "- **Wellness a práce:** Plně vybavená posilovna, společenská místnost s kuchyní a coworkingový prostor.",
+  "- **Odpočinek:** Upravené zelené plochy a dětské hřiště.",
+  "Chcete vědět víc nebo si domluvit prohlídku? Ozvěte se nám."
+ ],
+ "benefits": [
+  "Sklep",
+  "Fitness a sauna",
+  "Garážové stání",
+  "Golfová hřiště na dosah ruky",
+  "Moderní design",
+  "Kousek od pláže",
+  "Široká paleta služeb resortu",
+  "Výhled na moře"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": 23,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "RESERVED",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 25,
+  "priceGrowthPct": 7,
+  "netYieldPct": 6,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 94.23396633750005
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

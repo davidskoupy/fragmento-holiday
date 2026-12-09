@@ -1,0 +1,320 @@
+[
+ {
+  "slug": "apartina-apt-8-3kk",
+  "name": "Apartina — Apartmán 3+kk (Apt. 8)",
+  "status": "HIDDEN",
+  "destination": "croatia",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [],
+  "photos": 0,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: no place-character tag, so the filter never shows it",
+   "warning: no photos",
+   "warning: no map location",
+   "warning: floor area missing",
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "apartina-apt-9-test",
+  "name": "Apartina Apt. 9 — Testovací apartmán",
+  "status": "HIDDEN",
+  "destination": "croatia",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [],
+  "photos": 0,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: no place-character tag, so the filter never shows it",
+   "warning: no photos",
+   "warning: no map location",
+   "warning: floor area missing",
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "casares-playa-3kk",
+  "name": "Casares Playa — Apartmán 3+kk s výhledem na moře",
+  "status": "AVAILABLE",
+  "destination": "spain",
+  "priceCzk": 1970000,
+  "priceEur": 79750,
+  "tags": [
+   "sea"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "uluwatu-bali-4kk",
+  "name": "Uluwatu — Eclipse vila 4+kk",
+  "status": "AVAILABLE",
+  "destination": "bali",
+  "priceCzk": 1620000,
+  "priceEur": 66500,
+  "tags": [
+   "ocean",
+   "surf",
+   "culture"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "uluwatu-moon-vila-4kk",
+  "name": "Uluwatu — Moon vila 4+kk",
+  "status": "SOLD",
+  "destination": "bali",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [
+   "ocean",
+   "surf",
+   "culture"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "uluwatu-sun-vila-4kk",
+  "name": "Uluwatu — Sun vila 4+kk",
+  "status": "SOLD",
+  "destination": "bali",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [
+   "ocean",
+   "surf",
+   "culture"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "virgin-beach-villa-aurora",
+  "name": "Virgin Beach villa Aurora — Virgin Beach villa Aurora 3+kk",
+  "status": "AVAILABLE",
+  "destination": "bali",
+  "priceCzk": 753000,
+  "priceEur": 31000,
+  "tags": [
+   "ocean",
+   "nature",
+   "surf",
+   "culture"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: nobody has confirmed the prices yet (no review date)"
+  ]
+ },
+ {
+  "slug": "banga-vila-3kk",
+  "name": "Uluwatu — Harmonia vila 3+kk",
+  "status": "AVAILABLE",
+  "destination": "bali",
+  "priceCzk": 1212000,
+  "priceEur": 50150,
+  "tags": [
+   "ocean",
+   "surf",
+   "culture"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "apartina-3kk",
+  "name": "Apartina — Apartmán 3+kk",
+  "status": "AVAILABLE",
+  "destination": "croatia",
+  "priceCzk": 2150000,
+  "priceEur": 88400,
+  "tags": [
+   "sea"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "apartman-2kk-v-srdci-alp",
+  "name": "Apartmán 2+kk v srdci Alp — Apartmán 2+kk v srdci Alp",
+  "status": "AVAILABLE",
+  "destination": "italy",
+  "priceCzk": 1170000,
+  "priceEur": 48150,
+  "tags": [
+   "mountain"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "vila-dokola-korenec",
+  "name": "Vila Dokola – Golfové domy Kořenec — Vila Dokola",
+  "status": "AVAILABLE",
+  "destination": "czech",
+  "priceCzk": 1649750,
+  "priceEur": null,
+  "tags": [
+   "nature",
+   "village"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing",
+   "warning: marked \"already rented\" but no Booking/Airbnb/web link"
+  ]
+ },
+ {
+  "slug": "apartman-na-sjezdovce-plesivec",
+  "name": "Apartmán Na sjezdovce – Krušné hory — Apartmán Na sjezdovce",
+  "status": "AVAILABLE",
+  "destination": "czech",
+  "priceCzk": 2370750,
+  "priceEur": null,
+  "tags": [
+   "mountain",
+   "nature"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "designovy-apartman-3kk-spanelsko",
+  "name": "Designový apartmán 3+kk se zahradou — Designový apartmán 3+kk se zahradou",
+  "status": "HIDDEN",
+  "destination": "spain",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [
+   "sea"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "boutique-vila-luna-4kk-v-tropicke-zahrade",
+  "name": "Butiková vila Luna 4+kk v tropické zahradě — Butiková vila Luna 4+kk",
+  "status": "AVAILABLE",
+  "destination": "thailand",
+  "priceCzk": 982750,
+  "priceEur": 40500,
+  "tags": [
+   "sea",
+   "ocean",
+   "nature"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "boutique-vila-nova-3kk-v-tropicke-zahrade",
+  "name": "Butiková vila Nova 3+kk v tropické zahradě — Butiková vila Nova 3+kk",
+  "status": "AVAILABLE",
+  "destination": "thailand",
+  "priceCzk": 899500,
+  "priceEur": 37200,
+  "tags": [
+   "sea",
+   "ocean",
+   "nature"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "al-mouj-apartman-oman",
+  "name": "Apartmán 2+kk v rezidenci Al Mouj v Maskatu — Apartmán 2+kk v rezidenci Al Mouj v Maskatu",
+  "status": "AVAILABLE",
+  "destination": "oman",
+  "priceCzk": 1053000,
+  "priceEur": 43300,
+  "tags": [
+   "sea",
+   "culture",
+   "city"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": []
+ },
+ {
+  "slug": "lintaon-hills-filipiny",
+  "name": "Lintaon Hills — Lintaon Hills",
+  "status": "COMING_SOON",
+  "destination": "philippines",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [
+   "nature"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: floor area missing",
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "apartina-2kk",
+  "name": "Apartina — Apartmán 2+kk",
+  "status": "SOLD",
+  "destination": "croatia",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [
+   "sea"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "warning: maximum number of guests missing"
+  ]
+ },
+ {
+  "slug": "thajsko-la-casita",
+  "name": "Apartmán 3+kk La Casita — Apartmán 3+kk La Casita",
+  "status": "SOLD",
+  "destination": "thailand",
+  "priceCzk": null,
+  "priceEur": null,
+  "tags": [
+   "sea",
+   "culture",
+   "city"
+  ],
+  "photos": 4,
+  "translatedTo": "cs",
+  "issues": [
+   "error: no map location",
+   "warning: maximum number of guests missing"
+  ]
+ }
+]

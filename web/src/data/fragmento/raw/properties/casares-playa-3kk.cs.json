@@ -1,0 +1,261 @@
+{
+ "slug": "casares-playa-3kk",
+ "status": "AVAILABLE",
+ "offMarket": true,
+ "name": "Casares Playa",
+ "title": "Apartmán 3+kk s výhledem na moře",
+ "locationLabel": "Casares, Costa del Sol | Španělsko",
+ "quote": "Ranní káva na terase s výhledem na moře, odpoledne pláž Playa Ancha nebo golf.",
+ "destination": {
+  "key": "spain",
+  "name": "Španělsko",
+  "nameIn": "ve Španělsku",
+  "slug": "spanelsko",
+  "flag": "es",
+  "isoCountry": "ES",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Casares Playa",
+  "lat": 36.385770436181105,
+  "lng": -5.214757745808617
+ },
+ "priceCzk": 1970000,
+ "priceEur": 79750,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 101,
+ "maxGuests": 6,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "U moře",
+   "slug": "u-more",
+   "icon": "i-sea"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/12/fa103ae0e028b629f65650cf.webp",
+   "alt": "Kuchyňský ostrůvek s varnou deskou, za ním jídelní stůl a obývací část",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/0ceeab69e799e84654c366db.webp",
+   "alt": "Obývací pokoj s rohovou sedačkou, v pozadí jídelní stůl a kuchyně",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/1e4b39f75ea9a5389b3be9cd.webp",
+   "alt": "Obývací část s televizí a posuvnými dveřmi na terasu",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/7917617bb1142c7da87a998c.webp",
+   "alt": "Oválný jídelní stůl s čalouněnými židlemi u dveří na terasu",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/a127c21c9611c4f500f46af2.webp",
+   "alt": "Kuchyňská linka s dřezem a ostrůvek s varnou deskou",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/89232bcd9ca2c6957152699f.webp",
+   "alt": "Kuchyňský ostrůvek s barovými židlemi a vestavěnými spotřebiči",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/ad1abf1a993616827a918232.webp",
+   "alt": "Ložnice s manželskou postelí a vestavěnými skříněmi",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/efe66f8509f5485303e1158c.webp",
+   "alt": "Ložnice se dvěma samostatnými postelemi",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/89a1544d697374352bf84b45.webp",
+   "alt": "Ložnice se dvěma postelemi a posuvnými dveřmi na terasu",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/1735da99ddce933868a035b0.webp",
+   "alt": "Ložnice s výhledem přes terasu na moře",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/c912821bf0b40f9e7c288ca2.webp",
+   "alt": "Koupelna se sprchovým koutem a umyvadlem pod podsvíceným zrcadlem",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/d239eb0cdf810e8606ef1b7c.webp",
+   "alt": "Terasa s jídelním stolem pod pergolou a skleněným zábradlím",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/c94fa00af7c9b0d59a1b4cbb.webp",
+   "alt": "Jídelní stůl na terase u posuvných dveří do obývacího pokoje",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/5e2f14bb643451307c321183.webp",
+   "alt": "Venkovní sedačka na terase se skleněným zábradlím, v dálce bazén",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/af4b7e8256f225f782009ff8.webp",
+   "alt": "Venkovní sedačka a konferenční stolek na terase podél prosklené stěny",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/4905aaa665c8da86bdcefcf8.webp",
+   "alt": "Bílý bytový dům s terasami, pergolami a skleněným zábradlím",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/06c727329c20f56a046bb77b.webp",
+   "alt": "Bazén v areálu s lehátky a slunečníkem, v pozadí moře",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/88175d9eaf59f546f2a01c4f.webp",
+   "alt": "Dlouhý bazén v areálu, v pozadí moře",
+   "width": 1200,
+   "height": 800
+  },
+  {
+   "src": "/media/uploads/2026/12/87c5affe0ec40cc1f8a99de9.webp",
+   "alt": "Výhled na moře mezi bytovými domy",
+   "width": 1200,
+   "height": 800
+  }
+ ],
+ "imageCount": 19,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-08T20:14:34.960Z",
+ "description": [
+  "Ráno si otevřete dveře z obývacího pokoje na terasu a vychutnáte si kávu s výhledem na Středozemní moře. Den můžete strávit na pláži Playa Ancha, na procházce v kopcích nad Casares nebo na golfu, který si tu zahrajete po celý rok. Tenhle nový, kompletně zařízený apartmán na západním pobřeží Costa del Sol nabízí zázemí pro dva i dostatek soukromí, když s vámi přijede rodina nebo přátelé.",
+  "**Apartmán, ve kterém se žije i venku**",
+  "Srdcem apartmánu je otevřený obývací prostor s jídelnou a plně vybavenou kuchyní s ostrůvkem. Široké posuvné dveře ho propojují se soukromou terasou o rozloze 44 m². Pohodlně se sem vejde jídelní stůl pro společné večeře i samostatné posezení, kde si můžete číst nebo jen pozorovat moře. Z kuchyně je to ke stolu na terase pár kroků, takže se v teplých měsících může ven přesunout velká část dne.",
+  "Obě ložnice mají vlastní koupelnu a šatní prostor. Dispozice tak dobře funguje i pro dva páry, které tráví dovolenou společně a přitom chtějí mít každý své soukromí. Apartmán je dosud neobývaný a zařízený novým nábytkem. Patří k němu také podzemní parkovací stání a samostatný sklad, kam můžete odložit golfové bagy nebo věci na pláž. V uzavřeném rezidenčním areálu mají majitelé k dispozici bazén s výhledem na moře, posilovnu a společenskou místnost."
+ ],
+ "benefits": [
+  "Soukromá terasa s výhledem na moře",
+  "2 ložnice, každá s vlastní koupelnou",
+  "Podzemní parkovací stání a prostorný sklad",
+  "Bazén s výhledem na moře a posilovna v areálu",
+  "Nový, kompletně zařízený apartmán",
+  "28 golfových hřišť v okruhu 40 km"
+ ],
+ "locality": {
+  "heading": "Casares Playa – mezi Esteponou a přístavem La Duquesa",
+  "perex": "Casares Playa leží na západní části Costa del Sol mezi Esteponou a Manilvou. Místní úsek pobřeží měří přibližně dva kilometry a snadno ho poznáte podle Torre de la Sal, strážní věže ze 16. století, která stojí přímo nad mořem. Od věže se pobřeží otevírá k široké pláži Playa Ancha. Na delší procházku se můžete vydat podél vody přes San Luis de Sabinillas až k přístavu Puerto de la Duquesa.",
+  "paragraphs": [
+   "Na večer se nabízí nedaleká Estepona. Z přímořské promenády stačí odbočit do historického centra, kde úzké uličky s bílými fasádami a barevnými květináči vedou na malá náměstí. Za jinou tváří Andalusie se vydejte od moře do samotného Casares. Domy téhle bílé vesnice stoupají po svahu až k pozůstatkům maurské pevnosti. Je to příjemný cíl na půldenní výlet, zvlášť na jaře nebo na podzim, kdy se dá návštěva spojit s procházkou v okolních kopcích."
+  ],
+  "attractions": [],
+  "blocks": [
+   {
+    "heading": "Golf a aktivity po celý rok",
+    "text": "V okruhu 40 km od Casares se nachází 28 golfových hřišť a hrát tu můžete po celý rok. Hřiště najdete přímo v okolí Casares i směrem k Esteponě a Sotogrande. Ať přijedete na pár dní, nebo na delší pobyt, golf můžete spojit s obědem v přístavu, odpolednem na pláži nebo procházkou podél moře.",
+    "mediaId": null
+   }
+  ]
+ },
+ "localityPhotos": [
+  null
+ ],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": 44,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-08T20:14:34.929Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  },
+  {
+   "number": 3,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1970000,
+   "priceEur": 79750
+  }
+ ],
+ "returnModel": null,
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": []
+}

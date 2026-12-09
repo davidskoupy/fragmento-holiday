@@ -1,0 +1,152 @@
+{
+ "destinations": [
+  {
+   "key": "croatia",
+   "name": "Chorvatsko",
+   "nameIn": "v Chorvatsku",
+   "slug": "chorvatsko",
+   "flag": "hr",
+   "isoCountry": "HR",
+   "continent": "europe",
+   "propertyCount": 2
+  },
+  {
+   "key": "bali",
+   "name": "Bali",
+   "nameIn": "na Bali",
+   "slug": "bali",
+   "flag": "id",
+   "isoCountry": "ID",
+   "continent": "asia",
+   "propertyCount": 5
+  },
+  {
+   "key": "italy",
+   "name": "Itálie",
+   "nameIn": "v Itálii",
+   "slug": "italie",
+   "flag": "it",
+   "isoCountry": "IT",
+   "continent": "europe",
+   "propertyCount": 1
+  },
+  {
+   "key": "spain",
+   "name": "Španělsko",
+   "nameIn": "ve Španělsku",
+   "slug": "spanelsko",
+   "flag": "es",
+   "isoCountry": "ES",
+   "continent": "europe",
+   "propertyCount": 0
+  },
+  {
+   "key": "czech",
+   "name": "Česko",
+   "nameIn": "v Česku",
+   "slug": "cesko",
+   "flag": "cz",
+   "isoCountry": "CZ",
+   "continent": "europe",
+   "propertyCount": 2
+  },
+  {
+   "key": "costarica",
+   "name": "Kostarika",
+   "nameIn": "v Kostarice",
+   "slug": "kostarika",
+   "flag": "cr",
+   "isoCountry": "CR",
+   "continent": "america",
+   "propertyCount": 0
+  },
+  {
+   "key": "philippines",
+   "name": "Filipíny",
+   "nameIn": "na Filipínách",
+   "slug": "filipiny",
+   "flag": "ph",
+   "isoCountry": "PH",
+   "continent": "asia",
+   "propertyCount": 1
+  },
+  {
+   "key": "thailand",
+   "name": "Thajsko",
+   "nameIn": "v Thajsku",
+   "slug": "thajsko",
+   "flag": "th",
+   "isoCountry": "TH",
+   "continent": "asia",
+   "propertyCount": 3
+  },
+  {
+   "key": "oman",
+   "name": "Omán",
+   "nameIn": "v Ománu",
+   "slug": "oman",
+   "flag": "om",
+   "isoCountry": "OM",
+   "continent": "asia",
+   "propertyCount": 1
+  }
+ ],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "U moře",
+   "slug": "u-more",
+   "icon": "i-sea",
+   "propertyCount": 6
+  },
+  {
+   "key": "ocean",
+   "label": "U oceánu",
+   "slug": "u-oceanu",
+   "icon": "i-ocean",
+   "propertyCount": 7
+  },
+  {
+   "key": "mountain",
+   "label": "V horách",
+   "slug": "v-horach",
+   "icon": "i-mountain",
+   "propertyCount": 2
+  },
+  {
+   "key": "nature",
+   "label": "V přírodě",
+   "slug": "v-prirode",
+   "icon": "i-nature",
+   "propertyCount": 6
+  },
+  {
+   "key": "surf",
+   "label": "Pro surfaře",
+   "slug": "pro-surfare",
+   "icon": "i-surf",
+   "propertyCount": 5
+  },
+  {
+   "key": "culture",
+   "label": "Za kulturou",
+   "slug": "s-kulturou",
+   "icon": "i-culture",
+   "propertyCount": 7
+  },
+  {
+   "key": "village",
+   "label": "Na vesnici",
+   "slug": "na-vesnici",
+   "icon": "i-village",
+   "propertyCount": 1
+  },
+  {
+   "key": "city",
+   "label": "Ve městě",
+   "slug": "ve-meste",
+   "icon": "i-city",
+   "propertyCount": 2
+  }
+ ]
+}

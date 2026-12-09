@@ -1,0 +1,220 @@
+{
+ "slug": "apartman-na-sjezdovce-plesivec",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Apartmán Na sjezdovce – Krušné hory",
+ "title": "Apartmán Na sjezdovce",
+ "locationLabel": "Abertamy | Karlovarský kraj",
+ "quote": null,
+ "destination": {
+  "key": "czech",
+  "name": "Tschechien",
+  "nameIn": "in Tschechien",
+  "slug": "tschechien",
+  "flag": "cz",
+  "isoCountry": "CZ",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Abertamy",
+  "lat": 50.3697,
+  "lng": 12.8183
+ },
+ "priceCzk": 2370750,
+ "priceEur": null,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 118.6,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "mountain",
+   "label": "In den Bergen",
+   "slug": "berge",
+   "icon": "i-mountain"
+  },
+  {
+   "key": "nature",
+   "label": "In der Natur",
+   "slug": "natur",
+   "icon": "i-nature"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/01.webp",
+   "alt": "Obývací pokoj s rohovou sedačkou a galerií v patře",
+   "width": 1600,
+   "height": 959
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/06.webp",
+   "alt": "Domácí kino v obývacím pokoji s projekcí na stěnu",
+   "width": 1600,
+   "height": 964
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/02.webp",
+   "alt": "Jídelní kout s lavicí a schodištěm do patra",
+   "width": 1455,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/03.webp",
+   "alt": "Kuchyně s vestavěnými spotřebiči a barovým stolem",
+   "width": 1600,
+   "height": 985
+  },
+  {
+   "src": "/media/uploads/2026/12/88c29ec3d98415049ab57c7e.webp",
+   "alt": "Odpočinkový kout s pohovkou a dřevěným obložením",
+   "width": 1920,
+   "height": 1174
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/04.webp",
+   "alt": "Ložnice pod dřevěným stropem za kovovou lamelovou příčkou",
+   "width": 1600,
+   "height": 914
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/05.webp",
+   "alt": "Ložnice pod šikminou s fototapetou lesa",
+   "width": 1600,
+   "height": 962
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/07.webp",
+   "alt": "Ložnice s otevřenou šatní policí",
+   "width": 1600,
+   "height": 961
+  },
+  {
+   "src": "/media/properties/apartman-na-sjezdovce-plesivec/08.webp",
+   "alt": "Spací patro pod šikminou",
+   "width": 1600,
+   "height": 932
+  },
+  {
+   "src": "/media/uploads/2026/12/f2882e21642ba525be4a2b63.webp",
+   "alt": "Vstupní předsíň s lavicí, věšáky a botníkem",
+   "width": 1920,
+   "height": 1281
+  },
+  {
+   "src": "/media/uploads/2026/12/8591515aa82693357addbd18.webp",
+   "alt": "Apartmánový dům se sedlovou střechou, balkony a krytým parkováním",
+   "width": 1920,
+   "height": 1080
+  }
+ ],
+ "imageCount": 11,
+ "sharesTotal": 8,
+ "isFallback": true,
+ "updatedAt": "2026-11-19T14:50:28.734Z",
+ "description": [
+  "Ideálním cílem pro milovníky hor, lyžování a aktivního odpočinku je náš nový designový mezonet s dispozicí 3+kk v srdci Krušných hor. Apartmán je navržen v moderním horském stylu, který klade důraz na funkčnost, komfort a propojení s okolní přírodou. Stojí přímo na svahu Plešivce ve výšce 1 028 m n. m., v lokalitě známé svými sjezdovkami a běžkařskými stopami.",
+  "Mezonet o ploše 118,6 m² je rozložen do dvou podlaží a pohodlně ubytuje velkou rodinu i partu přátel. Nabízí dvě prostorné ložnice, dvě koupelny a společenskou zónu s plně vybavenou kuchyní. Unikátem apartmánu je vlastní domácí kino a chytrá spací patra pod šikminami.",
+  "Největší devízou je přímý přístup na svah – lyže obujete u dveří a vyjíždíte rovnou na sjezdovku. Po dni na horách se vrátíte do tepla apartmánu, aniž byste museli kamkoli přejíždět. Pohodlí, které ocení každý lyžař.",
+  "Apartmánový dům je hotový a zkolaudovaný, teď dokončujeme interiér na míru. Provoz spustíme ve 4. čtvrtletí 2026."
+ ],
+ "benefits": [
+  "Designově zařízený interiér",
+  "Moderní design",
+  "Propojení s přírodou",
+  "Vlastní parkovací stání",
+  "Krásný výhled do zeleně",
+  "Pěší turistika a treking"
+ ],
+ "locality": {
+  "heading": "Plešivec, Abertamy a Krušné hory",
+  "perex": "Kolem Plešivce a Abertam je nedotčená příroda a klid hřebenů Krušných hor. Zdejší krajina nabízí úchvatné scenérie, od zasněžených sjezdovek a hlubokých lesů až po rozkvetlé horské louky a daleké výhledy.",
+  "paragraphs": [
+   "Plešivec patří k nejvýše položeným a sněhem nejjistějším koutům Krušných hor – místu, kde končí běžná zástavba a začíná nedotčená horská příroda. Dostupnost přitom zůstává snadná: hlavní střediska regionu i lázeňské Karlovy Vary máte na dosah a z Prahy sem dojedete za necelé dvě hodiny.",
+   "V zimě začínají sjezdovky i běžkařské stopy přímo u domu. Na Plešivci vyjíždíte rovnou na svah, na Krušnohorskou magistrálu navazujete bez přejíždění a na dosah máte další střediska v Božím Daru i na Klínovci. Sníh tu díky nadmořské výšce vydrží dlouho do jara.",
+   "V létě se hory promění v ráj pro aktivní odpočinek. Okolím vedou cyklostezky a trasy pro horská kola, nedaleko najdete bobovou dráhu, lanový park i pohádkovou stezku pro děti. Hřebenové túry nabízejí daleké výhledy přes rašeliniště a louky, milovníci historie ocení blízkost památky UNESCO Hornický region Erzgebirge/Krušnohoří.",
+   "Celoročně pak oceníte lázeňský Jáchymov nedaleko odsud, místní pivovary, restaurace a wellness. Plešivec tak není sezónní destinací – žije naplno v zimě i v létě."
+  ],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": 6,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-11-19T14:50:28.692Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 2370750,
+   "priceEur": null
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": null,
+  "priceGrowthPct": 7,
+  "netYieldPct": 3,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 67.21106537700005
+ },
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": []
+}

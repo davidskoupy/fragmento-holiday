@@ -1,0 +1,256 @@
+{
+ "slug": "apartman-2kk-v-srdci-alp",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Apartmán 2+kk v srdci Alp",
+ "title": "Apartmán 2+kk v srdci Alp",
+ "locationLabel": "Ponte di Legno (provincie Brescia), oblast Passo del Tonale",
+ "quote": null,
+ "destination": {
+  "key": "italy",
+  "name": "Itálie",
+  "nameIn": "v Itálii",
+  "slug": "italie",
+  "flag": "it",
+  "isoCountry": "IT",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Passo del Tonale",
+  "lat": 46.258,
+  "lng": 10.5818
+ },
+ "priceCzk": 1170000,
+ "priceEur": 48150,
+ "rooms": 2,
+ "bathrooms": 1,
+ "areaM2": 42,
+ "maxGuests": 4,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "mountain",
+   "label": "V horách",
+   "slug": "v-horach",
+   "icon": "i-mountain"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/01.webp",
+   "alt": "Obývací pokoj s pohovkou, kamenným krbem a jídelním koutem v pozadí",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/02.webp",
+   "alt": "Kamenný krb s dřevěným trámem a televizí",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/03.webp",
+   "alt": "Obývací pokoj s oknem a průhledem do chodby k ložnici",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/04.webp",
+   "alt": "Kuchyňská linka a jídelní stůl u okna",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/05.webp",
+   "alt": "Jídelní kout s dřevěným stolem a lustrem z parohů",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/06.webp",
+   "alt": "Kuchyňská linka s plynovou varnou deskou a troubou",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/07.webp",
+   "alt": "Kuchyňská linka s dřezem a varnou deskou",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/apartman-2kk-v-srdci-alp/08.webp",
+   "alt": "Pohled z jídelního kouta do obývacího pokoje",
+   "width": 810,
+   "height": 1080
+  },
+  {
+   "src": "/media/uploads/2026/12/bff92b60b80b80410ab4a524.webp",
+   "alt": "Ložnice s manželskou postelí, nočními stolky a dřevěným obkladem stěny",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/e028a381a9721eda47b7f94b.webp",
+   "alt": "Ložnice s dřevěnou šatní skříní a průhledem do obývacího pokoje",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/3f5bfe58ed2ea15d3ce95bee.webp",
+   "alt": "Koupelna s umyvadlem, velkým zrcadlem a odkládací deskou",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/96ccc7a61305a588ccf7850b.webp",
+   "alt": "Koupelna s WC, bidetem a oknem",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/a222fe331540401b66532762.webp",
+   "alt": "Sprchový kout a pračka v koupelně",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/29869c342f1856982402f4d2.webp",
+   "alt": "Vstupní dveře z kamenné terasy pod dřevěným balkonem",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/88f6d6be5597b476fad952ba.webp",
+   "alt": "Krytý kamenný chodník u domu s trávníkem a výhledem na hory",
+   "width": 2400,
+   "height": 1800
+  },
+  {
+   "src": "/media/uploads/2026/12/8e4e4e8771727bc5399496ea.webp",
+   "alt": "Garážové stání v podzemní garáži",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/1215bae582123d3c49c2eb6d.webp",
+   "alt": "Vjezd do Ponte di Legno tunelem s nápisem „Benvenuti in Pontedilegno“",
+   "width": 1800,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/923fab56f4c70e78365a7ba2.webp",
+   "alt": "Centrum Ponte di Legno v létě",
+   "width": 2400,
+   "height": 1800
+  }
+ ],
+ "imageCount": 18,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-12-03T16:26:02.561Z",
+ "description": [
+  "Moderní apartmán 2+kk v srdci Alp s garážovým stáním a zázemím pro sportovce – ideální pro celoroční využití!",
+  "Představujeme vám skvěle řešený apartmán o velikosti 42 m², který se nachází v samém srdci malebné alpské oblasti. Je to ideální útočiště pro milovníky hor, ať už v zimě, nebo v létě. Apartmán stojí v klidné části obce s vynikající dostupností ke všem hlavním službám a atrakcím díky pěší zóně, která začíná hned u apartmánu.",
+  "**Dispozice a vybavení**",
+  "Apartmán s dispozicí 2+kk je prakticky navržen pro pohodlí až čtyř osob. Skládá se z útulné ložnice, moderní koupelny a prostorného obývacího pokoje, jehož součástí je plně vybavená kuchyňská linka a rozkládací pohovka pro příležitostné přespání.",
+  "K apartmánu navíc náleží garážové stání, které vás zbaví starostí s parkováním, a praktická skladová jednotka pro uschování osobních věcí. Ve společných prostorách je k dispozici také lyžárna, kde můžete bezpečně uložit veškeré své zimní vybavení.",
+  "Chcete vědět víc nebo si domluvit prohlídku? Ozvěte se nám."
+ ],
+ "benefits": [
+  "Cyklistika a bikepark",
+  "100 km sjezdovek",
+  "30 m od skibusu",
+  "Udržované běžkařské tratě",
+  "Lyžování na ledovci",
+  "Lázně a wellness",
+  "Apartmán v centru obce"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-12-03T16:26:02.385Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "RESERVED",
+   "priceCzk": 1150000,
+   "priceEur": 47250
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1170000,
+   "priceEur": 48150
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 15,
+  "priceGrowthPct": 7,
+  "netYieldPct": 6,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 103.28354393355002
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

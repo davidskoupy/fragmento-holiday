@@ -1,0 +1,224 @@
+{
+ "slug": "apartina-2kk",
+ "status": "SOLD",
+ "offMarket": false,
+ "name": "Apartina",
+ "title": "Apartmán 2+kk",
+ "locationLabel": "Rtina (Ražanac) u Zadaru | Chorvatsko",
+ "quote": null,
+ "destination": {
+  "key": "croatia",
+  "name": "Croatia",
+  "nameIn": "in Croatia",
+  "slug": "croatia",
+  "flag": "hr",
+  "isoCountry": "HR",
+  "continent": "europe"
+ },
+ "place": {
+  "name": "Rtina",
+  "lat": 44.29903771526472,
+  "lng": 15.292444354647436
+ },
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": 2,
+ "bathrooms": 1,
+ "areaM2": 49,
+ "maxGuests": null,
+ "isRented": true,
+ "rentedOn": [
+  "booking",
+  "airbnb"
+ ],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "By the sea",
+   "slug": "by-the-sea",
+   "icon": "i-sea"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/apartina-2kk/01.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 1",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/02.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 2",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/03.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 3",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/04.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 4",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/05.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 5",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/06.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 6",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/07.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 7",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/apartina-2kk/08.webp",
+   "alt": "Apartina, Apartmán 2+kk – fotografie 8",
+   "width": 1600,
+   "height": 1067
+  }
+ ],
+ "imageCount": 8,
+ "sharesTotal": 8,
+ "isFallback": true,
+ "updatedAt": "2026-11-19T13:41:16.876Z",
+ "description": [
+  "Apartmány v butikovém domě Apartina jsou nové, plně zařízené a pár set metrů od moře.",
+  "**Osobní ráj, každý den**",
+  "Apartina nabízí nadstandardní zázemí, které dalece přesahuje běžné chorvatské standardy:",
+  "- **Pocit domova a výhledy:** Zažijte pravý luxus: klid. Obklopí vás ve chvíli, kdy se probudíte a podíváte se panoramatickými okny na Jaderské moře a okolní krajinu.",
+  "- **Wellness a fitness:** Začněte den aktivně v našem plně vybaveném fitness studiu. Poté se ponořte do osvěžujícího Jaderského moře nebo si užijte klidné chvíle u vyhřívaného bazénu. Dokonalé zakončení dne najdete v sauně, kde se můžete uvolnit a zregenerovat.",
+  "- **Romantika s výhledem:** Večery si vychutnejte na střešní terase s koktejlem a relaxační hudbou při západu slunce. Vybrané apartmány navíc nabízejí designové volně stojící vany v ložnici s výhledem na západy slunce.",
+  "**Nadstandardní servis bez starostí**",
+  "Jako společník Fragmenta získáváte exkluzivní služby:",
+  "- **Osobní concierge:** Náš concierge vám pomůže naplánovat celou dovolenou – od transferů a pronájmu čtyřkolek až po organizaci výletů na Plitvická jezera a další místní atrakce.",
+  "- **Inspirace:** K dispozici je magazín Apartina, plný tipů na nejlepší lokální restaurace, skryté pláže a kulturní akce, které vám zajistí autentický zážitek z Chorvatska.",
+  "- **Beze starostí:** Zajišťujeme kompletní údržbu, úklid a správu, takže vám zbude čas jen na odpočinek a zážitky."
+ ],
+ "benefits": [
+  "Fitness a sauna",
+  "Moderní design",
+  "Kousek od pláže",
+  "Vlastní parkovací stání",
+  "Vyhřívaný bazén",
+  "Panoramatická střešní terasa",
+  "Výhled na moře"
+ ],
+ "locality": {
+  "heading": "Apartina",
+  "perex": null,
+  "paragraphs": [
+   "Apartina vám nabízí kousek Jaderského moře s prémiovým servisem a bezstarostným vlastnictvím.",
+   "**Popis aktivit v okolí**"
+  ],
+  "attractions": [
+   "moře",
+   "sport: fitness, paddleboard a další",
+   "wellness",
+   "turistika, treking a cyklistika",
+   "nespočet možností na výlety",
+   "dobré restaurace",
+   "ochutnávky místních vín a specialit"
+  ],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": null,
+ "rentalProof": "Hosté nás hned v první sezóně hodnotili 9,8 z 10.",
+ "gardenM2": null,
+ "terraceM2": 16,
+ "bookingUrl": "https://www.booking.com/Share-V9bM2tQ",
+ "airbnbUrl": "https://www.airbnb.com/rooms/1371697258044435030",
+ "websiteUrl": "https://apartina.hr/",
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": null,
+  "priceGrowthPct": 6,
+  "netYieldPct": 4,
+  "rentGrowthPct": 5,
+  "fiveYearGainPct": 55.92508276000002
+ },
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": [
+  {
+   "slug": "apartina-3kk",
+   "name": "Apartina",
+   "title": "Apartmán 3+kk",
+   "status": "AVAILABLE",
+   "areaM2": 84,
+   "rooms": 3,
+   "priceCzk": 2150000,
+   "priceEur": 88400
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+ "slug": "banga-vila-3kk",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Uluwatu",
+ "title": "Harmonia vila 3+kk",
+ "locationLabel": "Pecatu | Uluwatu | Bali",
+ "quote": null,
+ "destination": {
+  "key": "bali",
+  "name": "Bali",
+  "nameIn": "in Bali",
+  "slug": "bali",
+  "flag": "id",
+  "isoCountry": "ID",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Uluwatu",
+  "lat": -8.8283,
+  "lng": 115.0879
+ },
+ "priceCzk": 1212000,
+ "priceEur": 50150,
+ "rooms": 3,
+ "bathrooms": 1,
+ "areaM2": 127,
+ "maxGuests": 6,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "ocean",
+   "label": "Ocean",
+   "slug": "ocean",
+   "icon": "i-ocean"
+  },
+  {
+   "key": "surf",
+   "label": "Surfing",
+   "slug": "surfing",
+   "icon": "i-surf"
+  },
+  {
+   "key": "culture",
+   "label": "Culture",
+   "slug": "culture",
+   "icon": "i-culture"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/banga-vila-3kk/01.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 1",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/02.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 2",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/03.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 3",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/04.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 4",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/05.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 5",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/06.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 6",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/07.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 7",
+   "width": 720,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/08.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 8",
+   "width": 720,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/09.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 9",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/10.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 10",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/11.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 11",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/12.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 12",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/13.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 13",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/14.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 14",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/15.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 15",
+   "width": 1600,
+   "height": 1067
+  },
+  {
+   "src": "/media/properties/banga-vila-3kk/16.webp",
+   "alt": "Uluwatu, Harmonia vila 3+kk – fotografie 16",
+   "width": 1600,
+   "height": 1067
+  }
+ ],
+ "imageCount": 16,
+ "sharesTotal": 8,
+ "isFallback": true,
+ "updatedAt": "2026-10-26T14:24:06.882Z",
+ "description": [
+  "Představujeme vám moderní vilu s dispozicí 3+kk na exotickém ostrově Bali, ideální pro milovníky tropického životního stylu, surfingu a relaxace. Vila je navržena v minimalistickém stylu, který klade důraz na funkčnost, komfort a propojení s okolní přírodou. Nachází se v jedné z nejžádanějších lokalit, která je známá svými plážemi a vlnami.",
+  "**Dispozice a vybavení** Vila je prakticky navržena pro pohodlí až šesti osob a nabízí dvě (nebo tři, podle konkrétního provedení) útulné ložnice, moderní koupelny a prostorný obývací prostor s plně vybavenou kuchyňskou linkou. Součástí vily je privátní bazén a terasa, ideální pro posezení a odpočinek.",
+  "**Lokalita a okolí** Vila stojí v oblasti Uluwatu, kousek od vyhlášených surfových spotů a pláží. Bali nabízí bohaté možnosti pro wellness, jógu, turistiku a poznávání hinduistické kultury."
+ ],
+ "benefits": [
+  "Jen 50 km od letiště",
+  "Vlastní zahrada s bazénem",
+  "Moderní a jedinečná nemovitost",
+  "Spa a relaxace"
+ ],
+ "locality": {
+  "heading": "Uluwatu",
+  "perex": "Oblast Pecatu-Uluwatu je jen řídce zastavěná a obklopuje ji bohatá příroda. Zdejší krajina nabízí úchvatné scenérie, od zelených kopců přes majestátní skály až po tyrkysovou vodu Indického oceánu.",
+  "paragraphs": [
+   "**Lokalita a charakteristika**",
+   "Vila stojí v jedné z nejprestižnějších a nejpůsobivějších oblastí Bali – Uluwatu na poloostrově Bukit. Uluwatu je synonymem pro luxusní, klidnou a mírně bohémskou atmosféru, která láká cestovatele hledající únik od rušných center a zároveň prvotřídní zážitky.",
+   "Oblast se vyznačuje majestátními vápencovými útesy, které dramaticky padají do Indického oceánu a nabízejí dechberoucí výhledy na západ slunce.",
+   "Uluwatu tak představuje dokonalou kombinaci přírodních krás, luxusních služeb a vysokého investičního potenciálu.",
+   "**Co v okolí zažijete**"
+  ],
+  "attractions": [
+   "**Surfování světové úrovně:** Uluwatu je centrem surfové kultury. Vila se nachází v blízkosti legendárních surfových spotů, jako jsou Uluwatu Temple Break, Padang Padang a Bingin Beach.",
+   "**Pláže a relaxace:** Najdete tu jedny z nejkrásnějších a nejvíce ceněných pláží na Bali s bílým pískem a tyrkysovou vodou, které jsou ideální pro relaxaci i vodní sporty.",
+   "**Kultura a historie:** Nedaleko se nachází ikonický chrám Pura Luhur Uluwatu, který je jedním z nejdůležitějších hinduistických chrámů na ostrově. Každý večer se zde koná tradiční tanec Kecak s výhledem na oceán.",
+   "**Gastronomie a wellness:** Uluwatu nabízí špičkové restaurace, moderní kavárny a luxusní wellness centra, která uspokojí i ty nejnáročnější hosty."
+  ],
+  "blocks": [
+   {
+    "heading": "Klidné prostředí s dostupnými kvalitními službami",
+    "text": "Okolí je klidné a dostatečně vzdálené od ruchu turistických center. Přesto můžete v několika minutách dojet do vynikajících restaurací, obchodů a najít zde další kvalitní služby. Tato kombinace klidu a dostupnosti je jednou z hlavních předností místa."
+   },
+   {
+    "heading": "Surfový ráj a krásné pláže",
+    "text": "Uluwatu je synonymem pro surfový ráj a krásné bílé pláže, patřící na Bali k těm nejlepším. Pro milovníky surfování je tato lokalita nesmírně lákavá, ať už jde o začátečníky nebo zkušené surfaře."
+   }
+  ]
+ },
+ "localityPhotos": [
+  null,
+  null
+ ],
+ "climate": {
+  "months": [
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 396,
+    "sunHours": 6.5
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 289,
+    "sunHours": 6.7
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 222,
+    "sunHours": 7
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 125,
+    "sunHours": 7.9
+   },
+   {
+    "tempMaxC": 30.5,
+    "rainMm": 76,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 29.8,
+    "rainMm": 38,
+    "sunHours": 8
+   },
+   {
+    "tempMaxC": 28.9,
+    "rainMm": 27,
+    "sunHours": 8.5
+   },
+   {
+    "tempMaxC": 29,
+    "rainMm": 12,
+    "sunHours": 9.1
+   },
+   {
+    "tempMaxC": 29.9,
+    "rainMm": 30,
+    "sunHours": 8.9
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 74,
+    "sunHours": 9
+   },
+   {
+    "tempMaxC": 31.6,
+    "rainMm": 132,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 295,
+    "sunHours": 6.1
+   }
+  ],
+  "activity": "surf",
+  "activityMonths": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "source": "Denpasar Ngurah Rai (WMO 97230), 1991–2020, Meteostat",
+  "sourceUrl": "https://meteostat.net/en/station/97230"
+ },
+ "visitors": {
+  "years": [
+   {
+    "year": 2019,
+    "arrivals": 6275210
+   },
+   {
+    "year": 2022,
+    "arrivals": 2155747
+   },
+   {
+    "year": 2023,
+    "arrivals": 5273258
+   },
+   {
+    "year": 2024,
+    "arrivals": 6333360
+   },
+   {
+    "year": 2025,
+    "arrivals": 6948754
+   }
+  ],
+  "peakMonth": {
+   "year": 2025,
+   "month": 7,
+   "arrivals": 697110
+  },
+  "source": "BPS Provinsi Bali",
+  "sourceUrl": "https://bali.bps.go.id/en/news/2026/02/02/347/kunjungan-wisman-langsung-ke-bali-jan-des-2025-naik--dengan-australia-menjadi-negara-asal-terbanyak-.html"
+ },
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": 250,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-10-26T14:24:06.531Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 1212000,
+   "priceEur": 50150
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 1212000,
+   "priceEur": 50150
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 1212000,
+   "priceEur": 50150
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 1212000,
+   "priceEur": 50150
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 25,
+  "priceGrowthPct": 10,
+  "netYieldPct": 9,
+  "rentGrowthPct": 8,
+  "fiveYearGainPct": 130.5313500000001
+ },
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": [
+  {
+   "slug": "uluwatu-bali-4kk",
+   "name": "Uluwatu",
+   "title": "Eclipse vila 4+kk",
+   "status": "AVAILABLE",
+   "areaM2": 209,
+   "rooms": 4,
+   "priceCzk": 1620000,
+   "priceEur": 66500
+  },
+  {
+   "slug": "uluwatu-sun-vila-4kk",
+   "name": "Uluwatu",
+   "title": "Sun vila 4+kk",
+   "status": "SOLD",
+   "areaM2": 209,
+   "rooms": 4,
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "slug": "uluwatu-moon-vila-4kk",
+   "name": "Uluwatu",
+   "title": "Moon vila 4+kk",
+   "status": "SOLD",
+   "areaM2": 209,
+   "rooms": 4,
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ]
+}

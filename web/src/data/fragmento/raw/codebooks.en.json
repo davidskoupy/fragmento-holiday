@@ -1,0 +1,152 @@
+{
+ "destinations": [
+  {
+   "key": "croatia",
+   "name": "Croatia",
+   "nameIn": "in Croatia",
+   "slug": "croatia",
+   "flag": "hr",
+   "isoCountry": "HR",
+   "continent": "europe",
+   "propertyCount": 2
+  },
+  {
+   "key": "bali",
+   "name": "Bali",
+   "nameIn": "in Bali",
+   "slug": "bali",
+   "flag": "id",
+   "isoCountry": "ID",
+   "continent": "asia",
+   "propertyCount": 5
+  },
+  {
+   "key": "italy",
+   "name": "Italy",
+   "nameIn": "in Italy",
+   "slug": "italy",
+   "flag": "it",
+   "isoCountry": "IT",
+   "continent": "europe",
+   "propertyCount": 1
+  },
+  {
+   "key": "spain",
+   "name": "Spain",
+   "nameIn": "in Spain",
+   "slug": "spain",
+   "flag": "es",
+   "isoCountry": "ES",
+   "continent": "europe",
+   "propertyCount": 0
+  },
+  {
+   "key": "czech",
+   "name": "Czechia",
+   "nameIn": "in Czechia",
+   "slug": "czechia",
+   "flag": "cz",
+   "isoCountry": "CZ",
+   "continent": "europe",
+   "propertyCount": 2
+  },
+  {
+   "key": "costarica",
+   "name": "Costa Rica",
+   "nameIn": "in Costa Rica",
+   "slug": "costa-rica",
+   "flag": "cr",
+   "isoCountry": "CR",
+   "continent": "america",
+   "propertyCount": 0
+  },
+  {
+   "key": "philippines",
+   "name": "Philippines",
+   "nameIn": "in the Philippines",
+   "slug": "philippines",
+   "flag": "ph",
+   "isoCountry": "PH",
+   "continent": "asia",
+   "propertyCount": 1
+  },
+  {
+   "key": "thailand",
+   "name": "Thailand",
+   "nameIn": "in Thailand",
+   "slug": "thailand",
+   "flag": "th",
+   "isoCountry": "TH",
+   "continent": "asia",
+   "propertyCount": 3
+  },
+  {
+   "key": "oman",
+   "name": "Oman",
+   "nameIn": "in Oman",
+   "slug": "oman",
+   "flag": "om",
+   "isoCountry": "OM",
+   "continent": "asia",
+   "propertyCount": 1
+  }
+ ],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "By the sea",
+   "slug": "by-the-sea",
+   "icon": "i-sea",
+   "propertyCount": 6
+  },
+  {
+   "key": "ocean",
+   "label": "Ocean",
+   "slug": "ocean",
+   "icon": "i-ocean",
+   "propertyCount": 7
+  },
+  {
+   "key": "mountain",
+   "label": "In the mountains",
+   "slug": "mountains",
+   "icon": "i-mountain",
+   "propertyCount": 2
+  },
+  {
+   "key": "nature",
+   "label": "In nature",
+   "slug": "nature",
+   "icon": "i-nature",
+   "propertyCount": 6
+  },
+  {
+   "key": "surf",
+   "label": "Surfing",
+   "slug": "surfing",
+   "icon": "i-surf",
+   "propertyCount": 5
+  },
+  {
+   "key": "culture",
+   "label": "Culture",
+   "slug": "culture",
+   "icon": "i-culture",
+   "propertyCount": 7
+  },
+  {
+   "key": "village",
+   "label": "Village life",
+   "slug": "village",
+   "icon": "i-village",
+   "propertyCount": 1
+  },
+  {
+   "key": "city",
+   "label": "In the city",
+   "slug": "city",
+   "icon": "i-city",
+   "propertyCount": 2
+  }
+ ]
+}

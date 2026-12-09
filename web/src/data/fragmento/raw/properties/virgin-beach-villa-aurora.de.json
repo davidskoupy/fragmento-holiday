@@ -1,0 +1,388 @@
+{
+ "slug": "virgin-beach-villa-aurora",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Virgin Beach villa Aurora",
+ "title": "Virgin Beach villa Aurora, zwei Schlafzimmer",
+ "locationLabel": "Pertima | Karangasem | Bali",
+ "quote": "Wenige Gehminuten vom einzigen weißen Sandstrand an diesem Küstenabschnitt Balis.",
+ "destination": {
+  "key": "bali",
+  "name": "Bali",
+  "nameIn": "auf Bali",
+  "slug": "bali",
+  "flag": "id",
+  "isoCountry": "ID",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Virgin Beach",
+  "lat": -8.5005,
+  "lng": 115.611
+ },
+ "priceCzk": 753000,
+ "priceEur": 31000,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 70,
+ "maxGuests": 5,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "ocean",
+   "label": "Ozean",
+   "slug": "am-ozean",
+   "icon": "i-ocean"
+  },
+  {
+   "key": "nature",
+   "label": "In der Natur",
+   "slug": "natur",
+   "icon": "i-nature"
+  },
+  {
+   "key": "surf",
+   "label": "Surfen",
+   "slug": "surfen",
+   "icon": "i-surf"
+  },
+  {
+   "key": "culture",
+   "label": "Kultur",
+   "slug": "kultur",
+   "icon": "i-culture"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/uploads/2026/11/e825264a5ce82baf6913d5d6.webp",
+   "alt": "Visualisierung: Esstisch an der Glasfront mit Meerblick",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/b594c1287b00d846e370b0cc.webp",
+   "alt": "Visualisierung: Wohnzimmer mit Essbereich und Küche",
+   "width": 1179,
+   "height": 590
+  },
+  {
+   "src": "/media/uploads/2026/11/5d4291a778543d170cd6a241.webp",
+   "alt": "Visualisierung: Wohnzimmer mit Sofa und grüner Akzentwand",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/ab92ea75949859e7d49ee711.webp",
+   "alt": "Visualisierung: Essbereich mit Blick ins Wohnzimmer",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/a025f43978a4c58f32aa4a02.webp",
+   "alt": "Visualisierung: Küchenzeile und Esstisch",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/ad8ec5121051610e6b5413f1.webp",
+   "alt": "Visualisierung: Schlafzimmer mit Blick auf den Ozean",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/6e059d1b139f3cf6eb1eed0c.webp",
+   "alt": "Visualisierung: Schlafzimmer mit Blick ins Grüne",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/6d1bf0a890c1d4503965ec12.webp",
+   "alt": "Visualisierung: Schlafzimmer mit Glaswand",
+   "width": 1179,
+   "height": 884
+  },
+  {
+   "src": "/media/uploads/2026/11/3ad18b99d4545a2ddcddb0b0.webp",
+   "alt": "Visualisierung: Badezimmer mit Terrazzo-Waschtisch",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/17618e63c21894569d690b56.webp",
+   "alt": "Visualisierung: begehbare Dusche",
+   "width": 714,
+   "height": 952
+  },
+  {
+   "src": "/media/uploads/2026/11/06bd413a83b028970b2b6cfb.webp",
+   "alt": "Visualisierung: Schnitt durch die Villa mit Schlafzimmern, Bädern und Wohnbereich",
+   "width": 1179,
+   "height": 590
+  },
+  {
+   "src": "/media/uploads/2026/11/9eae3063b322729b53b9d177.webp",
+   "alt": "Visualisierung: Yoga-Pavillon der Anlage mit Blick auf den Vulkan Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/48c398588b4a7f6d5bd92e18.webp",
+   "alt": "Visualisierung: Fitnessraum mit Blick auf Reisfelder und den Vulkan Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/34424eeab6dd0bac09cebefd.webp",
+   "alt": "Visualisierung: Kino der Anlage mit Blick auf den Vulkan Agung",
+   "width": 1024,
+   "height": 1024
+  },
+  {
+   "src": "/media/uploads/2026/11/63e50c84c3a6f097d645e542.webp",
+   "alt": "Visualisierung: Veranstaltungsraum mit Blick in den tropischen Garten",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "imageCount": 15,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-11-09T09:52:06.355Z",
+ "description": [
+  "Die Virgin Beach villa Aurora ist eine moderne Villa mit zwei Schlafzimmern und 70 m² Wohnfläche an der ruhigen Ostküste Balis, in der Region Karangasem. Ihr größter Vorzug ist die Lage: Zum Virgin Beach sind es etwa sieben Minuten zu Fuß, mit dem Roller zwei Minuten.",
+  "**Der einzige weiße Strand weit und breit** Die Küste Ostbalis ist vulkanischen Ursprungs, ihre Strände haben dunklen bis schwarzen Sand. Virgin Beach ist die Ausnahme: Feiner, strahlend weißer Sand und türkisfarbenes, meist ruhiges Wasser machen ihn zu einem der begehrtesten Strände der Gegend – und zum Hauptgrund, warum Gäste hierherkommen.",
+  "**Raumaufteilung und Ausstattung** Die Villa hat zwei Schlafzimmer und einen großzügigen Wohnbereich mit Küche und Essplatz. Die Innenräume sind in ruhigen, natürlichen Tönen gestaltet, mit großen Glasflächen, Naturstein und Terrazzo. Von der Villa blickt man auf den Vulkan Agung, Reisfelder und den Ozean.",
+  "**Gemeinsame Einrichtungen** Die Villa gehört zu einer kleinen Anlage mit Fitnessraum, Yoga-Pavillon, Café, Freiluftkino, Veranstaltungsraum und Wäscheservice. Zum Strand bringt die Gäste ein Golfcart.",
+  "**Bau und Pacht** Der Bau begann im April 2026, die Fertigstellung ist für Mai 2027 geplant. Das Grundstück liegt in einer für den Tourismus ausgewiesenen Zone, die Villa darf also kurzfristig vermietet werden. Es ist für 30 Jahre bis April 2055 gepachtet, mit garantierter Verlängerung zum dann geltenden Marktpreis."
+ ],
+ "benefits": [
+  "7 Gehminuten zum Virgin Beach",
+  "Der einzige weiße Sandstrand weit und breit",
+  "Blick auf den Vulkan Agung, Reisfelder und den Ozean",
+  "Fitness, Yoga, Café und Kino in der Anlage"
+ ],
+ "locality": {
+  "heading": "Virgin Beach und Ostbali",
+  "perex": "Karangasem ist der ruhigste und am wenigsten bebaute Teil Balis. Die Landschaft wird vom heiligen Vulkan Agung beherrscht, Reisterrassen bedecken seine Hänge, und an der Küste liegen Fischerdörfer mit traditionellen Auslegerbooten (Jukung).",
+  "paragraphs": [
+   "**Lage und Charakter**",
+   "Die Villa liegt nahe der Bucht von Virgin Beach an der Ostküste Balis, weit weg von den belebten Urlaubsorten im Süden der Insel. Die Gegend hat ihren ländlichen Charakter bewahrt: Reisfelder, Palmenhaine und kleine Dörfer, in denen der Alltag noch dem balinesisch-hinduistischen Kalender folgt.",
+   "Die meisten Strände Ostbalis sind vulkanischen Ursprungs und haben dunklen bis schwarzen Sand. Virgin Beach, vor Ort auch Pasir Putih (weißer Sand) genannt, ist die Ausnahme: Sein feiner weißer Sand und das klare, türkisfarbene Wasser sind an dieser Küste eine Seltenheit.",
+   "Der Badeort Candidasa mit Restaurants und Geschäften ist wenige Autominuten entfernt, die Tauchorte Amed und Tulamben sind ein bequemer Tagesausflug.",
+   "**Was Sie in der Umgebung erleben**"
+  ],
+  "attractions": [
+   "**Baden und Schnorcheln:** Virgin Beach hat ruhiges, klares Wasser zum Baden. Kleine Warungs am Strand servieren frischen Fisch, und einheimische Fischer bieten Bootsausflüge entlang der Küste an.",
+   "**Tauchen in Amed und Tulamben:** Weiter nördlich liegen bekannte Tauchplätze mit Korallenriffen und vor Tulamben das Wrack des amerikanischen Schiffs USAT Liberty aus dem Zweiten Weltkrieg.",
+   "**Tempel und Paläste:** In der Nähe liegen der Wasserpalast Tirta Gangga, der Palast Taman Ujung und der Tempel Lempuyang mit seinem berühmten Tor, das den Vulkan Agung einrahmt.",
+   "**Ein traditionelles Dorf:** In Tenganan leben die Bali Aga, die Ureinwohner der Insel, die ihre alten Bräuche und das handgewebte Geringsing-Tuch bewahren.",
+   "**Vulkan Agung:** Der höchste Berg Balis ist der heiligste Ort der Insel. Der Aufstieg zum Gipfel bei Sonnenaufgang gehört zu den stärksten Erlebnissen auf Bali."
+  ],
+  "blocks": [
+   {
+    "heading": "Weißer Sand zwischen schwarzen Stränden",
+    "text": "Während die anderen Strände Ostbalis vulkanisch sind, mit dunklem bis schwarzem Sand, leuchtet Virgin Beach mit weißem Sand und türkisfarbenem Wasser. Es ist der einzige solche Strand weit und breit, und die Villa liegt nur wenige Gehminuten entfernt.",
+    "mediaId": null
+   },
+   {
+    "heading": "Die Ruhe Ostbalis",
+    "text": "Karangasem bietet ursprüngliches Bali ohne Menschenmassen: Reisterrassen, den Vulkan Agung am Horizont und Dörfer, in denen noch traditionelle Zeremonien stattfinden. Ideal für Gäste, die Ruhe und Natur suchen.",
+    "mediaId": null
+   }
+  ]
+ },
+ "localityPhotos": [
+  null,
+  {
+   "src": "/media/uploads/2026/11/9eae3063b322729b53b9d177.webp",
+   "alt": "Die Ruhe Ostbalis",
+   "width": 1024,
+   "height": 1024
+  }
+ ],
+ "climate": {
+  "months": [
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 396,
+    "sunHours": 6.5
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 289,
+    "sunHours": 6.7
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 222,
+    "sunHours": 7
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 125,
+    "sunHours": 7.9
+   },
+   {
+    "tempMaxC": 30.5,
+    "rainMm": 76,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 29.8,
+    "rainMm": 38,
+    "sunHours": 8
+   },
+   {
+    "tempMaxC": 28.9,
+    "rainMm": 27,
+    "sunHours": 8.5
+   },
+   {
+    "tempMaxC": 29,
+    "rainMm": 12,
+    "sunHours": 9.1
+   },
+   {
+    "tempMaxC": 29.9,
+    "rainMm": 30,
+    "sunHours": 8.9
+   },
+   {
+    "tempMaxC": 31,
+    "rainMm": 74,
+    "sunHours": 9
+   },
+   {
+    "tempMaxC": 31.6,
+    "rainMm": 132,
+    "sunHours": 8.4
+   },
+   {
+    "tempMaxC": 30.9,
+    "rainMm": 295,
+    "sunHours": 6.1
+   }
+  ],
+  "activity": "swim",
+  "activityMonths": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "source": "Denpasar Ngurah Rai (WMO 97230), 1991–2020, Meteostat",
+  "sourceUrl": "https://meteostat.net/en/station/97230"
+ },
+ "visitors": {
+  "years": [
+   {
+    "year": 2019,
+    "arrivals": 6275210
+   },
+   {
+    "year": 2022,
+    "arrivals": 2155747
+   },
+   {
+    "year": 2023,
+    "arrivals": 5273258
+   },
+   {
+    "year": 2024,
+    "arrivals": 6333360
+   },
+   {
+    "year": 2025,
+    "arrivals": 6948754
+   }
+  ],
+  "peakMonth": {
+   "year": 2025,
+   "month": 7,
+   "arrivals": 697110
+  },
+  "source": "BPS Provinsi Bali",
+  "sourceUrl": "https://bali.bps.go.id/en/news/2026/02/02/347/kunjungan-wisman-langsung-ke-bali-jan-des-2025-naik--dengan-australia-menjadi-negara-asal-terbanyak-.html"
+ },
+ "priceNote": "Preis eines 1/8-Anteils einschließlich Ausstattung und aller Erwerbskosten",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": null,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 753000,
+   "priceEur": 31000
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 0,
+  "priceGrowthPct": 10,
+  "netYieldPct": 11,
+  "rentGrowthPct": 8,
+  "fiveYearGainPct": 96.76140000000007
+ },
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

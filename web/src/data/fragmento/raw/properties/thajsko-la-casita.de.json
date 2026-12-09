@@ -1,0 +1,192 @@
+{
+ "slug": "thajsko-la-casita",
+ "status": "SOLD",
+ "offMarket": false,
+ "name": "La Casita: 3-Zimmer-Wohnung mit offener Küche",
+ "title": "La Casita: 3-Zimmer-Wohnung mit offener Küche",
+ "locationLabel": null,
+ "quote": null,
+ "destination": {
+  "key": "thailand",
+  "name": "Thailand",
+  "nameIn": "in Thailand",
+  "slug": "thailand",
+  "flag": "th",
+  "isoCountry": "TH",
+  "continent": "asia"
+ },
+ "place": null,
+ "priceCzk": null,
+ "priceEur": null,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 78,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "Am Meer",
+   "slug": "am-meer",
+   "icon": "i-sea"
+  },
+  {
+   "key": "culture",
+   "label": "Kultur",
+   "slug": "kultur",
+   "icon": "i-culture"
+  },
+  {
+   "key": "city",
+   "label": "In der Stadt",
+   "slug": "stadt",
+   "icon": "i-city"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/thajsko-la-casita/01.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 1",
+   "width": 1600,
+   "height": 893
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/02.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 2",
+   "width": 1600,
+   "height": 893
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/03.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 3",
+   "width": 1600,
+   "height": 893
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/04.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 4",
+   "width": 1600,
+   "height": 893
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/05.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 5",
+   "width": 1440,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/06.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 6",
+   "width": 1600,
+   "height": 893
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/07.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 7",
+   "width": 808,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/thajsko-la-casita/08.webp",
+   "alt": "3+kk apartmán La Casita, 3+kk apartmán La Casita – fotografie 8",
+   "width": 810,
+   "height": 1080
+  }
+ ],
+ "imageCount": 8,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-10-26T14:24:07.188Z",
+ "description": [],
+ "benefits": [
+  "Geschmackvoll gestaltetes Interieur",
+  "Exklusive Lage",
+  "Fitness und Sauna",
+  "Garagenstellplatz",
+  "Golfplätze in unmittelbarer Nähe",
+  "Strandnähe",
+  "Umfangreiches Serviceangebot des Resorts",
+  "Gute Erreichbarkeit von Dienstleistungen"
+ ],
+ "locality": {
+  "heading": null,
+  "perex": null,
+  "paragraphs": [],
+  "attractions": [],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": null,
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": 5,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": null,
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 3,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 4,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 5,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 6,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 7,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 8,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  }
+ ],
+ "returnModel": null,
+ "translatedTo": [
+  "cs",
+  "de",
+  "en"
+ ],
+ "siblings": []
+}

@@ -1,0 +1,317 @@
+{
+ "slug": "boutique-vila-nova-3kk-v-tropicke-zahrade",
+ "status": "AVAILABLE",
+ "offMarket": false,
+ "name": "Butiková vila Nova 3+kk v tropické zahradě",
+ "title": "Butiková vila Nova 3+kk",
+ "locationLabel": "Mae Nam, Ko Samui | Thajsko",
+ "quote": null,
+ "destination": {
+  "key": "thailand",
+  "name": "Thajsko",
+  "nameIn": "v Thajsku",
+  "slug": "thajsko",
+  "flag": "th",
+  "isoCountry": "TH",
+  "continent": "asia"
+ },
+ "place": {
+  "name": "Mae Nam",
+  "lat": 9.5667,
+  "lng": 99.9833
+ },
+ "priceCzk": 899500,
+ "priceEur": 37200,
+ "rooms": 3,
+ "bathrooms": 2,
+ "areaM2": 115,
+ "maxGuests": null,
+ "isRented": false,
+ "rentedOn": [],
+ "tags": [
+  {
+   "key": "sea",
+   "label": "U moře",
+   "slug": "u-more",
+   "icon": "i-sea"
+  },
+  {
+   "key": "ocean",
+   "label": "U oceánu",
+   "slug": "u-oceanu",
+   "icon": "i-ocean"
+  },
+  {
+   "key": "nature",
+   "label": "V přírodě",
+   "slug": "v-prirode",
+   "icon": "i-nature"
+  }
+ ],
+ "images": [
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/01.webp",
+   "alt": "Vila Nova – obytný prostor pod vysokým dřevěným stropem, jídelní stůl a výhled na terasu a zahradu",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/02.webp",
+   "alt": "Vila Nova – otevřený obývací prostor s pohovkou, jídelnou a kuchyní, prosklené stěny do zahrady",
+   "width": 1600,
+   "height": 1000
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/03.webp",
+   "alt": "Vila Nova – obývací pokoj s pohovkou a posuvnými prosklenými dveřmi do zahrady",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/04.webp",
+   "alt": "Vila Nova – obývací pokoj s pohledem do jídelny a kuchyně",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/05.webp",
+   "alt": "Vila Nova – jídelní stůl a kuchyňská linka pod ratanovými svítidly",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/06.webp",
+   "alt": "Vila Nova – jídelna a obývací část s televizí",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/07.webp",
+   "alt": "Vila Nova – obývací část s pohovkou, televizí a obrazem vlny",
+   "width": 864,
+   "height": 1080
+  },
+  {
+   "src": "/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/08.webp",
+   "alt": "Vila Nova – ložnice s manželskou postelí, nočními lampičkami a obrazem hory Fudži",
+   "width": 1350,
+   "height": 1080
+  },
+  {
+   "src": "/media/uploads/2026/12/6e5b0d6d8a8db594d56a5b6e.webp",
+   "alt": "Vila Nova – ložnice s nárožním prosklením do tropické zahrady",
+   "width": 2200,
+   "height": 1760
+  },
+  {
+   "src": "/media/uploads/2026/12/6203ddc25466be5e4619a8cb.webp",
+   "alt": "Vila Nova – ložnice s postelí a výhledem do tropické zahrady",
+   "width": 1760,
+   "height": 2200
+  },
+  {
+   "src": "/media/uploads/2026/12/207330002b6ce105b0735114.webp",
+   "alt": "Vila Nova – koupelna s vanou v polootevřeném dvorku se zelení",
+   "width": 1760,
+   "height": 2200
+  },
+  {
+   "src": "/media/uploads/2026/12/e96588e65dbe5e3cc11a5901.webp",
+   "alt": "Vila Nova – koupelna se sprchovým koutem, toaletou a kamenným umyvadlem",
+   "width": 1760,
+   "height": 2200
+  },
+  {
+   "src": "/media/uploads/2026/12/d7159f01f663d3371d08249b.webp",
+   "alt": "Vila Nova – kamenné umyvadlo, podsvícené zrcadlo a stěna ze skleněných tvárnic",
+   "width": 1760,
+   "height": 2200
+  },
+  {
+   "src": "/media/uploads/2026/12/ebf8a0289ca3af77006bbe03.webp",
+   "alt": "Vila Nova – koupelna se sprchou a toaletou u stěny ze skleněných tvárnic",
+   "width": 1760,
+   "height": 2200
+  },
+  {
+   "src": "/media/uploads/2026/12/4ef61b02ec130455be1d28bc.webp",
+   "alt": "Resort Hidden Lotus – zahrada s jezírkem, mostkem a pergolou",
+   "width": 1920,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/6897eb5ea1d93ea823f5ea57.webp",
+   "alt": "Vila v tropické zahradě resortu Hidden Lotus",
+   "width": 1920,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/ef08876e3827e842b2039fe3.webp",
+   "alt": "Resort Hidden Lotus – cesta tropickou zahradou mezi vilami",
+   "width": 1920,
+   "height": 2400
+  },
+  {
+   "src": "/media/uploads/2026/12/e3d244cdf0aa3d19c17e2ba8.webp",
+   "alt": "Resort Hidden Lotus – společný bazén s pozvolným vstupem, lehátky a slunečníky",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/12/c71fa8e2f0e067d2514ffdbb.webp",
+   "alt": "Resort Hidden Lotus – společný bazén s vodopádem",
+   "width": 2400,
+   "height": 1350
+  },
+  {
+   "src": "/media/uploads/2026/12/6d57677d249b376fee1f6c72.webp",
+   "alt": "Resort Hidden Lotus z výšky – vily v zeleni kolem centrálního bazénu",
+   "width": 2400,
+   "height": 1350
+  }
+ ],
+ "imageCount": 20,
+ "sharesTotal": 8,
+ "isFallback": false,
+ "updatedAt": "2026-10-26T14:24:07.701Z",
+ "description": [
+  "Vily Hidden Lotus jsou navrženy jako moderní tropické bydlení respektující charakter Ko Samui. Architektura propojuje čisté moderní linie s přírodními prvky, zelení a otevřeným venkovním prostorem.",
+  "Tato vila nabízí 115 m² obytné plochy, dvě ložnice a dvě koupelny. Dispozice je navržena tak, aby poskytovala pohodlí jak při vlastním pobytu, tak při rekreačním pronájmu.",
+  "Velká prosklení a otevření obytného prostoru směrem do zahrady podporují propojení interiéru s tropickým prostředím celého resortu. Projekt působí vzdušně a zároveň intimně, jednotlivé vily jsou zasazeny do zeleně kolem centrálního bazénu.",
+  "## Společné prostory a aktivity",
+  "Jednou z hlavních předností Hidden Lotus je rozsah společného zázemí. Přestože jde pouze o 18 vil, projekt nabízí služby typické spíše pro větší resort.",
+  "Majitelé a hosté mají k dispozici:",
+  "- velký společný bazén",
+  "- vířivka",
+  "- klubovna",
+  "- restauraci přímo v areálu",
+  "- bar",
+  "- recepci a lobby",
+  "- vnitřní dětskou zónu",
+  "- parkovací místa",
+  "- hotelovou správu",
+  "- 24hodinovou ostrahu",
+  "Díky tomu není Hidden Lotus pouze klasickým souborem soukromých vil, ale rezidenčním resortem, kde lze trávit čas přímo v areálu a využívat společné služby."
+ ],
+ "benefits": [
+  "Designově zařízený interiér",
+  "Privátní zahrada",
+  "Moderní a jedinečná nemovitost",
+  "Propojení s přírodou",
+  "Široká paleta služeb resortu",
+  "Krásný výhled do zeleně",
+  "Výhled na moře",
+  "Lázně a wellness",
+  "Spa a relaxace"
+ ],
+ "locality": {
+  "heading": "Atrakce a aktivity v okolí",
+  "perex": "Tam, kde severní pobřeží Ko Samui zpomaluje: pláže na dosah, letiště za půl hodiny a Bophut hned za rohem.",
+  "paragraphs": [
+   "Sever Ko Samui nabízí široké možnosti trávení volného času a patří k oblastem vhodným jak pro relaxaci, tak pro aktivní dovolenou. V okolí najdete:"
+  ],
+  "attractions": [
+   "pláž Mae Nam a další pláže severního pobřeží",
+   "Fisherman's Village v Bophutu",
+   "restaurace, plážové bary a kavárny",
+   "tradiční thajské trhy včetně večerních",
+   "Santiburi Samui Country Club a golf",
+   "thajské masáže, wellness a spa centra",
+   "jógu a fitness",
+   "paddleboard a kajak",
+   "potápění a šnorchlování",
+   "výlety lodí a návštěvy okolních ostrovů",
+   "přírodní vyhlídky a vodopády Ko Samui",
+   "chrámy a tradiční thajské památky"
+  ],
+  "blocks": []
+ },
+ "localityPhotos": [],
+ "climate": null,
+ "visitors": null,
+ "priceNote": "Cena podílu 1/8 včetně vybavení a všech nákladů na jeho pořízení",
+ "rentalProof": null,
+ "gardenM2": null,
+ "terraceM2": 35,
+ "bookingUrl": null,
+ "airbnbUrl": null,
+ "websiteUrl": null,
+ "videoUrl": null,
+ "numbersReviewedAt": "2026-10-26T14:24:06.531Z",
+ "seoTitle": null,
+ "seoDescription": null,
+ "pricing": "SLOTS",
+ "phases": [],
+ "slots": [
+  {
+   "number": 1,
+   "status": "TAKEN",
+   "priceCzk": null,
+   "priceEur": null
+  },
+  {
+   "number": 2,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  },
+  {
+   "number": 3,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  },
+  {
+   "number": 4,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  },
+  {
+   "number": 5,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  },
+  {
+   "number": 6,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  },
+  {
+   "number": 7,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  },
+  {
+   "number": 8,
+   "status": "AVAILABLE",
+   "priceCzk": 899500,
+   "priceEur": 37200
+  }
+ ],
+ "returnModel": {
+  "offplanPremiumPct": 25,
+  "priceGrowthPct": 10,
+  "netYieldPct": 8,
+  "rentGrowthPct": 7,
+  "fiveYearGainPct": 127.03295000000008
+ },
+ "translatedTo": [
+  "cs"
+ ],
+ "siblings": [
+  {
+   "slug": "boutique-vila-luna-4kk-v-tropicke-zahrade",
+   "name": "Butiková vila Luna 4+kk v tropické zahradě",
+   "title": "Butiková vila Luna 4+kk",
+   "status": "AVAILABLE",
+   "areaM2": 133,
+   "rooms": 4,
+   "priceCzk": 982750,
+   "priceEur": 40500
+  }
+ ]
+}
