@@ -147,3 +147,17 @@ export const CATEGORIES: Category[] = [
 export const featuresOf = (p: { slug: string; features?: string[] }) => (p.features ?? featuresBySlug[p.slug] ?? []).filter((k) => FEATURES[k]);
 export const nearbyOf = (p: { slug: string; nearby?: Nearby[] }) => p.nearby ?? nearbyBySlug[p.slug] ?? [];
 export const tipsOf = (p: { slug: string; tips?: Tip[] }) => p.tips ?? tipsBySlug[p.slug] ?? [];
+
+// Země a kontinenty pro karty, filtr a megamenu
+export const COUNTRY_INFO: Record<string, { name: T; continent: string }> = {
+  hr: { name: { cs: "Chorvatsko", en: "Croatia" }, continent: "evropa" },
+  it: { name: { cs: "Itálie", en: "Italy" }, continent: "evropa" },
+  cz: { name: { cs: "Česko", en: "Czechia" }, continent: "evropa" },
+  th: { name: { cs: "Thajsko", en: "Thailand" }, continent: "asie" },
+  id: { name: { cs: "Indonésie", en: "Indonesia" }, continent: "asie" },
+};
+export const CONTINENTS: Record<string, T> = {
+  evropa: { cs: "Evropa", en: "Europe" },
+  asie: { cs: "Asie", en: "Asia" },
+};
+export const countryOf = (code: string) => COUNTRY_INFO[code] ?? { name: { cs: code.toUpperCase(), en: code.toUpperCase() }, continent: "" };

@@ -2,6 +2,8 @@
 // Horní lišta s rychlým kontaktem + hlavička (logo, nabídka, uložené, přihlášení, registrace).
 // onPhoto: průhledná varianta přes úvodní fotku.
 import Icon from "./Icon.astro";
+import { properties, countries } from "../data/properties";
+import { CATEGORIES, CONTINENTS, countryOf } from "../data/extras";
 interface Props { onPhoto?: boolean; active?: string }
 const { onPhoto = false, active = "" } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -12,6 +14,10 @@ const nav = [
   { href: "vernostni-program/", cs: "Věrnostní body", en: "Loyalty points", k: "vernost" },
   { href: "kontakt/", cs: "Kontakt", en: "Contact", k: "kontakt" },
 ];
+const pocet = (k: string) => properties.filter((p) => p.country === k).length;
+const katPocet = (c: (typeof CATEGORIES)[number]) => properties.filter((p) => c.test(p)).length;
+const KAT_ODKAZ: Record<string, string> = { hory: "hledani/?vyb=hory", more: "hledani/?vyb=more", bazen: "hledani/?vyb=bazen", wellness: "hledani/?vyb=wellness", tropy: "hledani/?zeme=th,id" };
+const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properties[0];
 ---
 <div class:list={["topbar", { "na-foto": onPhoto }]}>
   <div class="wrap">
@@ -25,15 +31,59 @@ const nav = [
 <header class:list={["hl2", { "na-foto": onPhoto }]}>
   <div class="wrap">
     <a class="lockup2" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
-      <img class="lk-svetle" src={u(onPhoto ? "assets/brand/logo-fragmento-light.svg" : "assets/brand/logo-fragmento.svg")} alt="" width="261" height="54">
+      <img class="lk2-tmave" src={u("assets/brand/logo-fragmento.svg")} alt="" width="261" height="54">
+      {onPhoto && <img class="lk2-svetle" src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54">}
       <span class="lk2-slovo" aria-hidden="true">Holiday</span>
     </a>
     <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
-      {nav.map((n) => <a href={u(n.href)} data-en={n.en} aria-current={active === n.k ? "page" : undefined}>{n.cs}</a>)}
+      <button type="button" class="hl2-mega-btn" aria-expanded="false" aria-controls="megamenu" data-mega aria-current={active === "hledani" ? "page" : undefined}><span data-en="Apartments and villas">Apartmány a vily</span><Icon n="back" s={14} w={2.2} class="ic mega-sip" /></button>
+      {nav.slice(1).map((n) => <a href={u(n.href)} data-en={n.en} aria-current={active === n.k ? "page" : undefined}>{n.cs}</a>)}
     </nav>
     <a class="hl2-ulozene" href={u("ulozene/")} aria-label="Uložené nemovitosti" data-en-label="Saved properties"><Icon n="heart" s={20} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
     <a class="hl2-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <a class="btn-zlate hl2-registrace" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz><span class="tb-dlouhe" data-en="Sign up">Registrovat se</span><span class="tb-kratke" data-en="Sign up">Registrovat</span></a>
     <button type="button" class="hl2-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><Icon n="menu" s={22} /></button>
   </div>
+  <div class="megamenu" id="megamenu" data-megamenu hidden>
+    <div class="wrap mega-mrizka">
+      {Object.entries(CONTINENTS).map(([ck, cv]) => <div class="mega-sloupec">
+        <h2 data-en={cv.en}>{cv.cs}</h2>
+        <ul>{Object.keys(countries).filter((k) => countryOf(k).continent === ck).map((k) => <li><a href={u(`hledani/?zeme=${k}`)}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={countries[k].en}>{countries[k].cs}</span><small>{pocet(k)}</small></a></li>)}</ul>
+      </div>)}
+      <div class="mega-sloupec">
+        <h2 data-en="By mood">Podle nálady</h2>
+        <ul>{CATEGORIES.filter((c) => c.key !== "vse").map((c) => <li><a href={u(KAT_ODKAZ[c.key] ?? "hledani/")}><Icon n={c.icon} s={20} w={1.6} /><span data-en={c.label.en}>{c.label.cs}</span><small>{katPocet(c)}</small></a></li>)}</ul>
+      </div>
+      <a class="mega-tip" href={u(`nemovitost/${tip.slug}/`)}>
+        <img src={tip.photos[0]} alt="" width="800" height="600" loading="lazy">
+        <span class="mega-tip-text"><small data-en="Our tip">Náš tip</small><b data-en={tip.name.en}>{tip.name.cs}</b><span data-en={tip.place.en}>{tip.place.cs}</span></span>
+      </a>
+    </div>
+    <div class="wrap mega-pata"><a href={u("hledani/")} class="btn-obrys"><span data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</span></a><a href={u("hledani/?pohled=mapa")} class="mega-mapa"><Icon n="map" s={18} /><span data-en="Browse on the map">Procházet na mapě</span></a></div>
+  </div>
 </header>
+<script>
+  // Megamenu: hover na desktopu, klik všude, Esc a klik mimo zavře
+  const hl = document.querySelector<HTMLElement>(".hl2")!;
+  const btn = hl.querySelector<HTMLButtonElement>("[data-mega]");
+  const menu = hl.querySelector<HTMLElement>("[data-megamenu]");
+  if (btn && menu) {
+    let casovac = 0;
+    const nastav = (on: boolean) => { menu.hidden = !on; btn.setAttribute("aria-expanded", String(on)); hl.classList.toggle("mega-otevreno", on); };
+    const hover = matchMedia("(hover: hover)").matches;
+    let hoverCas = 0;
+    // klik hned po otevření najetím myši menu nezavře
+    btn.addEventListener("click", () => nastav(Date.now() - hoverCas < 600 ? true : menu.hidden));
+    if (hover) {
+      [btn, menu].forEach((el) => {
+        el.addEventListener("mouseenter", () => { clearTimeout(casovac); if (menu.hidden) hoverCas = Date.now(); nastav(true); });
+        el.addEventListener("mouseleave", () => { casovac = window.setTimeout(() => nastav(false), 180); });
+      });
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { nastav(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!menu.hidden && !hl.contains(e.target as Node)) nastav(false); });
+  }
+  // Lepicí hlavička: po odrolování dostane plné pozadí
+  const pres = () => document.documentElement.classList.toggle("hl-odrolovano", scrollY > 40);
+  pres(); addEventListener("scroll", pres, { passive: true });
+</script>
