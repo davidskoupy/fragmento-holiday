@@ -810,3 +810,5 @@ body > main { flex: 1 0 auto; }
 body > main { width: 100%; }
 .spani img { height: auto; }
 .spani li { align-content: start; }
+/* Seznam jen v české verzi, v angličtině Google, Apple a Facebook */
+html[lang="en"] [data-oauth="seznam"] { display: none; }
