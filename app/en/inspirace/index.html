@@ -177,11 +177,11 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
     <p class="perex2" data-en="We only write about places where we have a house of our own. Tips from our managers, plans day by day and when it’s worth going." data-cs="Píšeme jen o místech, kde máme vlastní dům. Tipy od správců, plány den po dni a kdy se kam vyplatí jet.">We only write about places where we have a house of our own. Tips from our managers, plans day by day and when it’s worth going.</p>
   </section>
   <section class="wrap">
-    <article class="ins-karta ins-velka" data-rubrika="sezona">
+    <article class="ins-karta ins-velka" data-rubrika="sezona" data-zeme="hr">
   <a href="/fragmento-holiday/app/en/inspirace/zadar-v-zime/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/apartina-3kk/04.webp" alt="" width="800" height="600" loading="eager" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Zadar, Croatia" data-cs="Zadar, Chorvatsko">Zadar, Croatia</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-hr"></use></svg><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Zadar, Croatia" data-cs="Zadar, Chorvatsko">Zadar, Croatia</span></small>
       <b class="ins-nazev" data-en="Zadar in winter: 7 reasons to go when it’s quiet" data-cs="Zadar v zimě: 7 důvodů jet, když je klid">Zadar in winter: 7 reasons to go when it’s quiet</b>
       <span class="ins-perex" data-en="The Sea Organ without the crowds, Paklenica to yourself and national parks for a fraction of the summer price. What to do around Zadar from November to March." data-cs="Mořské varhany bez davu, Paklenica pro sebe a národní parky za zlomek letní ceny. Co dělat u Zadaru od listopadu do března.">The Sea Organ without the crowds, Paklenica to yourself and national parks for a fraction of the summer price. What to do around Zadar from November to March.</span>
       <small class="ins-meta" data-en="6 min read" data-cs="6 min čtení">6 min read</small>
@@ -191,86 +191,93 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
   </section>
   <section class="wrap ins-seznam" aria-labelledby="ins-vse-h">
     <h2 class="sr" id="ins-vse-h" data-en="All articles" data-cs="Všechny články">All articles</h2>
-    <div class="chiprow ins-filtr" role="group" aria-label="Sections" data-en-label="Sections">
-      <button type="button" class="chip" aria-pressed="true" data-filtr="" data-en="All" data-cs="Vše">All</button>
-      <button type="button" class="chip" aria-pressed="false" data-filtr="sezona" data-en="Seasons" data-cs="Sezóna">Seasons</button><button type="button" class="chip" aria-pressed="false" data-filtr="den-po-dni" data-en="Day by day" data-cs="Den po dni">Day by day</button><button type="button" class="chip" aria-pressed="false" data-filtr="pro-koho" data-en="Who it’s for" data-cs="Pro koho">Who it’s for</button><button type="button" class="chip" aria-pressed="false" data-filtr="prakticke" data-en="Practical" data-cs="Praktické">Practical</button>
+    <div class="ins-filtry">
+      <div class="chiprow ins-filtr" role="group" aria-label="Sections" data-en-label="Sections" data-skupina="rubrika">
+        <button type="button" class="chip" aria-pressed="true" data-filtr="" data-en="All sections" data-cs="Všechny rubriky">All sections</button>
+        <button type="button" class="chip" aria-pressed="false" data-filtr="sezona" data-en="Seasons" data-cs="Sezóna">Seasons</button><button type="button" class="chip" aria-pressed="false" data-filtr="den-po-dni" data-en="Day by day" data-cs="Den po dni">Day by day</button><button type="button" class="chip" aria-pressed="false" data-filtr="pro-koho" data-en="Who it’s for" data-cs="Pro koho">Who it’s for</button><button type="button" class="chip" aria-pressed="false" data-filtr="prakticke" data-en="Practical" data-cs="Praktické">Practical</button>
+      </div>
+      <div class="chiprow ins-filtr" role="group" aria-label="Countries" data-en-label="Countries" data-skupina="zeme">
+        <button type="button" class="chip" aria-pressed="true" data-filtr="" data-en="All countries" data-cs="Všechny země">All countries</button>
+        <button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="hr"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-hr"></use></svg><span data-en="Croatia" data-cs="Chorvatsko">Croatia</span><span class="pocet">1</span></button><button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="cz"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-cz"></use></svg><span data-en="Czechia" data-cs="Česko">Czechia</span><span class="pocet">2</span></button><button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="th"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-th"></use></svg><span data-en="Thailand" data-cs="Thajsko">Thailand</span><span class="pocet">1</span></button><button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="it"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-it"></use></svg><span data-en="Italy" data-cs="Itálie">Italy</span><span class="pocet">1</span></button><button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="es"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-es"></use></svg><span data-en="Spain" data-cs="Španělsko">Spain</span><span class="pocet">1</span></button><button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="id"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-id"></use></svg><span data-en="Bali" data-cs="Bali">Bali</span><span class="pocet">1</span></button><button type="button" class="chip ins-chip-zeme" aria-pressed="false" data-filtr="om"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-om"></use></svg><span data-en="Oman" data-cs="Omán">Oman</span><span class="pocet">1</span></button>
+      </div>
     </div>
+    <p class="ins-prazdno" data-ins-prazdno="" hidden="" data-en="No articles match this combination yet." data-cs="Pro tuto kombinaci zatím článek nemáme.">No articles match this combination yet.</p>
     <div class="ins-mrizka" data-ins-mrizka="">
-      <div class="ins-jen-filtr"><article class="ins-karta" data-rubrika="sezona">
+      <div class="ins-jen-filtr"><article class="ins-karta" data-rubrika="sezona" data-zeme="hr">
   <a href="/fragmento-holiday/app/en/inspirace/zadar-v-zime/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/apartina-3kk/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Zadar, Croatia" data-cs="Zadar, Chorvatsko">Zadar, Croatia</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-hr"></use></svg><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Zadar, Croatia" data-cs="Zadar, Chorvatsko">Zadar, Croatia</span></small>
       <b class="ins-nazev" data-en="Zadar in winter: 7 reasons to go when it’s quiet" data-cs="Zadar v zimě: 7 důvodů jet, když je klid">Zadar in winter: 7 reasons to go when it’s quiet</b>
       
       <small class="ins-meta" data-en="6 min read" data-cs="6 min čtení">6 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="den-po-dni">
+</article></div><div><article class="ins-karta" data-rubrika="den-po-dni" data-zeme="cz">
   <a href="/fragmento-holiday/app/en/inspirace/tyden-na-plesivci/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Day by day" data-cs="Den po dni">Day by day</span> · <span data-en="Ore Mountains, Czechia" data-cs="Krušné hory, Česko">Ore Mountains, Czechia</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-cz"></use></svg><span data-en="Day by day" data-cs="Den po dni">Day by day</span> · <span data-en="Ore Mountains, Czechia" data-cs="Krušné hory, Česko">Ore Mountains, Czechia</span></small>
       <b class="ins-nazev" data-en="A week on Plešivec without moving the car" data-cs="Týden na Plešivci bez jediného přejezdu autem">A week on Plešivec without moving the car</b>
       
       <small class="ins-meta" data-en="5 min read" data-cs="5 min čtení">5 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="prakticke">
+</article></div><div><article class="ins-karta" data-rubrika="prakticke" data-zeme="th">
   <a href="/fragmento-holiday/app/en/inspirace/ko-samui-kdy-jet/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Practical" data-cs="Praktické">Practical</span> · <span data-en="Koh Samui, Thailand" data-cs="Ko Samui, Thajsko">Koh Samui, Thailand</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-th"></use></svg><span data-en="Practical" data-cs="Praktické">Practical</span> · <span data-en="Koh Samui, Thailand" data-cs="Ko Samui, Thajsko">Koh Samui, Thailand</span></small>
       <b class="ins-nazev" data-en="Koh Samui in December? Better from January" data-cs="Ko Samui v prosinci? Raději od ledna">Koh Samui in December? Better from January</b>
       
       <small class="ins-meta" data-en="4 min read" data-cs="4 min čtení">4 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="sezona">
+</article></div><div><article class="ins-karta" data-rubrika="sezona" data-zeme="it">
   <a href="/fragmento-holiday/app/en/inspirace/tonale-lyze-do-kvetna/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Ponte di Legno, Italy" data-cs="Ponte di Legno, Itálie">Ponte di Legno, Italy</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-it"></use></svg><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Ponte di Legno, Italy" data-cs="Ponte di Legno, Itálie">Ponte di Legno, Italy</span></small>
       <b class="ins-nazev" data-en="Skiing into May: the Presena glacier above Ponte di Legno" data-cs="Lyže až do května: ledovec Presena nad Ponte di Legno">Skiing into May: the Presena glacier above Ponte di Legno</b>
       
       <small class="ins-meta" data-en="4 min read" data-cs="4 min čtení">4 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="sezona">
+</article></div><div><article class="ins-karta" data-rubrika="sezona" data-zeme="es">
   <a href="/fragmento-holiday/app/en/inspirace/costa-del-sol-v-zime/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/uploads/2026/12/fa103ae0e028b629f65650cf.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Costa del Sol, Spain" data-cs="Costa del Sol, Španělsko">Costa del Sol, Spain</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-es"></use></svg><span data-en="Seasons" data-cs="Sezóna">Seasons</span> · <span data-en="Costa del Sol, Spain" data-cs="Costa del Sol, Španělsko">Costa del Sol, Spain</span></small>
       <b class="ins-nazev" data-en="Winter on the Costa del Sol: coffee outdoors in January" data-cs="Zima na Costa del Sol: káva venku i v lednu">Winter on the Costa del Sol: coffee outdoors in January</b>
       
       <small class="ins-meta" data-en="4 min read" data-cs="4 min čtení">4 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="pro-koho">
+</article></div><div><article class="ins-karta" data-rubrika="pro-koho" data-zeme="id">
   <a href="/fragmento-holiday/app/en/inspirace/uluwatu-pro-surfare/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Who it’s for" data-cs="Pro koho">Who it’s for</span> · <span data-en="Uluwatu, Bali" data-cs="Uluwatu, Bali">Uluwatu, Bali</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-id"></use></svg><span data-en="Who it’s for" data-cs="Pro koho">Who it’s for</span> · <span data-en="Uluwatu, Bali" data-cs="Uluwatu, Bali">Uluwatu, Bali</span></small>
       <b class="ins-nazev" data-en="Uluwatu for surfers: when to go and where to paddle out" data-cs="Uluwatu pro surfaře: kdy jet a kam pádlovat">Uluwatu for surfers: when to go and where to paddle out</b>
       
       <small class="ins-meta" data-en="4 min read" data-cs="4 min čtení">4 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="prakticke">
+</article></div><div><article class="ins-karta" data-rubrika="prakticke" data-zeme="om">
   <a href="/fragmento-holiday/app/en/inspirace/oman-kdy-jet/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/uploads/2026/11/b5a2a0f15cced33fa860dcdf.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Practical" data-cs="Praktické">Practical</span> · <span data-en="Muscat, Oman" data-cs="Maskat, Omán">Muscat, Oman</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-om"></use></svg><span data-en="Practical" data-cs="Praktické">Practical</span> · <span data-en="Muscat, Oman" data-cs="Maskat, Omán">Muscat, Oman</span></small>
       <b class="ins-nazev" data-en="Oman: when it isn’t too hot, and what to see from Muscat" data-cs="Omán: kdy není moc horko a co vidět z Maskatu">Oman: when it isn’t too hot, and what to see from Muscat</b>
       
       <small class="ins-meta" data-en="4 min read" data-cs="4 min čtení">4 min read</small>
     </span>
   </a>
-</article></div><div><article class="ins-karta" data-rubrika="den-po-dni">
+</article></div><div><article class="ins-karta" data-rubrika="den-po-dni" data-zeme="cz">
   <a href="/fragmento-holiday/app/en/inspirace/korenec-vikend/">
     <span class="ins-foto"><img src="https://www.fragmento.cz/media/properties/vila-dokola-korenec/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"></span>
     <span class="ins-text">
-      <small class="ins-rubrika"><span data-en="Day by day" data-cs="Den po dni">Day by day</span> · <span data-en="Kořenec, Czechia" data-cs="Kořenec, Česko">Kořenec, Czechia</span></small>
+      <small class="ins-rubrika"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/en/ikony.svg#f-cz"></use></svg><span data-en="Day by day" data-cs="Den po dni">Day by day</span> · <span data-en="Kořenec, Czechia" data-cs="Kořenec, Česko">Kořenec, Czechia</span></small>
       <b class="ins-nazev" data-en="A weekend in Kořenec: golf, the Moravian Karst and Boskovice" data-cs="Víkend v Kořenci: golf, Moravský kras a Boskovice">A weekend in Kořenec: golf, the Moravian Karst and Boskovice</b>
       
       <small class="ins-meta" data-en="3 min read" data-cs="3 min čtení">3 min read</small>
@@ -280,7 +287,7 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
     </div>
   </section>
 </main>
-<script type="module">var e=[...document.querySelectorAll(`[data-filtr]`)],t=document.querySelector(`[data-ins-mrizka]`),n=n=>{let r=n.dataset.filtr||``;e.forEach(e=>e.setAttribute(`aria-pressed`,String(e===n))),t.classList.toggle(`filtrovano`,!!r),t.querySelectorAll(`[data-rubrika]`).forEach(e=>e.parentElement.hidden=!!r&&e.dataset.rubrika!==r)};e.forEach(e=>e.addEventListener(`click`,()=>n(e)));var r=new URLSearchParams(location.search).get(`rubrika`),i=e.find(e=>e.dataset.filtr===r);i&&(n(i),t.scrollIntoView());</script>
+<script type="module">var e=document.querySelector(`[data-ins-mrizka]`),t=document.querySelector(`[data-ins-prazdno]`),n=[...document.querySelectorAll(`[data-skupina]`)],r={rubrika:``,zeme:``},i=()=>{n.forEach(e=>e.querySelectorAll(`[data-filtr]`).forEach(t=>t.setAttribute(`aria-pressed`,String((t.dataset.filtr||``)===r[e.dataset.skupina]))));let i=!!(r.rubrika||r.zeme);e.classList.toggle(`filtrovano`,i);let a=0;e.querySelectorAll(`[data-rubrika]`).forEach(e=>{let t=(!r.rubrika||e.dataset.rubrika===r.rubrika)&&(!r.zeme||e.dataset.zeme===r.zeme);e.parentElement.hidden=!t,t&&(i||!e.parentElement.classList.contains(`ins-jen-filtr`))&&a++}),t.hidden=a>0};n.forEach(e=>e.addEventListener(`click`,t=>{let n=t.target.closest(`[data-filtr]`);n&&(r[e.dataset.skupina]=n.dataset.filtr||``,i())}));var a=new URLSearchParams(location.search),o=!1;for(let e of[`rubrika`,`zeme`]){let t=a.get(e);t&&document.querySelector(`[data-skupina="${e}"] [data-filtr="${CSS.escape(t)}"]`)&&(r[e]=t,o=!0)}o&&(i(),e.scrollIntoView());</script>
 
 
 <footer class="pata2">

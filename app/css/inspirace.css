@@ -54,3 +54,7 @@
 .ins-lista-dum img { width: 48px; height: 40px; object-fit: cover; border-radius: var(--r-sm); flex: none; }
 @media (max-width: 1039px) { .ins-clanek { padding-bottom: 76px; } }
 @media (min-width: 1040px) { .ins-lista { display: none !important; } }
+.ins-filtry { display: grid; gap: var(--m-3); margin-bottom: var(--m-6); }
+.ins-filtry .ins-filtr { margin-bottom: 0; }
+.ins-chip-zeme { display: inline-flex; align-items: center; gap: 8px; }
+.ins-prazdno { color: var(--text-2); margin-bottom: var(--m-6); }

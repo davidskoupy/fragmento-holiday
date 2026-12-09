@@ -3,6 +3,7 @@
 // skládá karta „Kde bydlet“, odkazy z detailu („Než vyrazíte“) i znalosti AI průvodce.
 // Časy cesty jsou orientační (autem od domu) a před vydáním je potvrzuje správce.
 // Až bude backend, přijdou články z CMS ve stejném tvaru (viz POZADAVKY-BACKEND.md).
+import { bySlug } from "./properties";
 export type T = { cs: string; en: string };
 
 export type RubrikaKlic = "sezona" | "den-po-dni" | "jako-mistni" | "pro-koho" | "prakticke" | "z-domu";
@@ -281,6 +282,8 @@ export const CLANKY: Clanek[] = [
   },
 ];
 
+/** Země článku = země hlavní nemovitosti (kód jako u vlajek, např. "hr"). */
+export const zemeClanku = (c: Clanek) => bySlug(c.nemovitosti[0])?.country ?? "";
 export const clanekBySlug = (s: string) => CLANKY.find((c) => c.slug === s);
 /** Články k nemovitosti: nejdřív ty, které se hodí na aktuální měsíc. */
 export function clankyPro(slug: string, mesic = new Date().getMonth() + 1) {
