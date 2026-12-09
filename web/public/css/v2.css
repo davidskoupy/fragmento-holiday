@@ -833,3 +833,53 @@ body > main { width: 100%; }
 .spani li { align-content: start; }
 /* Seznam jen v české verzi, v angličtině Google, Apple a Facebook */
 html[lang="en"] [data-oauth="seznam"] { display: none; }
+/* přímý kontakt na Lenku */
+.osoba { display: grid; gap: 12px; }
+.osoba-hlava { display: flex; align-items: center; gap: 12px; }
+.osoba-foto { width: 52px; height: 52px; border-radius: 99px; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--karta), 0 0 0 3px var(--linka); }
+.osoba-hlava > div { display: grid; gap: 1px; }
+.osoba-nadpis { font-size: var(--t2); color: var(--text-3); }
+.osoba-jmeno { font-size: var(--t4); }
+.osoba-hlava small { color: var(--text-3); font-size: var(--t2); }
+.osoba-text { color: var(--text-2); font-size: var(--t3); }
+.osoba-akce { display: flex; flex-wrap: wrap; gap: 8px; }
+.osoba-akce a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--linka-pole); color: var(--text); text-decoration: none; font-weight: var(--w-med); font-size: var(--t2); background: var(--karta); }
+.osoba-akce a:hover { background: var(--bg-pas); }
+.osoba-akce a.osoba-wa { background: #25D366; border-color: #25D366; color: #08240f; }
+.osoba-akce a.osoba-wa:hover { background: #1fbd59; }
+.osoba-karta { padding: var(--m-5); border-radius: var(--r-lg); background: var(--karta); border: 1px solid var(--linka-jemna); }
+.osoba-tmava { padding: 20px; border-radius: var(--r-lg); background: var(--p600); color: #fff; }
+.osoba-tmava .osoba-foto { box-shadow: 0 0 0 2px var(--p600), 0 0 0 3px var(--s); }
+.osoba-tmava .osoba-hlava small, .osoba-tmava .osoba-nadpis { color: var(--tm-3); }
+.osoba-tmava .osoba-akce a:not(.osoba-wa) { background: transparent; border-color: var(--tm-linka-3); color: #fff; }
+.osoba-tmava .osoba-akce a:not(.osoba-wa):hover { background: var(--tm-plocha-2); }
+.osoba-tmava .osoba-text { color: var(--tm-2); font-size: var(--t2); }
+.osoba-radek .osoba-foto { width: 44px; height: 44px; }
+.osoba-radek .osoba-akce a { flex: 1; justify-content: center; padding: 0 10px; }
+.menu-dlg .md-kontakt .osoba-akce a { min-height: 44px; padding: 0 10px; font-size: var(--t2); }
+.kontakt-osoba { max-width: 560px; margin-bottom: var(--m-6); } .d2-osoba { margin-top: var(--m-5); }
+/* Jak to tam vypadá doopravdy: video od správce a fotky od hostů */
+.oh-perex { color: var(--text-2); margin: -4px 0 var(--m-4); }
+.oh-video { margin: 0 0 var(--m-5); border-radius: var(--r-lg); overflow: hidden; background: var(--karta); border: 1px solid var(--linka-jemna); }
+.oh-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; object-fit: cover; }
+.oh-video figcaption { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.oh-video figcaption img { width: 40px; height: 40px; border-radius: 99px; object-fit: cover; }
+.oh-video figcaption span { display: grid; }
+.oh-video figcaption small { color: var(--text-3); font-size: var(--t2); }
+.oh-h3 { font-size: var(--t4); font-weight: var(--w-bold); margin-bottom: var(--m-3); }
+.oh-mrizka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 559px) { .oh-mrizka { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.oh-foto { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
+.oh-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s var(--ease); }
+.oh-foto:hover img { transform: scale(1.04); }
+.oh-autor { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: var(--t2); color: var(--text-3); flex-wrap: wrap; }
+.oh-autor b { color: var(--text); font-weight: var(--w-med); }
+.oh-nahrat { display: flex; align-items: center; gap: 8px; margin-top: var(--m-4); color: var(--text-2); font-size: var(--t2); }
+.oh-dlg { padding: 0; border: 0; background: transparent; max-width: min(1000px, 94vw); max-height: 92dvh; }
+.oh-dlg::backdrop { background: rgb(var(--zavoj-hluboky) / .82); }
+.oh-dlg img { display: block; max-width: 100%; max-height: 80dvh; border-radius: 12px; }
+.oh-dlg p { color: #fff; margin-top: 10px; text-align: center; }
+.oh-zavrit { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.92); border-radius: 99px; }
+.osoba-tmava .osoba-akce, .osoba-radek .osoba-akce { display: grid; grid-template-columns: 1fr 1fr; }
+.osoba-tmava .osoba-akce a, .osoba-radek .osoba-akce a { justify-content: center; padding: 0 10px; }
+.osoba-tmava .osoba-akce .osoba-wa, .osoba-radek .osoba-akce .osoba-wa { grid-column: 1 / -1; }

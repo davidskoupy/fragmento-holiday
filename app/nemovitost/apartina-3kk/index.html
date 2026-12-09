@@ -115,16 +115,26 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
         <h2 data-en="My booking">Moje rezervace</h2>
         <ul><li><a href="/fragmento-holiday/app/ucet/"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b data-en="My account">Můj účet</b><em data-en="Stays, documents and points">Pobyty, doklady a body</em></span></a></li><li><a href="/fragmento-holiday/app/kontakt/"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b data-en="Contact">Kontakt</b><em data-en="Phone, email and form">Telefon, e-mail a formulář</em></span></a></li></ul>
       </div>
-      <div class="mega-kontakt">
-          <small data-en="Write or call us">Napište nebo zavolejte</small>
-          <a href="tel:+420604827601"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a>
-          <a href="mailto:info@fragmento.cz"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a>
-          <button type="button" data-otevri-pruvodce><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span data-en="Ask the guide">Zeptat se průvodce</span></button>
-        </div>
+      <div class="osoba osoba-tmava">
+  <div class="osoba-hlava">
+    <img class="osoba-foto" src="/fragmento-holiday/app/assets/img/lenka.webp" alt="" width="240" height="240" loading="lazy">
+    <div>
+      <p class="osoba-nadpis" data-en="Write or call">Napište nebo zavolejte</p>
+      <b class="osoba-jmeno">Lenka Šídla</b>
+      <small data-en="Your contact person">Vaše kontaktní osoba</small>
+    </div>
+  </div>
+  <p class="osoba-text" data-en="Happy to help with choosing a place, booking and travel.">Ráda poradím s výběrem místa, rezervací i cestou.</p>
+  <div class="osoba-akce">
+    <a class="osoba-wa" href="https://wa.me/420604827601?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20k%20pobytu." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp</span></a>
+    <a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span data-en="Call">Zavolat</span></span></a>
+    <a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><span data-en="Email">E-mail</span></span></a>
+  </div>
+</div>
     </div>
   </div>
 </header>
-<script type="module" src="/fragmento-holiday/app/_astro/SiteHeader.astro_astro_type_script_index_0_lang.CfJkblsO.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/SiteHeader.astro_astro_type_script_index_0_lang.Ctya3ky6.js"></script>
 
 
 
@@ -250,6 +260,31 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
         </div>
       </section>
 
+      <section id="od-hostu" aria-labelledby="oh-h">
+        <h2 id="oh-h" data-en="What it’s really like">Jak to tam vypadá doopravdy</h2>
+        <p class="oh-perex" data-en="No stock footage. A video we shot on site and photos guests took during their stay.">Žádné fotobanky. Video, které jsme natočili na místě, a fotky, které pořídili hosté během pobytu.</p>
+        <figure class="oh-video">
+          <video controls preload="none" playsinline poster="/fragmento-holiday/video/intro-poster.jpg" src="/fragmento-holiday/video/intro.mp4"></video>
+          <figcaption><img src="/fragmento-holiday/app/assets/img/lenka.webp" alt="" width="240" height="240" loading="lazy"><span><b data-en="Lenka filmed it on site">Natočila Lenka na místě</b><small data-en="November 2026 · 1:17">listopad 2026 · 1:17</small></span></figcaption>
+        </figure>
+        
+          <h3 class="oh-h3" data-en="Photos from guests">Fotky od hostů</h3>
+          <ul class="oh-mrizka"><li><button type="button" class="oh-foto" data-oh-index="0" data-oh-text="Sophie · srpen 2026" aria-label="Fotka od hosta Sophie" data-en-label="Photo by guest Sophie"><img src="https://www.fragmento.cz/media/uploads/2026/12/98a890a497d0e088209951ac.webp" alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-gb"></use></svg><b>Sophie</b><span data-en="August 2026">srpen 2026</span></p></li><li><button type="button" class="oh-foto" data-oh-index="1" data-oh-text="Petra · říjen 2026" aria-label="Fotka od hosta Petra" data-en-label="Photo by guest Petra"><img src="https://www.fragmento.cz/media/uploads/2026/12/fa1a84e7c2232d36ac674f57.webp" alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-cz"></use></svg><b>Petra</b><span data-en="October 2026">říjen 2026</span></p></li><li><button type="button" class="oh-foto" data-oh-index="2" data-oh-text="Tomáš · květen 2026" aria-label="Fotka od hosta Tomáš" data-en-label="Photo by guest Tomáš"><img src="https://www.fragmento.cz/media/uploads/2026/12/244ed5a638670e3e326f0361.webp" alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-cz"></use></svg><b>Tomáš</b><span data-en="May 2026">květen 2026</span></p></li><li><button type="button" class="oh-foto" data-oh-index="3" data-oh-text="Julia · srpen 2026" aria-label="Fotka od hosta Julia" data-en-label="Photo by guest Julia"><img src="https://www.fragmento.cz/media/uploads/2026/12/36195f94f502fb366c1efcc2.webp" alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-de"></use></svg><b>Julia</b><span data-en="August 2026">srpen 2026</span></p></li><li><button type="button" class="oh-foto" data-oh-index="4" data-oh-text="Martin · říjen 2026" aria-label="Fotka od hosta Martin" data-en-label="Photo by guest Martin"><img src="https://www.fragmento.cz/media/uploads/2026/12/c1365acddaca85bb82ff4637.webp" alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-sk"></use></svg><b>Martin</b><span data-en="October 2026">říjen 2026</span></p></li><li><button type="button" class="oh-foto" data-oh-index="5" data-oh-text="Anna · květen 2026" aria-label="Fotka od hosta Anna" data-en-label="Photo by guest Anna"><img src="https://www.fragmento.cz/media/uploads/2026/12/0a033dd06688f13bda9bd4f8.webp" alt="" width="400" height="300" loading="lazy"></button>
+            <p class="oh-autor"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-at"></use></svg><b>Anna</b><span data-en="May 2026">květen 2026</span></p></li></ul>
+          <p class="oh-nahrat"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg><span data-en="Stayed here? Add your photos in your account after your stay.">Byli jste tu? Po pobytu můžete přidat své fotky ve svém účtu.</span></p>
+        
+        <dialog class="oh-dlg" data-oh-dlg aria-label="Fotka od hosta" data-en-label="Guest photo">
+          <button type="button" class="ikona-btn oh-zavrit" data-oh-zavrit aria-label="Zavřít" data-en-label="Close"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <img data-oh-img alt="">
+          <p data-oh-popis></p>
+        </dialog>
+      </section>
+
       <section id="recenze" aria-labelledby="rec-h">
         <h2 id="rec-h" data-en="Guest reviews">Hodnocení hostů</h2>
         <div data-recenze><p class="nacitani" data-en="Loading reviews…">Načítám hodnocení…</p></div>
@@ -265,6 +300,22 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
       <section id="dotazy" aria-labelledby="faq-h">
         <h2 id="faq-h" data-en="Frequently asked questions">Časté dotazy</h2>
         <div class="faq2"><details><summary><span data-en="Is there parking?">Je u domu parkování?</span></summary><p data-en="Yes, a private parking space is included.">Ano, vlastní parkovací místo je v ceně.</p></details><details><summary><span data-en="How do we get the keys?">Jak probíhá předání klíčů?</span></summary><p data-en="The keys are in a code box at the entrance. We send the code the day before you arrive.">Klíče jsou ve schránce s kódem u vchodu. Kód pošleme den před příjezdem.</p></details><details><summary><span data-en="How fast is the Wi-Fi?">Jak rychlá je Wi-Fi?</span></summary><p data-en="We measured 129 Mbps at our last check, enough for video calls and work.">Při poslední kontrole jsme naměřili 129 Mb/s, na videohovory i práci stačí.</p></details><details><summary><span data-en="Can we bring a dog?">Můžeme přijet se psem?</span></summary><p data-en="Unfortunately pets aren’t allowed here.">Tady zvířata bohužel povolená nejsou.</p></details><details><summary><span data-en="What is the minimum stay?">Jaký je nejkratší pobyt?</span></summary><p data-en="The minimum stay is 3 nights. Cleaning and linen are included.">Nejkratší pobyt je 3 noci. Úklid a prádlo jsou v ceně.</p></details><details><summary><span data-en="Is it suitable for small children?">Hodí se to pro malé děti?</span></summary><p data-en="Yes, we prepare a cot and high chair free of charge. See the kids’ equipment for more.">Ano, dětskou postýlku i židličku připravíme zdarma. Co dalšího je k dispozici, najdete ve vybavení pro děti.</p></details><details><summary><span data-en="How many of us can stay?">Kolik nás může přijet?</span></summary><p data-en="Up to 6 guests including children.">Nejvíc 6 hostů včetně dětí.</p></details></div>
+        <div class="d2-osoba"><div class="osoba osoba-karta">
+  <div class="osoba-hlava">
+    <img class="osoba-foto" src="/fragmento-holiday/app/assets/img/lenka.webp" alt="" width="240" height="240" loading="lazy">
+    <div>
+      <p class="osoba-nadpis" data-en="Didn’t find your answer?">Nenašli jste odpověď?</p>
+      <b class="osoba-jmeno">Lenka Šídla</b>
+      <small data-en="Your contact person">Vaše kontaktní osoba</small>
+    </div>
+  </div>
+  <p class="osoba-text" data-en="Message me, I’m happy to help with Apartina and getting there.">Napište mi, ráda poradím s místem Apartina i s cestou.</p>
+  <div class="osoba-akce">
+    <a class="osoba-wa" href="https://wa.me/420604827601?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20k%20Apartina%2C%20apartm%C3%A1n%203%2Bkk." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp</span></a>
+    <a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+420 604 827 601</span></a>
+    <a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@fragmento.cz</span></a>
+  </div>
+</div></div>
       </section>
 
       <section id="pravidla" aria-labelledby="prav-h">
@@ -446,9 +497,9 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
   </div>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.Dc5XtV8_.js"></script>
-<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_0_lang.DmPVj_kP.js"></script>
-<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_1_lang.CfFcMydS.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.B37TZqpr.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_0_lang.BdulGYSi.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/_slug_.astro_astro_type_script_index_1_lang.nHabJtCW.js"></script>
 
 
 <footer class="pata2">
@@ -528,11 +579,27 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
       </ul>
     </details>
   </nav>
-  <div class="md-kontakt"><a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a><a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a></div>
+  <div class="md-kontakt"><div class="osoba osoba-radek">
+  <div class="osoba-hlava">
+    <img class="osoba-foto" src="/fragmento-holiday/app/assets/img/lenka.webp" alt="" width="240" height="240" loading="lazy">
+    <div>
+      
+      <b class="osoba-jmeno">Lenka</b>
+      <small data-en="Your contact person">Vaše kontaktní osoba</small>
+    </div>
+  </div>
+  
+  <div class="osoba-akce">
+    <a class="osoba-wa" href="https://wa.me/420604827601?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20dotaz%20k%20pobytu." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp</span></a>
+    <a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><span data-en="Call">Zavolat</span></span></a>
+    <a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><span data-en="Email">E-mail</span></span></a>
+  </div>
+</div></div>
   <div class="md-ucet"><a class="btn ghost" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn" href="/fragmento-holiday/app/ucet/prihlaseni/?registrace=1" data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
 </dialog>
 <script type="module">var e=document.getElementById(`menu`);if(e){let t=[...e.querySelectorAll(`.md-oddil`)];t.forEach(e=>e.addEventListener(`toggle`,()=>{e.open&&t.forEach(t=>{t!==e&&(t.open=!1)})})),e.querySelectorAll(`[data-md-zalozka]`).forEach(t=>t.addEventListener(`click`,()=>{e.querySelectorAll(`[data-md-zalozka]`).forEach(e=>e.setAttribute(`aria-selected`,String(e===t))),e.querySelectorAll(`[data-md-panel]`).forEach(e=>e.hidden=e.dataset.mdPanel!==t.dataset.mdZalozka)}))}</script>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.Bpt4GZ-Z.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.OQw6o-D4.js"></script>
 </body>
 </html>
+<script type="module">var e=document.querySelector(`[data-oh-dlg]`);if(e){let t=e.querySelector(`[data-oh-img]`),n=e.querySelector(`[data-oh-popis]`);document.querySelectorAll(`[data-oh-index]`).forEach(r=>r.addEventListener(`click`,()=>{t.src=r.querySelector(`img`).src,n.textContent=r.dataset.ohText??``,e.showModal()})),e.querySelector(`[data-oh-zavrit]`).addEventListener(`click`,()=>e.close()),e.addEventListener(`click`,t=>{t.target===e&&e.close()})}</script>

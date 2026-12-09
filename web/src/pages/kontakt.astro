@@ -2,6 +2,7 @@
 import { KONTAKT } from "../config/web";
 import Layout from "../layouts/Layout.astro";
 import ObsahNav from "../components/ObsahNav.astro";
+import KontaktOsoba from "../components/KontaktOsoba.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
@@ -11,6 +12,7 @@ const u = (p: string) => b + p;
 <section class="sekce" aria-labelledby="kontakt-h">
   <div class="wrap">
     <div class="sekce-hlava"><div><h2 class="h2" id="kontakt-h" data-en="How to reach us">Jak se s námi spojit</h2></div></div>
+<div class="kontakt-osoba"><KontaktOsoba text={{ cs: "Jsem tu pro vás před rezervací i během pobytu. Nejrychleji mě zastihnete na WhatsAppu.", en: "I’m here for you before you book and during your stay. WhatsApp is the fastest way to reach me." }} /></div>
 <div class="kontakt-mrizka">
       <article class="karta-info" aria-labelledby="k-tel">
         <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-telefon")}/></svg>

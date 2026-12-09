@@ -35,6 +35,51 @@
     "foto": 10
    }
   ],
+  "odHostu": [
+   {
+    "foto": 13,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 14,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 15,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 16,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 17,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 18,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-05"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -71,6 +116,33 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 5,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 6,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 7,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-03"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -107,6 +179,51 @@
     "foto": 8
    }
   ],
+  "odHostu": [
+   {
+    "foto": 12,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 13,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 14,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 15,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 16,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 17,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-10"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -152,6 +269,45 @@
     "foto": 7
    }
   ],
+  "odHostu": [
+   {
+    "foto": 6,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 7,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 8,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 9,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 10,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -206,6 +362,51 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 10,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 11,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 12,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 13,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 14,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 15,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-03"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -260,6 +461,51 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 14,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 15,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 16,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 17,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 18,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 19,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-10"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -305,6 +551,51 @@
     "foto": 9
    }
   ],
+  "odHostu": [
+   {
+    "foto": 14,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 15,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 16,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 17,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 18,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 19,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-07"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -359,6 +650,51 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 9,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 10,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 11,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 12,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 13,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 14,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-03"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -404,6 +740,51 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 10,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 11,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 12,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 13,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 14,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 15,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -449,6 +830,51 @@
     "foto": 8
    }
   ],
+  "odHostu": [
+   {
+    "foto": 13,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 14,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 15,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 16,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 17,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 18,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-05"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -503,6 +929,33 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 4,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 5,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 6,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-07"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -557,6 +1010,33 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 4,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 5,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 6,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-10"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -602,6 +1082,51 @@
     "foto": 7
    }
   ],
+  "odHostu": [
+   {
+    "foto": 9,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 10,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 11,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 12,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 13,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-07"
+   },
+   {
+    "foto": 14,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-09"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -647,6 +1172,33 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 5,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 6,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 7,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-05"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -683,6 +1235,51 @@
     "foto": 5
    }
   ],
+  "odHostu": [
+   {
+    "foto": 9,
+    "autor": "Anna",
+    "zeme": "at",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 10,
+    "autor": "Jakub",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 11,
+    "autor": "Sophie",
+    "zeme": "gb",
+    "mesic": "2026-10"
+   },
+   {
+    "foto": 12,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 13,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 14,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-10"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -719,6 +1316,33 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 5,
+    "autor": "Petra",
+    "zeme": "cz",
+    "mesic": "2026-09"
+   },
+   {
+    "foto": 6,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-03"
+   },
+   {
+    "foto": 7,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-07"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,
@@ -764,6 +1388,33 @@
     "foto": null
    }
   ],
+  "odHostu": [
+   {
+    "foto": 5,
+    "autor": "Tomáš",
+    "zeme": "cz",
+    "mesic": "2026-05"
+   },
+   {
+    "foto": 6,
+    "autor": "Julia",
+    "zeme": "de",
+    "mesic": "2026-08"
+   },
+   {
+    "foto": 7,
+    "autor": "Martin",
+    "zeme": "sk",
+    "mesic": "2026-10"
+   }
+  ],
+  "videoSpravce": {
+   "src": "video/intro.mp4",
+   "nahled": "video/intro-poster.jpg",
+   "delka": 77,
+   "autor": "Lenka",
+   "natoceno": "2026-11"
+  },
   "deti": {
    "postylka": true,
    "zidlicka": true,

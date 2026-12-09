@@ -2,6 +2,7 @@
 // Horní lišta s rychlým kontaktem + hlavička (logo, nabídka, uložené, přihlášení, registrace).
 // onPhoto: průhledná varianta přes úvodní fotku.
 import Icon from "./Icon.astro";
+import KontaktOsoba from "./KontaktOsoba.astro";
 import { properties, countries } from "../data/properties";
 import { SEKCE, STRANKY, KONTAKT, type SekceKlic } from "../data/nav";
 import { CATEGORIES, CONTINENTS, continentsInUse, countryOf, TEPLO_V_ZIME, PRO, proCount } from "../data/extras";
@@ -87,12 +88,7 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
           </ul>
         </a>
       ) : (
-        <div class="mega-kontakt">
-          <small data-en="Write or call us">Napište nebo zavolejte</small>
-          <a href={KONTAKT.telHref}><Icon n="phone" s={20} />{KONTAKT.tel}</a>
-          <a href={`mailto:${KONTAKT.email}`}><Icon n="mail" s={20} />{KONTAKT.email}</a>
-          <button type="button" data-otevri-pruvodce><Icon n="chat" s={20} /><span data-en="Ask the guide">Zeptat se průvodce</span></button>
-        </div>
+        <KontaktOsoba varianta="tmava" nadpis={{ cs: "Napište nebo zavolejte", en: "Write or call" }} text={{ cs: "Ráda poradím s výběrem místa, rezervací i cestou.", en: "Happy to help with choosing a place, booking and travel." }} />
       )}
     </div>
   </div>)}
