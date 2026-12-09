@@ -1,0 +1,17 @@
+---
+// Přepínač jazyka (odkaz na stejnou stránku na doméně druhého jazyka)
+// a přepínač měny CZK / EUR (uloží se v prohlížeči, stránka se překreslí).
+import { LANG } from "../config/web";
+interface Props { urlCs: string; urlEn: string }
+const { urlCs, urlEn } = Astro.props;
+---
+<div class="prepinace">
+  <nav class="jazyky" aria-label="Jazyk" data-en-label="Language">
+    <a href={urlCs} hreflang="cs" lang="cs" aria-current={LANG === "cs" ? "true" : undefined}><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20z" fill="#11457E"/></svg>Čeština</a>
+    <a href={urlEn} hreflang="en" lang="en" aria-current={LANG === "en" ? "true" : undefined}><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</a>
+  </nav>
+  <div class="meny" role="group" aria-label="Měna" data-en-label="Currency">
+    <button type="button" data-mena-volba="CZK" aria-pressed="false">Kč <span class="sr" data-en="Czech koruna">české koruny</span></button>
+    <button type="button" data-mena-volba="EUR" aria-pressed="false">€ <span class="sr" data-en="euro">eura</span></button>
+  </div>
+</div>

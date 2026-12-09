@@ -1,4 +1,5 @@
 ---
+import { cenaObe, L } from "../data/cena";
 // Karta nemovitosti ve stylu cestovatelských katalogů: fotky na posun,
 // srdíčko pro uložení, místo a hodnocení, název, termín a přímá cena.
 // Cenu a termín doplní skript karty.ts podle zadání hledání (z API).
@@ -24,7 +25,7 @@ const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, 
     </a>
     {badge && <span class="k2-stitek" data-en={badge.en}>{badge.cs}</span>}
     <span class="k2-stitek k2-pro-stitek" data-pro-stitek hidden></span>
-    <button type="button" class="k2-srdce" data-ulozit={p.slug} aria-pressed="false" aria-label="Uložit"><Fragment set:html={iconSvg("heart", 20, 1.9)} /></button>
+    <button type="button" class="k2-srdce" data-ulozit={p.slug} aria-pressed="false" aria-label="Uložit" data-en-label="Save"><Fragment set:html={iconSvg("heart", 20, 1.9)} /></button>
     <span class="k2-tecky" aria-hidden="true">{fotky.map((_, i) => <i class={i === 0 ? "on" : ""}></i>)}</span>
   </div>
   <div class="k2-telo">
@@ -37,7 +38,7 @@ const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, 
     <p class="k2-duvod" data-pro-duvod hidden></p>
     <div class="k2-cena" data-kn-cena>
       <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
-      <p class="k2-castka" data-en={`from <b>${p.nightly} €</b> per night`} set:html={`od <b>${p.nightly} €</b> za noc`} />
+      <p class="k2-castka" set:html={L(`od <b>${cenaObe(p.nightly, p.nightlyCzk)}</b> za noc`, `from <b>${cenaObe(p.nightly, p.nightlyCzk)}</b> per night`)} />
     </div>
   </div>
 </article>

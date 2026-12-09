@@ -8,14 +8,14 @@ const napady = [
   ["Teplo v zimě", "Warm in winter", " V lednu chceme teplo."],
 ];
 ---
-<Layout title="Doporučení poradce" css={["objevovani"]} js={["objevovani"]} active="hledani">
+<Layout title={{ cs: "Doporučení poradce", en: "Advisor’s picks" }} css={["objevovani"]} js={["objevovani"]} active="hledani">
 <main id="obsah" class="wrap dop">
   <div class="dop-sloupce">
     <section class="dop-zadani" aria-labelledby="dop-zadani-h">
       <div class="dop-radek"><h2 class="dop-h" id="dop-zadani-h" data-en="Your request">Vaše zadání</h2></div>
       <form class="dop-upres" id="dop-form">
         <label for="upres"><span data-en="Describe your holiday">Popište dovolenou</span></label>
-        <div class="poradce-pole mala"><textarea id="upres" rows="3" placeholder="Např.: Jedeme ve čtyřech, v červenci chceme moře a bazén."></textarea></div>
+        <div class="poradce-pole mala"><textarea id="upres" rows="3" placeholder="Např.: Jedeme ve čtyřech, v červenci chceme moře a bazén." data-en-placeholder="E.g. There are four of us, in July we want the sea and a pool."></textarea></div>
         <div class="napady">{napady.map(([cs, en, add]) => <button type="button" class="napad" data-pridej={add}><span data-en={en}>{cs}</span></button>)}</div>
         <button type="submit" class="btn gold"><span data-en="Advise">Poradit</span></button>
       </form>
@@ -37,7 +37,7 @@ const napady = [
 <script>
   import { properties, countries, amenityNames } from "../data/properties";
   import { quoteSync, nextFree, addDays, iso } from "../api/mock";
-  import { $, $$, t, tt, eur, icon, url, esc, dayShort, nightsWord, guestsWord, pointsWord } from "../scripts/ui";
+  import { $, $$, t, tt, cena, icon, url, esc, dayShort, nightsWord, guestsWord, pointsWord } from "../scripts/ui";
   import { hledaniQuery } from "../scripts/hledani-stav";
   import type { Property } from "../api/types";
 
@@ -92,7 +92,7 @@ const napady = [
           <ul class="dop-proc">${proc.slice(0, 3).map((c) => `<li>${icon("i-ok")}${c}</li>`).join("")}</ul>
           <div class="dop-pata"><div class="dop-cena">
             <p class="kn-termin"><span>${dayShort(od)}–${dayShort(doo)} · ${nightsWord(noci)}</span> <span class="dop-volno">${icon("i-ok")}${t("Volno celý termín", "Free for all dates")}</span></p>
-            <p class="kn-castka"><strong>${eur(q.toPay)}</strong> ${t("za pobyt, vše v ceně", "per stay, all included")}</p>
+            <p class="kn-castka"><strong>${cena(q.toPay, q.currency)}</strong> ${t("za pobyt, vše v ceně", "per stay, all included")}</p>
             <p class="kn-body">${icon("i-body")}<span>${t("Za pobyt získáte", "You’ll earn")} <b>${pointsWord(q.pointsEarned)}</b></span></p></div>
             <div class="dop-akce"><a class="odkaz" href="${href}">${t("Detail", "Details")}</a><a class="btn gold" href="${href}">${t("Rezervovat", "Book")}</a></div></div></div></article>`;
     });

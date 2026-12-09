@@ -4,7 +4,7 @@ import UcetTaby from "../../components/UcetTaby.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const i = (id: string) => `${b}ikony.svg#${id}`;
 ---
-<Layout title="Doklady a profil" css={["ucet"]} active="ucet">
+<Layout title={{ cs: "Doklady a profil", en: "Documents and profile" }} css={["ucet"]} active="ucet">
 <main id="obsah">
 <div class="ucet-wrap ucet">
   <header class="ucet-hlava">
@@ -54,7 +54,7 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
 <script>
   import { api } from "../../api/client";
   import { bySlug } from "../../data/properties";
-  import { $, $$, t, tt, eur, icon, url, dateNum } from "../../scripts/ui";
+  import { $, $$, t, tt, cena, icon, url, dateNum } from "../../scripts/ui";
 
   const g = api.session();
   async function kresli() {
@@ -63,7 +63,7 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
     docs.forEach((d) => skup.set(d.bookingId, [...(skup.get(d.bookingId) ?? []), d]));
     $("[data-doklady]")!.innerHTML = skup.size ? [...skup].map(([id, ds]) => {
       const bk = list.find((x) => x.id === id)!; const p = bySlug(bk.quote.slug)!;
-      return `<div class="dok-skup"><h3>${tt(p.name)}, ${dateNum(bk.quote.checkIn)}</h3><ul class="dok">${ds.map((d) => `<li>${icon("i-dokument")}<div><b>${d.type === "faktura" ? t("Doklad o platbě", "Payment receipt") : t("Potvrzení rezervace", "Booking confirmation")}</b><span class="meta">${id} · ${eur(d.amount)}</span></div><button type="button" class="btn ghost" data-stahnout="${d.id}">${icon("i-dolu")}${t("Stáhnout", "Download")}</button></li>`).join("")}</ul></div>`;
+      return `<div class="dok-skup"><h3>${tt(p.name)}, ${dateNum(bk.quote.checkIn)}</h3><ul class="dok">${ds.map((d) => `<li>${icon("i-dokument")}<div><b>${d.type === "faktura" ? t("Doklad o platbě", "Payment receipt") : t("Potvrzení rezervace", "Booking confirmation")}</b><span class="meta">${id} · ${cena(d.amount)}</span></div><button type="button" class="btn ghost" data-stahnout="${d.id}">${icon("i-dolu")}${t("Stáhnout", "Download")}</button></li>`).join("")}</ul></div>`;
     }).join("") : `<p>${t("Zatím tu nejsou žádné doklady.", "No documents yet.")}</p>`;
     // Bez backendu doklad sestavíme v prohlížeči jako HTML (backend pošle PDF v DocumentItem.url)
     $$<HTMLButtonElement>("[data-stahnout]").forEach((btn) => btn.addEventListener("click", () => {

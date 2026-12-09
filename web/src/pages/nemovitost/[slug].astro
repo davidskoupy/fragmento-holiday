@@ -1,4 +1,6 @@
 ---
+import { cenaObe, L } from "../../data/cena";
+import { LANG } from "../../config/web";
 import Layout from "../../layouts/Layout.astro";
 import SearchDialog from "../../components/SearchDialog.astro";
 import PropertyCard from "../../components/PropertyCard.astro";
@@ -19,13 +21,19 @@ const feats = featuresOf(p);
 const skupiny = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => ({ g, t: GROUPS[g], f: feats.filter((k) => FEATURES[k].group === g) })).filter((x) => x.f.length);
 const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d);
 const tipy = tipsOf(p);
+// Časové pásmo nemovitosti (např. „UTC+8“), aby host v Česku nebo jinde věděl, že jde o místní čas.
+const mistniCas = p.timezone && p.timezone !== "Europe/Prague"
+  ? new Intl.DateTimeFormat("en-GB", { timeZone: p.timezone, timeZoneName: "shortOffset" }).formatToParts(new Date(Date.UTC(2027, 0, 15))).find((x) => x.type === "timeZoneName")?.value.replace("GMT", "UTC")
+  : null;
 const proP = proOf(p);
 // Fotky podle místností (z popisků), jen když jsou aspoň dvě místnosti
 const alty = p.photos.map((_, i) => p.photoAlts?.[i]?.cs ?? "");
 const mistnostFoto = alty.map((a) => (/fotografie \d+$/.test(a) ? "jine" : mistnostFotky(a)));
 const mistnosti = MISTNOSTI.map((m) => ({ ...m, n: mistnostFoto.filter((x) => x === m.key).length })).filter((m) => m.n > 0);
 const ukazMistnosti = mistnosti.length >= 2;
-const altFotky = (i: number) => (alty[i] && !/fotografie \d+$/.test(alty[i]) ? alty[i] : `${p.name.cs}, fotka ${i + 1}`);
+const altFotky = (i: number) => (LANG === "en"
+  ? p.photoAlts?.[i]?.en || `${p.name.en}, photo ${i + 1}`
+  : alty[i] && !/fotografie \d+$/.test(alty[i]) ? alty[i] : `${p.name.cs}, fotka ${i + 1}`);
 // Ověřeno Fragmentem
 const ov = p.verification;
 const MESIC = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
@@ -40,7 +48,7 @@ const podobne = properties.filter((x) => x.slug !== p.slug).sort((a, z) => Numbe
 const okoliMapa = JSON.stringify(okoli.map((n) => ({ icon: n.icon, cs: n.name.cs, en: n.name.en, geo: n.geo })));
 const fakta = [
   { i: "guests", cs: `až ${p.maxGuests}`, en: `up to ${p.maxGuests}`, s: "hostů", se: "guests" },
-  { i: "bed", cs: String(p.rooms), en: String(p.rooms), s: pokoje(p.rooms), se: p.rooms === 1 ? "bedroom" : "bedrooms" },
+  { i: "bed", cs: String(p.bedroomCount ?? p.rooms), en: String(p.bedroomCount ?? p.rooms), s: pokoje(p.bedroomCount ?? p.rooms), se: (p.bedroomCount ?? p.rooms) === 1 ? "bedroom" : "bedrooms" },
   { i: "bath", cs: String(p.bathrooms), en: String(p.bathrooms), s: koup(p.bathrooms), se: p.bathrooms === 1 ? "bathroom" : "bathrooms" },
   { i: "area", cs: `${p.area} m²`, en: `${p.area} m²`, s: "plocha", se: "floor area" },
   ...(p.terrace ? [{ i: "sun", cs: `${p.terrace} m²`, en: `${p.terrace} m²`, s: "terasa", se: "terrace" }] : []),
@@ -48,7 +56,7 @@ const fakta = [
   { i: "moon", cs: `od ${p.minNights}`, en: `from ${p.minNights}`, s: p.minNights < 5 ? "nocí" : "nocí", se: "nights" },
 ];
 ---
-<Layout title={p.name.cs} description={p.perex.cs} css={["objevovani"]} js={["objevovani"]} active="hledani" tabbar={false}>
+<Layout title={p.name} description={p.perex} css={["objevovani"]} js={["objevovani"]} active="hledani" tabbar={false}>
 <main id="obsah" class="wrap d2" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests} data-jmeno={JSON.stringify(p.name)} data-geo={JSON.stringify(p.geo)} data-okoli={okoliMapa}>
   <nav class="drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><ol><li><a href={b} data-en="Home">Domů</a></li><li><a href={u(`hledani/?zeme=${p.country}`)} data-en={zeme.en}>{zeme.cs}</a></li><li aria-current="page"><span data-en={p.name.en}>{p.name.cs}</span></li></ol></nav>
 
@@ -185,8 +193,8 @@ const fakta = [
       <section id="pravidla" aria-labelledby="prav-h">
         <h2 id="prav-h" data-en="House rules and cancellation">Pravidla a storno</h2>
         <ul class="pravidla2">
-          <li><Icon n="key" s={22} /><span data-en="Check-in">Příjezd</span><b data-en="from 3 pm">od 15:00</b></li>
-          <li><Icon n="clock" s={22} /><span data-en="Check-out">Odjezd</span><b data-en="by 10 am">do 10:00</b></li>
+          <li><Icon n="key" s={22} /><span data-en="Check-in">Příjezd</span><b data-en="from 3 pm">od 15:00</b>{mistniCas && <small data-en={`local time, ${mistniCas}`}>{`místního času, ${mistniCas}`}</small>}</li>
+          <li><Icon n="clock" s={22} /><span data-en="Check-out">Odjezd</span><b data-en="by 10 am">do 10:00</b>{mistniCas && <small data-en={`local time, ${mistniCas}`}>{`místního času, ${mistniCas}`}</small>}</li>
           <li><Icon n="guests" s={22} /><span data-en="Maximum guests">Nejvíc hostů</span><b>{p.maxGuests}</b></li>
           <li><Icon n="pet" s={22} /><span data-en="Pets">Domácí zvířata</span><b data-en={pes ? "welcome" : "not allowed"}>{pes ? "vítána" : "nejsou povolena"}</b></li>
           <li><Icon n="nosmoke" s={22} /><span data-en="Smoking">Kouření</span><b data-en="outside only">jen venku</b></li>
@@ -204,7 +212,7 @@ const fakta = [
 
     <div class="detail-panel">
       <aside class="panel-rez" aria-label="Rezervace" data-en-label="Booking" data-panel>
-        <div class="pr-cena" data-pr-cena><strong data-en={`from ${p.nightly} € per night`}>{`od ${p.nightly} € za noc`}</strong><span data-en="Choose your dates in the calendar">Vyberte termín v kalendáři</span></div>
+        <div class="pr-cena" data-pr-cena><strong set:html={L(`od ${cenaObe(p.nightly, p.nightlyCzk)} za noc`, `from ${cenaObe(p.nightly, p.nightlyCzk)} per night`)} /><span data-en="Choose your dates in the calendar">Vyberte termín v kalendáři</span></div>
         <div class="pr-pole">
           <button type="button" data-skoc-kal><small data-en="Arrival">Příjezd</small><span data-pr-od data-en="Choose">Vybrat</span></button>
           <button type="button" data-skoc-kal><small data-en="Departure">Odjezd</small><span data-pr-do data-en="Choose">Vybrat</span></button>
@@ -242,7 +250,7 @@ const fakta = [
   </section>
 </main>
 <div class="lista-rez fixni" data-lista>
-  <div class="lr-cena"><strong data-lr-cena data-en={`from ${p.nightly} € per night`}>{`od ${p.nightly} € za noc`}</strong><span data-lr-termin data-en="Choose your dates">Vyberte termín</span></div>
+  <div class="lr-cena"><strong data-lr-cena set:html={L(`od ${cenaObe(p.nightly, p.nightlyCzk)} za noc`, `from ${cenaObe(p.nightly, p.nightlyCzk)} per night`)} /><span data-lr-termin data-en="Choose your dates">Vyberte termín</span></div>
   <a class="btn gold" href="#dostupnost" data-lr-akce data-en="Choose dates">Vybrat termín</a>
 </div>
 <SearchDialog />
@@ -317,12 +325,15 @@ const fakta = [
   function vykresli() {
     if (!data) return;
     const typy = [...new Set(data.items.map((r) => r.tripType))];
-    const list = data.items.filter((r) => !filtr || r.tripType === filtr);
+    // Recenze v jazyce webu jako první, ostatní s označením původního jazyka.
+    const jaz = en() ? "en" : "cs";
+    const list = data.items.filter((r) => !filtr || r.tripType === filtr).sort((a, z) => Number(z.lang === jaz) - Number(a.lang === jaz));
+    const JAZYK: Record<string, [string, string]> = { cs: ["Původně česky", "Originally in Czech"], en: ["Původně anglicky", "Originally in English"], de: ["Původně německy", "Originally in German"], sk: ["Původně slovensky", "Originally in Slovak"] };
     const zobraz = vse ? list : list.slice(0, 4);
     box.innerHTML = `<div class="rec-souhrn"><span class="rec-skore">${cislo(data.rating)}</span><p><b>${data.rating >= 9.5 ? T("Výjimečné", "Exceptional") : data.rating >= 9 ? T("Skvělé", "Superb") : T("Velmi dobré", "Very good")}</b>${T(`${data.count} hodnocení po skutečném pobytu`, `${data.count} reviews after a real stay`)}</p></div>
       <ul class="rec-kat">${data.categories.map((c) => `<li><span>${T(...KAT[c.key])}</span><i style="--w:${c.score * 10}%"></i><b>${cislo(c.score)}</b></li>`).join("")}</ul>
       <div class="rec-filtr" role="group" aria-label="${T("Typ cesty", "Trip type")}"><button type="button" data-rf="" aria-pressed="${!filtr}">${T("Všechna", "All")}</button>${typy.map((t) => `<button type="button" data-rf="${t}" aria-pressed="${filtr === t}">${T(...CESTA[t])}</button>`).join("")}</div>
-      <div class="rec-seznam">${zobraz.map((r) => { const [y, mm] = r.date.split("-"); return `<article class="rec"><div class="rec-kdo"><span class="rec-av" aria-hidden="true">${esc(r.name[0])}</span><span><b>${esc(r.name)}</b><small>${en() ? MONTHS[+mm - 1] : MESICE[+mm - 1]} ${y} · ${T(...CESTA[r.tripType])}</small></span></div><div class="rec-hv">★ ${cislo(r.rating)}<span class="rec-overeno">✓ ${T("Ověřený pobyt", "Verified stay")}</span></div><p>${esc(r.text)}</p></article>`; }).join("")}</div>
+      <div class="rec-seznam">${zobraz.map((r) => { const [y, mm] = r.date.split("-"); return `<article class="rec"><div class="rec-kdo"><span class="rec-av" aria-hidden="true">${esc(r.name[0])}</span><span><b>${esc(r.name)}</b><small>${en() ? MONTHS[+mm - 1] : MESICE[+mm - 1]} ${y} · ${T(...CESTA[r.tripType])}</small></span></div><div class="rec-hv">★ ${cislo(r.rating)}<span class="rec-overeno">✓ ${T("Ověřený pobyt", "Verified stay")}</span></div><p lang="${esc(r.lang)}">${esc(r.text)}</p>${r.lang !== jaz && JAZYK[r.lang] ? `<small class="rec-jazyk">${T(...JAZYK[r.lang])}</small>` : ""}</article>`; }).join("")}</div>
       ${list.length > 4 && !vse ? `<button type="button" class="btn-obrys rec-vice" data-rec-vse>${T("Zobrazit další hodnocení", "Show more reviews")}</button>` : ""}`;
   }
   box.addEventListener("click", (e) => { const t = e.target as HTMLElement; const f = t.closest<HTMLElement>("[data-rf]"); if (f) { filtr = f.dataset.rf!; vse = false; vykresli(); } if (t.closest("[data-rec-vse]")) { vse = true; vykresli(); } });
@@ -333,7 +344,8 @@ const fakta = [
   import { api } from "../../api/client";
   import { kalendar } from "../../scripts/kalendar";
   import { nactiHledani, ulozHledani, hledaniQuery } from "../../scripts/hledani-stav";
-  import { $, $$, t, tt, eur, czk, dayShort, range, nightsWord, guestsWord, url, onLang } from "../../scripts/ui";
+  import { $, $$, t, tt, cena, cenaText, dayShort, range, nightsWord, guestsWord, url, onLang } from "../../scripts/ui";
+  import { taxaHtml } from "../../scripts/souhrn";
   import { nightsBetween } from "../../api/mock";
 
   const main = $("main[data-slug]")!;
@@ -372,17 +384,16 @@ const fakta = [
       return;
     }
     const q = await api.quote({ slug, checkIn: od!, checkOut: doo!, adults: dosp(), children: deti() });
-    $("[data-pr-cena]")!.innerHTML = `<strong>${eur(q.total)} ${t("za pobyt", "for the stay")}</strong><span>${nightsWord(q.nights)} · ${t("úklid a prádlo v ceně", "cleaning and linen included")}</span><span class="jen-cs">${czk(q.czkApprox)} orientačně</span>`;
+    $("[data-pr-cena]")!.innerHTML = `<strong>${cena(q.total, q.currency)} ${t("za pobyt", "for the stay")}</strong><span>${nightsWord(q.nights)} · ${t("úklid a prádlo v ceně", "cleaning and linen included")}</span>`;
     $("[data-pr-body]")!.hidden = false;
-    $("[data-pr-body]")!.innerHTML = `<svg class="ico" aria-hidden="true"><use href="${url("ikony.svg")}#i-body"/></svg>${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b> (≈ ${q.pointsEarnedValue.toLocaleString("cs-CZ")} €). Použijete je na další pobyt.`, `You’ll earn <b>${q.pointsEarned} points</b> (≈ ${q.pointsEarnedValue} €) for this stay, to use on your next one.`)}`;
+    $("[data-pr-body]")!.innerHTML = `<svg class="ico" aria-hidden="true"><use href="${url("ikony.svg")}#i-body"/></svg>${t(`Za tento pobyt získáte <b>${q.pointsEarned} bodů</b> (≈ ${cenaText(q.pointsEarnedValue, q.currency, "cs")}). Použijete je na další pobyt.`, `You’ll earn <b>${q.pointsEarned} points</b> (≈ ${cenaText(q.pointsEarnedValue, q.currency, "en")}) for this stay, to use on your next one.`)}`;
     $("[data-pr-rozpis]")!.hidden = false;
-    $("[data-rozpis]")!.innerHTML = q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${eur(l.amount)}</dd></div>`).join("") +
-      `<div class="r-misto"><dt>${t("Pobytová taxa", "Tourist tax")}</dt><dd>${t("na místě", "on site")}</dd></div>` +
-      `<div class="r-celkem"><dt>${t("Celkem", "Total")}</dt><dd>${eur(q.total)}</dd></div>` +
-      `<div class="r-kc jen-cs"><dt>orientačně v korunách</dt><dd>${czk(q.czkApprox)}</dd></div>`;
+    $("[data-rozpis]")!.innerHTML = q.lines.map((l) => `<div><dt>${tt(l.label)}</dt><dd>${cena(l.amount, q.currency)}</dd></div>`).join("") +
+      taxaHtml(q) +
+      `<div class="r-celkem"><dt>${t("Celkem", "Total")}</dt><dd>${cena(q.total, q.currency)}</dd></div>`;
     const query = hledaniQuery({ od, do: doo, dosp: dosp(), deti: deti() }, { slug });
     rez.href = url("rezervace/termin/") + query;
-    $("[data-lr-cena]")!.innerHTML = `${eur(q.total)} ${t("za pobyt", "for the stay")}`;
+    $("[data-lr-cena]")!.innerHTML = `${cena(q.total, q.currency)} ${t("za pobyt", "for the stay")}`;
     $("[data-lr-termin]")!.innerHTML = `${range(od!, doo!)} · ${guestsWord(hoste)}`;
     lista.href = rez.href; lista.innerHTML = t("Rezervovat", "Reserve");
     ulozHledani({ ...h, od, do: doo, dosp: dosp(), deti: deti() });

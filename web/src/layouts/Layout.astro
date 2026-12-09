@@ -1,8 +1,9 @@
 ---
 // Společná kostra stránky: hlavička, patička, nabídka, přepínač jazyka.
+type Txt = string | { cs: string; en: string };
 interface Props {
-  title: string;
-  description?: string;
+  title: Txt;
+  description?: Txt;
   css?: string[];          // css sekce: objevovani | rezervace | ucet | obsah
   js?: string[];           // starší skripty z návrhu v1: objevovani | ucet
   header?: "normal" | "none" | "rez" | "hero";
@@ -10,22 +11,35 @@ interface Props {
   active?: string;
 }
 import SiteHeader from "../components/SiteHeader.astro";
+import Prepinace from "../components/Prepinace.astro";
 import Icon from "../components/Icon.astro";
 import GuideDialog from "../components/GuideDialog.astro";
 import MobileMenu from "../components/MobileMenu.astro";
 import { SEKCE, STRANKY } from "../data/nav";
-const { title, description = "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", css = [], js = [], header = "normal", active = "", tabbar = true } = Astro.props;
+import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT } from "../config/web";
+const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true } = Astro.props;
+const vyber = (x: Txt) => (typeof x === "string" ? x : x[LANG]);
+const title = vyber(titleP), description = vyber(descP);
+// Cesta stránky bez základu webu: stejná v obou jazycích, mění se jen doména.
+const cesta = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/?$/, "/").length).replace(/^\//, "");
+const urlCs = SITE_CS + cesta, urlEn = SITE_EN + cesta;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
 <!doctype html>
-<html lang="cs">
+<html lang={LANG} data-mena={VYCHOZI_MENA}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="description" content={description}>
 <title>{title} · Fragmento Holiday</title>
+<link rel="canonical" href={LANG === "en" ? urlEn : urlCs}>
+<link rel="alternate" hreflang="cs" href={urlCs}>
+<link rel="alternate" hreflang="en" href={urlEn}>
+<link rel="alternate" hreflang="x-default" href={urlCs}>
+<meta property="og:locale" content={LANG === "en" ? "en_GB" : "cs_CZ"}>
+<script is:inline define:vars={{ vychozi: VYCHOZI_MENA }}>try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") document.documentElement.dataset.mena = m; else document.documentElement.dataset.mena = vychozi; } catch (e) {}</script>
 <link rel="icon" href={u("assets/brand/favicon.svg")} type="image/svg+xml">
 <link rel="preload" href={u("assets/fonts/dm-sans-400.woff2")} as="font" type="font/woff2" crossorigin>
 <script is:inline>document.documentElement.classList.add("js")</script>
@@ -41,7 +55,7 @@ const u = (p: string) => b + p;
 <slot name="head" />
 </head>
 <body>
-<a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
+<a class="sr preskocit" href="#obsah" data-en="Skip to content">Přeskočit na obsah</a>
 
 {header === "normal" && <SiteHeader active={active} />}
 {header === "rez" && (
@@ -68,16 +82,16 @@ const u = (p: string) => b + p;
       </div>
       <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href={u("hledani/")} data-en={SEKCE[0].nazev.en}>{SEKCE[0].nazev.cs}</a></li>{SEKCE[1].skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "registrace").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}</ul></nav>
       <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en={SEKCE[2].nazev.en}>{SEKCE[2].nazev.cs}</h2><ul>{SEKCE[2].skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "kontakt").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}<li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
-      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></li><li><a href={u("kontakt/")} data-en={STRANKY.kontakt.nazev.en}>{STRANKY.kontakt.nazev.cs}</a></li></ul></div>
+      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></li><li><a href={u("kontakt/")} data-en={STRANKY.kontakt.nazev.en}>{STRANKY.kontakt.nazev.cs}</a></li><li class="p2-hodiny" data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</li></ul></div>
     </div>
     <div class="p2-spodek">
-      <span class="fine" data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno · Privacy · Cookies">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno · Ochrana osobních údajů · Cookies</span>
-      <div class="jazyky" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs"><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20z" fill="#11457E"/></svg>Čeština</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en"><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</button></div>
+      <span class="fine"><span data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno</span> · <a href={u("ochrana-osobnich-udaju/")} data-en="Privacy">Ochrana osobních údajů</a> · <a href={u("cookies/")}>Cookies</a></span>
+      <Prepinace urlCs={urlCs} urlEn={urlEn} />
     </div>
   </div>
 </footer>
 ) : (
-<footer class="pata-rez"><div class="wrap fine"><span data-en="Booking directly with FRAGMENTO SE, Reg. no. 21956839.">Rezervujete přímo u FRAGMENTO SE, IČO 21956839.</span><nav aria-label="Odkazy" data-en-label="Links"><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a><a href={u("pomoc/")} data-en="Help">Pomoc</a><a href="tel:+420604827601">+420 604 827 601</a></nav><div class="jazyky" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs"><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20z" fill="#11457E"/></svg>Čeština</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en"><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</button></div></div></footer>
+<footer class="pata-rez"><div class="wrap fine"><span data-en="Booking directly with FRAGMENTO SE, Reg. no. 21956839.">Rezervujete přímo u FRAGMENTO SE, IČO 21956839.</span><nav aria-label="Odkazy" data-en-label="Links"><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a><a href={u("pomoc/")} data-en="Help">Pomoc</a><a href="tel:+420604827601">+420 604 827 601</a></nav><Prepinace urlCs={urlCs} urlEn={urlEn} /></div></footer>
 )}
 
 {header !== "rez" && tabbar && (

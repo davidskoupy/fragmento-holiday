@@ -1,4 +1,5 @@
 ---
+import { cenaObe } from "../data/cena";
 import Layout from "../layouts/Layout.astro";
 import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -15,7 +16,7 @@ const osa = [
   ["Po odjezdu", "After check-out", "Připíšeme body za pobyt a zeptáme se, jak se vám líbilo.", "We add your points for the stay and ask how it went."],
 ];
 ---
-<Layout title="Jak rezervace funguje" description="Rezervace ve Fragmento Holiday: čtyři kroky, co je v ceně, platba a co se děje po rezervaci." css={["obsah"]} js={["objevovani"]} active="jak-to-funguje">
+<Layout title={{ cs: "Jak rezervace funguje", en: "How booking works" }} description={{ cs: "Rezervace ve Fragmento Holiday: čtyři kroky, co je v ceně, platba a co se děje po rezervaci.", en: "Booking with Fragmento Holiday: four steps, what the price includes, payment and what happens after you book." }} css={["obsah"]} js={["objevovani"]} active="jak-to-funguje">
 <main id="obsah">
 <ObsahNav aktivni="jak-to-funguje" />
 <section class="sekce" aria-labelledby="kroky-h"><div class="wrap">
@@ -25,25 +26,25 @@ const osa = [
 <section class="sekce pas" aria-labelledby="cena-h"><div class="wrap">
   <div class="sekce-hlava"><div><h2 class="h2" id="cena-h" data-en="What’s in the price">Co je v ceně</h2></div></div>
   <div class="dva-sloupce"><div class="karta-info">
-    <p class="lab" data-en="Example breakdown, Apartina 3+kk, 7 nights">Příklad rozpisu, Apartina 3+kk, 7 nocí</p>
+    <p class="lab" data-en="Example breakdown, Apartina 2-bedroom apartment, 7 nights">Příklad rozpisu, Apartina 3+kk, 7 nocí</p>
     <dl class="rozpis">
-      <div><dt data-en="Stay, 7 nights">Ubytování, 7 nocí</dt><dd class="num">1 065 €</dd></div>
-      <div><dt data-en="Final cleaning and linen">Závěrečný úklid a povlečení</dt><dd class="num">55 €</dd></div>
-      <div class="r-celkem"><dt data-en="Total">Celkem</dt><dd class="num">1 120 €</dd></div>
-      <div class="r-kc"><dt data-en="Approx. in Czech crowns">Orientačně v korunách</dt><dd class="num">≈ 28 000 Kč</dd></div>
+      <div><dt data-en="Stay, 7 nights">Ubytování, 7 nocí</dt><dd class="num" set:html={cenaObe(1065, 26100)} /></div>
+      <div><dt data-en="Final cleaning and linen">Závěrečný úklid a povlečení</dt><dd class="num" set:html={cenaObe(55, 1350)} /></div>
+      <div class="r-celkem"><dt data-en="Total">Celkem</dt><dd class="num" set:html={cenaObe(1120, 27450)} /></div>
+      <div class="r-misto"><dt data-en="Tourist tax, paid on site">Pobytová taxa, platí se na místě</dt><dd class="num" set:html={"≈ " + cenaObe(28, 700)} /></div>
     </dl>
     <p class="fine" data-en="Each property shows its own breakdown before you book.">Rozpis každé nemovitosti uvidíte před rezervací.</p>
   </div><div class="proza">
-    <p data-en="The price you see for a property is the price of the whole stay. Nothing is added at payment.">Cena, kterou vidíte u nemovitosti, je cena celého pobytu. Žádná položka se neobjeví až při platbě.</p>
+    <p data-en="The price you see for a property is the price of the whole stay. Nothing is added at payment, only the local tourist tax is paid on site.">Cena, kterou vidíte u nemovitosti, je cena celého pobytu. Při platbě nic nepřibude, na místě se platí jen pobytová taxa obce.</p>
     <p data-en="Equipment and house rules are listed for each property, because they differ.">Vybavení a pravidla pobytu najdete u každé nemovitosti zvlášť, protože se liší.</p>
-    <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b data-en="Tourist tax">Pobytová taxa</b><p data-en="Tourist tax is paid on site under local rules. You’ll see it in the breakdown before you pay.">Pobytová taxa se platí na místě podle místních pravidel. Uvidíte ji v rozpisu dřív, než zaplatíte.</p></div>
+    <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b data-en="Tourist tax">Pobytová taxa</b><p data-en="Tourist tax is set by the municipality and paid on site. It isn’t part of the online price, but you’ll see an estimate in the breakdown before you pay.">Pobytovou taxu určuje obec a platí se na místě. V ceně online není, ale její odhad uvidíte v rozpisu dřív, než zaplatíte.</p></div>
   </div></div>
 </div></section>
 <section class="sekce" aria-labelledby="platba-h"><div class="wrap">
   <div class="sekce-hlava"><div><h2 class="h2" id="platba-h" data-en="Payment">Platba</h2></div></div>
   <div class="proza"><dl class="fakta-dl">
-    <div><dt data-en="How you pay">Čím platíte</dt><dd data-en="By card, Apple Pay or Google Pay.">Kartou, přes Apple Pay nebo Google Pay.</dd></div>
-    <div><dt data-en="Currency">V jaké měně</dt><dd data-en="In euros. The Czech version also shows an approximate amount in crowns (25 Kč = 1 €).">V eurech. V české verzi vidíte orientačně i částku v korunách (25 Kč = 1 €).</dd></div>
+    <div><dt data-en="How you pay">Čím platíte</dt><dd data-en="By card, Apple Pay, Google Pay or bank transfer.">Kartou, Apple Pay, Google Pay nebo bankovním převodem s QR kódem.</dd></div>
+    <div><dt data-en="Currency">V jaké měně</dt><dd data-en="In euros or Czech koruna, as you choose at the bottom of the page. Each currency has its own price list, nothing is converted.">V korunách, nebo v eurech, jak si zvolíte v patičce. Každá měna má vlastní ceník, nic se nepřepočítává.</dd></div>
     <div><dt data-en="When you’re charged">Kdy se strhne</dt><dd data-en="The full amount when you book.">Celá částka při rezervaci.</dd></div>
     <div><dt data-en="Holding the dates">Držení termínu</dt><dd data-en="While you pay we hold the dates for 15 minutes so nobody else can book them.">Po dobu platby termín 15 minut držíme, aby ho mezitím nikdo neobsadil.</dd></div>
     <div><dt data-en="Bank confirmation">Potvrzení v bance</dt><dd data-en="If your bank asks for 3-D Secure, you confirm the payment in its app while we keep holding the dates.">Když banka chce 3-D Secure, potvrdíte platbu v její aplikaci a termín mezitím dál držíme.</dd></div>

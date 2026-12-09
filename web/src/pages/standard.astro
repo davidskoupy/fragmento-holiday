@@ -4,7 +4,7 @@ import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
-<Layout title="Standard Fragmenta" description="Co platí u každé nemovitosti na Fragmento Holiday a čím se to dokládá." css={["obsah"]} js={["objevovani"]} active="standard">
+<Layout title={{ cs: "Standard Fragmenta", en: "The Fragmento standard" }} description={{ cs: "Co platí u každé nemovitosti na Fragmento Holiday a čím se to dokládá.", en: "What every property on Fragmento Holiday guarantees and how we back it up." }} css={["obsah"]} js={["objevovani"]} active="standard">
 <main id="obsah">
 <ObsahNav aktivni="standard" />
 <section class="sekce" aria-labelledby="std-h">

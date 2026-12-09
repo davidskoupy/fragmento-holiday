@@ -26,7 +26,7 @@ const nalady = [
   { t: { cs: "Práce s výhledem", en: "Work with a view" }, s: { cs: "Wi-Fi a klid všude", en: "Wi-Fi and quiet everywhere" }, n: properties.length, foto: bySlug("apartina-3kk")!.photos[0], href: "hledani/" },
 ];
 ---
-<Layout title="Apartmány a vily napřímo" css={["objevovani"]} js={["objevovani"]} header="none">
+<Layout title={{ cs: "Apartmány a vily napřímo", en: "Apartments and villas, booked direct" }} css={["objevovani"]} js={["objevovani"]} header="none">
 <div class="hero2">
   <img class="hero2-foto" src={u("assets/img/ai-terasa-rano.webp")} alt="" width="1344" height="752" fetchpriority="high">
   <SiteHeader onPhoto />
@@ -88,7 +88,7 @@ const nalady = [
   <section class="sekce2" aria-label="Proč napřímo" data-en-label="Why book direct">
     <div class="wrap">
       <div class="proc2">
-        <div><h3 data-en="The lowest price">Nejnižší cena</h3><p data-en="No commission to platforms, so always cheaper than Booking or Airbnb.">Bez provize platformám, proto vždy levněji než na Bookingu i Airbnb.</p></div>
+        <div><h3 data-en="No commission">Bez provize</h3><p data-en="We pay no commission to platforms, so it costs less than on Booking or Airbnb.">Neplatíme provizi platformám, proto napřímo levněji než na Bookingu i Airbnb.</p></div>
         <div><h3 data-en="We know it there">Známe to tam</h3><p data-en="Ask our guide anything. It answers straight away, even at night.">Na cokoli se zeptejte našeho průvodce. Odpoví hned, i v noci.</p></div>
         <div><h3 data-en="Points for your next trip">Body na další cestu</h3><p data-en="One point for every euro. The more you come back, the more you save.">Za každé euro bod. Čím víc se vracíte, tím víc ušetříte.</p></div>
       </div>
@@ -100,7 +100,7 @@ const nalady = [
       <div class="clenstvi">
         <div><h2 id="clen-h" data-en="Signing up pays off">Registrace se vyplatí</h2><a class="btn-zlate" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz data-en="Sign up for free">Registrovat se zdarma</a></div>
         <ul>
-          <li><span class="cl-ikona"><Icon n="check" s={22} w={2} /></span><span><b data-en="Points for every stay">Body za každý pobyt</b><span data-en="1 point per 1 €, to use on your next trip">1 bod za 1 €, použijete je na další cestu</span></span></li>
+          <li><span class="cl-ikona"><Icon n="check" s={22} w={2} /></span><span><b data-en="Points for every stay">Body za každý pobyt</b><span data-en="1 point per €1, to use on your next trip">1 bod za 25 Kč, použijete je na další cestu</span></span></li>
           <li><span class="cl-ikona"><Icon n="clock" s={22} w={2} /></span><span><b data-en="Members-only last minute">Last minute jen pro členy</b><span data-en="Free dates at a lower price before anyone else">Volné termíny za nižší cenu dřív než ostatní</span></span></li>
           <li><span class="cl-ikona"><Icon n="key" s={22} w={2} /></span><span><b data-en="New places first">Nová místa dřív</b><span data-en="Hear about every new apartment first">O každém novém apartmánu víte jako první</span></span></li>
         </ul>
