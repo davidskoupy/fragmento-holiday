@@ -23,3 +23,22 @@ export const KONTAKT = {
   email: "info@fragmento.cz",
   hodiny: { cs: "Po–Pá 9:00–18:00 (český čas)", en: "Mon–Fri 9 am–6 pm (Central European Time)" },
 };
+
+/**
+ * Náhled × produkce pro vyhledávače a AI. Jedno nastavení:
+ *   PUBLIC_INDEXOVAT=ano  → web se smí indexovat (robots.txt Allow, meta index, sitemap v robots.txt).
+ *   cokoli jiného/nic     → náhled: robots.txt Disallow a všude meta noindex (dnešní GitHub Pages).
+ * Neveřejné stránky (účet, rezervace, uložené, poradce) jsou noindex vždy.
+ */
+export const INDEXOVAT = import.meta.env.PUBLIC_INDEXOVAT === "ano";
+
+/** Značka a firma pro strukturovaná data a llms.txt. Firmu a IČ doplní David. */
+export const ZNACKA = {
+  nazev: "Fragmento Holiday",
+  materska: { nazev: "Fragmento", url: "https://www.fragmento.cz/" },
+  logo: "assets/brand/logo-fragmento.svg",
+  popis: {
+    cs: "Přímá rezervace apartmánů a vil, které Fragmento samo vybírá a spravuje. Hory, Alpy, Jadran i tropy, bez provize platformám.",
+    en: "Book apartments and villas that Fragmento selects and manages itself, direct. Mountains, the Alps, the Adriatic and the tropics, with no platform commission.",
+  },
+};
