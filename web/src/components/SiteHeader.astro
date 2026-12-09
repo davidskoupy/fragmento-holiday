@@ -3,17 +3,14 @@
 // onPhoto: průhledná varianta přes úvodní fotku.
 import Icon from "./Icon.astro";
 import { properties, countries } from "../data/properties";
+import { SEKCE, STRANKY, KONTAKT, type SekceKlic } from "../data/nav";
 import { CATEGORIES, CONTINENTS, continentsInUse, countryOf, TEPLO_V_ZIME, PRO, proCount } from "../data/extras";
 interface Props { onPhoto?: boolean; active?: string }
 const { onPhoto = false, active = "" } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
-const nav = [
-  { href: "hledani/", cs: "Apartmány a vily", en: "Apartments and villas", k: "hledani" },
-  { href: "jak-to-funguje/", cs: "Proč napřímo", en: "Why book direct", k: "jak" },
-  { href: "vernostni-program/", cs: "Věrnostní body", en: "Loyalty points", k: "vernost" },
-  { href: "kontakt/", cs: "Kontakt", en: "Contact", k: "kontakt" },
-];
+const SEKCE_STRANKY: Record<string, SekceKlic> = { hledani: "pobyty", "jak-to-funguje": "jak", standard: "jak", "vernostni-program": "jak", pomoc: "pomoc", "storno-a-podminky": "pomoc", kontakt: "pomoc" };
+const aktivniSekce = SEKCE_STRANKY[active];
 const pocet = (k: string) => properties.filter((p) => p.country === k).length;
 const katPocet = (c: (typeof CATEGORIES)[number]) => properties.filter((p) => c.test(p)).length;
 const KAT_ODKAZ: Record<string, string> = { hory: "hledani/?vyb=hory", more: "hledani/?vyb=more", bazen: "hledani/?vyb=bazen", wellness: "hledani/?vyb=wellness", tropy: `hledani/?zeme=${TEPLO_V_ZIME.join(",")}` };
@@ -36,15 +33,24 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
       <span class="lk2-slovo" aria-hidden="true">Holiday</span>
     </a>
     <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
-      <button type="button" class="hl2-mega-btn" aria-expanded="false" aria-controls="megamenu" data-mega aria-current={active === "hledani" ? "page" : undefined}><span data-en="Apartments and villas">Apartmány a vily</span><Icon n="back" s={14} w={2.2} class="ic mega-sip" /></button>
-      {nav.slice(1).map((n) => <a href={u(n.href)} data-en={n.en} aria-current={active === n.k ? "page" : undefined}>{n.cs}</a>)}
+      {SEKCE.map((sk) => <button type="button" class="hl2-mega-btn" aria-expanded="false" aria-controls={`mega-${sk.k}`} data-mega={sk.k} aria-current={aktivniSekce === sk.k ? "page" : undefined}><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic mega-sip" /></button>)}
     </nav>
     <a class="hl2-ulozene" href={u("ulozene/")} aria-label="Uložené nemovitosti" data-en-label="Saved properties"><Icon n="heart" s={20} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
     <a class="hl2-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
     <a class="btn-zlate hl2-registrace" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz><span class="tb-dlouhe" data-en="Sign up">Registrovat se</span><span class="tb-kratke" data-en="Sign up">Registrovat</span></a>
+    <div class="hl2-host" data-host hidden>
+      <button type="button" class="hl2-host-btn" aria-expanded="false" aria-controls="host-menu" data-host-btn><span class="hl2-avatar" data-host-inic></span><span class="hl2-host-jm" data-host-jmeno></span><small class="hl2-host-body" data-host-body></small><Icon n="back" s={12} w={2.2} class="ic mega-sip" /></button>
+      <div class="hl2-host-menu" id="host-menu" data-host-menu hidden>
+        <a href={u("ucet/")} data-en="My stays">Moje pobyty</a>
+        <a href={u("ucet/body/")} data-en="Points and level">Body a úroveň</a>
+        <a href={u("ucet/doklady/")} data-en="Documents">Doklady</a>
+        <a href={u("ulozene/")} data-en="Saved">Uložené</a>
+        <button type="button" data-odhlasit data-en="Sign out">Odhlásit se</button>
+      </div>
+    </div>
     <button type="button" class="hl2-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><Icon n="menu" s={22} /></button>
   </div>
-  <div class="megamenu" id="megamenu" data-megamenu hidden>
+  <div class="megamenu" id="mega-pobyty" data-megamenu="pobyty" hidden>
     <div class="wrap mega-mrizka">
       {continentsInUse().map(([ck, cv]) => <div class="mega-sloupec">
         <h2 data-en={cv.en}>{cv.cs}</h2>
@@ -65,27 +71,79 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
     </div>
     <div class="wrap mega-pata"><a href={u("hledani/")} class="btn-obrys"><span data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</span></a><a href={u("hledani/?pohled=mapa")} class="mega-mapa"><Icon n="map" s={18} /><span data-en="Browse on the map">Procházet na mapě</span></a></div>
   </div>
+  {SEKCE.filter((sk) => sk.skupiny).map((sk) => <div class="megamenu" id={`mega-${sk.k}`} data-megamenu={sk.k} hidden>
+    <div class="wrap mega-mrizka mega-info">
+      {sk.skupiny!.map((g) => <div class="mega-sloupec mega-popisy">
+        <h2 data-en={g.nadpis.en}>{g.nadpis.cs}</h2>
+        <ul>{g.stranky.map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} aria-current={active === st.k ? "page" : undefined} {...(st.k === "registrace" ? { "data-registrace-odkaz": "" } : {})}><Icon n={st.ikona} s={20} w={1.6} /><span><b data-en={st.nazev.en}>{st.nazev.cs}</b><em data-en={st.popis.en}>{st.popis.cs}</em></span></a></li>)}</ul>
+      </div>)}
+      {sk.k === "jak" ? (
+        <a class="mega-promo" href={u("jak-to-funguje/")}>
+          <b data-en="Book direct and pay less than on Booking or Airbnb">Napřímo levněji než na Bookingu i Airbnb</b>
+          <ul>
+            <li><Icon n="check" s={18} w={2} /><span data-en="No commission to platforms">Žádná provize platformám</span></li>
+            <li><Icon n="check" s={18} w={2} /><span data-en="The price is always the full price">Cena je vždy celková</span></li>
+            <li><Icon n="check" s={18} w={2} /><span data-en="We look after every place ourselves">Místa spravujeme sami</span></li>
+          </ul>
+        </a>
+      ) : (
+        <div class="mega-kontakt">
+          <small data-en="Write or call us">Napište nebo zavolejte</small>
+          <a href={KONTAKT.telHref}><Icon n="phone" s={20} />{KONTAKT.tel}</a>
+          <a href={`mailto:${KONTAKT.email}`}><Icon n="mail" s={20} />{KONTAKT.email}</a>
+          <button type="button" data-otevri-pruvodce><Icon n="chat" s={20} /><span data-en="Ask the guide">Zeptat se průvodce</span></button>
+        </div>
+      )}
+    </div>
+  </div>)}
 </header>
 <script>
-  // Megamenu: hover na desktopu, klik všude, Esc a klik mimo zavře
+  import { session, pointsSync, signOut } from "../api/mock";
+  // Megamenu: vždy otevřené jen jedno. Klik všude, na počítači i najetí myší se zpožděním. Esc a klik mimo zavře.
   const hl = document.querySelector<HTMLElement>(".hl2")!;
-  const btn = hl.querySelector<HTMLButtonElement>("[data-mega]");
-  const menu = hl.querySelector<HTMLElement>("[data-megamenu]");
-  if (btn && menu) {
-    let casovac = 0;
-    const nastav = (on: boolean) => { menu.hidden = !on; btn.setAttribute("aria-expanded", String(on)); hl.classList.toggle("mega-otevreno", on); };
-    const hover = matchMedia("(hover: hover)").matches;
-    let hoverCas = 0;
+  const btns = [...hl.querySelectorAll<HTMLButtonElement>("[data-mega]")];
+  const panel = (k: string) => hl.querySelector<HTMLElement>(`[data-megamenu="${k}"]`);
+  let otevrene = "";
+  const nastav = (k: string) => {
+    otevrene = k;
+    btns.forEach((b) => { const on = b.dataset.mega === k; b.setAttribute("aria-expanded", String(on)); const m = panel(b.dataset.mega!); if (m) m.hidden = !on; });
+    hl.classList.toggle("mega-otevreno", !!k);
+  };
+  const hover = matchMedia("(hover: hover)").matches;
+  let zavrit = 0, otevrit = 0, hoverCas = 0;
+  btns.forEach((b) => {
+    const k = b.dataset.mega!;
     // klik hned po otevření najetím myši menu nezavře
-    btn.addEventListener("click", () => nastav(Date.now() - hoverCas < 600 ? true : menu.hidden));
-    if (hover) {
-      [btn, menu].forEach((el) => {
-        el.addEventListener("mouseenter", () => { clearTimeout(casovac); if (menu.hidden) hoverCas = Date.now(); nastav(true); });
-        el.addEventListener("mouseleave", () => { casovac = window.setTimeout(() => nastav(false), 180); });
-      });
-    }
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { nastav(false); btn.focus(); } });
-    document.addEventListener("click", (e) => { if (!menu.hidden && !hl.contains(e.target as Node)) nastav(false); });
+    b.addEventListener("click", () => nastav(otevrene === k && Date.now() - hoverCas > 600 ? "" : k));
+    if (!hover) return;
+    b.addEventListener("mouseenter", () => { clearTimeout(zavrit); clearTimeout(otevrit); otevrit = window.setTimeout(() => { if (otevrene !== k) hoverCas = Date.now(); nastav(k); }, otevrene ? 0 : 150); });
+    b.addEventListener("mouseleave", () => { clearTimeout(otevrit); zavrit = window.setTimeout(() => nastav(""), 220); });
+  });
+  if (hover) hl.querySelectorAll<HTMLElement>("[data-megamenu]").forEach((m) => {
+    m.addEventListener("mouseenter", () => clearTimeout(zavrit));
+    m.addEventListener("mouseleave", () => { zavrit = window.setTimeout(() => nastav(""), 220); });
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && otevrene) { const b = btns.find((x) => x.dataset.mega === otevrene); nastav(""); b?.focus(); } });
+  document.addEventListener("click", (e) => { if (otevrene && !hl.contains(e.target as Node)) nastav(""); });
+  hl.querySelectorAll("[data-megamenu] [data-otevri-pruvodce]").forEach((x) => x.addEventListener("click", () => nastav("")));
+
+  // Přihlášený host: místo Přihlásit / Registrovat jméno se stavem bodů a menu účtu
+  const g = session();
+  const host = hl.querySelector<HTMLElement>("[data-host]");
+  if (g && host) {
+    hl.querySelectorAll<HTMLElement>(".hl2-prihlasit, .hl2-registrace").forEach((x) => (x.hidden = true));
+    host.hidden = false;
+    host.querySelector("[data-host-inic]")!.textContent = (g.firstName[0] ?? "") + (g.lastName[0] ?? "");
+    host.querySelector("[data-host-jmeno]")!.textContent = g.firstName;
+    const body = pointsSync()?.balance;
+    const bEl = host.querySelector<HTMLElement>("[data-host-body]")!;
+    if (body != null) { const n = body.toLocaleString("cs-CZ"); bEl.dataset.cs = `${n} bodů`; bEl.dataset.en = `${n} points`; bEl.textContent = document.documentElement.lang === "en" ? bEl.dataset.en : bEl.dataset.cs; } else bEl.hidden = true;
+    const hb = host.querySelector<HTMLButtonElement>("[data-host-btn]")!, hm = host.querySelector<HTMLElement>("[data-host-menu]")!;
+    const hn = (on: boolean) => { hm.hidden = !on; hb.setAttribute("aria-expanded", String(on)); };
+    hb.addEventListener("click", () => hn(hm.hidden));
+    document.addEventListener("click", (e) => { if (!host.contains(e.target as Node)) hn(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !hm.hidden) { hn(false); hb.focus(); } });
+    host.querySelector("[data-odhlasit]")!.addEventListener("click", () => { signOut(); location.href = import.meta.env.BASE_URL.replace(/\/?$/, "/"); });
   }
   // Lepicí hlavička: po odrolování dostane plné pozadí
   const pres = () => document.documentElement.classList.toggle("hl-odrolovano", scrollY > 40);
