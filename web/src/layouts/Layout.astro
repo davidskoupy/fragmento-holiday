@@ -14,6 +14,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import Prepinace from "../components/Prepinace.astro";
 import Icon from "../components/Icon.astro";
 import GuideDialog from "../components/GuideDialog.astro";
+import MobileMenu from "../components/MobileMenu.astro";
+import { SEKCE, STRANKY } from "../data/nav";
 import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT } from "../config/web";
 const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true } = Astro.props;
 const vyber = (x: Txt) => (typeof x === "string" ? x : x[LANG]);
@@ -23,14 +25,6 @@ const cesta = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/?$/, 
 const urlCs = SITE_CS + cesta, urlEn = SITE_EN + cesta;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
-const nav = [
-  { href: "hledani/", cs: "Hledat pobyt", en: "Find a stay", k: "hledani" },
-  { href: "jak-to-funguje/", cs: "Jak to funguje", en: "How it works", k: "jak" },
-  { href: "vernostni-program/", cs: "Věrnostní program", en: "Loyalty programme", k: "vernost" },
-  { href: "pomoc/", cs: "Pomoc", en: "Help", k: "pomoc" },
-];
-import { countries as ZEME } from "../data/properties";
-import { CONTINENTS, continentsInUse, countryOf, PRO } from "../data/extras";
 ---
 <!doctype html>
 <html lang={LANG} data-mena={VYCHOZI_MENA}>
@@ -86,9 +80,9 @@ import { CONTINENTS, continentsInUse, countryOf, PRO } from "../data/extras";
         <a class="lockup2 tmavy" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54"><span class="lk2-slovo" aria-hidden="true">Holiday</span></a>
         <p data-en="Apartments and villas that Fragmento selects and manages itself. Booked direct, with no commission.">Apartmány a vily, které Fragmento samo vybírá a spravuje. Napřímo, bez provize.</p>
       </div>
-      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href={u("hledani/")} data-en="Apartments and villas">Apartmány a vily</a></li><li><a href={u("jak-to-funguje/")} data-en="Why book direct">Proč napřímo</a></li><li><a href={u("vernostni-program/")} data-en="Loyalty points">Věrnostní body</a></li><li><a href={u("standard/")} data-en="The Fragmento standard">Standard Fragmenta</a></li></ul></nav>
-      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en="Help">Pomoc</h2><ul><li><a href={u("pomoc/")} data-en="Help and questions">Pomoc a otázky</a></li><li><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a></li><li><a href={u("ucet/")} data-en="My account">Můj účet</a></li><li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
-      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></li><li><a href={u("kontakt/")} data-en="Contact form">Kontaktní formulář</a></li><li class="p2-hodiny" data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</li></ul></div>
+      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href={u("hledani/")} data-en={SEKCE[0].nazev.en}>{SEKCE[0].nazev.cs}</a></li>{SEKCE[1].skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "registrace").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}</ul></nav>
+      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en={SEKCE[2].nazev.en}>{SEKCE[2].nazev.cs}</h2><ul>{SEKCE[2].skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "kontakt").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}<li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
+      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></li><li><a href={u("kontakt/")} data-en={STRANKY.kontakt.nazev.en}>{STRANKY.kontakt.nazev.cs}</a></li><li class="p2-hodiny" data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</li></ul></div>
     </div>
     <div class="p2-spodek">
       <span class="fine"><span data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno</span> · <a href={u("ochrana-osobnich-udaju/")} data-en="Privacy">Ochrana osobních údajů</a> · <a href={u("cookies/")}>Cookies</a></span>
@@ -110,25 +104,7 @@ import { CONTINENTS, continentsInUse, countryOf, PRO } from "../data/extras";
 )}
 {header !== "rez" && <GuideDialog />}
 
-<dialog id="menu" class="menu-dlg" aria-labelledby="menu-h">
-  <div class="md-hlava"><h2 class="h3" id="menu-h" data-en="Menu">Nabídka</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít nabídku" data-en-label="Close menu"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
-  <nav aria-labelledby="menu-h"><ul>
-    {nav.map((n) => <li><a href={u(n.href)} data-en={n.en}>{n.cs}</a></li>)}
-    <li><a href={u("standard/")} data-en="The Fragmento standard">Standard Fragmenta</a></li>
-    <li><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a></li>
-    <li><a href={u("ulozene/")} data-en="Saved">Uložené</a></li>
-    <li><a href={u("kontakt/")} data-en="Contact">Kontakt</a></li>
-  </ul></nav>
-  <div class="md-kam md-pro">
-    <h3 data-en="Who’s travelling">S kým jedete</h3>
-    <ul>{PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={18} w={1.7} /><span data-en={g.label.en}>{g.label.cs}</span></a></li>)}</ul>
-  </div>
-  <div class="md-kam">
-    {continentsInUse().map(([ck, cv]) => <><h3 data-en={cv.en}>{cv.cs}</h3><ul>{Object.keys(ZEME).filter((k) => countryOf(k).continent === ck).map((k) => <li><a href={u(`hledani/?zeme=${k}`)}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={ZEME[k].en}>{ZEME[k].cs}</span></a></li>)}</ul></>)}
-  </div>
-  <div class="md-ucet"><a class="btn ghost" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn-zlate" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
-  <div class="md-kontakt"><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></div>
-</dialog>
+<MobileMenu />
 
 <script>
   import { setScenario, session } from "../api/mock";

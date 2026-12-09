@@ -1,29 +1,25 @@
 ---
-// Informační stránky: nahoře drobečková navigace, dole odkazy na související stránky.
-// (Dřív lišta s tlačítky nahoře, působila jako filtr.)
+// Informační stránky: nahoře drobečková navigace (Domů / sekce / stránka), dole odkazy na související stránky.
+// Názvy bere z data/nav.ts, aby byly stejné jako v menu a patičce.
 import Icon from "./Icon.astro";
+import { STRANKY, INFO_STRANKY, sekceOf } from "../data/nav";
 interface Props { aktivni: string; misto?: "nahore" | "dole" }
 const { aktivni, misto = "nahore" } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const polozky: [string, string, string, string, string, string][] = [
-  ["jak-to-funguje", "Jak to funguje", "How it works", "Rezervace ve čtyřech krocích a co následuje", "Booking in four steps and what comes next", "check"],
-  ["vernostni-program", "Věrnostní program", "Loyalty programme", "Body za každý pobyt a jak je použít", "Points for every stay and how to use them", "key"],
-  ["standard", "Standard Fragmenta", "The Fragmento standard", "Co platí u každého našeho místa", "What holds for every one of our places", "shield"],
-  ["storno-a-podminky", "Storno a podmínky", "Cancellation and terms", "Kdy zrušíte zdarma a co vracíme", "When you can cancel for free and what we refund", "clock"],
-  ["pomoc", "Pomoc a otázky", "Help and questions", "Odpovědi na časté dotazy", "Answers to common questions", "chat"],
-  ["kontakt", "Kontakt", "Contact", "Telefon, e-mail a formulář", "Phone, email and form", "phone"],
-];
-const ja = polozky.find((p) => p[0] === aktivni)!;
-const dalsi = polozky.filter((p) => p[0] !== aktivni);
+const ja = STRANKY[aktivni];
+const sk = sekceOf(ja.sekce);
+const dalsi = INFO_STRANKY.filter((p) => p.k !== aktivni);
 ---
 {misto === "nahore" ? (
   <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
     <li><a href={b} data-en="Home">Domů</a></li>
-    <li aria-current="page"><span data-en={ja[2]}>{ja[1]}</span></li>
+    {sk.href !== ja.href && <li><a href={b + sk.href} data-en={sk.nazev.en}>{sk.nazev.cs}</a></li>}
+    {sk.href === ja.href && <li><span data-en={sk.nazev.en}>{sk.nazev.cs}</span></li>}
+    <li aria-current="page"><span data-en={ja.nazev.en}>{ja.nazev.cs}</span></li>
   </ol></div></nav>
 ) : (
   <section class="obsah-dalsi" aria-labelledby="dalsi-h"><div class="wrap">
     <h2 id="dalsi-h" data-en="You might also want to know">Mohlo by vás zajímat</h2>
-    <ul>{dalsi.map(([k, cs, en, pcs, pen, ic]) => <li><a href={`${b}${k}/`}><span class="od-ikona"><Icon n={ic} s={20} w={1.8} /></span><span><b data-en={en}>{cs}</b><small data-en={pen}>{pcs}</small></span></a></li>)}</ul>
+    <ul>{dalsi.map((st) => <li><a href={b + st.href}><span class="od-ikona"><Icon n={st.ikona} s={20} w={1.8} /></span><span><b data-en={st.nazev.en}>{st.nazev.cs}</b><small data-en={st.popis.en}>{st.popis.cs}</small></span></a></li>)}</ul>
   </div></section>
 )}

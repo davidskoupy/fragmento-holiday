@@ -4,7 +4,7 @@ import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
-<Layout title={{ cs: "Věrnostní program", en: "Loyalty programme" }} description={{ cs: "Jak fungují body a úrovně ve věrnostním programu Fragmento Holiday: 1 bod za 25 Kč, 100 bodů = 75 Kč.", en: "How points and levels work in the Fragmento Holiday loyalty programme: 1 point per €1, 100 points = €3." }} css={["obsah"]} js={["objevovani"]} active="vernostni-program">
+<Layout title={{ cs: "Věrnostní body", en: "Loyalty points" }} description={{ cs: "Jak fungují body a úrovně ve věrnostním programu Fragmento Holiday: 1 bod za 1 €, 100 bodů = 3 €.", en: "How points and levels work in the Fragmento Holiday loyalty programme: 1 point per €1, 100 points = €3." }} css={["obsah"]} js={["objevovani"]} active="vernostni-program">
 <main id="obsah">
 <ObsahNav aktivni="vernostni-program" />
 <section class="sekce" aria-labelledby="body-h">

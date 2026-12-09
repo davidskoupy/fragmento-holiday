@@ -1,0 +1,59 @@
+---
+// Mobilní nabídka: stejné tři oddíly jako megamenu na počítači, rozbalují se po jednom.
+import Icon from "./Icon.astro";
+import { SEKCE, STRANKY, KONTAKT } from "../data/nav";
+import { properties, countries as ZEME } from "../data/properties";
+import { CATEGORIES, continentsInUse, countryOf, PRO, proCount, TEPLO_V_ZIME } from "../data/extras";
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (p: string) => b + p;
+const pocet = (k: string) => properties.filter((p) => p.country === k).length;
+const KAT_ODKAZ: Record<string, string> = { hory: "hledani/?vyb=hory", more: "hledani/?vyb=more", bazen: "hledani/?vyb=bazen", wellness: "hledani/?vyb=wellness", tropy: `hledani/?zeme=${TEPLO_V_ZIME.join(",")}` };
+const katPocet = (c: (typeof CATEGORIES)[number]) => properties.filter((p) => c.test(p)).length;
+const kont = continentsInUse();
+const zalozky = [
+  ...kont.map(([ck, cv]) => ({ k: ck, nazev: cv })),
+  { k: "nalada", nazev: { cs: "Podle nálady", en: "By mood" } },
+  { k: "kdo", nazev: { cs: "S kým jedete", en: "Who’s travelling" } },
+];
+---
+<dialog id="menu" class="menu-dlg" aria-labelledby="menu-h">
+  <div class="md-hlava"><h2 class="h3" id="menu-h" data-en="Menu">Nabídka</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít nabídku" data-en-label="Close menu"><Icon n="close" s={22} /></button></div>
+  <nav class="md-oddily" aria-labelledby="menu-h">
+    <details class="md-oddil" open>
+      <summary><span data-en={SEKCE[0].nazev.en}>{SEKCE[0].nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic md-sip" /></summary>
+      <div class="md-zalozky chiprow" role="tablist">
+        {zalozky.map((z, i) => <button type="button" class="chip" role="tab" aria-selected={i === 0 ? "true" : "false"} data-md-zalozka={z.k}><span data-en={z.nazev.en}>{z.nazev.cs}</span></button>)}
+      </div>
+      {kont.map(([ck], i) => <ul class="md-seznam" data-md-panel={ck} hidden={i !== 0}>
+        {Object.keys(ZEME).filter((k) => countryOf(k).continent === ck).map((k) => <li><a href={u(`hledani/?zeme=${k}`)}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={ZEME[k].en}>{ZEME[k].cs}</span><small>{pocet(k)}</small></a></li>)}
+      </ul>)}
+      <ul class="md-seznam" data-md-panel="nalada" hidden>
+        {CATEGORIES.filter((c) => c.key !== "vse").map((c) => <li><a href={u(KAT_ODKAZ[c.key] ?? "hledani/")}><Icon n={c.icon} s={20} w={1.6} /><span data-en={c.label.en}>{c.label.cs}</span><small>{katPocet(c)}</small></a></li>)}
+      </ul>
+      <ul class="md-seznam" data-md-panel="kdo" hidden>
+        {PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={20} w={1.6} /><span data-en={g.label.en}>{g.label.cs}</span><small>{proCount(g.key)}</small></a></li>)}
+      </ul>
+      <a class="md-vse" href={u("hledani/")} data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</a>
+    </details>
+    {SEKCE.filter((s) => s.skupiny).map((sk) => <details class="md-oddil">
+      <summary><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic md-sip" /></summary>
+      <ul class="md-seznam md-stranky">
+        {sk.skupiny!.flatMap((g) => g.stranky).map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} {...(st.k === "registrace" ? { "data-registrace-odkaz": "" } : {})}><Icon n={st.ikona} s={20} w={1.6} /><span><b data-en={st.nazev.en}>{st.nazev.cs}</b><em data-en={st.popis.en}>{st.popis.cs}</em></span></a></li>)}
+      </ul>
+    </details>)}
+  </nav>
+  <div class="md-kontakt"><a href={KONTAKT.telHref}><Icon n="phone" s={18} />{KONTAKT.tel}</a><a href={`mailto:${KONTAKT.email}`}><Icon n="mail" s={18} />{KONTAKT.email}</a></div>
+  <div class="md-ucet"><a class="btn ghost" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
+</dialog>
+<script>
+  // Oddíly: otevřený je vždy jen jeden. Záložky v Apartmánech a vilách přepínají seznam.
+  const dlg = document.getElementById("menu");
+  if (dlg) {
+    const oddily = [...dlg.querySelectorAll<HTMLDetailsElement>(".md-oddil")];
+    oddily.forEach((d) => d.addEventListener("toggle", () => { if (d.open) oddily.forEach((o) => { if (o !== d) o.open = false; }); }));
+    dlg.querySelectorAll<HTMLButtonElement>("[data-md-zalozka]").forEach((z) => z.addEventListener("click", () => {
+      dlg.querySelectorAll<HTMLButtonElement>("[data-md-zalozka]").forEach((x) => x.setAttribute("aria-selected", String(x === z)));
+      dlg.querySelectorAll<HTMLElement>("[data-md-panel]").forEach((p) => (p.hidden = p.dataset.mdPanel !== z.dataset.mdZalozka));
+    }));
+  }
+</script>
