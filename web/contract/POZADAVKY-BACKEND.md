@@ -67,6 +67,17 @@ Apple: pozor na skrytý e-mail (privaterelay), účet párovat i podle Apple ID.
 - **Domény**: česká a anglická verze běží na samostatných doménách (`PUBLIC_SITE_CS`, `PUBLIC_SITE_EN` při buildu), přihlášení a košík by měly fungovat na obou.
 >>>>>>> origin/main
 
+## 9. Přihlášení heslem a miminka (9. 12. 2026)
+
+David chce vedle kódu z e-mailu a sociálních účtů i klasické heslo. Passkey zatím ne.
+
+- `POST /auth/password` `{ email, password }` → host + session cookie. Chybná kombinace = 401, bez prozrazení, jestli e-mail existuje. Omezení pokusů (rate limit).
+- `POST /auth/register` `{ email, password }` → host + session. Heslo aspoň 10 znaků. Když e-mail už existuje (třeba z rezervace bez účtu), pošleme ověřovací odkaz místo chyby.
+- `POST /auth/password/reset` `{ email }` → e-mail s odkazem `…/ucet/prihlaseni/?reset=<token>` (platí 15 minut, jednorázový). Vždy 204.
+- `POST /auth/password/reset/confirm` `{ token, password }` → host + session.
+- `QuoteRequest.infants` a stejně u rezervace: miminka a batolata do 2 let, nepočítají se do `maxGuests`. Podle nich připravit postýlku (`Property.kids.cot`).
+- Mapa: CARTO od 12/2026 vyžaduje API klíč. Šablona teď používá OpenStreetMap; pro produkci klíčovaný podklad přes `PUBLIC_MAP_TILES` a `PUBLIC_MAP_ATTR` (MapTiler, Mapy.cz, CARTO).
+
 ## Co je dnes ukázkové
 Ceny, dostupnost a hodnocení (doplnky.json) a vše v bodech 1 až 5 a 8 (ukazkova-data.json).
 Nemovitosti, fotky a popisy jsou skutečné z produkčního katalogu fragmento.cz.

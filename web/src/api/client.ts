@@ -57,6 +57,17 @@ export const api = {
     if (live) { location.href = `${API}/auth/oauth/${provider}/start?redirect=${encodeURIComponent(zpet)}`; return; }
     mock.signInAs(mock.DEMO_EMAIL); location.href = zpet;
   },
+  /** Klasické heslo: přihlášení, registrace a obnova přes odkaz e-mailem (?reset=token) */
+  passwordLogin: (email: string, password: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/password", { email, password }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : Promise.resolve(mock.signInAs(email))),
+  register: (email: string, password: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/register", { email, password }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : Promise.resolve(mock.signInAs(email))),
+  requestPasswordReset: (email: string) => (live ? http("POST", "/auth/password/reset", { email }) : mock.requestMagicLink(email)),
+  resetPassword: (token: string, password: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/password/reset/confirm", { token, password }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : Promise.resolve(mock.signInAs(mock.DEMO_EMAIL))),
   requestMagicLink: (email: string) => (live ? http("POST", "/auth/magic-link", { email }) : mock.requestMagicLink(email)),
   // Odkaz z e-mailu vede na ucet/prihlaseni/?token=…; backend nastaví session cookie a vrátí hosta.
   verifyMagicLink: (expired = false): Promise<Guest> => (live
@@ -74,3 +85,4 @@ export const api = {
   tier: (): Promise<Tier | null> => (live ? http("GET", "/me/tier") : Promise.resolve(mock.currentTier())),
   documents: (): Promise<DocumentItem[]> => (live ? http("GET", "/me/documents") : Promise.resolve(mock.documentsSync())),
 };
+

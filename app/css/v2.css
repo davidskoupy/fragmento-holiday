@@ -1078,3 +1078,23 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
 .filtry.otevreno { z-index: 970; }
 .filtry-hlava h2:focus { outline: none; }
 .pr-mimi { font-size: var(--t2); color: var(--text-2); background: var(--bg-pas); border-radius: 12px; padding: 10px 12px; margin: 0; }
+/* Režim mapy: pevné rozložení mřížky, ať se mapa nepřesouvá pod výsledky */
+@media (min-width: 1040px) {
+  .vysledky.s-mapou { grid-template-rows: auto 1fr; }
+  .vysledky.s-mapou > * { grid-column: 1; }
+  .vysledky.s-mapou > .aktivni-filtry { grid-column: 1 / -1; grid-row: 1; }
+  .vysledky.s-mapou > .vysl-mapa { grid-column: 2; grid-row: 2 / span 4; align-self: start; }
+  .vysledky.s-mapou > .vysl-mrizka { grid-row: 2; }
+  .vysledky.s-mapou.je-prazdno > .vysl-prazdno { grid-row: 2; }
+  .vysledky.s-mapou.je-prazdno > .vysl-mrizka { grid-row: 3; }
+}
+
+/* Přihlášení: heslo */
+.heslo-hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.heslo-hlava .odkaz.maly { font-size: var(--t2); background: none; border: 0; padding: 0; cursor: pointer; color: var(--akcent); text-decoration: underline; text-underline-offset: 3px; font-family: inherit; }
+.heslo-vstup { position: relative; }
+.heslo-vstup .vstup { padding-right: 52px; width: 100%; }
+.heslo-oko { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--text-3); cursor: pointer; border-radius: 99px; }
+.heslo-oko[aria-pressed="true"] { color: var(--akcent); }
+.prihl [data-bez-hesla] { margin-top: 2px; }
+@media (min-width: 768px) { 
