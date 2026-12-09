@@ -5,7 +5,7 @@ import { cenaObe, L } from "../data/cena";
 // Cenu a termín doplní skript karty.ts podle zadání hledání (z API).
 import type { Property } from "../api/types";
 import { iconSvg } from "../data/icons";
-import { countryOf, CONTINENTS, proOf, proDuvod } from "../data/extras";
+import { countryOf, proOf, proDuvod } from "../data/extras";
 interface Props { p: Property; eager?: boolean; badge?: { cs: string; en: string } }
 const { p, eager = false, badge } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -14,7 +14,6 @@ const fotky = p.photos.slice(0, 4);
 const hodn = p.rating ? String(p.rating).replace(".", ",") : "";
 const hl = p.highlights;
 const zeme = countryOf(p.country);
-const kont = CONTINENTS[zeme.continent];
 const pro = proOf(p);
 const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, k)])));
 ---
@@ -33,7 +32,7 @@ const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, 
       <h3 class="k2-misto"><a href={u(`nemovitost/${p.slug}/`)} data-karta-odkaz><span data-en={p.place.en}>{p.place.cs}</span></a></h3>
       {hodn && <span class="k2-hodn" aria-label={`Hodnocení ${hodn} z 10`} data-en-label={`Rated ${p.rating} out of 10`}>★ {hodn}</span>}
     </div>
-    <p class="k2-zeme"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${p.country}`)}/></svg><span data-en={`${zeme.name.en}${kont ? " · " + kont.en : ""}`}>{`${zeme.name.cs}${kont ? " · " + kont.cs : ""}`}</span></p>
+    <p class="k2-zeme"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${p.country}`)}/></svg><span data-en={zeme.name.en}>{zeme.name.cs}</span></p>
     <p class="k2-nazev"><span data-en={p.name.en}>{p.name.cs}</span> · <span data-en={hl.en[0]}>{hl.cs[0]}</span></p>
     <p class="k2-duvod" data-pro-duvod hidden></p>
     <div class="k2-cena" data-kn-cena>

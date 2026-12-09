@@ -3,60 +3,106 @@ import { KONTAKT } from "../config/web";
 import Layout from "../layouts/Layout.astro";
 import ObsahNav from "../components/ObsahNav.astro";
 import KontaktOsoba from "../components/KontaktOsoba.astro";
+import Icon from "../components/Icon.astro";
+import { OSOBA } from "../data/nav";
+import { properties } from "../data/properties";
+import { LANG } from "../config/web";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
+const foto = properties.find((p) => p.photos.length > 2)?.photos[1] ?? properties[0].photos[0];
+const wa = `https://wa.me/${OSOBA.whatsapp}?text=${encodeURIComponent(LANG === "en" ? "Hello, I have a question." : "Dobrý den, mám dotaz.")}`;
+const waIkona = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>`;
+const situace = [
+  { i: "search", cs: "Vybírám pobyt", en: "I’m choosing a stay", tcs: "Dotaz k místu, termínu nebo ceně. Na detailu každého místa odpoví i průvodce.", ten: "A question about a place, dates or price. The guide on each property page answers too.", acs: "Napsat Lence", aen: "Message Lenka", href: wa, ext: true },
+  { i: "calendar", cs: "Mám rezervaci", en: "I have a booking", tcs: "Změnu termínu, hostů nebo storno najdete ve svém účtu u rezervace.", ten: "Change dates or guests, or cancel, in your account on the booking.", acs: "Moje rezervace", aen: "My bookings", href: u("ucet/") },
+  { i: "key", cs: "Jsem na pobytu", en: "I’m on my stay", tcs: "Něco nefunguje nebo potřebujete pomoc hned. V pokynech k příjezdu máte i kontakt na místě.", ten: "Something isn’t working or you need help now. Your arrival instructions include a local contact.", acs: "Zavolat hned", aen: "Call now", href: "tel:+420604827601", nal: true },
+  { i: "home", cs: "Spolupráce a majitelé", en: "Partners and owners", tcs: "Chcete u nás nabízet svou nemovitost nebo jste majitelem podílu.", ten: "You’d like to list your property with us or you own a share.", acs: "fragmento.cz", aen: "fragmento.cz", href: "https://www.fragmento.cz/", ext: true },
+];
+const dotazy = [
+  { cs: "Jak zrušit nebo změnit rezervaci", en: "How to cancel or change a booking", h: "pomoc/#storno" },
+  { cs: "Kdy a jak platím", en: "When and how I pay", h: "pomoc/#platba" },
+  { cs: "Kdy dostanu pokyny k příjezdu", en: "When I get arrival instructions", h: "pomoc/#pobyt" },
+  { cs: "Jak fungují body", en: "How points work", h: "pomoc/#body" },
+];
 ---
 <Layout title={{ cs: "Kontakt", en: "Contact" }} description={{ cs: "Telefon, e-mail a kontaktní formulář Fragmento Holiday.", en: "Phone, email and contact form for Fragmento Holiday." }} css={["obsah"]} js={["objevovani"]} active="kontakt">
 <main id="obsah">
 <ObsahNav aktivni="kontakt" />
-<section class="sekce" aria-labelledby="kontakt-h">
-  <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="kontakt-h" data-en="How to reach us">Jak se s námi spojit</h2></div></div>
-<div class="kontakt-osoba"><KontaktOsoba text={{ cs: "Jsem tu pro vás před rezervací i během pobytu. Nejrychleji mě zastihnete na WhatsAppu.", en: "I’m here for you before you book and during your stay. WhatsApp is the fastest way to reach me." }} /></div>
-<div class="kontakt-mrizka">
-      <article class="karta-info" aria-labelledby="k-tel">
-        <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-telefon")}/></svg>
-        <h2 class="h3" id="k-tel" data-en="Phone">Telefon</h2>
-        <p class="kontakt-cislo"><a href="tel:+420604827601" class="num">+420 604 827 601</a></p>
-      </article>
-      <article class="karta-info" aria-labelledby="k-mail">
-        <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-email")}/></svg>
-        <h2 class="h3" id="k-mail" data-en="Email">E-mail</h2>
-        <p class="kontakt-cislo"><a href="mailto:info@fragmento.cz">info@fragmento.cz</a></p>
-        <p><b data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</b></p>
-        <p data-en="We speak Czech and English. Emails get a reply on working days, usually by the next day.">Mluvíme česky a anglicky. Na e-maily odpovídáme v pracovní dny, obvykle do druhého dne.</p>
-      </article>
-      <article class="karta-info" aria-labelledby="k-fir">
-        <svg class="ico velke" aria-hidden="true"><use href={u("ikony.svg#i-standard")}/></svg>
-        <h2 class="h3" id="k-fir" data-en="Who is behind this">Kdo za tím stojí</h2>
-        <p class="kontakt-cislo" data-en="Fragmento">Fragmento</p>
-        <p data-en="FRAGMENTO SE, reg. no. 21956839, Okružní 433/1, Brno">FRAGMENTO SE, IČO 21956839, Okružní 433/1, Brno</p>
-        <p class="fine" data-en="Stays in properties that Fragmento selects and manages.">Pobyty v nemovitostech, které Fragmento vybírá a spravuje.</p>
-      </article>
-    </div><div style="margin-top:var(--m-6)"><div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><b data-en="Are you on a stay and need something?">Jste na pobytu a něco potřebujete?</b><p data-en="Call the number above. Your arrival instructions also include a local contact.">Zavolejte na číslo výše. V pokynech k příjezdu máte i kontakt na místě.</p></div></div>
+<section class="sekce k3-hero" aria-labelledby="kontakt-h">
+  <div class="wrap k3-hero-mrizka">
+    <div>
+      <p class="k3-stav" data-k3-stav><i aria-hidden="true"></i><span data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</span></p>
+      <div class="k3-osoba-mobil"><img src={u(OSOBA.foto)} alt="" width="240" height="240"><span><b>{OSOBA.jmeno}</b><small data-en={OSOBA.role.en}>{OSOBA.role.cs}</small></span></div>
+      <h1 class="k3-h1" id="kontakt-h" data-en="Message me, I’m happy to help">Napište mi, ráda poradím</h1>
+      <p class="k3-perex" data-en="I’ll help you choose a place, check dates that aren’t in the calendar and I’m here for you during your stay too. WhatsApp is the fastest way to reach me.">Pomůžu vybrat místo, zjistím termín, který v kalendáři nevidíte, a jsem tu pro vás i během pobytu. Nejrychleji mě zastihnete na WhatsAppu.</p>
+      <div class="k3-akce">
+        <a class="k3-wa" href={wa} target="_blank" rel="noopener"><Fragment set:html={waIkona} /><span data-en="Message on WhatsApp">Napsat na WhatsApp</span></a>
+        <a href={KONTAKT.telHref}><Icon n="phone" s={18} /><span>{KONTAKT.tel}</span></a>
+        <a href={`mailto:${KONTAKT.email}`}><Icon n="mail" s={18} /><span>{KONTAKT.email}</span></a>
+      </div>
+      <p class="k3-pozn" data-en="We speak Czech and English. Emails get a reply on working days, usually by the next day.">Mluvíme česky a anglicky. Na e-maily odpovídáme v pracovní dny, obvykle do druhého dne.</p>
+    </div>
+    <div class="k3-foto" style={`background-image:url('${foto}')`}>
+      <div class="k3-karta"><img src={u(OSOBA.foto)} alt="" width="240" height="240"><span><b>{OSOBA.jmeno}</b><small data-en="Your contact person · Fragmento Holiday">Vaše kontaktní osoba · Fragmento Holiday</small></span></div>
+    </div>
   </div>
-</section><section class="sekce pas" aria-labelledby="form-h">
+</section>
+<section class="k3-situace" aria-labelledby="sit-h">
   <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="form-h" data-en="Write to us">Napište nám</h2></div></div>
-<div class="proza"><form class="kontakt-form" action="#" novalidate>
-        <div class="pole"><label for="f-jmeno"><span data-en="Full name">Jméno a příjmení</span></label><input id="f-jmeno" class="vstup" autocomplete="name" required></div>
+    <h2 class="h3 k3-h2" id="sit-h" data-en="What do you need help with?">S čím potřebujete pomoct?</h2>
+    <ul class="k3-sit">{situace.map((x) => <li class:list={[{ "k3-nal": x.nal }]}><a href={x.href} target={x.ext ? "_blank" : undefined} rel={x.ext ? "noopener" : undefined}>
+      <span class="k3-ik"><Icon n={x.i} s={20} /></span>
+      <span class="k3-sit-text"><b data-en={x.en}>{x.cs}</b><small data-en={x.ten}>{x.tcs}</small><span class="k3-odkaz" data-en={x.aen}>{x.acs}</span></span>
+      <Icon n="chevron" s={18} />
+    </a></li>)}</ul>
+  </div>
+</section>
+<section class="sekce k3-dolni" aria-labelledby="form-h">
+  <div class="wrap k3-dolni-mrizka">
+    <form class="k3-form" action="#" novalidate>
+      <h2 class="h3 k3-h2" id="form-h" data-en="Or write to us here">Nebo nám napište sem</h2>
+      <fieldset class="k3-tema"><legend class="sr" data-en="What it is about">O čem píšete</legend>
+        <label><input type="radio" name="tema" value="pobyt" checked><span data-en="Question about a stay">Dotaz k pobytu</span></label>
+        <label><input type="radio" name="tema" value="rezervace"><span data-en="My booking">Moje rezervace</span></label>
+        <label><input type="radio" name="tema" value="platba"><span data-en="Payment and invoice">Platba a faktura</span></label>
+        <label><input type="radio" name="tema" value="jine"><span data-en="Something else">Něco jiného</span></label>
+      </fieldset>
+      <div class="k3-2">
+        <div class="pole"><label for="f-jmeno"><span data-en="Name">Jméno</span></label><input id="f-jmeno" class="vstup" autocomplete="name" required></div>
         <div class="pole"><label for="f-mail"><span data-en="Email">E-mail</span></label><input id="f-mail" class="vstup" type="email" autocomplete="email" inputmode="email" required></div>
-        <div class="pole"><label for="f-rez"><span data-en="Booking number">Číslo rezervace</span> <span class="nepovinne"><span data-en="(optional)">(nepovinné)</span></span></label><input id="f-rez" class="vstup" autocomplete="off"></div>
-        <div class="pole"><label for="f-tema"><span data-en="What it is about">O čem píšete</span></label>
-          <select id="f-tema" class="vstup">
-            <option data-en="Booking">Rezervace</option><option data-en="Payment">Platba</option><option data-en="Points">Body</option><option data-en="Something else">Jiné</option>
-          </select></div>
-        <div class="pole siroke"><label for="f-zprava"><span data-en="Message">Zpráva</span></label><textarea id="f-zprava" class="vstup" rows="5" required></textarea></div>
-        <p class="fine siroke"><span data-en="We use your details only to reply to your message.">Údaje použijeme jen k odpovědi na vaši zprávu.</span></p>
-        <div class="hlaska ok siroke" role="status" data-odeslano hidden><b data-en="Thank you, we’ve got your message">Děkujeme, zprávu máme</b><p data-en="We’ll reply by email on the next working day at the latest.">Odpovíme e-mailem nejpozději další pracovní den.</p></div>
-        <div class="siroke"><button class="btn" type="submit" data-en="Send message">Odeslat zprávu</button></div>
-      </form></div>
+      </div>
+      <div class="pole" data-k3-rez hidden><label for="f-rez"><span data-en="Booking number">Číslo rezervace</span></label><input id="f-rez" class="vstup" autocomplete="off"></div>
+      <div class="pole"><label for="f-zprava"><span data-en="Message">Zpráva</span></label><textarea id="f-zprava" class="vstup" rows="4" required></textarea></div>
+      <p class="fine"><span data-en="We use your details only to reply to your message.">Údaje použijeme jen k odpovědi na vaši zprávu.</span></p>
+      <div class="hlaska ok" role="status" data-odeslano hidden><b data-en="Thank you, we’ve got your message">Děkujeme, zprávu máme</b><p data-en="We’ll reply by email on the next working day at the latest.">Odpovíme e-mailem nejpozději další pracovní den.</p></div>
+      <div><button class="btn" type="submit" data-en="Send message">Odeslat zprávu</button></div>
+    </form>
+    <div class="k3-bok">
+      <nav class="k3-faq" aria-labelledby="k3-faq-h"><h2 class="h4" id="k3-faq-h" data-en="People often ask">Lidé se nejčastěji ptají</h2>
+        <ul>{dotazy.map((d) => <li><a href={u(d.h)}><span data-en={d.en}>{d.cs}</span><Icon n="chevron" s={16} /></a></li>)}</ul>
+        <a class="odkaz" href={u("pomoc/")} data-en="All questions">Všechny dotazy</a>
+      </nav>
+      <p class="k3-firma"><b>FRAGMENTO SE</b> · <span data-en="reg. no.">IČO</span> 21956839<br>Okružní 433/1, Brno<br><span data-en="Stays in properties that Fragmento selects and manages.">Pobyty v nemovitostech, které Fragmento vybírá a spravuje.</span></p>
+    </div>
   </div>
 </section>
 <ObsahNav aktivni="kontakt" misto="dole" />
 </main>
 <script>
-  // Formuláře na obsahových stránkách: bez backendu jen ukážou potvrzení
-  document.querySelectorAll<HTMLFormElement>("main form").forEach((f) => f.addEventListener("submit", (e) => { e.preventDefault(); const s = f.querySelector<HTMLElement>("[data-odeslano]"); if (s) s.hidden = false; }));
+  // Formulář: bez backendu jen potvrzení; číslo rezervace jen u tématu rezervace
+  const f = document.querySelector<HTMLFormElement>(".k3-form");
+  if (f) {
+    const rez = f.querySelector<HTMLElement>("[data-k3-rez]")!;
+    f.querySelectorAll<HTMLInputElement>("input[name=tema]").forEach((r) => r.addEventListener("change", () => { rez.hidden = r.value !== "rezervace" || !r.checked; }));
+    f.addEventListener("submit", (e) => { e.preventDefault(); f.querySelector<HTMLElement>("[data-odeslano]")!.hidden = false; });
+  }
+  // Stav podle pracovní doby (Po–Pá 9–18, Praha)
+  const stav = document.querySelector<HTMLElement>("[data-k3-stav]");
+  if (stav) {
+    const cast = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Prague", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const h = Number(cast.hour), prac = !["Sat", "Sun"].includes(cast.weekday) && h >= 9 && h < 18;
+    const en = document.documentElement.lang === "en";
+    if (prac) { stav.classList.add("k3-ted"); stav.querySelector("span")!.textContent = en ? "We’re here now, Mon–Fri 9 am–6 pm" : "Teď jsme tu, Po–Pá 9–18"; }
+  }
 </script>
 </Layout>

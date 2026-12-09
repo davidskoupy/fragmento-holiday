@@ -1,10 +1,10 @@
 ---
 // Přímý kontakt na Lenku: fotka, jméno, WhatsApp, telefon, e-mail.
-// varianta: "karta" (detail, kontakt), "tmava" (megamenu Pomoc), "radek" (mobilní menu)
+// varianta: "karta" (kontakt), "tmava" (megamenu Pomoc), "radek" (mobilní menu), "panel" (pod rezervací na detailu)
 import Icon from "./Icon.astro";
 import { KONTAKT, OSOBA } from "../data/nav";
 import { LANG } from "../config/web";
-interface Props { varianta?: "karta" | "tmava" | "radek"; nadpis?: { cs: string; en: string }; text?: { cs: string; en: string }; zprava?: { cs: string; en: string } }
+interface Props { varianta?: "karta" | "tmava" | "radek" | "panel"; nadpis?: { cs: string; en: string }; text?: { cs: string; en: string }; zprava?: { cs: string; en: string } }
 const { varianta = "karta", nadpis, text, zprava = { cs: "Dobrý den, mám dotaz k pobytu.", en: "Hello, I have a question about a stay." } } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const wa = `https://wa.me/${OSOBA.whatsapp}?text=${encodeURIComponent(zprava[LANG])}`;

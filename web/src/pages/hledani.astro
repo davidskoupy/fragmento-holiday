@@ -16,7 +16,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   <div class="hledani-hlava">
     <button type="button" class="souhrn" data-otevri="hledat" aria-haspopup="dialog" aria-label="Upravit hledání" data-en-label="Edit search"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><b><span data-hl-souhrn-kam>Kdekoli</span> · <span data-hl-souhrn-kdy>Přidat termín</span></b><small data-hl-souhrn-kdo>2 hosté</small></span><i><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg></i></button>
     <div class="nastroje">
-      <p class="pocet-vysl" aria-live="polite"><b data-pocet-vysl>{properties.length}</b> <span data-pocet-slovo>nemovitostí volných</span> <span data-termin-slovo data-en="on your dates">ve vašem termínu</span></p>
+      <p class="pocet-vysl" aria-live="polite"><b data-pocet-vysl>{properties.length}</b> <span data-pocet-slovo>nemovitostí volných</span> <span data-termin-slovo data-en="on your dates">ve vašem termínu</span><span class="pocet-prima" data-en=" · All prices are direct, no platform commission"> · Všechny ceny jsou přímé, bez provize platformám</span></p>
       <button type="button" class="btn-filtry" data-filtry="otevrit" aria-controls="filtry"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg><span data-en="Filters">Filtry</span><span class="odznak" aria-label="aktivní" data-en-label="active"></span></button>
       <div class="pohled-prepinac" role="group" aria-label="Zobrazení" data-en-label="View">
         <button type="button" data-pohled="seznam" aria-pressed="true"><Icon n="list" s={18} /><span data-en="List">Seznam</span></button>
@@ -30,15 +30,28 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     <aside id="filtry" class="filtry" aria-labelledby="filtry-h">
       <div class="filtry-hlava"><h2 id="filtry-h" tabindex="-1" data-en="Filters">Filtry</h2><button type="button" class="ikona-btn" data-filtry="zavrit" aria-label="Zavřít filtry" data-en-label="Close filters"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
       <div class="filtry-telo">
-        <fieldset class="filtr"><legend data-en="Who’s travelling">S kým jedete</legend><div class="chiprow">
+        <details class="filtr-sbal" open data-sbal="pro"><summary><span data-en="Who’s travelling">S kým jedete</span><small data-souhrn></small></summary>
+        <fieldset class="filtr"><legend class="sr" data-en="Who’s travelling">S kým jedete</legend><div class="chiprow">
           {PRO.map((g) => <button type="button" class="chip" aria-pressed="false" data-f-pro={g.key}><Fragment set:html={iconSvg(g.icon, 18, 1.7, "ico")} /><span data-en={g.label.en}>{g.label.cs}</span> <span class="pocet">{proCount(g.key)}</span></button>)}
-        </div></fieldset>
-        <fieldset class="filtr"><legend data-en="Destination">Kam</legend>
-          {continentsInUse().map(([ck, cv]) => <div class="filtr-skupina"><p class="filtr-pod" data-en={cv.en}>{cv.cs}</p><div class="chiprow">
+        </div></fieldset></details>
+        <details class="filtr-sbal" open data-sbal="kam"><summary><span data-en="Destination">Kam</span><small data-souhrn></small></summary>
+        <fieldset class="filtr"><legend class="sr" data-en="Destination">Kam</legend>
+          {continentsInUse().map(([ck, cv]) => { const zeme = Object.entries(countries).filter(([k]) => countryOf(k).continent === ck); return <details class="filtr-kont" data-kont={ck}><summary><span data-en={cv.en}>{cv.cs}</span><small data-en={`${zeme.length} ${zeme.length === 1 ? "country" : "countries"}`}>{`${zeme.length} ${zeme.length === 1 ? "země" : zeme.length < 5 ? "země" : "zemí"}`}</small></summary><div class="chiprow">
             {Object.entries(countries).filter(([k]) => countryOf(k).continent === ck).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-zeme={k}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={v.en}>{v.cs}</span> <span class="pocet">{properties.filter((p) => p.country === k).length}</span></button>)}
-          </div></div>)}
-        </fieldset>
-        <fieldset class="filtr"><legend data-en="Guests">Hosté</legend>
+          </div></details>; })}
+        </fieldset></details>
+        <details class="filtr-sbal" open data-sbal="cena"><summary><span data-en="Total price for the stay">Cena za pobyt</span><small data-souhrn></small></summary>
+        <fieldset class="filtr"><legend class="sr" data-en="Total price for the stay">Celková cena za pobyt</legend>
+          <div class="cena-graf" data-cena-graf aria-hidden="true"></div>
+          <div class="dvoj-rozsah"><input type="range" data-r-od aria-label="Cena od" data-en-label="Price from"><input type="range" data-r-do aria-label="Cena do" data-en-label="Price to"></div>
+          <div class="cena-rozsah">
+            <div class="pole"><label for="cena-od"><span data-en="From">Od</span> (<span class="m-czk">Kč</span><span class="m-eur">€</span>)</label><input id="cena-od" class="vstup" inputmode="numeric" placeholder="0"></div>
+            <div class="pole"><label for="cena-do"><span data-en="To">Do</span> (<span class="m-czk">Kč</span><span class="m-eur">€</span>)</label><input id="cena-do" class="vstup" inputmode="numeric" placeholder="—"></div>
+          </div>
+          <p class="fine" data-en="Price for the whole stay including cleaning.">Cena za celý pobyt včetně úklidu.</p>
+        </fieldset></details>
+        <details class="filtr-sbal" data-sbal="hoste"><summary><span data-en="Guests">Hosté</span><small data-souhrn></small></summary>
+        <fieldset class="filtr"><legend class="sr" data-en="Guests">Hosté</legend>
           <div class="pocitadlo" data-min="1" data-max="12" role="group" aria-labelledby="f-dosp" data-f-dosp>
             <div class="pocitadlo-popis"><b id="f-dosp" data-en="Adults">Dospělí</b></div>
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
@@ -47,17 +60,11 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
             <div class="pocitadlo-popis"><b id="f-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
           </div>
-        </fieldset>
-        <fieldset class="filtr"><legend data-en="Amenities">Vybavení</legend><div class="chiprow">
+        </fieldset></details>
+        <details class="filtr-sbal" data-sbal="vyb"><summary><span data-en="Amenities">Vybavení</span><small data-souhrn></small></summary>
+        <fieldset class="filtr"><legend class="sr" data-en="Amenities">Vybavení</legend><div class="chiprow">
           {Object.entries(amenityNames).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-vyb={k}><svg class="ico" aria-hidden="true"><use href={u(`ikony.svg#${ikonaVyb[k]}`)}/></svg><span data-en={v.en}>{v.cs}</span></button>)}
-        </div></fieldset>
-        <fieldset class="filtr"><legend data-en="Total price for the stay">Celková cena za pobyt</legend>
-          <div class="cena-rozsah">
-            <div class="pole"><label for="cena-od"><span data-en="From">Od</span> (<span class="m-czk">Kč</span><span class="m-eur">€</span>)</label><input id="cena-od" class="vstup" inputmode="numeric" placeholder="0"></div>
-            <div class="pole"><label for="cena-do"><span data-en="To">Do</span> (<span class="m-czk">Kč</span><span class="m-eur">€</span>)</label><input id="cena-do" class="vstup" inputmode="numeric" placeholder="5000"></div>
-          </div>
-          <p class="fine" data-en="Price for the whole stay including cleaning.">Cena za celý pobyt včetně úklidu.</p>
-        </fieldset>
+        </div></fieldset></details>
       </div>
       <div class="filtry-pata">
         <button class="odkaz" type="button" data-vymazat data-en="Clear filters">Vymazat filtry</button>
@@ -66,11 +73,15 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     </aside>
 
     <div class="vysledky">
-      <div class="pro-aktivni" data-pro-aktivni hidden></div>
+      <div class="aktivni-filtry" data-pro-aktivni hidden></div>
       <div class="vysl-mrizka">
         {properties.map((p, i) => <PropertyCard p={p} eager={i < 3} />)}
       </div>
-      <div class="vysl-mapa" data-mapa-box hidden><div class="vysl-mapa-plocha" data-mapa role="application" aria-label="Mapa nemovitostí" data-en-label="Map of properties"></div></div>
+      <div class="vysl-mapa" data-mapa-box hidden>
+        <div class="vysl-mapa-plocha" data-mapa role="application" aria-label="Mapa nemovitostí" data-en-label="Map of properties"></div>
+        <label class="mapa-posun"><input type="checkbox" data-mapa-posun><span data-en="Search as I move the map">Hledat při posunu mapy</span></label>
+        <div class="mapa-pas" data-mapa-pas></div>
+      </div>
       <div class="vysl-prazdno hlaska info" role="status"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><b data-en="Nothing is free with these filters.">S těmito filtry nemáme nic volného.</b><p data-en="Try removing an amenity or country, or change your dates.">Zkuste ubrat vybavení nebo zemi, případně změnit termín.</p><div class="akce"><button class="btn ghost" type="button" data-vymazat data-en="Clear filters">Vymazat filtry</button> <button class="btn ghost" type="button" data-otevri="hledat" data-en="Change dates">Změnit termín</button></div></div>
     </div>
   </div>
@@ -81,7 +92,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   import { vyplnKarty, teckyKaret } from "../scripts/karty";
   import type { MapaVysledku } from "../scripts/mapa";
   import { nactiHledani, ulozHledani } from "../scripts/hledani-stav";
-  import { $, $$, en } from "../scripts/ui";
+  import { $, $$, en, cenaText } from "../scripts/ui";
   import { PRO } from "../data/extras";
   import { iconSvg } from "../data/icons";
 
@@ -114,6 +125,80 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   predel.className = "vysl-predel"; predel.setAttribute("role", "separator");
   const predelText = () => (predel.innerHTML = `<b>${en() ? "Booked on your dates" : "Ve vašem termínu obsazené"}</b><span>${en() ? "Free on other dates, see the nearest one on each card" : "Volné v jiném termínu, nejbližší najdete na kartě"}</span>`);
   predelText(); document.addEventListener("fh:jazyk", predelText);
+  // Země: kontinent se rozbalí, když je v něm něco zvolené
+  $$<HTMLDetailsElement>(".filtr-kont", filtry).forEach((d) => { if ($("[aria-pressed='true']", d)) d.open = true; });
+  if (vybQ.length) $<HTMLDetailsElement>('[data-sbal="vyb"]', filtry)!.open = true;
+
+  // Cena: graf rozložení a posuvník od–do
+  const graf = $("[data-cena-graf]", filtry)!;
+  const rOd = $<HTMLInputElement>("[data-r-od]", filtry)!, rDo = $<HTMLInputElement>("[data-r-do]", filtry)!;
+  const iOd = $<HTMLInputElement>("#cena-od")!, iDo = $<HTMLInputElement>("#cena-do")!;
+  let cMin = 0, cMax = 0, kosu: number[] = [];
+  const KOSE = 14;
+  function postavGraf() {
+    const ceny = karty.map((k) => Number(k.dataset.cena || 0)).filter(Boolean);
+    if (!ceny.length) { graf.innerHTML = ""; return; }
+    const krok = (cMaxRaw: number) => (cMaxRaw > 20000 ? 1000 : cMaxRaw > 2000 ? 100 : 10);
+    const mx = Math.max(...ceny), mn = Math.min(...ceny), st = krok(mx);
+    cMin = Math.floor(mn / st) * st; cMax = Math.ceil(mx / st) * st;
+    kosu = Array(KOSE).fill(0);
+    ceny.forEach((c) => kosu[Math.min(KOSE - 1, Math.floor(((c - cMin) / (cMax - cMin || 1)) * KOSE))]++);
+    const top = Math.max(...kosu);
+    graf.innerHTML = kosu.map((n) => `<i style="height:${n ? 18 + (n / top) * 82 : 6}%"></i>`).join("");
+    [rOd, rDo].forEach((r) => { r.min = String(cMin); r.max = String(cMax); r.step = String(st); });
+    syncRozsah();
+  }
+  function syncRozsah() {
+    const od = Number(iOd.value.replace(/\D/g, "")) || cMin, doo = Number(iDo.value.replace(/\D/g, "")) || cMax;
+    rOd.value = String(od); rDo.value = String(doo);
+    const pct = (v: number) => ((v - cMin) / (cMax - cMin || 1)) * 100;
+    rOd.parentElement!.style.setProperty("--od", pct(od) + "%"); rOd.parentElement!.style.setProperty("--do", pct(doo) + "%");
+  }
+  function zvyrazniGraf(od: number, doo: number) {
+    [...graf.children].forEach((b, i) => { const s1 = cMin + ((cMax - cMin) / KOSE) * i, s2 = s1 + (cMax - cMin) / KOSE; b.classList.toggle("in", s2 >= od && s1 <= doo); });
+  }
+  const zRozsahu = (ktery: "od" | "do") => {
+    let od = Number(rOd.value), doo = Number(rDo.value);
+    if (od > doo) { if (ktery === "od") od = doo; else doo = od; rOd.value = String(od); rDo.value = String(doo); }
+    iOd.value = od > cMin ? String(od) : ""; iDo.value = doo < cMax ? String(doo) : "";
+    syncRozsah(); filtruj();
+  };
+  rOd.addEventListener("input", () => zRozsahu("od")); rDo.addEventListener("input", () => zRozsahu("do"));
+
+  // Mapa: hledání při posunu, zvýraznění karty, pás karet na mobilu
+  let posunSlugy: Set<string> | null = null;
+  const pas = $("[data-mapa-pas]")!;
+  function naplnPas() {
+    if (!document.body.classList.contains("pohled-mapa")) return;
+    pas.innerHTML = karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")).map((k) => {
+      const odkaz = k.querySelector<HTMLAnchorElement>("[data-karta-odkaz]")!.href;
+      const img = k.querySelector("img")!.getAttribute("src");
+      const misto = k.querySelector(".k2-misto")!.textContent!.trim();
+      const hodn = k.querySelector(".k2-hodn")?.textContent ?? "";
+      const cenaH = k.querySelector(".k2-castka b")?.outerHTML ?? "";
+      const typ = k.querySelector(".k2-nazev span")?.textContent ?? "";
+      return `<a class="mp-karta" href="${odkaz}" data-mp="${k.dataset.slug}"><img src="${img}" alt="" loading="lazy"><span><b>${misto}</b><small>${hodn ? hodn + " · " : ""}${typ}</small><em>${cenaH}</em></span></a>`;
+    }).join("");
+  }
+  let pasTimer = 0;
+  pas.addEventListener("scroll", () => {
+    clearTimeout(pasTimer);
+    pasTimer = window.setTimeout(() => {
+      const r = pas.getBoundingClientRect();
+      const k = [...pas.children].find((c) => c.getBoundingClientRect().left >= r.left - 10) as HTMLElement | undefined;
+      if (k) mapa?.ukaz(k.dataset.mp!);
+    }, 120);
+  }, { passive: true });
+  karty.forEach((k) => {
+    k.addEventListener("mouseenter", () => mapa?.zvyrazni(k.dataset.slug!));
+    k.addEventListener("mouseleave", () => mapa?.zvyrazni(null));
+  });
+  $<HTMLInputElement>("[data-mapa-posun]")!.addEventListener("change", (e) => {
+    const on = (e.target as HTMLInputElement).checked;
+    if (!on) { posunSlugy = null; mapa?.posun(null); filtruj(); return; }
+    mapa?.posun((sl) => { posunSlugy = sl; filtruj(); });
+  });
+
   function filtruj() {
     const zeme = $$("[data-f-zeme][aria-pressed='true']", filtry).map((b) => b.dataset.fZeme!);
     const vyb = $$("[data-f-vyb][aria-pressed='true']", filtry).map((b) => b.dataset.fVyb!);
@@ -128,7 +213,8 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
         vyb.every((v) => k.dataset.vyb!.split(" ").includes(v)) &&
         (!pro || k.dataset.pro!.split(" ").includes(pro)) &&
         hoste <= Number(k.dataset.hoste) &&
-        cena >= od && cena <= doo;
+        cena >= od && cena <= doo &&
+        (!posunSlugy || posunSlugy.has(k.dataset.slug!));
       const volna = (volne.get(k.dataset.slug!) ?? true) && !!k.dataset.cena;
       // obsazené v termínu ukážeme až na konci, jen bez cenového filtru
       k.hidden = !(ok && (volna || (!od && doo === Infinity))); if (ok && volna) n++;
@@ -142,12 +228,29 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
       st.hidden = du.hidden = !d;
       if (d && pro) { st.innerHTML = PRO_NAZEV[pro][2] + (en() ? PRO_NAZEV[pro][1] : PRO_NAZEV[pro][0]); du.textContent = en() ? d.en : d.cs; }
     });
-    proAkt.hidden = !pro;
-    if (pro) proAkt.innerHTML = `<button type="button" class="pro-pill" data-pro-zrusit aria-label="${en() ? "Remove" : "Zrušit"}">${PRO_NAZEV[pro][2]}<span>${en() ? PRO_NAZEV[pro][1] : PRO_NAZEV[pro][0]}</span><b aria-hidden="true">✕</b></button>`;
+    // aktivní filtry jako štítky nad výsledky
+    const stitky: string[] = [];
+    const stitek = (klic: string, html: string) => stitky.push(`<button type="button" class="af-stitek" data-zrus="${klic}" aria-label="${en() ? "Remove filter" : "Zrušit filtr"}: ${html.replace(/<[^>]+>/g, "")}">${html}<b aria-hidden="true">✕</b></button>`);
+    const nazev = (b: HTMLElement) => b.querySelector("span[data-en]")?.textContent ?? "";
+    if (pro) stitek(`pro:${pro}`, PRO_NAZEV[pro][2] + `<span>${en() ? PRO_NAZEV[pro][1] : PRO_NAZEV[pro][0]}</span>`);
+    $$("[data-f-zeme][aria-pressed='true']", filtry).forEach((b) => stitek(`zeme:${b.dataset.fZeme}`, `<span>${nazev(b)}</span>`));
+    $$("[data-f-vyb][aria-pressed='true']", filtry).forEach((b) => stitek(`vyb:${b.dataset.fVyb}`, `<span>${nazev(b)}</span>`));
+    if (od || doo !== Infinity) stitek("cena", `<span>${od && doo !== Infinity ? `${cenaText(od)} – ${cenaText(doo)}` : od ? `${en() ? "From" : "Od"} ${cenaText(od)}` : `${en() ? "Up to" : "Do"} ${cenaText(doo)}`}</span>`);
+    if (posunSlugy) stitek("mapa", `<span>${en() ? "In map area" : "Ve výřezu mapy"}</span>`);
+    proAkt.hidden = !stitky.length;
+    proAkt.innerHTML = stitky.join("") + (stitky.length > 1 ? `<button type="button" class="af-vse" data-zrus="vse">${en() ? "Clear all" : "Zrušit vše"}</button>` : "");
+    // souhrny ve sbalených skupinách
+    const souhrn = (k: string, t: string) => { const el = $(`[data-sbal="${k}"] [data-souhrn]`, filtry); if (el) el.textContent = t; };
+    souhrn("pro", pro ? (en() ? PRO_NAZEV[pro][1] : PRO_NAZEV[pro][0]) : "");
+    souhrn("kam", zeme.length === 1 ? nazev($(`[data-f-zeme="${zeme[0]}"]`, filtry)!) : zeme.length ? String(zeme.length) : "");
+    souhrn("vyb", vyb.length ? String(vyb.length) : "");
+    souhrn("cena", od || doo !== Infinity ? (doo !== Infinity ? `${en() ? "up to" : "do"} ${cenaText(doo)}` : `${en() ? "from" : "od"} ${cenaText(od)}`) : "");
+    souhrn("hoste", String(hoste));
+    zvyrazniGraf(od, doo);
     h.pro = pro;
     const q = new URLSearchParams(location.search); if (pro) q.set("pro", pro); else q.delete("pro");
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
-    const aktivni = zeme.length + vyb.length + (pro ? 1 : 0);
+    const aktivni = zeme.length + vyb.length + (pro ? 1 : 0) + (od || doo !== Infinity ? 1 : 0);
     $$(".btn-filtry .odznak").forEach((el) => (el.textContent = aktivni ? String(aktivni) : ""));
     $(".vysledky")!.classList.toggle("je-prazdno", n === 0);
     // řazení
@@ -161,13 +264,15 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     // termín v textu
     const ts = $("[data-termin-slovo]")!;
     ts.hidden = !(h.od && h.do);
-    mapa?.obnov(karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")));
+    if (!posunSlugy) mapa?.obnov(karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")));
+    naplnPas();
     // zapamatovat zadání
     ulozHledani({ ...h, pro, zeme, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) });
   }
 
   async function obnov() {
     volne = await vyplnKarty({ ...h, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) }, karty);
+    postavGraf();
     filtruj();
   }
   filtry.addEventListener("click", (e) => {
@@ -175,12 +280,23 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     if (t.closest(".chip")) setTimeout(filtruj, 0);
     if (t.closest("[data-pocet]")) setTimeout(obnov, 0);
   });
-  $$("#cena-od, #cena-do").forEach((i) => i.addEventListener("input", filtruj));
-  proAkt.addEventListener("click", (e) => { if (!(e.target as HTMLElement).closest("[data-pro-zrusit]")) return; $$("[data-f-pro]", filtry).forEach((x) => x.setAttribute("aria-pressed", "false")); filtruj(); });
+  $$("#cena-od, #cena-do").forEach((i) => i.addEventListener("input", () => { syncRozsah(); filtruj(); }));
+  proAkt.addEventListener("click", (e) => {
+    const z = (e.target as HTMLElement).closest<HTMLElement>("[data-zrus]")?.dataset.zrus; if (!z) return;
+    const [typ, hod] = z.split(":");
+    if (typ === "vse") { $$("[data-vymazat]")[0].click(); return; }
+    if (typ === "pro") $$("[data-f-pro]", filtry).forEach((x) => x.setAttribute("aria-pressed", "false"));
+    if (typ === "zeme") $(`[data-f-zeme="${hod}"]`, filtry)?.setAttribute("aria-pressed", "false");
+    if (typ === "vyb") $(`[data-f-vyb="${hod}"]`, filtry)?.setAttribute("aria-pressed", "false");
+    if (typ === "cena") { $<HTMLInputElement>("#cena-od")!.value = ""; $<HTMLInputElement>("#cena-do")!.value = ""; syncRozsah(); }
+    if (typ === "mapa") { $<HTMLInputElement>("[data-mapa-posun]")!.checked = false; posunSlugy = null; mapa?.posun(null); }
+    filtruj();
+  });
   $("#razeni")!.addEventListener("change", filtruj);
   $$("[data-vymazat]").forEach((b) => b.addEventListener("click", () => {
     $$(".chip[aria-pressed='true']", filtry).forEach((c) => c.setAttribute("aria-pressed", "false"));
     $<HTMLInputElement>("#cena-od")!.value = ""; $<HTMLInputElement>("#cena-do")!.value = "";
+    syncRozsah();
     filtruj();
   }));
   document.addEventListener("fh:jazyk", () => obnov());
@@ -197,15 +313,19 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     const q = new URLSearchParams(location.search); if (v === "mapa") q.set("pohled", "mapa"); else q.delete("pohled");
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
     if (v === "mapa") {
+      const hl = document.querySelector("header");
+      document.documentElement.style.setProperty("--hl-mapa", Math.max(0, hl ? hl.getBoundingClientRect().bottom : 60) + "px");
       if (!mapa) {
         const { mapaVysledku } = await import("../scripts/mapa");
         mapa = mapaVysledku($("[data-mapa]")!, (slug) => {
           karty.forEach((k) => k.classList.toggle("je-vybrana", k.dataset.slug === slug));
-          karty.find((k) => k.dataset.slug === slug)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (window.matchMedia("(min-width: 1040px)").matches) karty.find((k) => k.dataset.slug === slug)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          else { const c = pas.querySelector<HTMLElement>(`[data-mp="${slug}"]`); if (c) pas.scrollTo({ left: c.offsetLeft - 14, behavior: "smooth" }); }
         });
       }
+      naplnPas();
       mapa.zmen(); mapa.obnov(karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")));
-    }
+    } else if (posunSlugy) { $<HTMLInputElement>("[data-mapa-posun]")!.checked = false; posunSlugy = null; mapa?.posun(null); filtruj(); }
   }
   $$("[data-pohled]").forEach((b) => b.addEventListener("click", () => pohled(b.dataset.pohled as "seznam" | "mapa")));
   $("[data-pohled-mobil]")!.addEventListener("click", () => pohled(document.body.classList.contains("pohled-mapa") ? "seznam" : "mapa"));
