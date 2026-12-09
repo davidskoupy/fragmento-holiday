@@ -14,5 +14,6 @@ const taby = [
 <script>
   // Účet je jen pro přihlášené: jinak na přihlášení
   import { api } from "../api/client";
-  if (!api.session()) location.replace(import.meta.env.BASE_URL.replace(/\/?$/, "/") + "ucet/prihlaseni/");
+  import { url } from "../scripts/ui";
+  if (!api.session()) location.replace(url("ucet/prihlaseni/"));
 </script>

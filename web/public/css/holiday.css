@@ -59,17 +59,6 @@ html[data-faze="2"] [data-phase="1-only"] { display: none !important; }
 .lockup.tmavy .lk-tmave { display: block; }
 .lockup.tmavy .lk-linka { background: var(--tm-linka-4); }
 .lockup.na-fotce { filter: drop-shadow(0 1px 2px rgb(var(--zavoj-hluboky) / .55)) drop-shadow(0 0 12px rgb(var(--zavoj-hluboky) / .35)); }
-/* V tmavém režimu se na ploše stránky použije světlá varianta loga. */
-:root[data-theme="dark"] .lockup.auto { color: var(--tm-1); }
-:root[data-theme="dark"] .lockup.auto .lk-svetle { display: none; }
-:root[data-theme="dark"] .lockup.auto .lk-tmave { display: block; }
-:root[data-theme="dark"] .lockup.auto .lk-linka { background: var(--tm-linka-4); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .lockup.auto { color: var(--tm-1); }
-  :root:not([data-theme="light"]) .lockup.auto .lk-svetle { display: none; }
-  :root:not([data-theme="light"]) .lockup.auto .lk-tmave { display: block; }
-  :root:not([data-theme="light"]) .lockup.auto .lk-linka { background: var(--tm-linka-4); }
-}
 
 /* Hlava s fotkou: logo vždy čitelné (stín + tmavší přechod nahoře) */
 .foto-hlava { position: relative; overflow: hidden; border-radius: var(--r-lg); color: var(--tm-1); background: var(--p600); }
@@ -346,8 +335,7 @@ button.kal-den:hover { background: var(--karta-2); }
 /* Kostra načítání: tvar obsahu, žádné kolečko */
 .kostra { background: var(--kostra); border-radius: var(--r-sm); position: relative; overflow: hidden; }
 .kostra::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .35), transparent); animation: kostra 1.4s ease-in-out infinite; }
-:root[data-theme="dark"] .kostra::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .06), transparent); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kostra::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .06), transparent); } }
+
 @keyframes kostra { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .kostra::after { animation: none; display: none; } .karta-n:hover { transform: none; } }
 .karta-n.nacita { pointer-events: none; }

@@ -1,6 +1,7 @@
 // Pomocné funkce pro skripty stránek: jazyk, formáty, odkazy.
 import type { T } from "../api/types";
 import { parse, iso, addDays } from "../api/mock";
+import { prelozCestu } from "../data/cesty-zaklad";
 
 /** Termín pro údaje hostů: 7 dní před příjezdem, u last minute rezervace den příjezdu. */
 export const terminHostu = (checkIn: string) => { const d = addDays(checkIn, -7); return d >= iso(new Date()) ? d : checkIn; };
@@ -8,7 +9,8 @@ export const terminHostu = (checkIn: string) => { const d = addDays(checkIn, -7)
 export const nejdrivDnes = (d: string) => { const dnes = iso(new Date()); return d < dnes ? dnes : d; };
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-export const url = (p = "") => BASE + p.replace(/^\//, "");
+/** Odkaz v rámci webu. V anglické verzi s anglickými adresami (cesty-zaklad.ts). */
+export const url = (p = "") => { const c = p.replace(/^\//, ""); return BASE + (import.meta.env.SITE_LANG === "en" ? prelozCestu(c) : c); };
 
 export const lang = (): "cs" | "en" => (document.documentElement.lang === "en" ? "en" : "cs");
 export const en = () => lang() === "en";

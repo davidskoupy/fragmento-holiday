@@ -2,8 +2,8 @@
 // jejich anglické varianty z atributů data-en (a data-en-label, -placeholder,
 // -alt, -title). Vyhledávače i hosté tak dostanou angličtinu hned v HTML,
 // bez přepínání v prohlížeči. Česká verze zůstane v data-cs.
-import { readdir, readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { readdir, readFile, writeFile, mkdir, rm, rmdir } from "node:fs/promises";
+import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, renderSync, walkSync } from "ultrahtml";
 
@@ -30,11 +30,51 @@ export function prelozHtml(html) {
   return renderSync(strom);
 }
 
-async function* soubory(dir) {
+async function* soubory(dir, pripony = [".html"]) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) yield* soubory(p); else if (e.name.endsWith(".html")) yield p;
+    if (e.isDirectory()) yield* soubory(p, pripony); else if (pripony.some((x) => e.name.endsWith(x))) yield p;
   }
+}
+
+// Anglické adresy: slovník z /cesty-en.json (src/pages/cesty-en.json.ts, data/cesty.ts).
+const rx = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const prelozCestu = (cesta, d) => cesta.split("/").map((x) => d[x] ?? x).join("/");
+/** Přepíše odkazy na stránky webu (základ webu nebo celá adresa EN + cesta) na anglické cesty. */
+export function prelozOdkazy(text, { base, site, slovnik }) {
+  for (const pref of [site, base]) {
+    const re = new RegExp(`(^|["'(\\s=,>;])(${rx(pref)})([a-z0-9\\-/.]*)`, "g");
+    text = text.replace(re, (_, pred, p, cesta) => pred + p + prelozCestu(cesta, slovnik));
+  }
+  return text;
+}
+
+async function anglickeAdresy(koren, logger) {
+  const jsonSoubor = join(koren, "cesty-en.json");
+  const cfg = JSON.parse(await readFile(jsonSoubor, "utf8"));
+  await rm(jsonSoubor);
+  // 1) přesun stránek do anglických složek
+  let presunuto = 0;
+  const prazdne = new Set();
+  for await (const f of soubory(koren)) {
+    const rel = relative(koren, f).split(sep).join("/");
+    const nove = prelozCestu(rel, cfg.slovnik);
+    if (nove === rel) continue;
+    const cil = join(koren, ...nove.split("/"));
+    await mkdir(dirname(cil), { recursive: true });
+    await writeFile(cil, await readFile(f));
+    await rm(f);
+    for (let d = dirname(f); d !== koren && d.startsWith(koren); d = dirname(d)) prazdne.add(d);
+    presunuto++;
+  }
+  for (const d of [...prazdne].sort((a, b) => b.length - a.length)) { try { await rmdir(d); } catch {} }
+  // 2) odkazy v HTML, sitemap, llms.txt a skriptech
+  let n = 0;
+  for await (const f of soubory(koren, [".html", ".xml", ".txt", ".js"])) {
+    const puvodni = await readFile(f, "utf8"), nove = prelozOdkazy(puvodni, cfg);
+    if (nove !== puvodni) { await writeFile(f, nove); n++; }
+  }
+  logger.info(`Anglické adresy: ${presunuto} stránek přesunuto, odkazy přepsány v ${n} souborech.`);
 }
 
 export default function anglickaVerze() {
@@ -42,7 +82,9 @@ export default function anglickaVerze() {
     name: "anglicka-verze",
     hooks: {
       "astro:build:done": async ({ dir, logger }) => {
-        if (process.env.SITE_LANG !== "en") return;
+        const koren = fileURLToPath(dir);
+        if (process.env.SITE_LANG !== "en") { await rm(join(koren, "cesty-en.json"), { force: true }); return; }
+        await anglickeAdresy(koren, logger);
         let n = 0;
         for await (const f of soubory(fileURLToPath(dir))) { await writeFile(f, prelozHtml(await readFile(f, "utf8"))); n++; }
         logger.info(`Anglické texty vloženy do ${n} stránek.`);

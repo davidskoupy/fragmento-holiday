@@ -73,10 +73,16 @@ David chce vedle kódu z e-mailu a sociálních účtů i klasické heslo. Passk
 
 - `POST /auth/password` `{ email, password }` → host + session cookie. Chybná kombinace = 401, bez prozrazení, jestli e-mail existuje. Omezení pokusů (rate limit).
 - `POST /auth/register` `{ email, password }` → host + session. Heslo aspoň 10 znaků. Když e-mail už existuje (třeba z rezervace bez účtu), pošleme ověřovací odkaz místo chyby.
-- `POST /auth/password/reset` `{ email }` → e-mail s odkazem `…/ucet/prihlaseni/?reset=<token>` (platí 15 minut, jednorázový). Vždy 204.
+- `POST /auth/password/reset` `{ email }` → e-mail s odkazem `…/ucet/prihlaseni/?reset=<token>` (anglický web `…/account/sign-in/?reset=<token>`; platí 15 minut, jednorázový). Vždy 204.
 - `POST /auth/password/reset/confirm` `{ token, password }` → host + session.
 - `QuoteRequest.infants` a stejně u rezervace: miminka a batolata do 2 let, nepočítají se do `maxGuests`. Podle nich připravit postýlku (`Property.kids.cot`).
 - Mapa: CARTO od 12/2026 vyžaduje API klíč. Šablona teď používá OpenStreetMap; pro produkci klíčovaný podklad přes `PUBLIC_MAP_TILES` a `PUBLIC_MAP_ATTR` (MapTiler, Mapy.cz, CARTO).
+
+## 10. Rozpracovaná rezervace napříč zařízeními (9. 12. 2026)
+
+Web ukazuje rozpracovanou rezervaci (odkaz v hlavičce a lišta „Pokračovat v rezervaci“). Dnes ji drží jen prohlížeč (`api.draft()`).
+- `GET /bookings/draft` pro přihlášeného hosta → poslední rozpracovaná rezervace (`status` koncept / drzi_se / platba_selhala / vyprselo) nebo 204. Web ji pak nabídne i na jiném zařízení.
+- Rezervace s příjezdem v minulosti nevracet.
 
 ## Co je dnes ukázkové
 Ceny, dostupnost a hodnocení (doplnky.json) a vše v bodech 1 až 5 a 8 (ukazkova-data.json).

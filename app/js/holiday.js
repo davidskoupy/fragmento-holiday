@@ -6,12 +6,6 @@
   function nacti(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function uloz(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  /* Režim: světlý / tmavý / podle systému */
-  function rezim(v) {
-    if (v === "light" || v === "dark") root.setAttribute("data-theme", v); else root.removeAttribute("data-theme");
-    document.querySelectorAll("[data-rezim]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.rezim === (v || "auto"))); });
-    uloz("fh-rezim", v || "auto");
-  }
   /* Jazyk: daný doménou webu (atribut lang). Česká a anglická verze jsou samostatné weby,
      anglickou předpřipraví build, tady se jen dorovnají prvky doplněné skriptem. */
   function jazyk(v) {
@@ -42,9 +36,8 @@
   }
 
   document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-rezim],[data-mena-volba],[data-faze-prepni],.chip[aria-pressed],[data-pocet],.kal-den[data-d],[data-mesic]");
+    var b = e.target.closest("[data-mena-volba],[data-faze-prepni],.chip[aria-pressed],[data-pocet],.kal-den[data-d],[data-mesic]");
     if (!b) return;
-    if (b.dataset.rezim) return rezim(b.dataset.rezim === "auto" ? null : b.dataset.rezim);
     if (b.dataset.menaVolba) return b.dataset.menaVolba === root.dataset.mena ? undefined : mena(b.dataset.menaVolba, true);
     // přepínací štítky; vypnuté (nic by nezbylo) a odkazy s vlastním skriptem (Inspirace) ne
     if (b.classList.contains("chip")) { if (b.tagName === "A" || b.getAttribute("aria-disabled") === "true") return; return b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); }
@@ -89,7 +82,7 @@
     return "Vybráno: " + n + (n === 1 ? " noc." : n < 5 ? " noci." : " nocí.");
   }
 
-  rezim((function (v) { return v === "light" || v === "dark" ? v : null; })(nacti("fh-rezim")));
+  try { localStorage.removeItem("fh-rezim"); } catch (e) {}
   jazyk(root.lang === "en" ? "en" : "cs");
   mena(root.dataset.mena === "EUR" ? "EUR" : "CZK", false);
   faze(nacti("fh-faze") === "2" ? "2" : "1");

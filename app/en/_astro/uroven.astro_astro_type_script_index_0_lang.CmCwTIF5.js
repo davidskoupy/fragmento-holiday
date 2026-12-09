@@ -1,0 +1,1 @@
+import{t as e}from"./client.Btew5FoB.js";import{n as t}from"./uroven.B4XR-U2Z.js";import{t as n}from"./ui.NWVmA5n2.js";e.tier().then(e=>{if(!e)return;n(`[data-postup]`).innerHTML=t(e);let r=document.querySelector(`[data-uroven="${e.level}"]`);r&&(r.classList.add(`aktualni`),r.querySelector(`.je-moje-txt`).hidden=!1)});

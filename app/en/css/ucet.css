@@ -74,8 +74,6 @@
 .pata h2 { font-size: var(--t1); letter-spacing: var(--tr-stitek); text-transform: uppercase; color: var(--tm-4); font-weight: var(--w-bold); margin-bottom: 4px; }
 .pata .fine { color: var(--tm-4); }
 @media (min-width: 768px) { .pata .wrap { grid-template-columns: 1.4fr repeat(3, 1fr); } .pata .pata-spodek { grid-column: 1 / -1; } }
-:root[data-theme="dark"] .pata { background: var(--tma-pas); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pata { background: var(--tma-pas); } }
 
 /* Hláška inline v toku stránky: info varianta (neutrální, ne alarm) */
 .hlaska.info { background: var(--karta); border-color: var(--linka-pole); }

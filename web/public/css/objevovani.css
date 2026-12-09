@@ -193,8 +193,6 @@
 .pata h2 { font-size: var(--t1); letter-spacing: var(--tr-stitek); text-transform: uppercase; color: var(--tm-4); font-weight: var(--w-bold); margin-bottom: 4px; }
 .pata .fine { color: var(--tm-4); }
 @media (min-width: 768px) { .pata .wrap { grid-template-columns: 1.4fr repeat(3, 1fr); } .pata .pata-spodek { grid-column: 1 / -1; } }
-:root[data-theme="dark"] .pata { background: var(--tma-pas); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pata { background: var(--tma-pas); } }
 
 /* ═══════════════ HLEDÁNÍ ═══════════════ */
 .hledani-hlava { padding-block: var(--m-3) var(--m-4); display: grid; gap: var(--m-3); }
@@ -400,8 +398,7 @@
 .offline-pruh .ico { width: 20px; height: 20px; }
 .offline-pruh b { font-weight: var(--w-med); }
 .offline-pruh span { color: var(--tm-3); }
-:root[data-theme="dark"] .offline-pruh { background: var(--tma-karta-2); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .offline-pruh { background: var(--tma-karta-2); } }
+
 .zastarale { position: relative; }
 .zastarale .kn-castka strong { color: var(--text-2); }
 .kal-chyba { display: grid; place-items: center; gap: var(--m-3); text-align: center; min-height: 280px; padding: var(--m-6); border: 1px dashed var(--linka-pole); border-radius: var(--r); background: var(--karta); }

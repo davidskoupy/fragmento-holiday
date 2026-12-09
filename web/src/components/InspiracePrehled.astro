@@ -11,7 +11,8 @@ import { schemaDrobky, abs, txt } from "../data/seo";
 import { CLANKY, RUBRIKY, tedSeHodi, zemeClanku, type RubrikaKlic } from "../data/inspirace";
 import { countryOf } from "../data/extras";
 import { strankyInspirace, insKlic, zemeSlug, type StrankaIns } from "../data/parametry";
-import { ZNACKA } from "../config/web";
+import { ZNACKA, LANG } from "../config/web";
+import { enCesta } from "../data/cesty";
 interface Props { stranka?: StrankaIns }
 const { stranka } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -28,7 +29,9 @@ const HUB = {
 };
 const ja = stranka ?? HUB;
 // Stránky podle klíče stavu, aby skript uměl přepnout adresu, nadpis a titulek
-const mapa = Object.fromEntries([["", HUB], ...vsechny.map((s) => [insKlic(s.rubrika, s.zeme), { cesta: s.cesta, h1: s.h1, perex: s.perex, titulek: s.titulek, drobek: s.drobek }])]);
+// Cesty pro prohlížeč: v anglické verzi rovnou anglické.
+const cestaJazyk = (c: string) => (LANG === "en" ? enCesta(c) : c);
+const mapa = Object.fromEntries([["", { ...HUB, cesta: cestaJazyk(HUB.cesta) }], ...vsechny.map((s) => [insKlic(s.rubrika, s.zeme), { cesta: cestaJazyk(s.cesta), h1: s.h1, perex: s.perex, titulek: s.titulek, drobek: s.drobek }])]);
 // Odkaz volby: stránka pro tuto hodnotu + aktuální hodnotu druhé skupiny (když existuje)
 const odkaz = (r?: string, z?: string) => b + (mapa[insKlic(r, z)]?.cesta ?? mapa[insKlic(r, undefined)]?.cesta ?? mapa[insKlic(undefined, z)]?.cesta ?? HUB.cesta);
 const pocet = (r?: string, z?: string) => CLANKY.filter((c) => (!r || c.rubrika === r) && (!z || zemeClanku(c) === z)).length;
@@ -89,6 +92,7 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
   const root = document.querySelector<HTMLElement>("[data-ins-root]")!;
   const MAPA = JSON.parse(document.querySelector("[data-ins-mapa]")!.textContent!) as Record<string, Str>;
   const base = root.dataset.base!;
+  const hubCesta = MAPA[""].cesta;
   const isEn = () => document.documentElement.lang === "en";
   const t = (x: { cs: string; en: string }) => (isEn() ? x.en : x.cs);
   const SK = ["rubrika", "zeme"] as const;
@@ -100,7 +104,7 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
   const jedna = (s: Set<string>) => (s.size === 1 ? [...s][0] : undefined);
 
   const projde = (k: HTMLElement, vynech?: Sk) => SK.every((g) => g === vynech || !stav[g].size || stav[g].has(k.dataset[g]!));
-  const odkazPro = (r?: string, z?: string) => base + (MAPA[klic(r, z)]?.cesta ?? MAPA[klic(r)]?.cesta ?? MAPA[klic(undefined, z)]?.cesta ?? "inspirace/");
+  const odkazPro = (r?: string, z?: string) => base + (MAPA[klic(r, z)]?.cesta ?? MAPA[klic(r)]?.cesta ?? MAPA[klic(undefined, z)]?.cesta ?? hubCesta);
 
   function prekresli(zapsat = true) {
     const zapnuto = SK.some((g) => stav[g].size);
@@ -135,7 +139,7 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
     const hub = MAPA[""];
     let url: string;
     if (s) url = base + s.cesta;
-    else { const q = new URLSearchParams(); SK.forEach((g) => stav[g].size && q.set(g, [...stav[g]].join(","))); url = base + "inspirace/" + (q.toString() ? "?" + q : ""); }
+    else { const q = new URLSearchParams(); SK.forEach((g) => stav[g].size && q.set(g, [...stav[g]].join(","))); url = base + hubCesta + (q.toString() ? "?" + q : ""); }
     history.replaceState(null, "", url);
     const ja = s ?? (zapnuto ? { ...hub, h1: { cs: "Vybrané články", en: "Selected articles" }, perex: { cs: "Články podle témat a zemí, které jste zvolili.", en: "Articles for the topics and countries you picked." }, drobek: { cs: "Výběr", en: "Selection" }, titulek: { cs: "Vybrané články · Inspirace", en: "Selected articles · Journal" } } : hub);
     root.querySelector("[data-ins-h1]")!.textContent = t(ja.h1);
@@ -145,7 +149,7 @@ const popis = stranka?.popis ?? { cs: "Tipy, plány a sezóny pro místa, kde m�
     drobek.hidden = !zapnuto;
     root.querySelector("[data-ins-drobek]")!.textContent = t(ja.drobek ?? ja.h1);
     const hubLi = root.querySelector<HTMLElement>("[data-drobek-hub]")!;
-    if (zapnuto) { hubLi.removeAttribute("aria-current"); if (!hubLi.querySelector("a")) hubLi.innerHTML = `<a href="${base}inspirace/">${t(hub.h1)}</a>`; }
+    if (zapnuto) { hubLi.removeAttribute("aria-current"); if (!hubLi.querySelector("a")) hubLi.innerHTML = `<a href="${base}${hubCesta}">${t(hub.h1)}</a>`; }
     const nad = root.querySelector<HTMLElement>("[data-ins-nadtitul]"); if (nad) nad.hidden = !zapnuto;
   }
 
