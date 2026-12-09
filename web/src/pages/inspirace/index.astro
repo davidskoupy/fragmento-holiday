@@ -38,11 +38,16 @@ const rubriky = (Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.som
   // Filtr rubrik: hlavní článek nahoře se v mřížce ukáže jen při zvolené rubrice
   const tl = [...document.querySelectorAll<HTMLButtonElement>("[data-filtr]")];
   const m = document.querySelector<HTMLElement>("[data-ins-mrizka]")!;
-  tl.forEach((t) => t.addEventListener("click", () => {
+  const filtruj = (t: HTMLButtonElement) => {
     const f = t.dataset.filtr || "";
     tl.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
     m.classList.toggle("filtrovano", !!f);
     m.querySelectorAll<HTMLElement>("[data-rubrika]").forEach((k) => (k.parentElement!.hidden = !!f && k.dataset.rubrika !== f));
-  }));
+  };
+  tl.forEach((t) => t.addEventListener("click", () => filtruj(t)));
+  // Odkaz z menu: ?rubrika=sezona rovnou vyfiltruje a posune na seznam
+  const z = new URLSearchParams(location.search).get("rubrika");
+  const zt = tl.find((x) => x.dataset.filtr === z);
+  if (zt) { filtruj(zt); m.scrollIntoView(); }
 </script>
 </Layout>

@@ -19,7 +19,7 @@ import Prepinace from "../components/Prepinace.astro";
 import Icon from "../components/Icon.astro";
 import GuideDialog from "../components/GuideDialog.astro";
 import MobileMenu from "../components/MobileMenu.astro";
-import { SEKCE, STRANKY } from "../data/nav";
+import { SEKCE, STRANKY, sekceOf } from "../data/nav";
 import { LANG, SITE_CS, SITE_EN, VYCHOZI_MENA, KONTAKT, INDEXOVAT, ZNACKA } from "../config/web";
 import { jeNeverejna, VYCHOZI_OBRAZEK, schemaOrganizace, schemaWeb, graf } from "../data/seo";
 const { title: titleP, description: descP = { cs: "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", en: "Stays in apartments and villas that Fragmento selects and manages itself." }, css = [], js = [], header = "normal", active = "", tabbar = true, image = VYCHOZI_OBRAZEK, schema = [], ogType = "website", noindex = false } = Astro.props;
@@ -100,8 +100,8 @@ const u = (p: string) => b + p;
         <a class="lockup2 tmavy" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54"><span class="lk2-slovo" aria-hidden="true">Holiday</span></a>
         <p data-en="Apartments and villas that Fragmento selects and manages itself. Booked direct, with no commission.">Apartmány a vily, které Fragmento samo vybírá a spravuje. Napřímo, bez provize.</p>
       </div>
-      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href={u("hledani/")} data-en={SEKCE[0].nazev.en}>{SEKCE[0].nazev.cs}</a></li><li><a href={u("inspirace/")} data-en={STRANKY.inspirace.nazev.en}>{STRANKY.inspirace.nazev.cs}</a></li>{SEKCE[1].skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "registrace").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}</ul></nav>
-      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en={SEKCE[2].nazev.en}>{SEKCE[2].nazev.cs}</h2><ul>{SEKCE[2].skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "kontakt").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}<li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
+      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href={u("hledani/")} data-en={SEKCE[0].nazev.en}>{SEKCE[0].nazev.cs}</a></li><li><a href={u("inspirace/")} data-en={STRANKY.inspirace.nazev.en}>{STRANKY.inspirace.nazev.cs}</a></li>{sekceOf("jak").skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "registrace").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}</ul></nav>
+      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en={sekceOf("pomoc").nazev.en}>{sekceOf("pomoc").nazev.cs}</h2><ul>{sekceOf("pomoc").skupiny!.flatMap((g) => g.stranky).filter((k) => k !== "kontakt").map((k) => STRANKY[k]).map((st) => <li><a href={u(st.href)} data-en={st.nazev.en}>{st.nazev.cs}</a></li>)}<li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
       <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></li><li><a href={u("kontakt/")} data-en={STRANKY.kontakt.nazev.en}>{STRANKY.kontakt.nazev.cs}</a></li><li class="p2-hodiny" data-en={KONTAKT.hodiny.en}>{KONTAKT.hodiny.cs}</li></ul></div>
     </div>
     <div class="p2-spodek">

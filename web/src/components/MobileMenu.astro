@@ -2,8 +2,9 @@
 // Mobilní nabídka: stejné tři oddíly jako megamenu na počítači, rozbalují se po jednom.
 import Icon from "./Icon.astro";
 import KontaktOsoba from "./KontaktOsoba.astro";
-import { SEKCE, STRANKY, KONTAKT } from "../data/nav";
+import { SEKCE, STRANKY, KONTAKT, sekceOf } from "../data/nav";
 import { properties, countries as ZEME } from "../data/properties";
+import { CLANKY, RUBRIKY, type RubrikaKlic } from "../data/inspirace";
 import { CATEGORIES, continentsInUse, countryOf, PRO, proCount, TEPLO_V_ZIME } from "../data/extras";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
@@ -35,7 +36,12 @@ const zalozky = [
         {PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={20} w={1.6} /><span data-en={g.label.en}>{g.label.cs}</span><small>{proCount(g.key)}</small></a></li>)}
       </ul>
       <a class="md-vse" href={u("hledani/")} data-en={`Show all ${properties.length} places`}>{`Zobrazit všech ${properties.length} míst`}</a>
-      <a class="md-vse md-inspirace" href={u("inspirace/")}><Icon n="sun" s={18} /><span data-en="Journal: tips and plans">Inspirace: tipy a plány</span></a>
+    </details>
+    <details class="md-oddil">
+      <summary><span data-en={sekceOf("inspirace").nazev.en}>{sekceOf("inspirace").nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic md-sip" /></summary>
+      <div class="md-zalozky chiprow">{(Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.some((c) => c.rubrika === k)).map((k) => <a class="chip" href={u(`inspirace/?rubrika=${k}`)} data-en={RUBRIKY[k].nazev.en}>{RUBRIKY[k].nazev.cs}</a>)}</div>
+      <ul class="md-seznam md-clanky">{CLANKY.slice(0, 5).map((c) => <li><a href={u(`inspirace/${c.slug}/`)}><img src={c.foto} alt="" width="64" height="48" loading="lazy"><span><b data-en={c.nazev.en}>{c.nazev.cs}</b><em data-en={c.destinace.en}>{c.destinace.cs}</em></span></a></li>)}</ul>
+      <a class="md-vse" href={u("inspirace/")} data-en={`All ${CLANKY.length} articles`}>{`Všech ${CLANKY.length} článků`}</a>
     </details>
     {SEKCE.filter((s) => s.skupiny).map((sk) => <details class="md-oddil">
       <summary><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic md-sip" /></summary>
