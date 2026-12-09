@@ -6,7 +6,8 @@
 .ins-mrizka:not(.filtrovano) .ins-jen-filtr { display: none; }
 
 /* Článek */
-.ins-c-hlava { padding-block: var(--m-3) var(--m-5); max-width: calc(820px + 2 * var(--pad)); margin-inline: 0; }
+.ins-c-hlava { padding-block: var(--m-3) var(--m-5); }
+.ins-c-hlava > * { max-width: 820px; }
 .ins-c-hlava h1 { font-size: var(--t8); font-weight: var(--w-bold); line-height: var(--lh-nadpis); letter-spacing: var(--tr-nadpis); text-wrap: balance; margin: 6px 0 var(--m-4); }
 .ins-c-meta { display: flex; align-items: center; gap: var(--m-3); font-size: var(--t2); color: var(--text-2); }
 .ins-c-meta img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }

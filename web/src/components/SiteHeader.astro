@@ -39,7 +39,7 @@ const insClanky = CLANKY.filter((c) => c !== insTed);
       <span class="lk2-slovo" aria-hidden="true">Holiday</span>
     </a>
     <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
-      {SEKCE.map((sk) => <button type="button" class="hl2-mega-btn" aria-expanded="false" aria-controls={`mega-${sk.k}`} data-mega={sk.k} aria-current={aktivniSekce === sk.k ? "page" : undefined}><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic mega-sip" /></button>)}
+      {SEKCE.map((sk) => <a href={u(sk.href)} class="hl2-mega-btn" aria-expanded="false" aria-controls={`mega-${sk.k}`} data-mega={sk.k} aria-current={aktivniSekce === sk.k ? "page" : undefined}><span data-en={sk.nazev.en}>{sk.nazev.cs}</span><Icon n="back" s={14} w={2.2} class="ic mega-sip" /></a>)}
     </nav>
     <a class="hl2-ulozene" href={u("ulozene/")} aria-label="Uložené nemovitosti" data-en-label="Saved properties"><Icon n="heart" s={24} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
     <a class="hl2-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
@@ -117,9 +117,10 @@ const insClanky = CLANKY.filter((c) => c !== insTed);
 </header>
 <script>
   import { session, pointsSync, signOut } from "../api/mock";
-  // Megamenu: vždy otevřené jen jedno. Klik všude, na počítači i najetí myší se zpožděním. Esc a klik mimo zavře.
+  // Megamenu: vždy otevřené jen jedno. Najetí myší ho otevře se zpožděním, klik na položku vede na rozcestník sekce.
+  // Bez myši (dotyk): první klepnutí otevře megamenu, druhé přejde na rozcestník. Šipka dolů ho otevře z klávesnice. Esc a klik mimo zavře.
   const hl = document.querySelector<HTMLElement>(".hl2")!;
-  const btns = [...hl.querySelectorAll<HTMLButtonElement>("[data-mega]")];
+  const btns = [...hl.querySelectorAll<HTMLAnchorElement>("[data-mega]")];
   const panel = (k: string) => hl.querySelector<HTMLElement>(`[data-megamenu="${k}"]`);
   let otevrene = "";
   const nastav = (k: string) => {
@@ -129,13 +130,13 @@ const insClanky = CLANKY.filter((c) => c !== insTed);
     document.documentElement.classList.toggle("mega-zavoj", !!k);
   };
   const hover = matchMedia("(hover: hover)").matches;
-  let zavrit = 0, otevrit = 0, hoverCas = 0;
+  let zavrit = 0, otevrit = 0;
   btns.forEach((b) => {
     const k = b.dataset.mega!;
-    // klik hned po otevření najetím myši menu nezavře
-    b.addEventListener("click", () => nastav(otevrene === k && Date.now() - hoverCas > 600 ? "" : k));
+    b.addEventListener("click", (e) => { if (!hover && otevrene !== k) { e.preventDefault(); nastav(k); } });
+    b.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); nastav(k); panel(k)?.querySelector<HTMLElement>("a, button")?.focus(); } });
     if (!hover) return;
-    b.addEventListener("mouseenter", () => { clearTimeout(zavrit); clearTimeout(otevrit); otevrit = window.setTimeout(() => { if (otevrene !== k) hoverCas = Date.now(); nastav(k); }, otevrene ? 0 : 150); });
+    b.addEventListener("mouseenter", () => { clearTimeout(zavrit); clearTimeout(otevrit); otevrit = window.setTimeout(() => { nastav(k); }, otevrene ? 0 : 150); });
     b.addEventListener("mouseleave", () => { clearTimeout(otevrit); zavrit = window.setTimeout(() => nastav(""), 220); });
   });
   if (hover) hl.querySelectorAll<HTMLElement>("[data-megamenu]").forEach((m) => {
