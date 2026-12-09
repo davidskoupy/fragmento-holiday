@@ -143,14 +143,16 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
   <div class="prihl-foto" style="background-image:url(/fragmento-holiday/app/assets/img/ai-terasa-rano.webp)" aria-hidden="true"><p><span data-en="Places we know inside out.">Místa, která známe do detailu.</span></p></div>
   <div class="prihl-sloupec">
     <div class="prihl-karta" id="krok-email">
-      <h1 data-prihl-nadpis data-en="Sign in without a password">Přihlášení bez hesla</h1>
-      <p data-prihl-perex data-en="Enter the email you booked with. We’ll send you a link, and one tap gets you in.">Zadejte e-mail, na který jste rezervovali. Pošleme vám odkaz, jedním klepnutím jste uvnitř.</p>
+      <h1 data-prihl-nadpis data-en="Sign in">Přihlášení</h1>
+      <p data-prihl-perex data-en="With a password, a passkey, a code from your email or your Google, Apple or Facebook account.">Heslem, passkey, kódem z e-mailu nebo přes Google, Apple, Seznam či Facebook.</p>
       <ul class="reg-vyhody" data-reg-vyhody hidden>
         <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b data-en="Points for every stay">Body za každý pobyt</b><span data-en="1 point per €1, to use on your next trip">1 bod za 25 Kč, použijete je na další cestu</span></span></li>
         <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b data-en="Members-only last minute">Last minute jen pro členy</b><span data-en="Free dates at a lower price before anyone else">Volné termíny za nižší cenu dřív než ostatní</span></span></li>
         <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg><span><b data-en="New places first">Nová místa dřív</b><span data-en="Hear about every new apartment first">O každém novém apartmánu víte jako první</span></span></li>
         <li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span><b data-en="Saved places on every device">Uložená místa na všech zařízeních</b><span data-en="Your shortlist goes with you">Váš výběr máte všude s sebou</span></span></li>
       </ul>
+      <button type="button" class="btn wide pk-btn" data-passkey hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="4"></circle><path d="M2 21v-1a6 6 0 0 1 9.5-4.9M15.5 11.5a3 3 0 1 1 3 3v2l1.5 1.5-1.5 1.5 1 1-1.5 1.5-1-1V14.5"></path></svg><span data-en="Sign in with a passkey">Přihlásit se pomocí passkey</span></button>
+      <p class="pk-pozn" data-passkey-pozn hidden data-en="Face ID, fingerprint or your password manager. No password to remember.">Face ID, otisk prstu nebo správce hesel. Žádné heslo k pamatování.</p>
       <div class="soc-prihl" role="group" aria-label="Pokračovat přes" data-en-label="Continue with">
         <button type="button" class="soc-btn" data-oauth="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"></path><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"></path><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"></path><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"></path></svg><span data-en="Continue with Google">Pokračovat přes Google</span></button>
         <button type="button" class="soc-btn" data-oauth="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5a10 10 0 0 0 1.4-2.9 4.4 4.4 0 0 1-2.6-4.1zM13.8 5a4.5 4.5 0 0 0 1-3.3 4.6 4.6 0 0 0-3 1.6 4.3 4.3 0 0 0-1.1 3.2c1.2.1 2.3-.6 3.1-1.5z"></path></svg><span data-en="Continue with Apple">Pokračovat přes Apple</span></button>
@@ -160,32 +162,40 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
       <div class="deli"><span data-en="or with email">nebo e-mailem</span></div>
       <form id="prihl-email" class="forma" novalidate>
         <div class="pole"><label for="email"><span data-en="Email">E-mail</span></label>
-          <input class="vstup" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="jana@example.com" required aria-describedby="email-n">
+          <input class="vstup" id="email" name="email" type="email" inputmode="email" autocomplete="username webauthn" placeholder="jana@example.com" required aria-describedby="email-n">
           <p class="hlaska-pole" id="email-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-chyba"></use></svg><span data-en="Please check the email, it needs an @.">Zkontrolujte e-mail, chybí v něm zavináč.</span></p></div>
-        <button type="submit" class="btn wide"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-email"></use></svg><span data-en="Send the link">Poslat odkaz</span></button>
+        <div class="pole" data-pole-heslo><div class="heslo-hlava"><label for="heslo"><span data-heslo-label data-en="Password">Heslo</span></label><button type="button" class="odkaz maly" data-zapomenute data-en="Forgot password?">Zapomenuté heslo?</button></div>
+          <div class="heslo-vstup"><input class="vstup" id="heslo" name="password" type="password" autocomplete="current-password" required aria-describedby="heslo-n heslo-tip"><button type="button" class="heslo-oko" data-oko aria-label="Zobrazit heslo" data-en-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div>
+          <p class="fine" id="heslo-tip" data-heslo-tip hidden data-en="At least 10 characters. Your password manager can create one for you.">Aspoň 10 znaků. Silné heslo vám může vytvořit správce hesel.</p>
+          <p class="hlaska-pole" id="heslo-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-chyba"></use></svg><span data-heslo-chyba data-en="Please enter your password.">Zadejte heslo.</span></p></div>
+        <button type="submit" class="btn wide" data-heslo-btn><span data-en="Sign in">Přihlásit se</span></button>
+        <button type="button" class="btn ghost wide" data-bez-hesla><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-email"></use></svg><span data-en="Sign in with a code from email instead">Bez hesla, kódem z e-mailu</span></button>
       </form>
       <ul class="duvera">
-        <li><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zamek"></use></svg><span data-en="No password. Your bookings and points are matched by email.">Žádné heslo. Rezervace a body se přiřadí podle e-mailu.</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-cas"></use></svg><span data-en="The link is valid for 15 minutes and opens only once.">Odkaz platí 15 minut a otevře se jen jednou.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zamek"></use></svg><span data-en="After you sign in you can save a passkey, so next time it’s one tap with Face ID or a fingerprint.">Po přihlášení si můžete uložit passkey a příště stačí Face ID nebo otisk prstu.</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-cas"></use></svg><span data-en="Bookings and points are matched by email, however you sign in.">Rezervace a body se přiřadí podle e-mailu, ať se přihlásíte jakkoli.</span></li>
       </ul>
     </div>
     <div class="prihl-karta" id="krok-odeslano" hidden>
       <div class="prihl-ikona"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-email"></use></svg></div>
       <h1 tabindex="-1" data-en="Check your email">Zkontrolujte e-mail</h1>
       <p><span data-en="We’ve sent a link to">Poslali jsme odkaz na</span> <b data-adresa></b>.</p>
-      <p class="maly-odkaz"><span data-en="Open it on this device and you’re signed in. Didn’t arrive? Check your spam folder.">Otevřete ho na tomto zařízení a jste přihlášení. Nedorazil? Zkontrolujte složku s nevyžádanou poštou.</span></p>
+      <p class="maly-odkaz" data-odkaz-pozn><span data-en="Open it on this device and you’re signed in. Didn’t arrive? Check your spam folder.">Otevřete ho na tomto zařízení a jste přihlášení. Nedorazil? Zkontrolujte složku s nevyžádanou poštou.</span></p>
+      <p class="maly-odkaz" data-reset-pozn hidden data-en="The link lets you set a new password. It’s valid for 15 minutes.">V odkazu si nastavíte nové heslo. Platí 15 minut.</p>
+      <div data-kod-cast>
       <div class="deli"><span data-en="or enter the code">nebo zadejte kód</span></div>
       <form class="forma" id="prihl-kod" novalidate>
         <div class="pole"><label for="kod"><span data-en="Code from the email">Kód z e-mailu</span></label><input class="vstup kod-pole" id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-describedby="kod-n">
           <p class="hlaska-pole" id="kod-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-chyba"></use></svg><span data-en="The code has 6 digits.">Kód má 6 číslic.</span></p></div>
         <button type="submit" class="btn wide"><span data-en="Sign in">Přihlásit se</span></button>
       </form>
+      </div>
       <div class="tlacitka"><button type="button" class="btn ghost" data-zmenit-email><span data-en="Use another email">Jiný e-mail</span></button><button type="button" class="btn ghost" data-znovu><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-obnovit"></use></svg><span data-en="Send again">Poslat znovu</span></button></div>
     </div>
   </div>
 </div>
 </main>
-<script type="module" src="/fragmento-holiday/app/_astro/prihlaseni.astro_astro_type_script_index_0_lang.S69vU9SH.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/prihlaseni.astro_astro_type_script_index_0_lang.DdReysnQ.js"></script>
 
 
 <footer class="pata2">
@@ -290,6 +300,6 @@ try { var m = localStorage.getItem("fh-mena"); if (m === "CZK" || m === "EUR") d
 </dialog>
 <script type="module">var e=document.getElementById(`menu`);if(e){let t=[...e.querySelectorAll(`.md-oddil`)];t.forEach(e=>e.addEventListener(`toggle`,()=>{e.open&&t.forEach(t=>{t!==e&&(t.open=!1)})})),e.querySelectorAll(`[data-md-zalozka]`).forEach(t=>t.addEventListener(`click`,()=>{e.querySelectorAll(`[data-md-zalozka]`).forEach(e=>e.setAttribute(`aria-selected`,String(e===t))),e.querySelectorAll(`[data-md-panel]`).forEach(e=>e.hidden=e.dataset.mdPanel!==t.dataset.mdZalozka)}))}</script>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.NzRdipwl.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.NQHHhsCn.js"></script>
 </body>
 </html>

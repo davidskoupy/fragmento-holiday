@@ -57,6 +57,17 @@ export const api = {
     if (live) { location.href = `${API}/auth/oauth/${provider}/start?redirect=${encodeURIComponent(zpet)}`; return; }
     mock.signInAs(mock.DEMO_EMAIL); location.href = zpet;
   },
+  /** Klasické heslo: přihlášení, registrace a obnova přes odkaz e-mailem (?reset=token) */
+  passwordLogin: (email: string, password: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/password", { email, password }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : Promise.resolve(mock.signInAs(email))),
+  register: (email: string, password: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/register", { email, password }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : Promise.resolve(mock.signInAs(email))),
+  requestPasswordReset: (email: string) => (live ? http("POST", "/auth/password/reset", { email }) : mock.requestMagicLink(email)),
+  resetPassword: (token: string, password: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/password/reset/confirm", { token, password }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : Promise.resolve(mock.signInAs(mock.DEMO_EMAIL))),
   requestMagicLink: (email: string) => (live ? http("POST", "/auth/magic-link", { email }) : mock.requestMagicLink(email)),
   // Odkaz z e-mailu vede na ucet/prihlaseni/?token=…; backend nastaví session cookie a vrátí hosta.
   verifyMagicLink: (expired = false): Promise<Guest> => (live
@@ -66,6 +77,23 @@ export const api = {
   verifyCode: (email: string, code: string): Promise<Guest> => (live
     ? http<Guest>("POST", "/auth/verify", { email, code }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
     : mock.verifyCode(email)),
+  /** Passkey (WebAuthn): uložené ve správci hesel, iCloud Klíčence, Googlu, 1Password…; přihlášení Face ID / otiskem */
+  passkeySupported: (): boolean => typeof window !== "undefined" && "PublicKeyCredential" in window,
+  passkeyLogin: async (conditional = false): Promise<Guest> => {
+    if (!live) { if (conditional) throw new Error("mock"); return mock.signInAs(mock.DEMO_EMAIL); }
+    const opts = await http<{ publicKey: Record<string, unknown> }>("POST", "/auth/passkey/options", {});
+    const cred = await navigator.credentials.get({ publicKey: dekodujVolby(opts.publicKey) as PublicKeyCredentialRequestOptions, ...(conditional ? { mediation: "conditional" as CredentialMediationRequirement } : {}) });
+    const g = await http<Guest>("POST", "/auth/passkey/verify", kodujCredential(cred as PublicKeyCredential));
+    localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g;
+  },
+  passkeyRegister: async (): Promise<void> => {
+    if (!live) { localStorage.setItem("fh-passkey", "1"); return; }
+    const opts = await http<{ publicKey: Record<string, unknown> }>("POST", "/me/passkeys/options", {});
+    const cred = await navigator.credentials.create({ publicKey: dekodujVolby(opts.publicKey) as PublicKeyCredentialCreationOptions });
+    await http("POST", "/me/passkeys", kodujCredential(cred as PublicKeyCredential));
+    localStorage.setItem("fh-passkey", "1");
+  },
+  hasPasskey: (): boolean => localStorage.getItem("fh-passkey") === "1",
   signOut: () => { if (live) void http("POST", "/auth/logout").catch(() => undefined); mock.signOut(); },
   updateMe: (p: Partial<Guest>) => (live ? http("PATCH", "/me", p) : mock.updateMe(p)),
   myBookings: (): Promise<Booking[]> => (live ? http("GET", "/me/bookings") : mock.myBookings()),
@@ -74,3 +102,23 @@ export const api = {
   tier: (): Promise<Tier | null> => (live ? http("GET", "/me/tier") : Promise.resolve(mock.currentTier())),
   documents: (): Promise<DocumentItem[]> => (live ? http("GET", "/me/documents") : Promise.resolve(mock.documentsSync())),
 };
+
+// WebAuthn: backend posílá binární pole jako base64url, prohlížeč chce ArrayBuffer
+const b64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)).buffer;
+const nab64u = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+function dekodujVolby(o: Record<string, unknown>) {
+  const v: Record<string, unknown> = { ...o, challenge: b64u(o.challenge as string) };
+  if (o.user) v.user = { ...(o.user as Record<string, unknown>), id: b64u((o.user as { id: string }).id) };
+  for (const k of ["allowCredentials", "excludeCredentials"]) if (Array.isArray(o[k])) v[k] = (o[k] as { id: string }[]).map((c) => ({ ...c, id: b64u(c.id) }));
+  return v;
+}
+function kodujCredential(c: PublicKeyCredential) {
+  const r = c.response as AuthenticatorAttestationResponse & AuthenticatorAssertionResponse;
+  const out: Record<string, unknown> = { id: c.id, rawId: nab64u(c.rawId), type: c.type, response: { clientDataJSON: nab64u(r.clientDataJSON) } };
+  const resp = out.response as Record<string, string>;
+  if (r.attestationObject) resp.attestationObject = nab64u(r.attestationObject);
+  if (r.authenticatorData) resp.authenticatorData = nab64u(r.authenticatorData);
+  if (r.signature) resp.signature = nab64u(r.signature);
+  if (r.userHandle) resp.userHandle = nab64u(r.userHandle);
+  return out;
+}

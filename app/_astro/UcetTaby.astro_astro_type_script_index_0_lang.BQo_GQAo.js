@@ -1,1 +1,0 @@
-import{t as e}from"./client.8kFQ_26r.js";e.session()||location.replace(`/fragmento-holiday/app/`.replace(/\/?$/,`/`)+`ucet/prihlaseni/`);
