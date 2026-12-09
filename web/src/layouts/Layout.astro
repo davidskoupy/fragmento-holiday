@@ -21,6 +21,8 @@ const nav = [
   { href: "vernostni-program/", cs: "Věrnostní program", en: "Loyalty programme", k: "vernost" },
   { href: "pomoc/", cs: "Pomoc", en: "Help", k: "pomoc" },
 ];
+import { countries as ZEME } from "../data/properties";
+import { CONTINENTS, countryOf } from "../data/extras";
 ---
 <!doctype html>
 <html lang="cs">
@@ -104,6 +106,9 @@ const nav = [
     <li><a href={u("ulozene/")} data-en="Saved">Uložené</a></li>
     <li><a href={u("kontakt/")} data-en="Contact">Kontakt</a></li>
   </ul></nav>
+  <div class="md-kam">
+    {Object.entries(CONTINENTS).map(([ck, cv]) => <><h3 data-en={cv.en}>{cv.cs}</h3><ul>{Object.keys(ZEME).filter((k) => countryOf(k).continent === ck).map((k) => <li><a href={u(`hledani/?zeme=${k}`)}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={ZEME[k].en}>{ZEME[k].cs}</span></a></li>)}</ul></>)}
+  </div>
   <div class="md-ucet"><a class="btn ghost" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn-zlate" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
   <div class="md-kontakt"><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></div>
 </dialog>

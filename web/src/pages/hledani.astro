@@ -4,6 +4,7 @@ import PropertyCard from "../components/PropertyCard.astro";
 import Icon from "../components/Icon.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import { properties, countries, amenityNames } from "../data/properties";
+import { CONTINENTS, countryOf } from "../data/extras";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
@@ -28,9 +29,11 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     <aside id="filtry" class="filtry" aria-labelledby="filtry-h">
       <div class="filtry-hlava"><h2 id="filtry-h" tabindex="-1" data-en="Filters">Filtry</h2><button type="button" class="ikona-btn" data-filtry="zavrit" aria-label="Zavřít filtry" data-en-label="Close filters"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
       <div class="filtry-telo">
-        <fieldset class="filtr"><legend data-en="Country">Země</legend><div class="chiprow">
-          {Object.entries(countries).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-zeme={k}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={v.en}>{v.cs}</span> <span class="pocet">{properties.filter((p) => p.country === k).length}</span></button>)}
-        </div></fieldset>
+        <fieldset class="filtr"><legend data-en="Destination">Kam</legend>
+          {Object.entries(CONTINENTS).map(([ck, cv]) => <div class="filtr-skupina"><p class="filtr-pod" data-en={cv.en}>{cv.cs}</p><div class="chiprow">
+            {Object.entries(countries).filter(([k]) => countryOf(k).continent === ck).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-zeme={k}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={v.en}>{v.cs}</span> <span class="pocet">{properties.filter((p) => p.country === k).length}</span></button>)}
+          </div></div>)}
+        </fieldset>
         <fieldset class="filtr"><legend data-en="Guests">Hosté</legend>
           <div class="pocitadlo" data-min="1" data-max="12" role="group" aria-labelledby="f-dosp" data-f-dosp>
             <div class="pocitadlo-popis"><b id="f-dosp" data-en="Adults">Dospělí</b></div>
@@ -93,6 +96,10 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   const slovo = (n: number) => en() ? (n === 1 ? "property free" : "properties free") : n === 1 ? "nemovitost volná" : n > 1 && n < 5 ? "nemovitosti volné" : "nemovitostí volných";
 
   let mapa: MapaVysledku | null = null;
+  const predel = document.createElement("div");
+  predel.className = "vysl-predel"; predel.setAttribute("role", "separator");
+  const predelText = () => (predel.innerHTML = `<b>${en() ? "Booked on your dates" : "Ve vašem termínu obsazené"}</b><span>${en() ? "Free on other dates, see the nearest one on each card" : "Volné v jiném termínu, nejbližší najdete na kartě"}</span>`);
+  predelText(); document.addEventListener("fh:jazyk", predelText);
   function filtruj() {
     const zeme = $$("[data-f-zeme][aria-pressed='true']", filtry).map((b) => b.dataset.fZeme!);
     const vyb = $$("[data-f-vyb][aria-pressed='true']", filtry).map((b) => b.dataset.fVyb!);
@@ -105,9 +112,10 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
       const ok = (!zeme.length || zeme.includes(k.dataset.zeme!)) &&
         vyb.every((v) => k.dataset.vyb!.split(" ").includes(v)) &&
         hoste <= Number(k.dataset.hoste) &&
-        (volne.get(k.dataset.slug!) ?? true) && !!k.dataset.cena &&
         cena >= od && cena <= doo;
-      k.hidden = !ok; if (ok) n++;
+      const volna = (volne.get(k.dataset.slug!) ?? true) && !!k.dataset.cena;
+      // obsazené v termínu ukážeme až na konci, jen bez cenového filtru
+      k.hidden = !(ok && (volna || (!od && doo === Infinity))); if (ok && volna) n++;
     });
     $$("[data-pocet-vysl]").forEach((el) => (el.textContent = String(n)));
     $$("[data-pocet-slovo]").forEach((el) => (el.textContent = slovo(n)));
@@ -117,11 +125,15 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     // řazení
     const r = $<HTMLSelectElement>("#razeni")!.value;
     const serazene = [...karty].sort((a, b) => r === "dop" ? 0 : (Number(a.dataset.cena || 1e9) - Number(b.dataset.cena || 1e9)) * (r === "levne" ? 1 : -1));
-    if (r === "dop") karty.forEach((k) => mrizka.appendChild(k)); else serazene.forEach((k) => mrizka.appendChild(k));
+    (r === "dop" ? karty : serazene).filter((k) => !k.classList.contains("je-obsazeno")).forEach((k) => mrizka.appendChild(k));
+    const obsazene = karty.filter((k) => k.classList.contains("je-obsazeno"));
+    predel.hidden = !obsazene.some((k) => !k.hidden);
+    mrizka.appendChild(predel);
+    obsazene.forEach((k) => mrizka.appendChild(k));
     // termín v textu
     const ts = $("[data-termin-slovo]")!;
     ts.hidden = !(h.od && h.do);
-    mapa?.obnov(karty.filter((k) => !k.hidden));
+    mapa?.obnov(karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")));
     // zapamatovat zadání
     ulozHledani({ ...h, zeme, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) });
   }
@@ -163,7 +175,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
           karty.find((k) => k.dataset.slug === slug)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
       }
-      mapa.zmen(); mapa.obnov(karty.filter((k) => !k.hidden));
+      mapa.zmen(); mapa.obnov(karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")));
     }
   }
   $$("[data-pohled]").forEach((b) => b.addEventListener("click", () => pohled(b.dataset.pohled as "seznam" | "mapa")));

@@ -23,9 +23,15 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
       if (a) { od = a; doo = addDays(a, n); dalsi = true; } else volno = false;
     }
     vysledek.set(slug, volno && hoste <= p.maxGuests);
+    k.classList.toggle("je-obsazeno", !volno);
     if (!od || !doo || !volno) {
       k.dataset.cena = "";
-      box.innerHTML = `<p class="k2-termin">${t("V tomto termínu je obsazeno.", "Booked on these dates.")}</p>`;
+      // nabídneme nejbližší volný termín stejné délky
+      const n = h.od && h.do ? Math.max(nightsBetween(h.od, h.do), p.minNights) : Math.max(7, p.minNights);
+      const alt = nextFree(slug, h.od ? addDays(h.od, 1) : addDays(iso(new Date()), 14), n);
+      box.innerHTML = `<p class="k2-obsazeno">${t("Ve vašem termínu obsazeno", "Booked on your dates")}</p>` +
+        (alt ? `<p class="k2-termin">${t("Volno", "Free")} ${range(alt, addDays(alt, n))}</p>` : "");
+      $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + (alt ? hledaniQuery({ od: alt, do: addDays(alt, n), dosp: h.dosp, deti: h.deti }) : "")));
       return;
     }
     const q = await api.quote({ slug, checkIn: od, checkOut: doo, adults: h.dosp, children: h.deti });
@@ -34,7 +40,16 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
       <p class="k2-castka"><b>${eur(q.total)}</b> ${t("celkem", "total")} <span class="k2-prima">${t("Přímá cena", "Direct price")}</span></p>`;
     $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti })));
   }));
+  obsazeneNaKonec(karty);
   return vysledek;
+}
+
+/** Obsazené karty přesune na konec jejich mřížky (u úvodu i s obalem). */
+export function obsazeneNaKonec(karty: HTMLElement[]) {
+  karty.filter((k) => k.classList.contains("je-obsazeno")).forEach((k) => {
+    const pol = k.parentElement?.classList.contains("mrizka2-pol") ? k.parentElement : k;
+    pol.parentElement?.appendChild(pol);
+  });
 }
 
 /** Tečky pod fotkami karty podle posunu */
