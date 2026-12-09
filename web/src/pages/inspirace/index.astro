@@ -2,6 +2,7 @@
 // Inspirace (Journal): přehled článků s filtrem podle rubriky.
 import Layout from "../../layouts/Layout.astro";
 import ClanekKarta from "../../components/ClanekKarta.astro";
+import { schemaDrobky } from "../../data/seo";
 import { CLANKY, RUBRIKY, tedSeHodi, type RubrikaKlic } from "../../data/inspirace";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const hlavni = tedSeHodi(undefined, 1)[0];
@@ -9,7 +10,7 @@ const ostatni = CLANKY.filter((c) => c !== hlavni);
 // Ve filtru jen rubriky, které už mají článek
 const rubriky = (Object.keys(RUBRIKY) as RubrikaKlic[]).filter((k) => CLANKY.some((c) => c.rubrika === k));
 ---
-<Layout title={{ cs: "Inspirace", en: "Journal" }} description={{ cs: "Tipy, plány a sezóny pro místa, kde máme vlastní apartmány a vily: Zadar, Krušné hory, Alpy, Bali, Ko Samui a další.", en: "Tips, plans and seasons for the places where we have our own apartments and villas: Zadar, the Ore Mountains, the Alps, Bali, Koh Samui and more." }} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace">
+<Layout title={{ cs: "Inspirace", en: "Journal" }} description={{ cs: "Tipy, plány a sezóny pro místa, kde máme vlastní apartmány a vily: Zadar, Krušné hory, Alpy, Bali, Ko Samui a další.", en: "Tips, plans and seasons for the places where we have our own apartments and villas: Zadar, the Ore Mountains, the Alps, Bali, Koh Samui and more." }} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace" image={hlavni.foto} schema={[schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: { cs: "Inspirace", en: "Journal" }, cesta: "inspirace/" }])]}>
 <main id="obsah" class="ins-prehled">
   <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
     <li><a href={b} data-en="Home">Domů</a></li>

@@ -1,6 +1,7 @@
 ---
 // Zásady zpracování osobních údajů. Text před spuštěním zkontroluje právník.
 import Layout from "../layouts/Layout.astro";
+import { schemaDrobky } from "../data/seo";
 import { KONTAKT } from "../config/web";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const ucely: [string, string, string, string, string, string][] = [
@@ -21,7 +22,7 @@ const prava: [string, string][] = [
   ["Stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz) nebo u dozorového úřadu země, kde žijete", "A complaint to the Czech Office for Personal Data Protection (www.uoou.gov.cz) or the supervisory authority in your country"],
 ];
 ---
-<Layout title={{ cs: "Ochrana osobních údajů", en: "Privacy policy" }} description={{ cs: "Jak Fragmento Holiday zpracovává osobní údaje hostů a jaká máte práva.", en: "How Fragmento Holiday processes guests’ personal data and what your rights are." }} css={["obsah"]} js={["objevovani"]}>
+<Layout title={{ cs: "Ochrana osobních údajů", en: "Privacy policy" }} description={{ cs: "Jak Fragmento Holiday zpracovává osobní údaje hostů a jaká máte práva.", en: "How Fragmento Holiday processes guests’ personal data and what your rights are." }} schema={[schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: { cs: "Ochrana osobních údajů", en: "Privacy policy" }, cesta: "ochrana-osobnich-udaju/" }])]} css={["obsah"]} js={["objevovani"]}>
 <main id="obsah">
 <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol><li><a href={b} data-en="Home">Domů</a></li><li aria-current="page"><span data-en="Privacy policy">Ochrana osobních údajů</span></li></ol></div></nav>
 <section class="sekce" aria-labelledby="ou-h"><div class="wrap">

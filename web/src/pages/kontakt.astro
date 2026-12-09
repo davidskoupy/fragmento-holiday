@@ -1,6 +1,7 @@
 ---
 import { KONTAKT } from "../config/web";
 import Layout from "../layouts/Layout.astro";
+import { schemaDrobkyInfo } from "../data/seo";
 import ObsahNav from "../components/ObsahNav.astro";
 import KontaktOsoba from "../components/KontaktOsoba.astro";
 import Icon from "../components/Icon.astro";
@@ -25,7 +26,7 @@ const dotazy = [
   { cs: "Jak fungují body", en: "How points work", h: "pomoc/#body" },
 ];
 ---
-<Layout title={{ cs: "Kontakt", en: "Contact" }} description={{ cs: "Telefon, e-mail a kontaktní formulář Fragmento Holiday.", en: "Phone, email and contact form for Fragmento Holiday." }} css={["obsah"]} js={["objevovani"]} active="kontakt">
+<Layout title={{ cs: "Kontakt", en: "Contact" }} description={{ cs: "Telefon, e-mail a kontaktní formulář Fragmento Holiday.", en: "Phone, email and contact form for Fragmento Holiday." }} schema={[schemaDrobkyInfo("kontakt")]} css={["obsah"]} js={["objevovani"]} active="kontakt">
 <main id="obsah">
 <ObsahNav aktivni="kontakt" />
 <section class="sekce k3-hero" aria-labelledby="kontakt-h">

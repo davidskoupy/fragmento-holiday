@@ -1,15 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { schemaDrobkyInfo } from "../data/seo";
 import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
-<Layout title={{ cs: "Standard Fragmenta", en: "The Fragmento standard" }} description={{ cs: "Co platí u každé nemovitosti na Fragmento Holiday a čím se to dokládá.", en: "What every property on Fragmento Holiday guarantees and how we back it up." }} css={["obsah"]} js={["objevovani"]} active="standard">
+<Layout title={{ cs: "Standard Fragmenta", en: "The Fragmento standard" }} description={{ cs: "Co platí u každé nemovitosti na Fragmento Holiday a čím se to dokládá.", en: "What every property on Fragmento Holiday guarantees and how we back it up." }} schema={[schemaDrobkyInfo("standard")]} css={["obsah"]} js={["objevovani"]} active="standard">
 <main id="obsah">
 <ObsahNav aktivni="standard" />
 <section class="sekce" aria-labelledby="std-h">
   <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="std-h" data-en="What holds for every property">Co platí u každé nemovitosti</h2><p class="perex" data-en="Items marked “Waiting for proof from operations” stay off the live page until we have the proof.">Položky s označením „Čeká na doklad od provozu“ se do ostré stránky nedostanou, dokud doklad nemáme.</p></div></div>
+    <div class="sekce-hlava"><div><h1 class="h2" id="std-h" data-en="What holds for every property">Co platí u každé nemovitosti</h1><p class="perex" data-en="Items marked “Waiting for proof from operations” stay off the live page until we have the proof.">Položky s označením „Čeká na doklad od provozu“ se do ostré stránky nedostanou, dokud doklad nemáme.</p></div></div>
 <ul class="std-mrizka"><li class="std-polozka" data-doklad="ceka">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-uklid")}/></svg><h3 class="h3" data-en="Cleaning between stays">Úklid mezi pobyty</h3></div>
         <p class="std-tvrzeni" data-en="The property is cleaned between two stays.">Mezi dvěma pobyty se nemovitost uklízí.</p>

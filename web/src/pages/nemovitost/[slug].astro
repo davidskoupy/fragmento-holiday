@@ -2,6 +2,7 @@
 import { cenaObe, L } from "../../data/cena";
 import { LANG } from "../../config/web";
 import Layout from "../../layouts/Layout.astro";
+import { schemaNemovitost, schemaDrobky } from "../../data/seo";
 import SearchDialog from "../../components/SearchDialog.astro";
 import PropertyCard from "../../components/PropertyCard.astro";
 import Icon from "../../components/Icon.astro";
@@ -68,7 +69,7 @@ const fakta = [
   { i: "moon", cs: `od ${p.minNights}`, en: `from ${p.minNights}`, s: p.minNights < 5 ? "nocí" : "nocí", se: "nights" },
 ];
 ---
-<Layout title={p.name} description={p.perex} css={["objevovani"]} js={["objevovani"]} active="hledani" tabbar={false}>
+<Layout title={p.name} description={p.perex} image={p.photos[0]} schema={[schemaNemovitost(p), schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: zeme, cesta: `hledani/?zeme=${p.country}` }, { nazev: p.name, cesta: `nemovitost/${p.slug}/` }])]} css={["objevovani"]} js={["objevovani"]} active="hledani" tabbar={false}>
 <main id="obsah" class="wrap d2" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests} data-postylka={p.kids?.cot === true ? "ano" : p.kids?.cot === false ? "ne" : ""} data-jmeno={JSON.stringify(p.name)} data-geo={JSON.stringify(p.geo)} data-okoli={okoliMapa}>
   <nav class="drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><ol><li><a href={b} data-en="Home">Domů</a></li><li><a href={u(`hledani/?zeme=${p.country}`)} data-en={zeme.en}>{zeme.cs}</a></li><li aria-current="page"><span data-en={p.name.en}>{p.name.cs}</span></li></ol></nav>
 

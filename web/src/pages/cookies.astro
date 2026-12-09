@@ -2,6 +2,7 @@
 // Cookies a úložiště prohlížeče. Web zatím nepoužívá analytiku ani reklamní
 // cookies, proto nemá lištu se souhlasem. Při jejich přidání je potřeba souhlas.
 import Layout from "../layouts/Layout.astro";
+import { schemaDrobky } from "../data/seo";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const polozky: [string, string, string, string][] = [
   ["Zvolená měna", "Chosen currency", "Aby se ceny ukazovaly v korunách, nebo v eurech, podle vaší volby.", "So prices show in koruna or euros, as you chose."],
@@ -11,7 +12,7 @@ const polozky: [string, string, string, string][] = [
   ["Světlý nebo tmavý vzhled", "Light or dark theme", "Pokud si vzhled přepnete.", "If you switch the theme."],
 ];
 ---
-<Layout title={{ cs: "Cookies", en: "Cookies" }} description={{ cs: "Jaké cookies a úložiště prohlížeče web Fragmento Holiday používá.", en: "Which cookies and browser storage the Fragmento Holiday website uses." }} css={["obsah"]} js={["objevovani"]}>
+<Layout title={{ cs: "Cookies", en: "Cookies" }} description={{ cs: "Jaké cookies a úložiště prohlížeče web Fragmento Holiday používá.", en: "Which cookies and browser storage the Fragmento Holiday website uses." }} schema={[schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: "Cookies", cesta: "cookies/" }])]} css={["obsah"]} js={["objevovani"]}>
 <main id="obsah">
 <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol><li><a href={b} data-en="Home">Domů</a></li><li aria-current="page"><span>Cookies</span></li></ol></div></nav>
 <section class="sekce" aria-labelledby="ck-h"><div class="wrap">

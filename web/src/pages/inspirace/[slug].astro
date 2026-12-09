@@ -7,7 +7,8 @@ import ClanekKarta from "../../components/ClanekKarta.astro";
 import { CLANKY, RUBRIKY, datumText, type Clanek } from "../../data/inspirace";
 import { bySlug } from "../../data/properties";
 import { cenaObe, L } from "../../data/cena";
-import { LANG, SITE } from "../../config/web";
+import { LANG } from "../../config/web";
+import { abs, orgId, schemaDrobky } from "../../data/seo";
 import type { Property } from "../../api/types";
 export function getStaticPaths() { return CLANKY.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
 interface Props { c: Clanek }
@@ -20,19 +21,13 @@ const r = RUBRIKY[c.rubrika];
 const dalsi = CLANKY.filter((x) => x !== c).slice(0, 3);
 const hodn = dum.rating ? String(dum.rating).replace(".", ",") : "";
 const t = (x: { cs: string; en: string }) => x[LANG];
-const urlClanku = `${SITE}inspirace/${c.slug}/`;
-const ld = [
-  { "@context": "https://schema.org", "@type": "Article", headline: t(c.nazev), description: t(c.perex), image: [c.foto], datePublished: c.vydano, dateModified: c.aktualizovano, inLanguage: LANG, author: { "@type": "Person", name: c.autor }, publisher: { "@type": "Organization", name: "Fragmento Holiday" }, mainEntityOfPage: urlClanku },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map((f) => ({ "@type": "Question", name: t(f.q), acceptedAnswer: { "@type": "Answer", text: t(f.a) } })) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: L("Domů", "Home"), item: SITE },
-    { "@type": "ListItem", position: 2, name: L("Inspirace", "Journal"), item: `${SITE}inspirace/` },
-    { "@type": "ListItem", position: 3, name: t(c.nazev), item: urlClanku },
-  ] },
+// Strukturovaná data: BlogPosting a drobečky. FAQPage doplní build sám z bloku .faq.
+const schema = [
+  { "@type": "BlogPosting", "@id": abs(`inspirace/${c.slug}/#clanek`), headline: t(c.nazev), description: t(c.perex), image: [c.foto], datePublished: c.vydano, dateModified: c.aktualizovano, inLanguage: LANG, author: { "@type": "Person", name: c.autor }, publisher: { "@id": orgId() }, mainEntityOfPage: abs(`inspirace/${c.slug}/`), about: domy.map((d) => ({ "@type": "VacationRental", name: t(d.name), url: abs(`nemovitost/${d.slug}/`) })) },
+  schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: { cs: "Inspirace", en: "Journal" }, cesta: "inspirace/" }, { nazev: c.nazev, cesta: `inspirace/${c.slug}/` }]),
 ];
 ---
-<Layout title={c.nazev} description={c.perex} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace" tabbar={false}>
-<script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+<Layout title={c.nazev} description={c.perex} css={["obsah", "inspirace"]} js={["objevovani"]} active="inspirace" tabbar={false} image={c.foto} ogType="article" schema={schema}>
 <main id="obsah" class="ins-clanek" data-slug={dum.slug} data-jmeno={JSON.stringify(dum.name)}>
   <nav class="obsah-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><div class="wrap"><ol>
     <li><a href={b} data-en="Home">Domů</a></li>
