@@ -108,6 +108,7 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
     otevrene = k;
     btns.forEach((b) => { const on = b.dataset.mega === k; b.setAttribute("aria-expanded", String(on)); const m = panel(b.dataset.mega!); if (m) m.hidden = !on; });
     hl.classList.toggle("mega-otevreno", !!k);
+    document.documentElement.classList.toggle("mega-zavoj", !!k);
   };
   const hover = matchMedia("(hover: hover)").matches;
   let zavrit = 0, otevrit = 0, hoverCas = 0;
