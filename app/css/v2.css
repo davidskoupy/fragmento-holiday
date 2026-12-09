@@ -796,3 +796,17 @@ body:has(.filtry.otevreno) .pruvodce-plovak, body:has(dialog[open]) .pruvodce-pl
   html::after { content: ""; position: fixed; inset: 0; z-index: 940; background: rgb(var(--zavoj-hluboky) / .45); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
   html.mega-zavoj::after { opacity: 1; }
 }
+/* přihlášení přes Google, Apple, Seznam, Facebook */
+.soc-prihl { display: grid; gap: 10px; margin-top: var(--m-5); }
+.soc-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--linka-pole); background: var(--karta); color: var(--text); font: inherit; font-weight: var(--w-med); cursor: pointer; }
+.soc-btn:hover { background: var(--bg-pas); }
+.soc-btn svg { width: 20px; height: 20px; flex: none; }
+.soc-btn[aria-busy="true"] { opacity: .6; cursor: progress; }
+@media (min-width: 560px) { .soc-prihl { grid-template-columns: 1fr 1fr; } .soc-btn span { white-space: nowrap; } }
+.prihl-karta .deli { margin: var(--m-5) 0 var(--m-2); }
+/* patička vždy u spodního okraje, i na krátkých stránkách */
+body { display: flex; flex-direction: column; min-height: 100dvh; }
+body > main { flex: 1 0 auto; }
+body > main { width: 100%; }
+.spani img { height: auto; }
+.spani li { align-content: start; }
