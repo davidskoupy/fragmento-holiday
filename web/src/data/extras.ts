@@ -184,3 +184,59 @@ export const countryOf = (code: string) => {
 export const continentsInUse = () => Object.entries(CONTINENTS).filter(([k]) => properties.some((p) => p.continent === k));
 /** Teplo i v zimě (tropy a Omán) */
 export const TEPLO_V_ZIME = ["th", "id", "ph", "om", "cr"];
+
+// S kým jedete: předvýběr nemovitostí pro páry, rodiny, lyžaře, party a surfaře.
+// Backend může poslat `suitableFor` (ručně nastavené skupiny), jinak je odvodíme
+// z údajů, které o místě máme. Ručně jde skupiny přepsat v doplnky.json (pole `pro`).
+export interface Pro { key: string; icon: string; label: T; short: T; sub: T }
+export const PRO: Pro[] = [
+  { key: "pary", icon: "heart", label: { cs: "Pro páry", en: "For couples" }, short: { cs: "Pár", en: "Couple" }, sub: { cs: "Romantika ve dvou", en: "Romance for two" } },
+  { key: "rodiny", icon: "family", label: { cs: "S dětmi", en: "With kids" }, short: { cs: "S dětmi", en: "With kids" }, sub: { cs: "Místo na hraní i spaní", en: "Room to play and sleep" } },
+  { key: "lyze", icon: "ski", label: { cs: "Na lyže a běžky", en: "Ski and cross-country" }, short: { cs: "Na lyže", en: "Skiing" }, sub: { cs: "Svah nebo stopa kousek od dveří", en: "Slopes or trails close by" } },
+  { key: "parta", icon: "guests", label: { cs: "S partou", en: "With friends" }, short: { cs: "S partou", en: "Friends" }, sub: { cs: "Víc ložnic, společný stůl", en: "More bedrooms, one big table" } },
+  { key: "surf", icon: "surf", label: { cs: "Pro surfaře", en: "For surfers" }, short: { cs: "Surf", en: "Surf" }, sub: { cs: "Vlny na dosah", en: "Waves within reach" } },
+];
+export const proByKey = (k: string) => PRO.find((g) => g.key === k);
+
+type ProData = { suitableFor?: string[]; maxGuests: number; rooms: number; amenities: string[]; highlights: { cs: string[]; en: string[] }; garden?: number; tags?: string[] };
+const hl = (p: ProData) => p.highlights.cs.join(" · ");
+const maBazen = (p: ProData) => p.amenities.includes("bazen") || /bazén/i.test(hl(p));
+const maZahradu = (p: ProData) => !!p.garden || /zahrad/i.test(hl(p));
+const PRAVIDLA: Record<string, (p: ProData) => boolean> = {
+  pary: (p) => p.maxGuests <= 5,
+  rodiny: (p) => p.maxGuests >= 6 && p.rooms >= 3 && (maBazen(p) || maZahradu(p)),
+  lyze: (p) => p.amenities.includes("hory") || /běžk|sjezd|lyž/i.test(hl(p)),
+  parta: (p) => p.maxGuests >= 8 || p.rooms >= 4,
+  surf: (p) => (p.tags ?? []).includes("surf"),
+};
+export const proOf = (p: ProData) => p.suitableFor ?? PRO.filter((g) => PRAVIDLA[g.key](p)).map((g) => g.key);
+
+const hosteCs = (n: number) => `${n} ${n >= 5 ? "hostů" : "hosté"}`;
+const loznCs = (n: number) => `${n} ${n >= 5 ? "ložnic" : n === 1 ? "ložnice" : "ložnice"}`;
+const najdi = (p: ProData, re: RegExp): T | null => { const i = p.highlights.cs.findIndex((h) => re.test(h)); return i < 0 ? null : { cs: p.highlights.cs[i], en: p.highlights.en[i] ?? p.highlights.cs[i] }; };
+/** Krátký důvod, proč se místo pro skupinu hodí */
+export function proDuvod(p: ProData, key: string): T {
+  const cs: string[] = []; const en: string[] = [];
+  const pridej = (c: string, e: string) => { cs.push(c); en.push(e); };
+  if (key === "pary") {
+    pridej(`až ${hosteCs(p.maxGuests)}`, `up to ${p.maxGuests} guests`);
+    const h = najdi(p, /výhled|západ|wellness|sauna|vířiv|bazén|spa|klid/i); if (h) pridej(h.cs.toLowerCase(), h.en.toLowerCase());
+  } else if (key === "rodiny") {
+    pridej(loznCs(p.rooms), `${p.rooms} bedrooms`);
+    if (maBazen(p)) pridej("bazén", "pool");
+    if (maZahradu(p)) pridej("zahrada", "garden");
+    pridej(`až ${hosteCs(p.maxGuests)}`, `up to ${p.maxGuests} guests`);
+  } else if (key === "lyze") {
+    const h = najdi(p, /sjezd|svah|skibus|lyž|ledov|běžk/i);
+    if (h) pridej(h.cs, h.en); else pridej("Na horách", "In the mountains");
+  } else if (key === "parta") {
+    pridej(`až ${hosteCs(p.maxGuests)}`, `up to ${p.maxGuests} guests`); pridej(loznCs(p.rooms), `${p.rooms} bedrooms`);
+    const h = najdi(p, /vířiv|sauna|bazén|gril|kino/i); if (h) pridej(h.cs.toLowerCase(), h.en.toLowerCase());
+  } else if (key === "surf") {
+    const h = najdi(p, /surf|vln|pláž/i);
+    if (h) pridej(h.cs, h.en); else pridej("Surfové pláže na dosah", "Surf beaches nearby");
+  }
+  const vel = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  return { cs: vel(cs.join(", ")), en: vel(en.join(", ")) };
+}
+export const proCount = (key: string) => properties.filter((p) => proOf(p).includes(key)).length;

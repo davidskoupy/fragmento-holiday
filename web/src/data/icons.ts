@@ -1,5 +1,6 @@
 // Ikony šablony (24×24, tah currentColor). Používá komponenta Icon.astro i skripty.
 export const ICONS: Record<string, string> = {
+ "family": "<circle cx=\"7\" cy=\"6\" r=\"2.3\"/><circle cx=\"16.5\" cy=\"8.5\" r=\"1.8\"/><path d=\"M3.5 21v-5.5a3.5 3.5 0 0 1 7 0V21M13.5 21v-3.5a3 3 0 0 1 6 0V21\"/>",
  "guests": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M16 14.2A5 5 0 0 1 21.5 19\"/>",
  "bed": "<path d=\"M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3\"/><circle cx=\"7\" cy=\"10.5\" r=\"1.8\"/>",
  "bath": "<path d=\"M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2\"/>",

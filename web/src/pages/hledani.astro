@@ -4,7 +4,8 @@ import PropertyCard from "../components/PropertyCard.astro";
 import Icon from "../components/Icon.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import { properties, countries, amenityNames } from "../data/properties";
-import { CONTINENTS, continentsInUse, countryOf } from "../data/extras";
+import { CONTINENTS, continentsInUse, countryOf, PRO, proCount } from "../data/extras";
+import { iconSvg } from "../data/icons";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
@@ -29,6 +30,9 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     <aside id="filtry" class="filtry" aria-labelledby="filtry-h">
       <div class="filtry-hlava"><h2 id="filtry-h" tabindex="-1" data-en="Filters">Filtry</h2><button type="button" class="ikona-btn" data-filtry="zavrit" aria-label="Zavřít filtry" data-en-label="Close filters"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
       <div class="filtry-telo">
+        <fieldset class="filtr"><legend data-en="Who’s travelling">S kým jedete</legend><div class="chiprow">
+          {PRO.map((g) => <button type="button" class="chip" aria-pressed="false" data-f-pro={g.key}><Fragment set:html={iconSvg(g.icon, 18, 1.7, "ico")} /><span data-en={g.label.en}>{g.label.cs}</span> <span class="pocet">{proCount(g.key)}</span></button>)}
+        </div></fieldset>
         <fieldset class="filtr"><legend data-en="Destination">Kam</legend>
           {continentsInUse().map(([ck, cv]) => <div class="filtr-skupina"><p class="filtr-pod" data-en={cv.en}>{cv.cs}</p><div class="chiprow">
             {Object.entries(countries).filter(([k]) => countryOf(k).continent === ck).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-f-zeme={k}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={v.en}>{v.cs}</span> <span class="pocet">{properties.filter((p) => p.country === k).length}</span></button>)}
@@ -62,6 +66,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     </aside>
 
     <div class="vysledky">
+      <div class="pro-aktivni" data-pro-aktivni hidden></div>
       <div class="vysl-mrizka">
         {properties.map((p, i) => <PropertyCard p={p} eager={i < 3} />)}
       </div>
@@ -77,6 +82,8 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   import type { MapaVysledku } from "../scripts/mapa";
   import { nactiHledani, ulozHledani } from "../scripts/hledani-stav";
   import { $, $$, en } from "../scripts/ui";
+  import { PRO } from "../data/extras";
+  import { iconSvg } from "../data/icons";
 
   const h = nactiHledani();
   teckyKaret();
@@ -90,6 +97,13 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   // výchozí stav filtrů ze zadání
   $$("[data-f-zeme]", filtry).forEach((b) => b.setAttribute("aria-pressed", String(h.zeme.includes(b.dataset.fZeme!))));
   $$("[data-f-vyb]", filtry).forEach((b) => b.setAttribute("aria-pressed", String(vybQ.includes(b.dataset.fVyb!))));
+  $$("[data-f-pro]", filtry).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fPro === h.pro)));
+  // S kým jedete: jen jedna volba
+  $$("[data-f-pro]", filtry).forEach((b) => b.addEventListener("click", () => setTimeout(() => {
+    if (b.getAttribute("aria-pressed") === "true") $$("[data-f-pro]", filtry).forEach((x) => x !== b && x.setAttribute("aria-pressed", "false"));
+  }, 0)));
+  const proAkt = $("[data-pro-aktivni]")!;
+  const PRO_NAZEV: Record<string, [string, string, string]> = Object.fromEntries(PRO.map((g) => [g.key, [g.label.cs, g.label.en, iconSvg(g.icon, 15, 1.9)]]));
   const pocet = (sel: string, n: number) => { const o = $<HTMLOutputElement>(`${sel} output`, filtry)!; o.value = String(n); o.textContent = String(n); };
   pocet("[data-f-dosp]", h.dosp); pocet("[data-f-deti]", h.deti);
 
@@ -103,6 +117,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
   function filtruj() {
     const zeme = $$("[data-f-zeme][aria-pressed='true']", filtry).map((b) => b.dataset.fZeme!);
     const vyb = $$("[data-f-vyb][aria-pressed='true']", filtry).map((b) => b.dataset.fVyb!);
+    const pro = $("[data-f-pro][aria-pressed='true']", filtry)?.dataset.fPro ?? null;
     const hoste = Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value) + Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value);
     const od = Number(($<HTMLInputElement>("#cena-od")!.value || "0").replace(/\D/g, "")) || 0;
     const doo = Number(($<HTMLInputElement>("#cena-do")!.value || "0").replace(/\D/g, "")) || Infinity;
@@ -111,6 +126,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
       const cena = Number(k.dataset.cena || "0");
       const ok = (!zeme.length || zeme.includes(k.dataset.zeme!)) &&
         vyb.every((v) => k.dataset.vyb!.split(" ").includes(v)) &&
+        (!pro || k.dataset.pro!.split(" ").includes(pro)) &&
         hoste <= Number(k.dataset.hoste) &&
         cena >= od && cena <= doo;
       const volna = (volne.get(k.dataset.slug!) ?? true) && !!k.dataset.cena;
@@ -119,7 +135,19 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     });
     $$("[data-pocet-vysl]").forEach((el) => (el.textContent = String(n)));
     $$("[data-pocet-slovo]").forEach((el) => (el.textContent = slovo(n)));
-    const aktivni = zeme.length + vyb.length;
+    // štítek a důvod na kartě jen při zvolené skupině
+    karty.forEach((k) => {
+      const st = $("[data-pro-stitek]", k)!; const du = $("[data-pro-duvod]", k)!;
+      const d = pro ? (JSON.parse(k.dataset.proDuvody || "{}") as Record<string, { cs: string; en: string }>)[pro] : null;
+      st.hidden = du.hidden = !d;
+      if (d && pro) { st.innerHTML = PRO_NAZEV[pro][2] + (en() ? PRO_NAZEV[pro][1] : PRO_NAZEV[pro][0]); du.textContent = en() ? d.en : d.cs; }
+    });
+    proAkt.hidden = !pro;
+    if (pro) proAkt.innerHTML = `<button type="button" class="pro-pill" data-pro-zrusit aria-label="${en() ? "Remove" : "Zrušit"}">${PRO_NAZEV[pro][2]}<span>${en() ? PRO_NAZEV[pro][1] : PRO_NAZEV[pro][0]}</span><b aria-hidden="true">✕</b></button>`;
+    h.pro = pro;
+    const q = new URLSearchParams(location.search); if (pro) q.set("pro", pro); else q.delete("pro");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+    const aktivni = zeme.length + vyb.length + (pro ? 1 : 0);
     $$(".btn-filtry .odznak").forEach((el) => (el.textContent = aktivni ? String(aktivni) : ""));
     $(".vysledky")!.classList.toggle("je-prazdno", n === 0);
     // řazení
@@ -135,7 +163,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     ts.hidden = !(h.od && h.do);
     mapa?.obnov(karty.filter((k) => !k.hidden && !k.classList.contains("je-obsazeno")));
     // zapamatovat zadání
-    ulozHledani({ ...h, zeme, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) });
+    ulozHledani({ ...h, pro, zeme, dosp: Number($<HTMLOutputElement>("[data-f-dosp] output", filtry)!.value), deti: Number($<HTMLOutputElement>("[data-f-deti] output", filtry)!.value) });
   }
 
   async function obnov() {
@@ -148,6 +176,7 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
     if (t.closest("[data-pocet]")) setTimeout(obnov, 0);
   });
   $$("#cena-od, #cena-do").forEach((i) => i.addEventListener("input", filtruj));
+  proAkt.addEventListener("click", (e) => { if (!(e.target as HTMLElement).closest("[data-pro-zrusit]")) return; $$("[data-f-pro]", filtry).forEach((x) => x.setAttribute("aria-pressed", "false")); filtruj(); });
   $("#razeni")!.addEventListener("change", filtruj);
   $$("[data-vymazat]").forEach((b) => b.addEventListener("click", () => {
     $$(".chip[aria-pressed='true']", filtry).forEach((c) => c.setAttribute("aria-pressed", "false"));

@@ -6,7 +6,7 @@ import type {
   AvailabilityDay, Booking, Config, Contact, DocumentItem, Guest, PointsAccount,
   Property, Quote, QuoteRequest, Tier, ApiError, ReviewSummary, Review, GuideReply, GuideMessage,
 } from "./types";
-import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText, TEPLO_V_ZIME } from "../data/extras";
+import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText, TEPLO_V_ZIME, proOf, proByKey } from "../data/extras";
 
 export const config: Config = {
   phase: 1,
@@ -305,12 +305,21 @@ function generalGuide(q: string, L: (cs: string, en: string) => string, lang: "c
   const nm = (x: Property) => (lang === "en" ? x.name.en : x.name.cs);
   const pick = (f: (x: Property) => boolean) => properties.filter(f).map(nm).join(", ");
   let text: string;
-  if (/hor|lyž|lyz|sníh|snih|ski|mountain|snow/.test(q)) text = L(`Na hory máme: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}. Lyže od dveří nabízí Apartmán Na sjezdovce v Krušných horách.`, `For the mountains: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}.`);
+  // S kým jedete: páry, děti, parta, surf (lze kombinovat s mořem, horami nebo teplem)
+  const skupina = /dvou|pár|par\b|romant|couple|two of us/.test(q) ? "pary" : /dět|deti|rodin|kid|family/.test(q) ? "rodiny" : /part|přátel|pratel|kamar|friends|group/.test(q) ? "parta" : /surf/.test(q) ? "surf" : /lyž|lyz|běžk|bezk|ski/.test(q) ? "lyze" : null;
+  if (skupina) {
+    const misto = /moř|mor|pláž|plaz|sea|beach/.test(q) ? (x: Property) => x.amenities.includes("more") : /tepl|zim|tropy|warm|winter|tropic/.test(q) ? (x: Property) => TEPLO_V_ZIME.includes(x.country) : /hor|mountain/.test(q) ? (x: Property) => x.amenities.includes("hory") : () => true;
+    let vyber = properties.filter((x) => proOf(x).includes(skupina) && misto(x));
+    if (!vyber.length) vyber = properties.filter((x) => proOf(x).includes(skupina));
+    const g = proByKey(skupina)!;
+    text = L(`Pro skupinu „${g.label.cs}“ doporučuji: ${vyber.slice(0, 4).map(nm).join(", ")}. Všechna taková místa najdete ve výsledcích pod volbou „S kým jedete“. Napište termín a spočítám vám cenu.`, `For “${g.label.en}” I recommend: ${vyber.slice(0, 4).map(nm).join(", ")}. You’ll find all of them in the results under “Who’s travelling”. Tell me your dates and I’ll work out the price.`);
+  }
+  else if (/hor|lyž|lyz|sníh|snih|ski|mountain|snow/.test(q)) text = L(`Na hory máme: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}. Lyže od dveří nabízí Apartmán Na sjezdovce v Krušných horách.`, `For the mountains: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}.`);
   else if (/moř|mor|pláž|plaz|sea|beach/.test(q)) text = L(`K moři: ${pick((x) => x.amenities.includes("more"))}. Jadran je nejblíž autem, Thajsko a Bali jsou ideální v zimě.`, `By the sea: ${pick((x) => x.amenities.includes("more"))}. The Adriatic is closest by car; Thailand and Bali are best in winter.`);
   else if (/tepl|zim|tropy|warm|winter|tropic/.test(q)) text = L(`Když u nás sněží, doporučujeme vily v Thajsku a na Bali: ${pick((x) => TEPLO_V_ZIME.includes(x.country))}.`, `When it snows here, try our villas in Thailand and Bali: ${pick((x) => TEPLO_V_ZIME.includes(x.country))}.`);
   else if (/dět|det|rodin|kid|family/.test(q)) text = L(`Pro rodiny se hodí místa s bazénem a víc pokoji: ${pick((x) => x.maxGuests >= 6)}.`, `Good for families: ${pick((x) => x.maxGuests >= 6)}.`);
   else if (/cen|levn|booking|airbnb|price|cheap/.test(q)) text = L("Napřímo u nás je pobyt vždy levnější než na Bookingu nebo Airbnb, protože neplatíme provizi platformám. Cena je celková, úklid i prádlo jsou v ceně.", "Booking direct is always cheaper than Booking or Airbnb because there is no platform commission. Prices are all-in, cleaning and linen included.");
   else if (/storno|zruš|zrus|cancel/.test(q)) text = L("Do 30 dnů před příjezdem zrušíte zdarma, od 30 do 8 dnů vracíme 50 %.", "Free cancellation up to 30 days before arrival; 50 % refund from 30 to 8 days.");
   else text = L("Rád pomůžu vybrat. Napište, jestli chcete hory, moře nebo teplo v zimě, kolik vás pojede a kdy. Na detailu každého místa se mě pak můžete ptát na konkrétní apartmán a okolí.", "Happy to help you choose. Tell me if you want mountains, the sea or warmth in winter, how many of you and when. On each property page you can ask me about that place and its surroundings.");
-  return { text, suggestions: lang === "en" ? ["Mountains with skiing", "Sea with kids", "Warm in winter", "Why book direct?"] : ["Hory s lyžováním", "K moři s dětmi", "Teplo v zimě", "Proč napřímo?"] };
+  return { text, suggestions: lang === "en" ? ["Just the two of us", "Sea with kids", "With friends", "Warm in winter"] : ["Jedeme ve dvou", "K moři s dětmi", "S partou přátel", "Teplo v zimě"] };
 }

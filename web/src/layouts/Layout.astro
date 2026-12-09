@@ -22,7 +22,7 @@ const nav = [
   { href: "pomoc/", cs: "Pomoc", en: "Help", k: "pomoc" },
 ];
 import { countries as ZEME } from "../data/properties";
-import { CONTINENTS, continentsInUse, countryOf } from "../data/extras";
+import { CONTINENTS, continentsInUse, countryOf, PRO } from "../data/extras";
 ---
 <!doctype html>
 <html lang="cs">
@@ -105,6 +105,10 @@ import { CONTINENTS, continentsInUse, countryOf } from "../data/extras";
     <li><a href={u("ulozene/")} data-en="Saved">Uložené</a></li>
     <li><a href={u("kontakt/")} data-en="Contact">Kontakt</a></li>
   </ul></nav>
+  <div class="md-kam md-pro">
+    <h3 data-en="Who’s travelling">S kým jedete</h3>
+    <ul>{PRO.map((g) => <li><a href={u(`hledani/?pro=${g.key}`)}><Icon n={g.icon} s={18} w={1.7} /><span data-en={g.label.en}>{g.label.cs}</span></a></li>)}</ul>
+  </div>
   <div class="md-kam">
     {continentsInUse().map(([ck, cv]) => <><h3 data-en={cv.en}>{cv.cs}</h3><ul>{Object.keys(ZEME).filter((k) => countryOf(k).continent === ck).map((k) => <li><a href={u(`hledani/?zeme=${k}`)}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={ZEME[k].en}>{ZEME[k].cs}</span></a></li>)}</ul></>)}
   </div>

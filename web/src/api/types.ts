@@ -34,6 +34,8 @@ export interface Property {
   locality?: { heading: T; perex: T; attractions: { cs: string[]; en: string[] } };
   continent?: string;         // evropa | asie | …
   countryName?: T;
+  tags?: string[];            // štítky z katalogu Fragmenta (sea, mountain, surf…)
+  suitableFor?: string[];     // pro koho: pary | rodiny | lyze | parta | surf (ručně, má přednost před pravidly)
 }
 
 export interface AvailabilityDay {

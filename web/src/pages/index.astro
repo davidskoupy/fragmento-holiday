@@ -5,7 +5,7 @@ import PropertyCard from "../components/PropertyCard.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import Icon from "../components/Icon.astro";
 import { properties, bySlug } from "../data/properties";
-import { CATEGORIES, TEPLO_V_ZIME } from "../data/extras";
+import { CATEGORIES, TEPLO_V_ZIME, PRO, proCount } from "../data/extras";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const vyber = ["apartina-3kk", "apartman-na-sjezdovce-plesivec", "vila-dokola-korenec", "apartman-2kk-v-srdci-alp", "boutique-vila-luna-4kk-v-tropicke-zahrade", "uluwatu-bali-4kk", "apartina-2kk", "boutique-vila-nova-3kk-v-tropicke-zahrade"].map((s) => bySlug(s)!);
@@ -43,6 +43,12 @@ const nalady = [
       <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="Guests">Hosté</small><span data-hl-souhrn-kdo>2 hosté</span></button>
       <button type="button" class="hledac2-btn" data-otevri="hledat"><Icon n="search" s={20} w={2.2} /><span data-en="Search">Hledat</span></button>
     </div>
+    <nav class="kdo2" aria-labelledby="kdo2-h">
+      <p class="kdo2-h" id="kdo2-h" data-en="Who’s coming along?">S kým jedete?</p>
+      <div class="kdo2-chips">
+        {PRO.map((g) => <a class="kdo2-chip" href={u(`hledani/?pro=${g.key}`)} data-pro-odkaz={g.key}><Icon n={g.icon} s={17} w={1.8} /><span data-en={g.label.en}>{g.label.cs}</span><em>{proCount(g.key)}</em></a>)}
+      </div>
+    </nav>
   </div>
 </div>
 
@@ -105,7 +111,12 @@ const nalady = [
 <SearchDialog />
 <script>
   import { vyplnKarty, teckyKaret } from "../scripts/karty";
-  import { nactiHledani } from "../scripts/hledani-stav";
+  import { nactiHledani, hledaniQuery } from "../scripts/hledani-stav";
+  import { url } from "../scripts/ui";
+  // S kým jedete: přenese i zadaný termín a hosty
+  document.querySelectorAll<HTMLAnchorElement>("[data-pro-odkaz]").forEach((a) => a.addEventListener("click", () => {
+    a.href = url("hledani/") + hledaniQuery({ ...nactiHledani(), pro: a.dataset.proOdkaz });
+  }));
   vyplnKarty(nactiHledani());
   teckyKaret();
   document.addEventListener("fh:jazyk", () => vyplnKarty(nactiHledani()));

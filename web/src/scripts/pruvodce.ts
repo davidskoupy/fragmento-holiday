@@ -52,10 +52,10 @@ export function initPruvodce() {
   }
   const intro = jmeno
     ? { cs: `Dobrý den, jsem průvodce Fragmento Holiday. Zeptejte se na cokoli o ${jmeno.cs.split(",")[0]} a okolí: výlety, cesta, vybavení, děti.`, en: `Hello, I’m the Fragmento Holiday guide. Ask me anything about ${jmeno.en.split(",")[0]} and the area: trips, getting there, amenities, kids.` }
-    : { cs: "Dobrý den, pomůžu vám vybrat. Kam to táhne vás: hory, moře, nebo teplo v zimě?", en: "Hello, I’ll help you choose. Where are you drawn to: mountains, the sea, or warmth in winter?" };
+    : { cs: "Dobrý den, pomůžu vám vybrat. S kým pojedete a kam to táhne vás: hory, moře, nebo teplo v zimě?", en: "Hello, I’ll help you choose. Who’s coming along, and where are you drawn to: mountains, the sea, or warmth in winter?" };
   const chips = jmeno
     ? { cs: ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"], en: ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] }
-    : { cs: ["Hory s lyžováním", "K moři s dětmi", "Teplo v zimě", "Proč napřímo?"], en: ["Mountains with skiing", "Sea with kids", "Warm in winter", "Why book direct?"] };
+    : { cs: ["Jedeme ve dvou", "S dětmi", "S partou přátel", "Na lyže"], en: ["Just the two of us", "With kids", "With friends", "Skiing"] };
   document.addEventListener("click", (e) => {
     if (!(e.target as HTMLElement).closest("[data-otevri-pruvodce]")) return;
     mountGuide(dlg.querySelector<HTMLElement>("[data-guide]")!, slug, intro, chips);
