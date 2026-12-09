@@ -25,18 +25,22 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
     vysledek.set(slug, volno && hoste <= p.maxGuests);
     if (!od || !doo || !volno) {
       k.dataset.cena = "";
-      box.innerHTML = `<p class="kn-termin">${t("V tomto termínu je obsazeno.", "Booked on these dates.")}</p>`;
+      box.innerHTML = `<p class="k2-termin">${t("V tomto termínu je obsazeno.", "Booked on these dates.")}</p>`;
       return;
     }
     const q = await api.quote({ slug, checkIn: od, checkOut: doo, adults: h.dosp, children: h.deti });
     k.dataset.cena = String(q.total);
-    box.innerHTML = `<div class="kn-radek"><div>
-        <p class="kn-castka"><strong>${eur(q.total)}</strong><small>${t("za pobyt, vše v ceně", "for the stay, all in")}</small></p>
-        <p class="fine jen-cs">${czk(q.czkApprox)} ${t("orientačně", "approx.")}</p></div>
-        <span class="kn-bodpill">+${q.pointsEarned} ${t("bodů", "points")}</span></div>
-      <p class="kn-termin">${dalsi ? t("Nejbližší volný týden: ", "Next free week: ") : ""}${range(od, doo)} · ${nightsWord(q.nights)} · ${guestsWord(hoste)}</p>`;
-    const a = $<HTMLAnchorElement>("[data-karta-odkaz]", k);
-    if (a) a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti });
+    box.innerHTML = `<p class="k2-termin">${dalsi ? t("Nejbližší volno ", "Next free ") : ""}${range(od, doo)} · ${guestsWord(hoste)}</p>
+      <p class="k2-castka"><b>${eur(q.total)}</b> ${t("celkem", "total")} <span class="k2-prima">${t("Přímá cena", "Direct price")}</span></p>`;
+    $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti })));
   }));
   return vysledek;
+}
+
+/** Tečky pod fotkami karty podle posunu */
+export function teckyKaret(root: ParentNode = document) {
+  $$<HTMLElement>(".k2-pas", root as HTMLElement).forEach((pas) => {
+    const tecky = pas.parentElement?.querySelectorAll(".k2-tecky i"); if (!tecky?.length) return;
+    pas.addEventListener("scroll", () => { const i = Math.round(pas.scrollLeft / pas.clientWidth); tecky.forEach((t, j) => t.classList.toggle("on", i === j)); }, { passive: true });
+  });
 }

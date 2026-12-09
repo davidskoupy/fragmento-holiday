@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Pobyty v nemovitostech, které Fragmento vybírá a spravuje.">
+<title>Uložené · Fragmento Holiday</title>
+<link rel="icon" href="/fragmento-holiday/app/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fragmento-holiday/app/assets/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/fragmento-holiday/app/css/tokens.css">
+<link rel="stylesheet" href="/fragmento-holiday/app/css/holiday.css">
+<link rel="stylesheet" href="/fragmento-holiday/app/css/doc.css">
+
+<link rel="stylesheet" href="/fragmento-holiday/app/css/objevovani.css">
+<link rel="stylesheet" href="/fragmento-holiday/app/css/sablona.css">
+<link rel="stylesheet" href="/fragmento-holiday/app/css/v2.css">
+<script src="/fragmento-holiday/app/js/holiday.js" defer></script>
+<script src="/fragmento-holiday/app/js/objevovani.js" defer></script>
+
+</head>
+<body>
+<a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-kontakt">
+      <a href="tel:+420604827601"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="tb-dlouhe">+420 604 827 601</span><span class="tb-kratke" data-en="Call">Zavolat</span></a>
+      <a href="mailto:info@fragmento.cz"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="tb-dlouhe">info@fragmento.cz</span><span class="tb-kratke" data-en="Email">Napsat</span></a>
+    </div>
+    <p class="tb-claim"><span class="tb-dlouhe" data-en="Book direct = the lowest price online">Přímá rezervace = nejnižší cena online</span><span class="tb-kratke" data-en="Lowest price online">Nejnižší cena online</span></p>
+  </div>
+</div>
+<header class="hl2">
+  <div class="wrap">
+    <a class="lockup2" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
+      <img class="lk-svetle" src="/fragmento-holiday/app/assets/brand/logo-fragmento.svg" alt="" width="261" height="54">
+      <span class="lk2-slovo" aria-hidden="true">Holiday</span>
+    </a>
+    <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
+      <a href="/fragmento-holiday/app/hledani/" data-en="Apartments and villas">Apartmány a vily</a><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="Why book direct">Proč napřímo</a><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty points">Věrnostní body</a><a href="/fragmento-holiday/app/kontakt/" data-en="Contact">Kontakt</a>
+    </nav>
+    <a class="hl2-ulozene" href="/fragmento-holiday/app/ulozene/" aria-label="Uložené nemovitosti" data-en-label="Saved properties"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
+    <a class="hl2-prihlasit" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
+    <a class="btn-zlate hl2-registrace" href="/fragmento-holiday/app/ucet/prihlaseni/?registrace=1" data-registrace-odkaz><span class="tb-dlouhe" data-en="Sign up">Registrovat se</span><span class="tb-kratke" data-en="Sign up">Registrovat</span></a>
+    <button type="button" class="hl2-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+
+
+<main id="obsah" class="wrap">
+  <header class="stranka2-hlava">
+    <h1 data-en="Saved">Uložené</h1>
+    <p class="perex2" data-ulozene-perex data-en="Places you’ve marked with a heart. They stay saved on this device.">Místa, která jste si označili srdíčkem. Zůstanou uložená na tomto zařízení.</p>
+  </header>
+  <div class="mrizka2" data-ulozene-mrizka>
+    <div class="mrizka2-pol" data-ulozene-pol="apartina-3kk" hidden><article class="karta-n karta2" data-slug="apartina-3kk" data-zeme="hr" data-vyb="bazen more parkovani wellness" data-hoste="6">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/apartina-3kk/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/apartina-3kk/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-3kk/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-3kk/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-3kk/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="apartina-3kk" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/apartina-3kk/" data-karta-odkaz><span data-en="Rtina (Ražanac) near Zadar, Croatia">Rtina (Ražanac), Chorvatsko</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,8 z 10" data-en-label="Rated 9.8 out of 10">★ 9,8</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Apartina, 3-room apartment">Apartina, apartmán 3+kk</span> · <span data-en="Sea view">Výhled na moře</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>165 €</b> per night">od <b>165 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="apartina-2kk" hidden><article class="karta-n karta2" data-slug="apartina-2kk" data-zeme="hr" data-vyb="bazen more parkovani wellness" data-hoste="4">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/apartina-2kk/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/apartina-2kk/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-2kk/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-2kk/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartina-2kk/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="apartina-2kk" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/apartina-2kk/" data-karta-odkaz><span data-en="Rtina (Ražanac) near Zadar, Croatia">Rtina (Ražanac), Chorvatsko</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,8 z 10" data-en-label="Rated 9.8 out of 10">★ 9,8</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Apartina, 2-room apartment">Apartina, apartmán 2+kk</span> · <span data-en="Sea view">Výhled na moře</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>115 €</b> per night">od <b>115 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="apartman-2kk-v-srdci-alp" hidden><article class="karta-n karta2" data-slug="apartman-2kk-v-srdci-alp" data-zeme="it" data-vyb="hory parkovani wellness" data-hoste="4">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/apartman-2kk-v-srdci-alp/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-2kk-v-srdci-alp/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="apartman-2kk-v-srdci-alp" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/apartman-2kk-v-srdci-alp/" data-karta-odkaz><span data-en="Ponte di Legno, Italy">Ponte di Legno, Itálie</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,4 z 10" data-en-label="Rated 9.4 out of 10">★ 9,4</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Apartment in the heart of the Alps">Apartmán 2+kk v srdci Alp</span> · <span data-en="100 km of ski slopes">100 km sjezdovek</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>130 €</b> per night">od <b>130 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="apartman-na-sjezdovce-plesivec" hidden><article class="karta-n karta2" data-slug="apartman-na-sjezdovce-plesivec" data-zeme="cz" data-vyb="hory parkovani" data-hoste="6">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/apartman-na-sjezdovce-plesivec/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/06.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/apartman-na-sjezdovce-plesivec/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="apartman-na-sjezdovce-plesivec" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/apartman-na-sjezdovce-plesivec/" data-karta-odkaz><span data-en="Abertamy, Czechia">Abertamy, Česko</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,6 z 10" data-en-label="Rated 9.6 out of 10">★ 9,6</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Na Sjezdovce apartment, Ore Mountains">Apartmán Na sjezdovce, Krušné hory</span> · <span data-en="Right on the Plešivec slope">Přímo na svahu Plešivce</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>140 €</b> per night">od <b>140 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="vila-dokola-korenec" hidden><article class="karta-n karta2" data-slug="vila-dokola-korenec" data-zeme="cz" data-vyb="wellness parkovani" data-hoste="8">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/vila-dokola-korenec/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/vila-dokola-korenec/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/vila-dokola-korenec/06.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/vila-dokola-korenec/05.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/vila-dokola-korenec/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="vila-dokola-korenec" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/vila-dokola-korenec/" data-karta-odkaz><span data-en="Kořenec, Czechia">Kořenec, Česko</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,7 z 10" data-en-label="Rated 9.7 out of 10">★ 9,7</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Villa Dokola, Kořenec golf houses">Vila Dokola, Golfové domy Kořenec</span> · <span data-en="Private hot tub and sauna">Privátní vířivka a sauna</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>240 €</b> per night">od <b>240 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="boutique-vila-luna-4kk-v-tropicke-zahrade" hidden><article class="karta-n karta2" data-slug="boutique-vila-luna-4kk-v-tropicke-zahrade" data-zeme="th" data-vyb="more wellness" data-hoste="8">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/boutique-vila-luna-4kk-v-tropicke-zahrade/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="boutique-vila-luna-4kk-v-tropicke-zahrade" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/" data-karta-odkaz><span data-en="Mae Nam, Thailand">Mae Nam, Thajsko</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,5 z 10" data-en-label="Rated 9.5 out of 10">★ 9,5</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Boutique Villa Luna, 4 rooms">Butiková vila Luna 4+kk</span> · <span data-en="Private tropical garden">Privátní tropická zahrada</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>210 €</b> per night">od <b>210 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="boutique-vila-nova-3kk-v-tropicke-zahrade" hidden><article class="karta-n karta2" data-slug="boutique-vila-nova-3kk-v-tropicke-zahrade" data-zeme="th" data-vyb="more wellness" data-hoste="6">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/boutique-vila-nova-3kk-v-tropicke-zahrade/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="boutique-vila-nova-3kk-v-tropicke-zahrade" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/" data-karta-odkaz><span data-en="Mae Nam, Thailand">Mae Nam, Thajsko</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,5 z 10" data-en-label="Rated 9.5 out of 10">★ 9,5</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Boutique Villa Nova, 3 rooms">Butiková vila Nova 3+kk</span> · <span data-en="Private tropical garden">Privátní tropická zahrada</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>185 €</b> per night">od <b>185 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="uluwatu-bali-4kk" hidden><article class="karta-n karta2" data-slug="uluwatu-bali-4kk" data-zeme="id" data-vyb="bazen more wellness" data-hoste="6">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/uluwatu-bali-4kk/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/uluwatu-bali-4kk/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="uluwatu-bali-4kk" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/uluwatu-bali-4kk/" data-karta-odkaz><span data-en="Pecatu, Bali">Pecatu, Bali</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,6 z 10" data-en-label="Rated 9.6 out of 10">★ 9,6</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Uluwatu, Eclipse Villa, 4 rooms">Uluwatu, Eclipse vila 4+kk</span> · <span data-en="Private garden with a pool">Vlastní zahrada s bazénem</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>195 €</b> per night">od <b>195 €</b> za noc</p>
+    </div>
+  </div>
+</article></div><div class="mrizka2-pol" data-ulozene-pol="banga-vila-3kk" hidden><article class="karta-n karta2" data-slug="banga-vila-3kk" data-zeme="id" data-vyb="bazen more wellness" data-hoste="6">
+  <div class="k2-foto">
+    <a class="k2-pas" href="/fragmento-holiday/app/nemovitost/banga-vila-3kk/" data-karta-odkaz tabindex="-1" aria-hidden="true">
+      <img src="https://www.fragmento.cz/media/properties/banga-vila-3kk/01.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/banga-vila-3kk/02.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/banga-vila-3kk/03.webp" alt="" width="800" height="600" loading="lazy" decoding="async"><img src="https://www.fragmento.cz/media/properties/banga-vila-3kk/04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+    </a>
+    
+    <button type="button" class="k2-srdce" data-ulozit="banga-vila-3kk" aria-pressed="false" aria-label="Uložit"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+    <span class="k2-tecky" aria-hidden="true"><i class="on"></i><i class></i><i class></i><i class></i></span>
+  </div>
+  <div class="k2-telo">
+    <div class="k2-radek">
+      <h3 class="k2-misto"><a href="/fragmento-holiday/app/nemovitost/banga-vila-3kk/" data-karta-odkaz><span data-en="Pecatu, Bali">Pecatu, Bali</span></a></h3>
+      <span class="k2-hodn" aria-label="Hodnocení 9,3 z 10" data-en-label="Rated 9.3 out of 10">★ 9,3</span>
+    </div>
+    <p class="k2-nazev"><span data-en="Uluwatu, Harmonia Villa, 3 rooms">Uluwatu, Harmonia vila 3+kk</span> · <span data-en="Private garden with a pool">Vlastní zahrada s bazénem</span></p>
+    <div class="k2-cena" data-kn-cena>
+      <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
+      <p class="k2-castka" data-en="from <b>160 €</b> per night">od <b>160 €</b> za noc</p>
+    </div>
+  </div>
+</article></div>
+  </div>
+  <div class="ulozene-prazdno" data-ulozene-prazdno hidden>
+    <svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+    <h2 class="nadpis2" data-en="Nothing saved yet">Zatím nic uloženého</h2>
+    <p data-en="Tap the heart on any place and it will wait for you here.">Klepněte na srdíčko u kteréhokoli místa a počká na vás tady.</p>
+    <a class="btn-zlate" href="/fragmento-holiday/app/hledani/" data-en="Browse places">Prohlédnout místa</a>
+  </div>
+</main>
+<dialog id="hledat" class="dlg" aria-labelledby="hledat-h">
+  <div class="dlg-hlava"><h2 id="hledat-h" data-en="Where, when and who’s coming">Kam, kdy a kolik vás pojede</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít" data-en-label="Close"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zavrit"></use></svg></button></div>
+  <div class="dlg-telo">
+    <section class="dlg-krok" aria-labelledby="k-kam">
+      <h3 id="k-kam" data-en="Where">Kam</h3>
+      <div class="chiprow" role="group" aria-labelledby="k-kam" data-hl-zeme>
+        <button type="button" class="chip" aria-pressed="true" data-zeme-vse><span data-en="Anywhere">Kdekoli</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-zeme="hr"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-hr"></use></svg><span data-en="Croatia">Chorvatsko</span></button><button type="button" class="chip" aria-pressed="false" data-zeme="it"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-it"></use></svg><span data-en="Italy">Itálie</span></button><button type="button" class="chip" aria-pressed="false" data-zeme="cz"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-cz"></use></svg><span data-en="Czechia">Česko</span></button><button type="button" class="chip" aria-pressed="false" data-zeme="th"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-th"></use></svg><span data-en="Thailand">Thajsko</span></button><button type="button" class="chip" aria-pressed="false" data-zeme="id"><svg class="flag" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#f-id"></use></svg><span data-en="Bali">Bali</span></button>
+      </div>
+    </section>
+    <section class="dlg-krok" aria-labelledby="k-kdy">
+      <h3 id="k-kdy" data-en="When">Kdy</h3>
+      <div data-hl-kal></div>
+      <p class="fine" data-en="You’ll see nightly prices in each property’s calendar. Without dates we show the next free week.">Ceny za noc uvidíte v kalendáři u každé nemovitosti. Bez termínu ukážeme nejbližší volný týden.</p>
+    </section>
+    <section class="dlg-krok" aria-labelledby="k-hoste">
+      <h3 id="k-hoste" data-en="Guests">Hosté</h3>
+      <div>
+        <div class="pocitadlo" data-min="1" data-max="12" role="group" aria-labelledby="p-dosp" data-hl-dosp>
+          <div class="pocitadlo-popis"><b id="p-dosp" data-en="Adults">Dospělí</b></div>
+          <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dospělého" data-en-label="Remove an adult">−</button><output aria-live="polite" value="2">2</output><button type="button" data-pocet="1" aria-label="Přidat dospělého" data-en-label="Add an adult">+</button></div>
+        </div>
+        <div class="pocitadlo" data-min="0" data-max="10" role="group" aria-labelledby="p-deti" data-hl-deti>
+          <div class="pocitadlo-popis"><b id="p-deti" data-en="Children">Děti</b><small data-en="under 12">do 12 let</small></div>
+          <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child" disabled>−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="dlg-pata">
+    <button class="odkaz" type="button" data-hl-vymazat data-en="Clear">Vymazat</button>
+    <a class="btn" href="/fragmento-holiday/app/hledani/" data-hl-hledat data-en="See available dates">Zobrazit volné termíny</a>
+  </div>
+</dialog>
+
+<script type="module" src="/fragmento-holiday/app/_astro/SearchDialog.astro_astro_type_script_index_0_lang.Bfwl2eaa.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/ulozene.astro_astro_type_script_index_0_lang.CcylVbmx.js"></script>
+
+
+<footer class="pata2">
+  <div class="wrap">
+    <div class="p2-grid">
+      <div class="p2-znacka">
+        <a class="lockup2 tmavy" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img src="/fragmento-holiday/app/assets/brand/logo-fragmento-light.svg" alt="" width="261" height="54"><span class="lk2-slovo" aria-hidden="true">Holiday</span></a>
+        <p data-en="Apartments and villas that Fragmento selects and manages itself. Booked direct, with no commission.">Apartmány a vily, které Fragmento samo vybírá a spravuje. Napřímo, bez provize.</p>
+      </div>
+      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href="/fragmento-holiday/app/hledani/" data-en="Apartments and villas">Apartmány a vily</a></li><li><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="Why book direct">Proč napřímo</a></li><li><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty points">Věrnostní body</a></li><li><a href="/fragmento-holiday/app/standard/" data-en="The Fragmento standard">Standard Fragmenta</a></li></ul></nav>
+      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en="Help">Pomoc</h2><ul><li><a href="/fragmento-holiday/app/pomoc/" data-en="Help and questions">Pomoc a otázky</a></li><li><a href="/fragmento-holiday/app/storno-a-podminky/" data-en="Cancellation and terms">Storno a podmínky</a></li><li><a href="/fragmento-holiday/app/ucet/" data-en="My account">Můj účet</a></li><li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
+      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a></li><li><a href="/fragmento-holiday/app/kontakt/" data-en="Contact form">Kontaktní formulář</a></li></ul></div>
+    </div>
+    <div class="p2-spodek">
+      <span class="fine" data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno · Privacy · Cookies">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno · Ochrana osobních údajů · Cookies</span>
+      <div class="jazyky" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs"><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"></rect><rect y="10" width="30" height="10" fill="#D7141A"></rect><path d="M0 0 15 10 0 20z" fill="#11457E"></path></svg>Čeština</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en"><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"></rect><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"></path><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"></path><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"></path><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"></path></svg>English</button></div>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Rychlá navigace" data-en-label="Quick navigation">
+  <a href="/fragmento-holiday/app/hledani/"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-en="Search">Hledat</span></a>
+  <a href="/fragmento-holiday/app/ulozene/" aria-current="page"><span class="tb-ikona"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="pocet-odznak" data-ulozene-pocet hidden></span></span><span data-en="Saved">Uložené</span></a>
+  <button type="button" data-otevri-pruvodce><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span data-en="Guide">Průvodce</span></button>
+  <a href="/fragmento-holiday/app/ucet/" data-ucet-tab><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Account">Účet</span></a>
+</nav>
+<button type="button" class="pruvodce-fab" data-otevri-pruvodce aria-label="Zeptat se průvodce" data-en-label="Ask the guide"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></button>
+<dialog id="pruvodce" class="pruvodce-dlg" aria-labelledby="pruvodce-h">
+  <div class="pd-hlava">
+    <span class="pd-ikona"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span>
+    <div><h2 id="pruvodce-h" data-pruvodce-nadpis data-en="Ask our guide">Zeptejte se průvodce</h2><p data-pruvodce-pod data-en="Helps you choose a place and answers about each property">Poradí s výběrem a odpoví na cokoli o místech</p></div>
+    <button type="button" class="pd-zavrit" data-zavri aria-label="Zavřít" data-en-label="Close"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="guide" data-guide></div>
+</dialog>
+
+<dialog id="menu" class="menu-dlg" aria-labelledby="menu-h">
+  <div class="md-hlava"><h2 class="h3" id="menu-h" data-en="Menu">Nabídka</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít nabídku" data-en-label="Close menu"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zavrit"></use></svg></button></div>
+  <nav aria-labelledby="menu-h"><ul>
+    <li><a href="/fragmento-holiday/app/hledani/" data-en="Find a stay">Hledat pobyt</a></li><li><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a></li><li><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a></li><li><a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a></li>
+    <li><a href="/fragmento-holiday/app/standard/" data-en="The Fragmento standard">Standard Fragmenta</a></li>
+    <li><a href="/fragmento-holiday/app/storno-a-podminky/" data-en="Cancellation and terms">Storno a podmínky</a></li>
+    <li><a href="/fragmento-holiday/app/ulozene/" data-en="Saved">Uložené</a></li>
+    <li><a href="/fragmento-holiday/app/kontakt/" data-en="Contact">Kontakt</a></li>
+  </ul></nav>
+  <div class="md-ucet"><a class="btn ghost" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn-zlate" href="/fragmento-holiday/app/ucet/prihlaseni/?registrace=1" data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
+  <div class="md-kontakt"><a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a><a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a></div>
+</dialog>
+
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.dDKWjHiz.js"></script>
+</body>
+</html>

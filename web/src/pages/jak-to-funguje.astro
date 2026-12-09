@@ -1,52 +1,62 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const u = (p: string) => b + p;
+const kroky = [
+  ["Termín a hosté", "Dates and guests", "Vyberete dny v kalendáři a řeknete, kolik vás pojede. U každého volného dne vidíte cenu za noc i nejkratší možný pobyt.", "Pick the days in the calendar and tell us how many of you are coming. Every free day shows the nightly price and the minimum stay."],
+  ["Údaje", "Details", "Vyplníte jméno, e-mail a telefon. Heslo nepotřebujete, účet vznikne podle e-mailu. Údaje dalších hostů doplníte později.", "Enter your name, email and phone. No password needed, your account is created from your email. Other guests’ details can follow later."],
+  ["Platba", "Payment", "Zaplatíte kartou, Apple Pay nebo Google Pay. Po dobu platby pro vás termín 15 minut držíme.", "Pay by card, Apple Pay or Google Pay. We hold the dates for you for 15 minutes while you pay."],
+  ["Potvrzení", "Confirmation", "Potvrzení přijde hned e-mailem a rezervaci najdete ve svém účtu, včetně bodů, které za pobyt získáte.", "The confirmation arrives by email right away and the booking is in your account, along with the points you’ll earn."],
+];
+const osa = [
+  ["Hned", "Right away", "Potvrzení rezervace přijde e-mailem. Doklady najdete ve svém účtu.", "The booking confirmation arrives by email. Documents are in your account."],
+  ["Do 7 dní před příjezdem", "Up to 7 days before arrival", "V účtu doplníte údaje hostů. Připomeneme vám to.", "Add the guests’ details in your account. We’ll remind you."],
+  ["7 dní před příjezdem", "7 days before arrival", "Pošleme pokyny k příjezdu: adresu, předání klíčů, parkování a kontakt na místě.", "We send arrival instructions: address, key handover, parking and a local contact."],
+  ["Po odjezdu", "After check-out", "Připíšeme body za pobyt a zeptáme se, jak se vám líbilo.", "We add your points for the stay and ask how it went."],
+];
 ---
-<Layout title="Jak funguje přímá rezervace" description="Přímá rezervace v Fragmento Holiday: čtyři kroky, co je v ceně, platba a co se děje po rezervaci." css={["obsah"]} js={["objevovani"]} active="jak-to-funguje">
+<Layout title="Jak funguje přímá rezervace" description="Rezervace ve Fragmento Holiday: čtyři kroky, co je v ceně, platba a co se děje po rezervaci." css={["obsah"]} js={["objevovani"]} active="jak-to-funguje">
 <main id="obsah">
-<nav class="subnav" aria-label="V této části" data-en-label="In this section"><div class="wrap"><ul><li><a href={u("jak-to-funguje/")} aria-current="page"><span data-en="How it works">Jak to funguje</span></a></li><li><a href={u("vernostni-program/")}><span data-en="Loyalty programme">Věrnostní program</span></a></li><li><a href={u("standard/")}><span data-en="The Fragmento standard">Standard Fragmenta</span></a></li><li><a href={u("storno-a-podminky/")}><span data-en="Cancellation and terms">Storno a podmínky</span></a></li><li><a href={u("pomoc/")}><span data-en="Help and questions">Pomoc a otázky</span></a></li><li><a href={u("kontakt/")}><span data-en="Contact">Kontakt</span></a></li></ul></div></nav>
-<div class="wrap"><div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="Numbers in square brackets will be added by the client. The breakdown is a sample.">Čísla v hranatých závorkách doplní klient. Rozpis je jen ukázka.</p></div></div><section class="sekce" aria-labelledby="kroky-h">
-  <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="kroky-h" data-en="Four steps from choosing to confirmation">Čtyři kroky od výběru k potvrzení</h2></div></div>
-<ol class="kroky-tok"><li><h3 class="h3" data-en="Dates and guests">Termín a hosté</h3><p data-en="You pick your dates in the calendar and say how many of you are coming. Each free day shows its nightly price, and the shortest stay is visible up front.">Vyberete dny v kalendáři a řeknete, kolik vás pojede. U každého volného dne vidíte cenu za noc a předem i nejkratší možný pobyt.</p></li><li><h3 class="h3" data-en="Your details">Údaje</h3><p data-en="You enter your name, email and phone number. There is no password: your account is created from your email. The other guests’ details can wait until later.">Vyplníte jméno, e-mail a telefon. Heslo nepotřebujete, účet vznikne podle e-mailu. Údaje dalších hostů můžete doplnit později.</p></li><li><h3 class="h3" data-en="Payment">Platba</h3><p data-en="You pay by card, Apple Pay or Google Pay. The total stays on screen the whole time you pay.">Zaplatíte kartou, přes Apple Pay nebo Google Pay. Celková částka je vidět po celou dobu platby.</p></li><li><h3 class="h3" data-en="Confirmation">Potvrzení</h3><p data-en="You see the confirmation straight away and get it by email too. It has your booking number and what happens next.">Potvrzení uvidíte hned a přijde i e-mailem. Najdete v něm číslo rezervace a co bude následovat.</p></li></ol>
-  </div>
-</section><section class="sekce pas" aria-labelledby="cena-h">
-  <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="cena-h" data-en="What the price includes">Co je v ceně</h2></div></div>
-<div class="dva-sloupce"><div class="karta-info">
-      <p class="lab"><span data-en="Sample breakdown">Ukázka rozpisu</span></p>
-      <dl class="rozpis">
-        <div><dt data-en="Stay price (&lt;span class=&quot;klient&quot;&gt;[N]&lt;/span&gt; nights)">Cena pobytu (<span class="klient">[N]</span> nocí)</dt><dd class="num">[X] €</dd></div>
-        <div><dt data-en="Cleaning">Úklid</dt><dd class="num">[X] €</dd></div>
-        <div><dt data-en="Fees">Poplatky</dt><dd class="num">[X] €</dd></div>
-        <div class="r-celkem"><dt data-en="Total">Celkem</dt><dd class="num">[X] €</dd></div>
-        <div class="r-kc"><dt data-en="Roughly in koruna">Orientačně v korunách</dt><dd class="num">[X] Kč</dd></div>
-      </dl>
-      <p class="fine" data-en="Items and amounts are a sample only. You see the real breakdown for each property before you book.">Položky a částky platí jen jako ukázka. Skutečný rozpis uvidíte u každé nemovitosti před rezervací.</p>
-    </div><div class="proza">
-      <p data-en="The price you see for a property is the price of the whole stay. No item appears for the first time at payment.">Cena, kterou vidíte u nemovitosti, je cena celého pobytu. Žádná položka se neobjeví až při platbě.</p>
-      <p data-en="You can open the breakdown at any time. Amenities and stay rules are listed for each property, because they differ.">Rozpis si rozbalíte kdykoli. Vybavení a pravidla pobytu najdete u každé nemovitosti zvlášť, protože se liší.</p>
-      <div class="duvera-sloupec"><div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-info")}/></svg><b data-en="Accommodation fee and taxes">Ubytovací poplatek a daně</b><p data-en="Either they are in the total price, or you pay them on site. Either way you see it in the breakdown before you pay. Our lawyer decides which; see Cancellation and terms.">Buď jsou v celkové ceně, nebo se platí na místě. V obou případech to uvidíte v rozpisu dřív, než zaplatíte. Rozhodne právník, viz Storno a podmínky.</p></div></div>
-    </div></div>
-  </div>
-</section><section class="sekce" aria-labelledby="platba-h">
-  <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="platba-h" data-en="Payment">Platba</h2></div></div>
-<div class="proza"><dl class="fakta-dl"><div><dt data-en="How you pay">Čím platíte</dt><dd><span data-en="By card, Apple Pay or Google Pay.">Kartou, přes Apple Pay nebo Google Pay.</span></dd></div><div><dt data-en="In which currency">V jaké měně</dt><dd><span data-en="In euros. The Czech version also shows a rough amount in koruna; rate &lt;span class=&quot;klient&quot;&gt;[client to add]&lt;/span&gt;.">V eurech. V české verzi vidíte orientačně i částku v korunách, kurz <span class="klient">[doplní klient]</span>.</span></dd></div><div><dt data-en="When you are charged">Kdy se strhne</dt><dd><span data-en="&lt;span class=&quot;klient d&quot;&gt;[client to add: the full amount at booking, or a deposit and a balance]&lt;/span&gt;"><span class="klient d">[doplní klient: celá částka při rezervaci, nebo záloha a doplatek]</span></span></dd></div><div><dt data-en="Holding your dates">Držení termínu</dt><dd><span data-en="While you pay we hold your dates so nobody else books them. That is &lt;span class=&quot;klient&quot;&gt;[N]&lt;/span&gt; minutes.">Po dobu platby termín držíme, aby ho mezitím nikdo neobsadil. Je to <span class="klient">[N]</span> minut.</span></dd></div><div><dt data-en="If your bank asks to confirm">Když banka chce potvrzení</dt><dd><span data-en="You finish the payment with your bank and come back. Keep the page open.">Platbu dokončíte u banky a vrátíte se zpět. Stránku nechte otevřenou.</span></dd></div><div><dt data-en="If the payment fails">Když platba neprojde</dt><dd><span data-en="Your card was not charged. Your details stay filled in and you can try again while we hold the dates.">Karta nebyla zatížena. Údaje zůstanou vyplněné a můžete to zkusit znovu, dokud termín držíme.</span></dd></div><div><dt data-en="Who processes the payment">Kdo platbu zpracuje</dt><dd><span data-en="&lt;span class=&quot;klient d&quot;&gt;[client to add: payment provider]&lt;/span&gt;. What happens with your card details will be added by development."><span class="klient d">[doplní klient: platební brána]</span>. Co se děje s údaji o vaší kartě, doplní vývoj.</span></dd></div></dl></div>
-  </div>
-</section><section class="sekce pas" aria-labelledby="po-h">
-  <div class="wrap">
-    <div class="sekce-hlava"><div><h2 class="h2" id="po-h" data-en="What happens after you book">Co se děje po rezervaci</h2><p class="perex" data-en="Your account is created from your email. You sign in with a link from an email or a one-time code, so there is no password to remember.">Účet vzniká podle e-mailu. Přihlašujete se odkazem z e-mailu nebo jednorázovým kódem, takže si žádné heslo pamatovat nemusíte.</p></div></div>
-<ol class="osa"><li><b class="osa-kdy" data-en="Right away">Hned</b><p data-en="Your confirmation arrives by email. Your documents are in your account.">Potvrzení rezervace přijde e-mailem. Doklady najdete ve svém účtu.</p></li><li><b class="osa-kdy" data-en="By &lt;span class=&quot;klient&quot;&gt;[date]&lt;/span&gt;">Do <span class="klient">[datum]</span></b><p data-en="In your account you add the guests’ details. You see the deadline on the booking, and we remind you.">V účtu doplníte údaje hostů. Termín uvidíte u rezervace a připomeneme ho.</p></li><li><b class="osa-kdy" data-en="&lt;span class=&quot;klient&quot;&gt;[N]&lt;/span&gt; days before arrival"><span class="klient">[N]</span> dní před příjezdem</b><p data-en="We send your arrival instructions: the address, how to get in and who to contact.">Pošleme pokyny k příjezdu: adresu, jak se dostanete dovnitř a koho kontaktovat.</p></li><li><b class="osa-kdy" data-en="During your stay">Během pobytu</b><p data-en="If anything comes up, call the number in your confirmation. It is also in your account.">Kdyby se cokoli stalo, voláte na číslo z potvrzení. Najdete ho i v účtu.</p></li><li><b class="osa-kdy" data-en="After you leave">Po odjezdu</b><p data-en="We add your points for the stay and ask for your review. Your points show in your account with their value in euros.">Připíšeme body za pobyt a požádáme vás o hodnocení. Body vidíte v účtu s hodnotou v eurech.</p></li></ol><p class="dalsi"><a class="odkaz" href={u("vernostni-program/")} data-en="How points work">Jak body fungují</a></p>
-  </div>
-</section><section class="sekce" aria-labelledby="cta-h"><div class="wrap cta-pruh">
-      <h2 class="h3" id="cta-h" data-en="Ready to choose your dates?">Připraveni vybrat termín?</h2>
-      <a class="btn" href={u("hledani/")} data-en="See available dates">Zobrazit volné termíny</a>
-    </div></section>
+<ObsahNav aktivni="jak-to-funguje" />
+<section class="sekce" aria-labelledby="kroky-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h1 class="h2" id="kroky-h" data-en="Four steps from choosing to confirmed">Čtyři kroky od výběru k potvrzení</h1><p class="perex" data-en="You book directly with Fragmento, with no agency in between and no commission in the price.">Rezervujete přímo u Fragmenta, bez zprostředkovatele a bez provize v ceně.</p></div></div>
+  <ol class="kroky-tok">{kroky.map(([h, he, p, pe]) => <li><h3 class="h3" data-en={he}>{h}</h3><p data-en={pe}>{p}</p></li>)}</ol>
+</div></section>
+<section class="sekce pas" aria-labelledby="cena-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h2 class="h2" id="cena-h" data-en="What’s in the price">Co je v ceně</h2></div></div>
+  <div class="dva-sloupce"><div class="karta-info">
+    <p class="lab" data-en="Example breakdown, Apartina 3+kk, 7 nights">Příklad rozpisu, Apartina 3+kk, 7 nocí</p>
+    <dl class="rozpis">
+      <div><dt data-en="Stay, 7 nights">Ubytování, 7 nocí</dt><dd class="num">1 065 €</dd></div>
+      <div><dt data-en="Final cleaning and linen">Závěrečný úklid a povlečení</dt><dd class="num">55 €</dd></div>
+      <div class="r-celkem"><dt data-en="Total">Celkem</dt><dd class="num">1 120 €</dd></div>
+      <div class="r-kc"><dt data-en="Approx. in Czech crowns">Orientačně v korunách</dt><dd class="num">≈ 28 000 Kč</dd></div>
+    </dl>
+    <p class="fine" data-en="Each property shows its own breakdown before you book.">Rozpis každé nemovitosti uvidíte před rezervací.</p>
+  </div><div class="proza">
+    <p data-en="The price you see for a property is the price of the whole stay. Nothing is added at payment.">Cena, kterou vidíte u nemovitosti, je cena celého pobytu. Žádná položka se neobjeví až při platbě.</p>
+    <p data-en="Equipment and house rules are listed for each property, because they differ.">Vybavení a pravidla pobytu najdete u každé nemovitosti zvlášť, protože se liší.</p>
+    <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b data-en="Tourist tax">Pobytová taxa</b><p data-en="Tourist tax is paid on site under local rules. You’ll see it in the breakdown before you pay.">Pobytová taxa se platí na místě podle místních pravidel. Uvidíte ji v rozpisu dřív, než zaplatíte.</p></div>
+  </div></div>
+</div></section>
+<section class="sekce" aria-labelledby="platba-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h2 class="h2" id="platba-h" data-en="Payment">Platba</h2></div></div>
+  <div class="proza"><dl class="fakta-dl">
+    <div><dt data-en="How you pay">Čím platíte</dt><dd data-en="By card, Apple Pay or Google Pay.">Kartou, přes Apple Pay nebo Google Pay.</dd></div>
+    <div><dt data-en="Currency">V jaké měně</dt><dd data-en="In euros. The Czech version also shows an approximate amount in crowns (25 Kč = 1 €).">V eurech. V české verzi vidíte orientačně i částku v korunách (25 Kč = 1 €).</dd></div>
+    <div><dt data-en="When you’re charged">Kdy se strhne</dt><dd data-en="The full amount when you book.">Celá částka při rezervaci.</dd></div>
+    <div><dt data-en="Holding the dates">Držení termínu</dt><dd data-en="While you pay we hold the dates for 15 minutes so nobody else can book them.">Po dobu platby termín 15 minut držíme, aby ho mezitím nikdo neobsadil.</dd></div>
+    <div><dt data-en="Bank confirmation">Potvrzení v bance</dt><dd data-en="If your bank asks for 3-D Secure, you confirm the payment in its app while we keep holding the dates.">Když banka chce 3-D Secure, potvrdíte platbu v její aplikaci a termín mezitím dál držíme.</dd></div>
+    <div><dt data-en="Card details">Údaje o kartě</dt><dd data-en="You enter them at a certified payment gateway. We never see or store them.">Zadáváte je na certifikované platební bráně. My je nevidíme ani neukládáme.</dd></div>
+  </dl></div>
+</div></section>
+<section class="sekce pas" aria-labelledby="po-h"><div class="wrap">
+  <div class="sekce-hlava"><div><h2 class="h2" id="po-h" data-en="What happens after you book">Co se děje po rezervaci</h2><p class="perex" data-en="You sign in with a link or a one-time code from your email, so there’s no password to remember.">Přihlašujete se odkazem nebo jednorázovým kódem z e-mailu, takže si žádné heslo pamatovat nemusíte.</p></div></div>
+  <ol class="osa">{osa.map(([k, ke, p, pe]) => <li><b class="osa-kdy" data-en={ke}>{k}</b><p data-en={pe}>{p}</p></li>)}</ol>
+</div></section>
+<section class="sekce" aria-labelledby="cta-h"><div class="wrap cta-pruh">
+  <h2 class="h3" id="cta-h" data-en="Ready to pick your dates?">Připraveni vybrat termín?</h2>
+  <a class="btn" href={b + "hledani/"} data-en="Show available dates">Zobrazit volné termíny</a>
+</div></section>
 </main>
-<script>
-  // Formuláře na obsahových stránkách jsou ukázka bez odesílání
-  document.querySelectorAll<HTMLFormElement>("main form").forEach((f) => f.addEventListener("submit", (e) => { e.preventDefault(); const s = f.querySelector<HTMLElement>("[data-odeslano]"); if (s) s.hidden = false; }));
-</script>
 </Layout>

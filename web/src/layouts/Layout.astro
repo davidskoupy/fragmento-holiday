@@ -1,14 +1,18 @@
 ---
-// Společná kostra stránky: hlavička, patička, nabídka a lišta ukázky.
+// Společná kostra stránky: hlavička, patička, nabídka, přepínač jazyka.
 interface Props {
   title: string;
   description?: string;
   css?: string[];          // css sekce: objevovani | rezervace | ucet | obsah
   js?: string[];           // starší skripty z návrhu v1: objevovani | ucet
-  header?: "normal" | "none" | "rez";
+  header?: "normal" | "none" | "rez" | "hero";
+  tabbar?: boolean;
   active?: string;
 }
-const { title, description = "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", css = [], js = [], header = "normal", active = "" } = Astro.props;
+import SiteHeader from "../components/SiteHeader.astro";
+import Icon from "../components/Icon.astro";
+import GuideDialog from "../components/GuideDialog.astro";
+const { title, description = "Pobyty v nemovitostech, které Fragmento vybírá a spravuje.", css = [], js = [], header = "normal", active = "", tabbar = true } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 const nav = [
@@ -35,6 +39,7 @@ const nav = [
 {css.includes("obsah") && <link rel="stylesheet" href={u("css/objevovani.css")}>}
 {css.map((c) => <link rel="stylesheet" href={u(`css/${c}.css`)}>)}
 <link rel="stylesheet" href={u("css/sablona.css")}>
+<link rel="stylesheet" href={u("css/v2.css")}>
 <script is:inline src={u("js/holiday.js")} defer></script>
 {js.map((j) => <script is:inline src={u(`js/${j}.js`)} defer></script>)}
 <slot name="head" />
@@ -42,46 +47,7 @@ const nav = [
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
-  <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href={b + "../index.html"}>Návrh v1</a>
-    </div>
-  </div>
-</div>
-
-{header === "normal" && (
-<header class="hl">
-  <div class="wrap">
-    <a class="lockup auto" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
-      <img class="lk-svetle" src={u("assets/brand/logo-fragmento.svg")} alt="" width="261" height="54">
-      <img class="lk-tmave" src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54">
-      <span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span>
-    </a>
-    <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
-      {nav.map((n) => <a href={u(n.href)} data-en={n.en} aria-current={active === n.k ? "page" : undefined}>{n.cs}</a>)}
-    </nav>
-    <a class="btn ghost hl-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
-    <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-menu")}/></svg></button>
-  </div>
-</header>
-)}
+{header === "normal" && <SiteHeader active={active} />}
 {header === "rez" && (
 <header class="hl">
   <div class="wrap">
@@ -98,21 +64,36 @@ const nav = [
 <slot />
 
 {header !== "rez" ? (
-<footer class="pata">
+<footer class="pata2">
   <div class="wrap">
-    <div style="display:grid;gap:var(--m-3);align-content:start">
-      <a class="lockup tmavy" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img class="lk-svetle" src={u("assets/brand/logo-fragmento.svg")} alt="" width="261" height="54"><img class="lk-tmave" src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54"><span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span></a>
-      <p data-en="Stays in properties that Fragmento selects and manages.">Pobyty v nemovitostech, které Fragmento vybírá a spravuje.</p>
+    <div class="p2-grid">
+      <div class="p2-znacka">
+        <a class="lockup2 tmavy" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img src={u("assets/brand/logo-fragmento-light.svg")} alt="" width="261" height="54"><span class="lk2-slovo" aria-hidden="true">Holiday</span></a>
+        <p data-en="Apartments and villas that Fragmento selects and manages itself. Booked direct, with no commission.">Apartmány a vily, které Fragmento samo vybírá a spravuje. Napřímo, bez provize.</p>
+      </div>
+      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href={u("hledani/")} data-en="Apartments and villas">Apartmány a vily</a></li><li><a href={u("jak-to-funguje/")} data-en="Why book direct">Proč napřímo</a></li><li><a href={u("vernostni-program/")} data-en="Loyalty points">Věrnostní body</a></li><li><a href={u("standard/")} data-en="The Fragmento standard">Standard Fragmenta</a></li></ul></nav>
+      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en="Help">Pomoc</h2><ul><li><a href={u("pomoc/")} data-en="Help and questions">Pomoc a otázky</a></li><li><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a></li><li><a href={u("ucet/")} data-en="My account">Můj účet</a></li><li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
+      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></li><li><a href={u("kontakt/")} data-en="Contact form">Kontaktní formulář</a></li></ul></div>
     </div>
-    <nav aria-label="Pobyty" data-en-label="Stays"><h2 data-en="Stays">Pobyty</h2><ul><li><a href={u("hledani/")} data-en="Find a stay">Hledat pobyt</a></li><li><a href={u("jak-to-funguje/")} data-en="How it works">Jak to funguje</a></li><li><a href={u("standard/")} data-en="The Fragmento standard">Standard Fragmenta</a></li><li><a href={u("vernostni-program/")} data-en="Loyalty programme">Věrnostní program</a></li></ul></nav>
-    <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en="Help">Pomoc</h2><ul><li><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a></li><li><a href={u("pomoc/")} data-en="Help and questions">Pomoc a otázky</a></li><li><a href={u("kontakt/")} data-en="Contact">Kontakt</a></li></ul></nav>
-    <nav aria-label="Fragmento" data-en-label="Fragmento"><h2 data-en="Fragmento">Fragmento</h2><ul><li><a href="https://www.fragmento.cz/">fragmento.cz</a></li><li><a href="https://www.fragmento.cz/o-nas/" data-en="About us">O nás</a></li></ul></nav>
-    <div class="pata-spodek fine"><span data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno · Privacy · Cookies">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno · Ochrana osobních údajů · Cookies</span></div>
+    <div class="p2-spodek">
+      <span class="fine" data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno · Privacy · Cookies">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno · Ochrana osobních údajů · Cookies</span>
+      <div class="jazyky" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs"><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20z" fill="#11457E"/></svg>Čeština</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en"><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</button></div>
+    </div>
   </div>
 </footer>
 ) : (
-<footer class="pata-rez"><div class="wrap fine"><span data-en="Booking directly with FRAGMENTO SE, Reg. no. 21956839.">Rezervujete přímo u FRAGMENTO SE, IČO 21956839.</span> <a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a> · <a href={u("pomoc/")} data-en="Help">Pomoc</a></div></footer>
+<footer class="pata-rez"><div class="wrap fine"><span data-en="Booking directly with FRAGMENTO SE, Reg. no. 21956839.">Rezervujete přímo u FRAGMENTO SE, IČO 21956839.</span> <a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a> · <a href={u("pomoc/")} data-en="Help">Pomoc</a> <div class="jazyky" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs"><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#D7141A"/><path d="M0 0 15 10 0 20z" fill="#11457E"/></svg>Čeština</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en"><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></svg>English</button></div></div></footer>
 )}
+
+{header !== "rez" && tabbar && (
+<nav class="tabbar" aria-label="Rychlá navigace" data-en-label="Quick navigation">
+  <a href={u("hledani/")} aria-current={active === "hledani" ? "page" : undefined}><Icon n="search" s={22} /><span data-en="Search">Hledat</span></a>
+  <a href={u("ulozene/")} aria-current={active === "ulozene" ? "page" : undefined}><span class="tb-ikona"><Icon n="heart" s={22} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></span><span data-en="Saved">Uložené</span></a>
+  <button type="button" data-otevri-pruvodce><Icon n="chat" s={22} /><span data-en="Guide">Průvodce</span></button>
+  <a href={u("ucet/")} data-ucet-tab aria-current={active === "ucet" ? "page" : undefined}><Icon n="user" s={22} /><span data-en="Account">Účet</span></a>
+</nav>
+)}
+{header !== "rez" && <GuideDialog />}
 
 <dialog id="menu" class="menu-dlg" aria-labelledby="menu-h">
   <div class="md-hlava"><h2 class="h3" id="menu-h" data-en="Menu">Nabídka</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít nabídku" data-en-label="Close menu"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-zavrit")}/></svg></button></div>
@@ -120,19 +101,17 @@ const nav = [
     {nav.map((n) => <li><a href={u(n.href)} data-en={n.en}>{n.cs}</a></li>)}
     <li><a href={u("standard/")} data-en="The Fragmento standard">Standard Fragmenta</a></li>
     <li><a href={u("storno-a-podminky/")} data-en="Cancellation and terms">Storno a podmínky</a></li>
-    <li><a href={u("ucet/")} data-en="My account">Můj účet</a></li>
+    <li><a href={u("ulozene/")} data-en="Saved">Uložené</a></li>
+    <li><a href={u("kontakt/")} data-en="Contact">Kontakt</a></li>
   </ul></nav>
+  <div class="md-ucet"><a class="btn ghost" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn-zlate" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
+  <div class="md-kontakt"><a href="tel:+420604827601"><Icon n="phone" s={18} />+420 604 827 601</a><a href="mailto:info@fragmento.cz"><Icon n="mail" s={18} />info@fragmento.cz</a></div>
 </dialog>
 
 <script>
-  import { setScenario, scenario, session } from "../api/mock";
-  // Lišta ukázky: scénář chyb a vymazání uložených dat
-  const sel = document.getElementById("scenar") as HTMLSelectElement | null;
-  if (sel) { sel.value = scenario(); sel.addEventListener("change", () => setScenario(sel.value as never)); }
-  document.getElementById("reset-ukazky")?.addEventListener("click", () => {
-    Object.keys(localStorage).filter((k) => k.startsWith("fh-") && !["fh-rezim", "fh-jazyk", "fh-faze"].includes(k)).forEach((k) => localStorage.removeItem(k));
-    location.reload();
-  });
+  import { setScenario, session } from "../api/mock";
+  // Testování chybových stavů bez backendu: ?scenar=platba_selhala | 3ds | obsazeno | vyprselo | sit | normal
+  const sc = new URLSearchParams(location.search).get("scenar"); if (sc) setScenario(sc as never);
   // Přihlášený host: v hlavičce „Můj účet“ místo „Přihlásit se“
   const g = session();
   document.querySelectorAll<HTMLAnchorElement>("[data-ucet-odkaz]").forEach((a) => {
@@ -141,6 +120,11 @@ const nav = [
     a.dataset.cs = "Můj účet"; a.dataset.en = "My account";
     a.textContent = document.documentElement.lang === "en" ? "My account" : "Můj účet";
   });
+  // Přihlášený host: registraci nenabízíme
+  if (g) document.querySelectorAll<HTMLElement>("[data-registrace-odkaz]").forEach((a) => (a.hidden = true));
+  if (!g) document.querySelectorAll<HTMLAnchorElement>("[data-ucet-tab]").forEach((a) => (a.href = import.meta.env.BASE_URL.replace(/\/?$/, "/") + "ucet/prihlaseni/"));
+  import("../scripts/ulozene").then((m) => m.initUlozene());
+  import("../scripts/pruvodce").then((m) => m.initPruvodce());
   // Dialogy (nabídka): otevřít data-otevri, zavřít data-zavri
   document.addEventListener("click", (e) => {
     const t = e.target as HTMLElement;

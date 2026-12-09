@@ -13,7 +13,7 @@ const urovne = [
 <div class="ucet-wrap ucet">
   <header class="ucet-hlava"><h1 data-en="What your level means">Co znamená vaše úroveň</h1><p data-en="The more often you come back, the more points you get for each euro. Levels are counted from completed stays in the last 24 months.">Čím častěji se vracíte, tím víc bodů dostanete za každé euro. Úroveň počítáme z dokončených pobytů za posledních 24 měsíců.</p></header>
   <UcetTaby aktivni="body" />
-  <div class="hlaska info" role="note" data-phase="1-only"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b><span data-en="Phase 1: everyone earns 1 point per 1 €">Fáze 1: všichni dostávají 1 bod za 1 €</span></b><p data-en="Multipliers for higher levels start in phase 2. Switch the phase in the design bar to preview it.">Násobiče pro vyšší úrovně začnou platit ve fázi 2. Náhled přepnete v liště návrhu.</p></div>
+  <div class="hlaska info" role="note" data-phase="1-only"><svg class="ico" aria-hidden="true"><use href={b + "ikony.svg#i-info"}/></svg><b><span data-en="Right now everyone earns 1 point per 1 €">Zatím všichni dostávají 1 bod za 1 €</span></b><p data-en="Higher levels with more points per euro are on the way.">Vyšší úrovně s více body za euro připravujeme.</p></div>
   <section class="blok" aria-labelledby="h-u"><h2 class="sr" id="h-u" data-en="Levels">Úrovně</h2>
     <div class="urovne">
       {urovne.map((u) => (
@@ -25,7 +25,6 @@ const urovne = [
           <p class="fine je-moje-txt" hidden><span class="stav program je-moje" data-en="Your level">Vaše úroveň</span></p>
         </section>))}
     </div>
-    <p class="fine" data-en="Sample: the benefits of higher levels are a proposal and still need to be approved.">Ukázka: výhody vyšších úrovní jsou návrh a čekají na schválení.</p>
   </section>
   <section class="blok is-phase2" aria-labelledby="h-post"><header><h2 id="h-post" data-en="Your progress">Váš postup</h2></header><div class="panel" data-postup></div></section>
 </div>

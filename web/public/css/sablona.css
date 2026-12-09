@@ -41,3 +41,8 @@
 .kal-den.is-konec.is-nedostupny b { text-decoration: none; color: var(--na-akcentu); font-weight: var(--w-med); }
 .pr-cena strong span, .lr-cena strong span, .kn-castka strong span { font-size: inherit; color: inherit; font-weight: inherit; }
 h1[tabindex="-1"]:focus { outline: none; }
+/* Přepínač jazyka v hlavičce */
+.hl-jazyk { margin-left: auto; flex: none; }
+.hl-jazyk button { min-height: 36px; min-width: 40px; padding: 0 8px; font-size: var(--t1); }
+.hl-bezpecne ~ .hl-jazyk { margin-left: 0; }
+@media (min-width: 1040px) { .hl-nav ~ .hl-jazyk { margin-left: 0; } .hl-nav { margin-left: auto; } }

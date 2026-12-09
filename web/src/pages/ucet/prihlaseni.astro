@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const i = (id: string) => `${b}ikony.svg#${id}`;
+import Icon from "../../components/Icon.astro";
 ---
 <Layout title="Přihlášení" css={["ucet"]} active="ucet">
 <main id="obsah">
@@ -9,16 +10,20 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
   <div class="prihl-foto" style={`background-image:url(${b}assets/img/ai-terasa-rano.webp)`} aria-hidden="true"><p><span data-en="Places we know inside out.">Místa, která známe do detailu.</span></p></div>
   <div class="prihl-sloupec">
     <div class="prihl-karta" id="krok-email">
-      <h1 data-en="Sign in without a password">Přihlášení bez hesla</h1>
-      <p data-en="Enter the email you booked with. We’ll send you a link, and one tap gets you in.">Zadejte e-mail, na který jste rezervovali. Pošleme vám odkaz, jedním klepnutím jste uvnitř.</p>
+      <h1 data-prihl-nadpis data-en="Sign in without a password">Přihlášení bez hesla</h1>
+      <p data-prihl-perex data-en="Enter the email you booked with. We’ll send you a link, and one tap gets you in.">Zadejte e-mail, na který jste rezervovali. Pošleme vám odkaz, jedním klepnutím jste uvnitř.</p>
+      <ul class="reg-vyhody" data-reg-vyhody hidden>
+        <li><Icon n="check" s={22} w={2} /><span><b data-en="Points for every stay">Body za každý pobyt</b><span data-en="1 point per 1 €, to use on your next trip">1 bod za 1 €, použijete je na další cestu</span></span></li>
+        <li><Icon n="clock" s={22} w={2} /><span><b data-en="Members-only last minute">Last minute jen pro členy</b><span data-en="Free dates at a lower price before anyone else">Volné termíny za nižší cenu dřív než ostatní</span></span></li>
+        <li><Icon n="key" s={22} w={2} /><span><b data-en="New places first">Nová místa dřív</b><span data-en="Hear about every new apartment first">O každém novém apartmánu víte jako první</span></span></li>
+        <li><Icon n="heart" s={22} w={2} /><span><b data-en="Saved places on every device">Uložená místa na všech zařízeních</b><span data-en="Your shortlist goes with you">Váš výběr máte všude s sebou</span></span></li>
+      </ul>
       <form id="prihl-email" class="forma" novalidate>
         <div class="pole"><label for="email"><span data-en="Email">E-mail</span></label>
           <input class="vstup" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="jana@example.com" required aria-describedby="email-n">
           <p class="hlaska-pole" id="email-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href={i("i-chyba")}/></svg><span data-en="Please check the email, it needs an @.">Zkontrolujte e-mail, chybí v něm zavináč.</span></p></div>
         <button type="submit" class="btn wide"><svg class="ico" aria-hidden="true"><use href={i("i-email")}/></svg><span data-en="Send the link">Poslat odkaz</span></button>
       </form>
-      <div class="deli"><span data-en="or try the sample">nebo vyzkoušejte ukázku</span></div>
-      <button type="button" class="btn ghost wide" data-demo><svg class="ico" aria-hidden="true"><use href={i("i-klic")}/></svg><span data-en="Sign in as a sample regular guest">Přihlásit se jako ukázkový stálý host</span></button>
       <ul class="duvera">
         <li><svg class="ico" aria-hidden="true"><use href={i("i-zamek")}/></svg><span data-en="No password. Your bookings and points are matched by email.">Žádné heslo. Rezervace a body se přiřadí podle e-mailu.</span></li>
         <li><svg class="ico" aria-hidden="true"><use href={i("i-cas")}/></svg><span data-en="The link is valid for 15 minutes and opens only once.">Odkaz platí 15 minut a otevře se jen jednou.</span></li>
@@ -29,20 +34,33 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
       <h1 tabindex="-1" data-en="Check your email">Zkontrolujte e-mail</h1>
       <p><span data-en="We’ve sent a link to">Poslali jsme odkaz na</span> <b data-adresa></b>.</p>
       <p class="maly-odkaz"><span data-en="Open it on this device and you’re signed in. Didn’t arrive? Check your spam folder.">Otevřete ho na tomto zařízení a jste přihlášení. Nedorazil? Zkontrolujte složku s nevyžádanou poštou.</span></p>
-      <div class="hlaska info" role="note"><svg class="ico" aria-hidden="true"><use href={i("i-info")}/></svg><b><span data-en="Sample: no email is sent">Ukázka: žádný e-mail neodchází</span></b><p data-en="Use the buttons below to simulate opening the link.">Otevření odkazu nasimulujete tlačítky níže.</p>
-        <div class="akce"><button type="button" class="btn" data-otevrit><span data-en="Open the link from the email">Otevřít odkaz z e-mailu</span></button><a class="btn ghost" href={b + "ucet/odkaz-vyprsel/"} data-en="Open an expired link">Otevřít vypršelý odkaz</a></div></div>
-      <div class="tlacitka"><button type="button" class="btn ghost" data-zmenit-email><span data-en="Use another email">Jiný e-mail</span></button></div>
+      <div class="deli"><span data-en="or enter the code">nebo zadejte kód</span></div>
+      <form class="forma" id="prihl-kod" novalidate>
+        <div class="pole"><label for="kod"><span data-en="Code from the email">Kód z e-mailu</span></label><input class="vstup kod-pole" id="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-describedby="kod-n">
+          <p class="hlaska-pole" id="kod-n" role="alert" hidden><svg class="ico" aria-hidden="true"><use href={i("i-chyba")}/></svg><span data-en="The code has 6 digits.">Kód má 6 číslic.</span></p></div>
+        <button type="submit" class="btn wide"><span data-en="Sign in">Přihlásit se</span></button>
+      </form>
+      <div class="tlacitka"><button type="button" class="btn ghost" data-zmenit-email><span data-en="Use another email">Jiný e-mail</span></button><button type="button" class="btn ghost" data-znovu><svg class="ico" aria-hidden="true"><use href={i("i-obnovit")}/></svg><span data-en="Send again">Poslat znovu</span></button></div>
     </div>
   </div>
 </div>
 </main>
 <script>
   import { api } from "../../api/client";
-  import { signInAs, DEMO_EMAIL } from "../../api/mock";
   import { $, url, qs } from "../../scripts/ui";
   if (api.session()) location.replace(url("ucet/"));
   // Odkaz z e-mailu (s backendem): ?token=… ověříme a pustíme dovnitř, jinak stránka vypršelého odkazu
   if (qs().has("token")) api.verifyMagicLink().then(() => location.replace(url("ucet/"))).catch(() => location.replace(url("ucet/odkaz-vyprsel/")));
+  // Registrace: stejný odkaz e-mailem, účet vznikne při prvním přihlášení
+  if (qs().has("registrace")) {
+    const h = $<HTMLElement>("[data-prihl-nadpis]")!, pr = $<HTMLElement>("[data-prihl-perex]")!;
+    const jeEn = document.documentElement.lang === "en";
+    h.textContent = jeEn ? "Come back for less" : "Vracejte se výhodněji"; h.dataset.cs = "Vracejte se výhodněji"; h.dataset.en = "Come back for less";
+    const pc = "Zaregistrujte se e-mailem, heslo nepotřebujete. Pošleme vám odkaz a účet je hotový.", pe = "Sign up with your email, no password needed. We’ll send a link and your account is ready.";
+    pr.textContent = jeEn ? pe : pc; pr.dataset.cs = pc; pr.dataset.en = pe;
+    $("[data-reg-vyhody]")!.hidden = false;
+    document.title = "Registrace · Fragmento Holiday";
+  }
   const f = $<HTMLFormElement>("#prihl-email")!, e = $<HTMLInputElement>("#email")!, n = $("#email-n")!;
   const k1 = $("#krok-email")!, k2 = $("#krok-odeslano")!;
   f.addEventListener("submit", async (ev) => {
@@ -56,7 +74,14 @@ const i = (id: string) => `${b}ikony.svg#${id}`;
     k1.hidden = true; k2.hidden = false; $<HTMLElement>("#krok-odeslano h1")!.focus();
   });
   $("[data-zmenit-email]")!.addEventListener("click", () => { k2.hidden = true; k1.hidden = false; e.focus(); });
-  $("[data-otevrit]")!.addEventListener("click", async () => { await api.verifyMagicLink(); location.href = url("ucet/"); });
-  $("[data-demo]")!.addEventListener("click", () => { signInAs(DEMO_EMAIL); location.href = url("ucet/"); });
+  $("[data-znovu]")!.addEventListener("click", () => api.requestMagicLink(e.value.trim()));
+  const kf = $<HTMLFormElement>("#prihl-kod")!, k = $<HTMLInputElement>("#kod")!, kn = $("#kod-n")!;
+  kf.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const ok = /^\d{6}$/.test(k.value.trim()); kn.hidden = ok; k.setAttribute("aria-invalid", String(!ok)); if (!ok) { k.focus(); return; }
+    const btn = kf.querySelector("button")!; btn.setAttribute("aria-busy", "true"); btn.disabled = true;
+    try { await api.verifyCode(e.value.trim(), k.value.trim()); location.href = url("ucet/"); }
+    catch { btn.removeAttribute("aria-busy"); btn.disabled = false; location.href = url("ucet/odkaz-vyprsel/"); }
+  });
 </script>
 </Layout>

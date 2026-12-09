@@ -2,7 +2,7 @@
 // Bez PUBLIC_API_URL běží mock v prohlížeči (src/api/mock.ts).
 // S PUBLIC_API_URL volá backend podle contract/openapi.yaml.
 import * as mock from "./mock";
-import type { Booking, Contact, Guest, QuoteRequest, Quote, AvailabilityDay, Property, PointsAccount, Tier, DocumentItem, Config } from "./types";
+import type { Booking, Contact, Guest, QuoteRequest, Quote, AvailabilityDay, Property, PointsAccount, Tier, DocumentItem, Config, ReviewSummary, GuideReply, GuideMessage } from "./types";
 
 const API = (import.meta.env.PUBLIC_API_URL as string | undefined)?.replace(/\/$/, "");
 
@@ -28,6 +28,10 @@ export const api = {
   getProperty: (slug: string): Promise<Property> => (live ? http("GET", `/properties/${slug}`) : mock.getProperty(slug)),
   availability: (slug: string, from: string, days: number): Promise<AvailabilityDay[]> =>
     live ? http("GET", `/properties/${slug}/availability?from=${from}&days=${days}`) : mock.getAvailability(slug, from, days),
+  reviews: (slug: string): Promise<ReviewSummary> => (live ? http("GET", `/properties/${slug}/reviews`) : mock.getReviews(slug)),
+  // AI průvodce: se slugem odpovídá o dané nemovitosti a okolí, bez slugu radí s výběrem
+  guide: (slug: string, message: string, history: GuideMessage[] = []): Promise<GuideReply> =>
+    live ? http("POST", slug ? `/properties/${slug}/guide` : "/guide", { message, history }) : mock.askGuide(slug, message, history, document.documentElement.lang === "en" ? "en" : "cs"),
   quote: (r: QuoteRequest): Promise<Quote> => (live ? http("POST", "/quotes", r) : mock.createQuote(r)),
 
   // rezervace
@@ -47,6 +51,10 @@ export const api = {
   verifyMagicLink: (expired = false): Promise<Guest> => (live
     ? http<Guest>("POST", "/auth/verify", { token: new URLSearchParams(location.search).get("token") }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
     : mock.verifyMagicLink(expired)),
+  // Kód z e-mailu (6 číslic) jako náhrada odkazu, když host otevře e-mail na jiném zařízení
+  verifyCode: (email: string, code: string): Promise<Guest> => (live
+    ? http<Guest>("POST", "/auth/verify", { email, code }).then((g) => { localStorage.setItem("fh-prihlasen", JSON.stringify(g)); return g; })
+    : mock.verifyCode(email)),
   signOut: () => { if (live) void http("POST", "/auth/logout").catch(() => undefined); mock.signOut(); },
   updateMe: (p: Partial<Guest>) => (live ? http("PATCH", "/me", p) : mock.updateMe(p)),
   myBookings: (): Promise<Booking[]> => (live ? http("GET", "/me/bookings") : mock.myBookings()),

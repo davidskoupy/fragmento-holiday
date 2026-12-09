@@ -1,0 +1,39 @@
+---
+// Horní lišta s rychlým kontaktem + hlavička (logo, nabídka, uložené, přihlášení, registrace).
+// onPhoto: průhledná varianta přes úvodní fotku.
+import Icon from "./Icon.astro";
+interface Props { onPhoto?: boolean; active?: string }
+const { onPhoto = false, active = "" } = Astro.props;
+const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (p: string) => b + p;
+const nav = [
+  { href: "hledani/", cs: "Apartmány a vily", en: "Apartments and villas", k: "hledani" },
+  { href: "jak-to-funguje/", cs: "Proč napřímo", en: "Why book direct", k: "jak" },
+  { href: "vernostni-program/", cs: "Věrnostní body", en: "Loyalty points", k: "vernost" },
+  { href: "kontakt/", cs: "Kontakt", en: "Contact", k: "kontakt" },
+];
+---
+<div class:list={["topbar", { "na-foto": onPhoto }]}>
+  <div class="wrap">
+    <div class="tb-kontakt">
+      <a href="tel:+420604827601"><Icon n="phone" s={16} /><span class="tb-dlouhe">+420 604 827 601</span><span class="tb-kratke" data-en="Call">Zavolat</span></a>
+      <a href="mailto:info@fragmento.cz"><Icon n="mail" s={16} /><span class="tb-dlouhe">info@fragmento.cz</span><span class="tb-kratke" data-en="Email">Napsat</span></a>
+    </div>
+    <p class="tb-claim"><span class="tb-dlouhe" data-en="Book direct = the lowest price online">Přímá rezervace = nejnižší cena online</span><span class="tb-kratke" data-en="Lowest price online">Nejnižší cena online</span></p>
+  </div>
+</div>
+<header class:list={["hl2", { "na-foto": onPhoto }]}>
+  <div class="wrap">
+    <a class="lockup2" href={b} aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
+      <img class="lk-svetle" src={u(onPhoto ? "assets/brand/logo-fragmento-light.svg" : "assets/brand/logo-fragmento.svg")} alt="" width="261" height="54">
+      <span class="lk2-slovo" aria-hidden="true">Holiday</span>
+    </a>
+    <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
+      {nav.map((n) => <a href={u(n.href)} data-en={n.en} aria-current={active === n.k ? "page" : undefined}>{n.cs}</a>)}
+    </nav>
+    <a class="hl2-ulozene" href={u("ulozene/")} aria-label="Uložené nemovitosti" data-en-label="Saved properties"><Icon n="heart" s={20} /><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
+    <a class="hl2-prihlasit" href={u("ucet/prihlaseni/")} data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
+    <a class="btn-zlate hl2-registrace" href={u("ucet/prihlaseni/?registrace=1")} data-registrace-odkaz><span class="tb-dlouhe" data-en="Sign up">Registrovat se</span><span class="tb-kratke" data-en="Sign up">Registrovat</span></a>
+    <button type="button" class="hl2-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><Icon n="menu" s={22} /></button>
+  </div>
+</header>

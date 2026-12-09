@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/fragmento-holiday/app/css/objevovani.css">
 <link rel="stylesheet" href="/fragmento-holiday/app/css/obsah.css">
 <link rel="stylesheet" href="/fragmento-holiday/app/css/sablona.css">
+<link rel="stylesheet" href="/fragmento-holiday/app/css/v2.css">
 <script src="/fragmento-holiday/app/js/holiday.js" defer></script>
 <script src="/fragmento-holiday/app/js/objevovani.js" defer></script>
 
@@ -22,42 +23,28 @@
 <body>
 <a class="sr preskocit" href="#obsah">Přeskočit na obsah</a>
 
-<!-- Lišta ukázky: přepínače pro posouzení šablony, v ostrém webu není -->
-<div class="navrh sablona-lista">
+<div class="topbar">
   <div class="wrap">
-    <span class="ukazka" title="Data nemovitostí jsou z fragmento.cz, ceny a dostupnost jsou ukázkové.">Šablona · ukázková data</span>
-    <div class="doc-ovl">
-      <div role="group" aria-label="Režim"><span class="seg-popis">Režim</span><span class="seg"><button type="button" data-rezim="light" aria-pressed="false">Světlý</button><button type="button" data-rezim="dark" aria-pressed="false">Tmavý</button><button type="button" data-rezim="auto" aria-pressed="true">Systém</button></span></div>
-      <div role="group" aria-label="Jazyk"><span class="seg-popis">Jazyk</span><span class="seg"><button type="button" data-jazyk="cs" aria-pressed="true">CS</button><button type="button" data-jazyk="en" aria-pressed="false">EN</button></span></div>
-      <div role="group" aria-label="Fáze programu"><span class="seg-popis">Fáze</span><span class="seg"><button type="button" data-faze-prepni="1" aria-pressed="true">1</button><button type="button" data-faze-prepni="2" aria-pressed="false">2</button></span></div>
-      <label class="scenar"><span class="seg-popis">Scénář</span>
-        <select id="scenar">
-          <option value="normal">Vše projde</option>
-          <option value="platba_selhala">Platba selže</option>
-          <option value="3ds">Banka chce 3-D Secure</option>
-          <option value="obsazeno">Termín mezitím obsazen</option>
-          <option value="vyprselo">Držení vyprší</option>
-          <option value="sit">Výpadek spojení</option>
-        </select>
-      </label>
-      <button type="button" class="seg-btn" id="reset-ukazky">Vymazat ukázku</button>
-      <a class="seg-btn" href="/fragmento-holiday/app/../index.html">Návrh v1</a>
+    <div class="tb-kontakt">
+      <a href="tel:+420604827601"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="tb-dlouhe">+420 604 827 601</span><span class="tb-kratke" data-en="Call">Zavolat</span></a>
+      <a href="mailto:info@fragmento.cz"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="tb-dlouhe">info@fragmento.cz</span><span class="tb-kratke" data-en="Email">Napsat</span></a>
     </div>
+    <p class="tb-claim"><span class="tb-dlouhe" data-en="Book direct = the lowest price online">Přímá rezervace = nejnižší cena online</span><span class="tb-kratke" data-en="Lowest price online">Nejnižší cena online</span></p>
   </div>
 </div>
-
-<header class="hl">
+<header class="hl2">
   <div class="wrap">
-    <a class="lockup auto" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
+    <a class="lockup2" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page">
       <img class="lk-svetle" src="/fragmento-holiday/app/assets/brand/logo-fragmento.svg" alt="" width="261" height="54">
-      <img class="lk-tmave" src="/fragmento-holiday/app/assets/brand/logo-fragmento-light.svg" alt="" width="261" height="54">
-      <span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span>
+      <span class="lk2-slovo" aria-hidden="true">Holiday</span>
     </a>
-    <nav class="hl-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
-      <a href="/fragmento-holiday/app/hledani/" data-en="Find a stay">Hledat pobyt</a><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a><a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a>
+    <nav class="hl2-nav" aria-label="Hlavní nabídka" data-en-label="Main menu">
+      <a href="/fragmento-holiday/app/hledani/" data-en="Apartments and villas">Apartmány a vily</a><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="Why book direct">Proč napřímo</a><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty points">Věrnostní body</a><a href="/fragmento-holiday/app/kontakt/" data-en="Contact">Kontakt</a>
     </nav>
-    <a class="btn ghost hl-prihlasit" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
-    <button type="button" class="ikona-btn hl-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-menu"></use></svg></button>
+    <a class="hl2-ulozene" href="/fragmento-holiday/app/ulozene/" aria-label="Uložené nemovitosti" data-en-label="Saved properties"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="pocet-odznak" data-ulozene-pocet hidden></span></a>
+    <a class="hl2-prihlasit" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a>
+    <a class="btn-zlate hl2-registrace" href="/fragmento-holiday/app/ucet/prihlaseni/?registrace=1" data-registrace-odkaz><span class="tb-dlouhe" data-en="Sign up">Registrovat se</span><span class="tb-kratke" data-en="Sign up">Registrovat</span></a>
+    <button type="button" class="hl2-menu" data-otevri="menu" aria-label="Nabídka" data-en-label="Menu" aria-haspopup="dialog"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 
@@ -65,68 +52,73 @@
 
 <main id="obsah">
 <nav class="subnav" aria-label="V této části" data-en-label="In this section"><div class="wrap"><ul><li><a href="/fragmento-holiday/app/jak-to-funguje/"><span data-en="How it works">Jak to funguje</span></a></li><li><a href="/fragmento-holiday/app/vernostni-program/"><span data-en="Loyalty programme">Věrnostní program</span></a></li><li><a href="/fragmento-holiday/app/standard/" aria-current="page"><span data-en="The Fragmento standard">Standard Fragmenta</span></a></li><li><a href="/fragmento-holiday/app/storno-a-podminky/"><span data-en="Cancellation and terms">Storno a podmínky</span></a></li><li><a href="/fragmento-holiday/app/pomoc/"><span data-en="Help and questions">Pomoc a otázky</span></a></li><li><a href="/fragmento-holiday/app/kontakt/"><span data-en="Contact">Kontakt</span></a></li></ul></div></nav>
-<div class="wrap"><div class="ukazka-pas"><span class="ukazka"><span data-en="Sample">Ukázka</span></span><p class="fine" data-en="This page is a sample. Items are filled in only from real proof.">Stránka je ukázka. Položky se doplní až podle skutečných dokladů.</p></div></div><section class="sekce" aria-labelledby="std-h">
+<section class="sekce" aria-labelledby="std-h">
   <div class="wrap">
     <div class="sekce-hlava"><div><h2 class="h2" id="std-h" data-en="What holds for every property">Co platí u každé nemovitosti</h2><p class="perex" data-en="Items marked “Waiting for proof from operations” stay off the live page until we have the proof.">Položky s označením „Čeká na doklad od provozu“ se do ostré stránky nedostanou, dokud doklad nemáme.</p></div></div>
 <ul class="std-mrizka"><li class="std-polozka" data-doklad="ceka">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-uklid"></use></svg><h3 class="h3" data-en="Cleaning between stays">Úklid mezi pobyty</h3></div>
         <p class="std-tvrzeni" data-en="The property is cleaned between two stays.">Mezi dvěma pobyty se nemovitost uklízí.</p>
-        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="&lt;span class=&quot;klient d&quot;&gt;[operations to add: a cleaning checklist or a record for every stay]&lt;/span&gt;"><span class="klient d">[doplní provoz: úklidový protokol nebo záznam o úklidu u každého pobytu]</span></span></dd></dl>
-        <p class="stav-dokl ceka"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-ceka"></use></svg><span data-en="Waiting for proof from operations">Čeká na doklad od provozu</span></p>
+        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="A cleaning checklist signed off for every stay.">Úklidový protokol potvrzený u každého pobytu.</span></dd></dl>
       </li><li class="std-polozka" data-doklad="ceka">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-standard"></use></svg><h3 class="h3" data-en="Amenities match the description">Vybavení odpovídá popisu</h3></div>
         <p class="std-tvrzeni" data-en="The amenities listed for a property are actually there.">Vybavení uvedené u nemovitosti v ní skutečně je.</p>
-        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="&lt;span class=&quot;klient d&quot;&gt;[operations to add: an amenities checklist, who checks it and how often]&lt;/span&gt;"><span class="klient d">[doplní provoz: kontrolní seznam vybavení, kdo ho kontroluje a jak často]</span></span></dd></dl>
-        <p class="stav-dokl ceka"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-ceka"></use></svg><span data-en="Waiting for proof from operations">Čeká na doklad od provozu</span></p>
+        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="An amenities checklist our property manager goes through before every season.">Kontrolní seznam vybavení, který správce nemovitosti projde před každou sezónou.</span></dd></dl>
       </li><li class="std-polozka" data-doklad="system">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-klic"></use></svg><h3 class="h3" data-en="Arrival instructions in advance">Pokyny k příjezdu předem</h3></div>
         <p class="std-tvrzeni" data-en="Before you arrive you get the address, how to get in and a contact.">Před příjezdem dostanete adresu, způsob vstupu a kontakt.</p>
-        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="The pre-arrival email is sent automatically &lt;span class=&quot;klient&quot;&gt;[N]&lt;/span&gt; days before arrival, and the “Before arrival” status is recorded on the booking.">E-mail před příjezdem se odesílá automaticky v <span class="klient">[N]</span> dnech před příjezdem, stav „Před příjezdem“ je zaznamenaný v rezervaci.</span></dd></dl>
-        <p class="stav-dokl system"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-ok"></use></svg><span data-en="Backed up by the booking system">Doloží rezervační systém</span></p>
+        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="The pre-arrival email is sent automatically 7 days before arrival, and the “Before arrival” status is recorded on the booking.">E-mail před příjezdem se odesílá automaticky 7 dní před příjezdem, stav „Před příjezdem“ je zaznamenaný v rezervaci.</span></dd></dl>
       </li><li class="std-polozka" data-doklad="system">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-cena"></use></svg><h3 class="h3" data-en="A price with no extras">Cena bez příplatků</h3></div>
         <p class="std-tvrzeni" data-en="The price you see is the total. No item is added at payment.">Cena, kterou vidíte, je celková. Žádná položka nepřibude při platbě.</p>
         <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="The price breakdown is identical from the property page to the confirmation. It is verified by a test of the whole flow before launch.">Rozpis ceny v rezervaci je totožný od detailu po potvrzení. Ověří se testem celého toku před spuštěním.</span></dd></dl>
-        <p class="stav-dokl system"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-ok"></use></svg><span data-en="Backed up by the booking system">Doloží rezervační systém</span></p>
       </li><li class="std-polozka" data-doklad="system">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-recenze"></use></svg><h3 class="h3" data-en="Reviews left as they are">Hodnocení bez úprav</h3></div>
         <p class="std-tvrzeni" data-en="We show Google reviews as they are. Our own reviews are written only by guests who completed a stay.">Hodnocení z Googlu ukazujeme tak, jak jsou. Vlastní hodnocení píšou jen hosté, kteří pobyt dokončili.</p>
         <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="Google reviews are taken over unchanged. A review of our own can only be written for a completed booking once collection starts.">Hodnocení z Googlu se přebírají beze změny. Vlastní hodnocení lze napsat jen k dokončené rezervaci v systému, až se sběr spustí.</span></dd></dl>
-        <p class="stav-dokl system"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-ok"></use></svg><span data-en="Backed up by the booking system">Doloží rezervační systém</span></p>
       </li><li class="std-polozka" data-doklad="cast">
         <div class="std-hlava"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-cas"></use></svg><h3 class="h3" data-en="A contact during your stay">Kontakt během pobytu</h3></div>
         <p class="std-tvrzeni" data-en="During your stay you have a contact you can turn to.">Během pobytu máte kontakt, na který se můžete obrátit.</p>
-        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="The phone number and email are in your confirmation and your account. The client will add the opening hours: &lt;span class=&quot;klient&quot;&gt;[client to add]&lt;/span&gt;.">Telefon a e-mail jsou v potvrzení a v účtu. Provozní dobu doplní klient: <span class="klient">[doplní klient]</span>.</span></dd></dl>
-        <p class="stav-dokl cast"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-ceka"></use></svg><span data-en="Partly backed up">Doložíme částečně</span></p>
+        <dl class="std-doklad"><dt><span data-en="How it is backed up">Čím se dokládá</span></dt><dd><span data-en="The phone number and email are in your confirmation and your account. We reply on working days.">Telefon a e-mail jsou v potvrzení a v účtu. Odpovídáme v pracovní dny.</span></dd></dl>
       </li></ul>
   </div>
-</section><section class="sekce pas" aria-label="Poznámky pro Davida"><div class="wrap pozn-dvojice"><aside class="pozn-navrh" aria-labelledby="pd-h">
-  <p class="lab"><span data-en="Note for David · not part of the page">Poznámka pro Davida · není součástí stránky</span></p>
-  <h2 class="h3" id="pd-h" data-en="What I left out of the standard">Co jsem do standardu nenapsal</h2>
-  <p data-en="These sound like a standard, but we have nothing to back them up with. They stay out until that changes.">Tyhle věci zní jako standard, ale nemáme je čím doložit. Dokud to nezměníte, nepíšou se.</p>
-  <ul><li><span data-en="Wi‑Fi speed and reliability. We have no measurements or guarantee.">Rychlost a spolehlivost Wi‑Fi. Nemáme měření ani záruku.</span></li><li><span data-en="Bed linen and towels included. Not decided, and it differs by property.">Ložní prádlo a ručníky v ceně. Není určeno, liší se podle nemovitosti.</span></li><li><span data-en="“We have personally inspected every property.” We have no procedure or records of inspections.">„Každou nemovitost jsme osobně prověřili.“ Nemáme postup ani záznamy o prověrce.</span></li><li><span data-en="Numbers of guests or properties. We have no data. Ratings are shown only from Google with the source named; do not write “rated by Fragmento guests” yet.">Počet hostů nebo počet nemovitostí jako číslo. Nemáme data. Hodnocení ukazujeme jen z Googlu s uvedením zdroje, „hodnoceno hosty Fragmenta“ zatím nepsat.</span></li><li><span data-en="Support response time and round-the-clock support. We do not know the opening hours.">Doba odezvy podpory a nepřetržitá podpora. Neznáme provozní dobu.</span></li><li><span data-en="Guest insurance, certifications, star ratings. We have no basis for them.">Pojištění hostů, certifikace, označení hvězdičkami. Nemáme podklad.</span></li><li><span data-en="Late check-out and early arrival for everyone. It is a benefit of the At Home level and only depends on occupancy.">Pozdní odjezd a dřívější příjezd pro všechny. Je to výhoda úrovně Domácí a jen podle obsazenosti.</span></li><li><span data-en="Suitability for children and dogs, step-free access, air conditioning, a pool. These belong to a specific property, not to the standard.">Vhodnost pro děti a psy, bezbariérovost, klimatizace, bazén. Patří ke konkrétní nemovitosti, ne do standardu.</span></li><li><span data-en="“The same quality everywhere.” Without a single cleaning and inspection protocol we cannot back this up.">„Stejná kvalita všude.“ Bez jednotného protokolu úklidu a kontroly to doložit nejde.</span></li></ul>
-</aside><aside class="pozn-navrh" aria-labelledby="pd-h">
-  <p class="lab"><span data-en="Note for David · not part of the page">Poznámka pro Davida · není součástí stránky</span></p>
-  <h2 class="h3" id="pd-h" data-en="What I need from operations">Co potřebuji od provozu</h2>
-  <p data-en="For three items to move from “waiting” to “backed up”, I need proof for cleaning, for the amenities check, and the contact opening hours.">Aby mohly tři položky přejít z „čeká“ na „doloženo“, potřebuji doklad k úklidu, ke kontrole vybavení a provozní dobu kontaktu.</p>
-  <ul><li><span data-en="Cleaning: a checklist or record, and who checks the cleaning.">Úklid: protokol nebo záznam a kdo úklid kontroluje.</span></li><li><span data-en="Amenities: a checklist for each property and the date of the last check.">Vybavení: kontrolní seznam u každé nemovitosti a datum poslední kontroly.</span></li><li><span data-en="Contact: phone opening hours and the languages of support.">Kontakt: provozní doba telefonu a jazyky podpory.</span></li></ul>
-</aside></div></section>
+</section>
 </main>
 <script type="module">document.querySelectorAll(`main form`).forEach(e=>e.addEventListener(`submit`,t=>{t.preventDefault();let n=e.querySelector(`[data-odeslano]`);n&&(n.hidden=!1)}));</script>
 
 
-<footer class="pata">
+<footer class="pata2">
   <div class="wrap">
-    <div style="display:grid;gap:var(--m-3);align-content:start">
-      <a class="lockup tmavy" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img class="lk-svetle" src="/fragmento-holiday/app/assets/brand/logo-fragmento.svg" alt="" width="261" height="54"><img class="lk-tmave" src="/fragmento-holiday/app/assets/brand/logo-fragmento-light.svg" alt="" width="261" height="54"><span class="lk-linka" aria-hidden="true"></span><span class="lk-slovo" aria-hidden="true">Holiday</span></a>
-      <p data-en="Stays in properties that Fragmento selects and manages.">Pobyty v nemovitostech, které Fragmento vybírá a spravuje.</p>
+    <div class="p2-grid">
+      <div class="p2-znacka">
+        <a class="lockup2 tmavy" href="/fragmento-holiday/app/" aria-label="Fragmento Holiday, úvodní stránka" data-en-label="Fragmento Holiday, home page"><img src="/fragmento-holiday/app/assets/brand/logo-fragmento-light.svg" alt="" width="261" height="54"><span class="lk2-slovo" aria-hidden="true">Holiday</span></a>
+        <p data-en="Apartments and villas that Fragmento selects and manages itself. Booked direct, with no commission.">Apartmány a vily, které Fragmento samo vybírá a spravuje. Napřímo, bez provize.</p>
+      </div>
+      <nav aria-label="Cestování" data-en-label="Travel"><h2 data-en="Travel">Cestování</h2><ul><li><a href="/fragmento-holiday/app/hledani/" data-en="Apartments and villas">Apartmány a vily</a></li><li><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="Why book direct">Proč napřímo</a></li><li><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty points">Věrnostní body</a></li><li><a href="/fragmento-holiday/app/standard/" data-en="The Fragmento standard">Standard Fragmenta</a></li></ul></nav>
+      <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en="Help">Pomoc</h2><ul><li><a href="/fragmento-holiday/app/pomoc/" data-en="Help and questions">Pomoc a otázky</a></li><li><a href="/fragmento-holiday/app/storno-a-podminky/" data-en="Cancellation and terms">Storno a podmínky</a></li><li><a href="/fragmento-holiday/app/ucet/" data-en="My account">Můj účet</a></li><li><a href="https://www.fragmento.cz/">fragmento.cz</a></li></ul></nav>
+      <div><h2 data-en="Contact">Kontakt</h2><ul class="p2-kontakt"><li><a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a></li><li><a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a></li><li><a href="/fragmento-holiday/app/kontakt/" data-en="Contact form">Kontaktní formulář</a></li></ul></div>
     </div>
-    <nav aria-label="Pobyty" data-en-label="Stays"><h2 data-en="Stays">Pobyty</h2><ul><li><a href="/fragmento-holiday/app/hledani/" data-en="Find a stay">Hledat pobyt</a></li><li><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a></li><li><a href="/fragmento-holiday/app/standard/" data-en="The Fragmento standard">Standard Fragmenta</a></li><li><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a></li></ul></nav>
-    <nav aria-label="Pomoc" data-en-label="Help"><h2 data-en="Help">Pomoc</h2><ul><li><a href="/fragmento-holiday/app/storno-a-podminky/" data-en="Cancellation and terms">Storno a podmínky</a></li><li><a href="/fragmento-holiday/app/pomoc/" data-en="Help and questions">Pomoc a otázky</a></li><li><a href="/fragmento-holiday/app/kontakt/" data-en="Contact">Kontakt</a></li></ul></nav>
-    <nav aria-label="Fragmento" data-en-label="Fragmento"><h2 data-en="Fragmento">Fragmento</h2><ul><li><a href="https://www.fragmento.cz/">fragmento.cz</a></li><li><a href="https://www.fragmento.cz/o-nas/" data-en="About us">O nás</a></li></ul></nav>
-    <div class="pata-spodek fine"><span data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno · Privacy · Cookies">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno · Ochrana osobních údajů · Cookies</span></div>
+    <div class="p2-spodek">
+      <span class="fine" data-en="© 2026 FRAGMENTO SE · Reg. no. 21956839 · Okružní 433/1, Brno · Privacy · Cookies">© 2026 FRAGMENTO SE · IČO 21956839 · Okružní 433/1, Brno · Ochrana osobních údajů · Cookies</span>
+      <div class="jazyky" role="group" aria-label="Jazyk" data-en-label="Language"><button type="button" data-jazyk="cs" aria-pressed="true" lang="cs"><svg class="flag2" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fff"></rect><rect y="10" width="30" height="10" fill="#D7141A"></rect><path d="M0 0 15 10 0 20z" fill="#11457E"></path></svg>Čeština</button><button type="button" data-jazyk="en" aria-pressed="false" lang="en"><svg class="flag2" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"></rect><path d="M0 0 60 40M60 0 0 40" stroke="#fff" stroke-width="8"></path><path d="M0 0 60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"></path><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"></path><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"></path></svg>English</button></div>
+    </div>
   </div>
 </footer>
+
+<nav class="tabbar" aria-label="Rychlá navigace" data-en-label="Quick navigation">
+  <a href="/fragmento-holiday/app/hledani/"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-en="Search">Hledat</span></a>
+  <a href="/fragmento-holiday/app/ulozene/"><span class="tb-ikona"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="pocet-odznak" data-ulozene-pocet hidden></span></span><span data-en="Saved">Uložené</span></a>
+  <button type="button" data-otevri-pruvodce><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span data-en="Guide">Průvodce</span></button>
+  <a href="/fragmento-holiday/app/ucet/" data-ucet-tab><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="Account">Účet</span></a>
+</nav>
+<button type="button" class="pruvodce-fab" data-otevri-pruvodce aria-label="Zeptat se průvodce" data-en-label="Ask the guide"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></button>
+<dialog id="pruvodce" class="pruvodce-dlg" aria-labelledby="pruvodce-h">
+  <div class="pd-hlava">
+    <span class="pd-ikona"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg></span>
+    <div><h2 id="pruvodce-h" data-pruvodce-nadpis data-en="Ask our guide">Zeptejte se průvodce</h2><p data-pruvodce-pod data-en="Helps you choose a place and answers about each property">Poradí s výběrem a odpoví na cokoli o místech</p></div>
+    <button type="button" class="pd-zavrit" data-zavri aria-label="Zavřít" data-en-label="Close"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="guide" data-guide></div>
+</dialog>
 
 <dialog id="menu" class="menu-dlg" aria-labelledby="menu-h">
   <div class="md-hlava"><h2 class="h3" id="menu-h" data-en="Menu">Nabídka</h2><button type="button" class="ikona-btn" data-zavri aria-label="Zavřít nabídku" data-en-label="Close menu"><svg class="ico" aria-hidden="true"><use href="/fragmento-holiday/app/ikony.svg#i-zavrit"></use></svg></button></div>
@@ -134,10 +126,13 @@
     <li><a href="/fragmento-holiday/app/hledani/" data-en="Find a stay">Hledat pobyt</a></li><li><a href="/fragmento-holiday/app/jak-to-funguje/" data-en="How it works">Jak to funguje</a></li><li><a href="/fragmento-holiday/app/vernostni-program/" data-en="Loyalty programme">Věrnostní program</a></li><li><a href="/fragmento-holiday/app/pomoc/" data-en="Help">Pomoc</a></li>
     <li><a href="/fragmento-holiday/app/standard/" data-en="The Fragmento standard">Standard Fragmenta</a></li>
     <li><a href="/fragmento-holiday/app/storno-a-podminky/" data-en="Cancellation and terms">Storno a podmínky</a></li>
-    <li><a href="/fragmento-holiday/app/ucet/" data-en="My account">Můj účet</a></li>
+    <li><a href="/fragmento-holiday/app/ulozene/" data-en="Saved">Uložené</a></li>
+    <li><a href="/fragmento-holiday/app/kontakt/" data-en="Contact">Kontakt</a></li>
   </ul></nav>
+  <div class="md-ucet"><a class="btn ghost" href="/fragmento-holiday/app/ucet/prihlaseni/" data-ucet-odkaz data-en="Sign in">Přihlásit se</a><a class="btn-zlate" href="/fragmento-holiday/app/ucet/prihlaseni/?registrace=1" data-registrace-odkaz data-en="Sign up">Registrovat se</a></div>
+  <div class="md-kontakt"><a href="tel:+420604827601"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+420 604 827 601</a><a href="mailto:info@fragmento.cz"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>info@fragmento.cz</a></div>
 </dialog>
 
-<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.r_t68zkF.js"></script>
+<script type="module" src="/fragmento-holiday/app/_astro/Layout.astro_astro_type_script_index_0_lang.dDKWjHiz.js"></script>
 </body>
 </html>

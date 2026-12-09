@@ -4,8 +4,9 @@
 import { properties, bySlug } from "../data/properties";
 import type {
   AvailabilityDay, Booking, Config, Contact, DocumentItem, Guest, PointsAccount,
-  Property, Quote, QuoteRequest, Tier, ApiError,
+  Property, Quote, QuoteRequest, Tier, ApiError, ReviewSummary, Review, GuideReply, GuideMessage,
 } from "./types";
+import { FEATURES, featuresBySlug, nearbyBySlug, tipsBySlug, km, kmText } from "../data/extras";
 
 export const config: Config = {
   phase: 1,
@@ -200,6 +201,7 @@ export async function verifyMagicLink(expired = false) {
   await net(); if (expired) fail("LINK_EXPIRED", "Odkaz vypršel.");
   const l = store.get<{ email: string } | null>("fh-odkaz", null); return signInAs(l?.email ?? demoEmail);
 }
+export async function verifyCode(email: string) { await net(); return signInAs(email); }
 export function signOut() { store.del(SESSION); }
 export async function updateMe(patch: Partial<Guest>) { await net(); const g = session(); if (!g) return null; Object.assign(g, patch); store.set(SESSION, g); return g; }
 
@@ -253,3 +255,62 @@ export function documentsSync(): DocumentItem[] {
 }
 
 export const DEMO_EMAIL = demoEmail;
+
+// ───────── hodnocení (ukázka, dokud nebude zdroj recenzí) ─────────
+const REV_TEXTS: Record<string, { cs: string[]; en: string[] }> = {
+  more: { cs: ["Terasa, ze které se nechce odejít. Příští rok jedeme znovu, zase napřímo.", "Děti byly celé dny v bazénu, my na lehátkách. Na dotazy odpovídali hned.", "Klid, čisto a moře kousek. Týden byl málo."], en: ["Ruhig, sauber und der Blick ist unglaublich. Die Anreise mit Code hat perfekt funktioniert.", "Lovely place, spotless, and the hosts replied within minutes."] },
+  hory: { cs: ["Lyže jsme si nazouvali skoro u dveří. Večer sauna a klid.", "Apartmán přesně jako na fotkách, jen ten výhled se vyfotit nedá.", "Skvělé místo pro rodinu, vše po ruce."], en: ["Perfect ski base, warm and well equipped.", "Great location, we will be back in summer for the bikes."] },
+  jine: { cs: ["Místo, kde se zastaví čas. Vířivka pod hvězdami byla zážitek.", "Vila přesně jako na fotkách, komunikace bez chyby.", "Klid, zeleň a pohodlí. Doporučujeme."], en: ["A real hideaway, beautifully designed.", "Everything was ready when we arrived, super easy check-in."] },
+};
+const JMENA = ["Markéta", "Tomáš", "Petra", "Jiří", "Lucie", "Ondřej", "Jana", "Martin"];
+const JMENA_EN = ["Lukas", "Emma", "Sophie", "Daniel"];
+export async function getReviews(slug: string): Promise<ReviewSummary> {
+  await net();
+  const p = bySlug(slug); if (!p) fail("NOT_FOUND", "Nemovitost nenalezena.");
+  const k = p!.amenities.includes("more") ? "more" : p!.amenities.includes("hory") ? "hory" : "jine";
+  const h = hash(slug);
+  const types: Review["tripType"][] = ["rodina", "par", "pratele", "rodina", "par"];
+  const items: Review[] = [];
+  REV_TEXTS[k].cs.forEach((t, i) => items.push({ id: `${slug}-c${i}`, name: JMENA[(h + i) % JMENA.length], country: "cz", date: `2026-${String(((h >> i) % 9) + 1).padStart(2, "0")}`, tripType: types[(h + i) % types.length], rating: i === 2 ? 9 : 10, text: t, lang: "cs" }));
+  REV_TEXTS[k].en.forEach((t, i) => items.push({ id: `${slug}-e${i}`, name: JMENA_EN[(h + i) % JMENA_EN.length], country: t.startsWith("Ruhig") ? "at" : "gb", date: `2026-${String(((h >> (i + 3)) % 9) + 1).padStart(2, "0")}`, tripType: types[(h + i + 1) % types.length], rating: 10, text: t, lang: t.startsWith("Ruhig") ? "de" : "en" }));
+  const r = p!.rating ?? 9.6;
+  const c = (d: number) => Math.min(10, Math.round((r + d) * 10) / 10);
+  return { rating: r, count: p!.reviews ?? items.length, categories: [{ key: "cistota", score: c(0.1) }, { key: "poloha", score: c(-0.1) }, { key: "komunikace", score: c(0.2) }, { key: "vybaveni", score: c(-0.1) }, { key: "hodnota", score: c(-0.2) }], items };
+}
+
+// ───────── AI průvodce (ukázka: odpovídá z údajů o nemovitosti) ─────────
+export async function askGuide(slug: string, message: string, _history: GuideMessage[] = [], lang: "cs" | "en" = "cs"): Promise<GuideReply> {
+  await wait(700);
+  const q = message.toLowerCase();
+  const L = (cs: string, en: string) => (lang === "en" ? en : cs);
+  if (!slug) return generalGuide(q, L, lang);
+  const p = bySlug(slug); if (!p) fail("NOT_FOUND", "Nemovitost nenalezena.");
+  const name = lang === "en" ? p!.name.en : p!.name.cs;
+  const feats = (featuresBySlug[slug] ?? []).map((f) => (lang === "en" ? FEATURES[f].en : FEATURES[f].cs).toLowerCase());
+  const near = (nearbyBySlug[slug] ?? []).map((n) => `${lang === "en" ? n.name.en : n.name.cs} (${kmText(km(p!.geo, n.geo))})`);
+  const tips = (tipsBySlug[slug] ?? []).map((t) => (lang === "en" ? t.h.en : t.h.cs));
+  let text: string;
+  if (/dět|deti|kid|child|rodin|family/.test(q)) text = L(`${name} je pro rodiny dobrá volba: až ${p!.maxGuests} hostů, ${p!.rooms} ${p!.rooms < 5 ? "pokoje" : "pokojů"} a ${feats.slice(0, 3).join(", ")}. Dětskou postýlku připravíme na požádání. Na výlet s dětmi: ${tips[0] ?? near[0] ?? "zeptejte se na konkrétní místo"}.`, `${name} works well for families: up to ${p!.maxGuests} guests, ${p!.rooms} rooms and ${feats.slice(0, 3).join(", ")}. We can prepare a cot on request. A day out with kids: ${tips[0] ?? near[0] ?? "ask about a specific place"}.`);
+  else if (/letiště|letiste|airport|dostat|doprav|auto|car|get there/.test(q)) text = L(`Nejbližší body v okolí: ${near.join(", ")}. Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a popis příjezdu pošleme po rezervaci.`, `Nearby: ${near.join(", ")}. Distances are as the crow flies. We send the exact address and arrival instructions after booking.`);
+  else if (/park/.test(q)) text = feats.some((f) => f.includes("park")) ? L("Ano, parkování je u domu a je v ceně.", "Yes, parking is at the property and included.") : L("Parkování v místě je možné, podrobnosti pošleme v pokynech k příjezdu.", "Parking is available locally; details come with your arrival instructions.");
+  else if (/pes|psa|dog|pet/.test(q)) text = L("Psy zatím nepřijímáme. Pokud je to pro vás důležité, napište nám a zeptáme se majitele.", "We don’t accept dogs yet. If it matters to you, write to us and we’ll ask the owner.");
+  else if (/prác|prac|wifi|work/.test(q)) text = L(`Wi-Fi je ve všech našich nemovitostech. ${name} je klidné místo, na práci s výhledem ideální.`, `Wi-Fi is in all our properties. ${name} is quiet and good for working with a view.`);
+  else if (/výlet|vylet|okolí|okoli|tip|trip|do |see/.test(q)) text = L(`Z okolí doporučujeme: ${tips.join(", ")}. Blízko je také ${near.slice(0, 2).join(" a ")}.`, `Around here we recommend: ${tips.join(", ")}. Also close: ${near.slice(0, 2).join(" and ")}.`);
+  else if (/cen|price|kolik|cost|levn/.test(q)) text = L("Cena v kalendáři je celková za noc a úklid i prádlo jsou v ceně. Napřímo je vždy levnější než na Bookingu nebo Airbnb, protože neplatíme provizi.", "The calendar shows the full nightly price; cleaning and linen are included. Booking direct is always cheaper than Booking or Airbnb because there is no commission.");
+  else text = L(`${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} Mohu poradit s výlety, cestou, vybavením nebo s tím, jestli se místo hodí pro děti.`, `${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} I can help with trips, getting there, amenities or whether it suits kids.`);
+  return { text, suggestions: lang === "en" ? ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] : ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"] };
+}
+
+function generalGuide(q: string, L: (cs: string, en: string) => string, lang: "cs" | "en"): GuideReply {
+  const nm = (x: Property) => (lang === "en" ? x.name.en : x.name.cs);
+  const pick = (f: (x: Property) => boolean) => properties.filter(f).map(nm).join(", ");
+  let text: string;
+  if (/hor|lyž|lyz|sníh|snih|ski|mountain|snow/.test(q)) text = L(`Na hory máme: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}. Lyže od dveří nabízí Apartmán Na sjezdovce v Krušných horách.`, `For the mountains: ${pick((x) => x.amenities.includes("hory") || x.country === "cz")}.`);
+  else if (/moř|mor|pláž|plaz|sea|beach/.test(q)) text = L(`K moři: ${pick((x) => x.amenities.includes("more"))}. Jadran je nejblíž autem, Thajsko a Bali jsou ideální v zimě.`, `By the sea: ${pick((x) => x.amenities.includes("more"))}. The Adriatic is closest by car; Thailand and Bali are best in winter.`);
+  else if (/tepl|zim|tropy|warm|winter|tropic/.test(q)) text = L(`Když u nás sněží, doporučujeme vily v Thajsku a na Bali: ${pick((x) => ["th", "id"].includes(x.country))}.`, `When it snows here, try our villas in Thailand and Bali: ${pick((x) => ["th", "id"].includes(x.country))}.`);
+  else if (/dět|det|rodin|kid|family/.test(q)) text = L(`Pro rodiny se hodí místa s bazénem a víc pokoji: ${pick((x) => x.maxGuests >= 6)}.`, `Good for families: ${pick((x) => x.maxGuests >= 6)}.`);
+  else if (/cen|levn|booking|airbnb|price|cheap/.test(q)) text = L("Napřímo u nás je pobyt vždy levnější než na Bookingu nebo Airbnb, protože neplatíme provizi platformám. Cena je celková, úklid i prádlo jsou v ceně.", "Booking direct is always cheaper than Booking or Airbnb because there is no platform commission. Prices are all-in, cleaning and linen included.");
+  else if (/storno|zruš|zrus|cancel/.test(q)) text = L("Do 30 dnů před příjezdem zrušíte zdarma, od 30 do 8 dnů vracíme 50 %.", "Free cancellation up to 30 days before arrival; 50 % refund from 30 to 8 days.");
+  else text = L("Rád pomůžu vybrat. Napište, jestli chcete hory, moře nebo teplo v zimě, kolik vás pojede a kdy. Na detailu každého místa se mě pak můžete ptát na konkrétní apartmán a okolí.", "Happy to help you choose. Tell me if you want mountains, the sea or warmth in winter, how many of you and when. On each property page you can ask me about that place and its surroundings.");
+  return { text, suggestions: lang === "en" ? ["Mountains with skiing", "Sea with kids", "Warm in winter", "Why book direct?"] : ["Hory s lyžováním", "K moři s dětmi", "Teplo v zimě", "Proč napřímo?"] };
+}

@@ -1,1 +1,0 @@
-import{t as e}from"./karty.Bk6o2IMb.js";import{n as t}from"./hledani-stav.CKphkhBp.js";e(t()),document.querySelector(`[data-poradit]`)?.addEventListener(`click`,()=>{let e=document.getElementById(`dotaz`)?.value.trim();e?sessionStorage.setItem(`fh-dotaz`,e):sessionStorage.removeItem(`fh-dotaz`)}),document.addEventListener(`fh:jazyk`,()=>e(t()));
