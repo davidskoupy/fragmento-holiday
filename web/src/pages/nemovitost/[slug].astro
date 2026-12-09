@@ -4,7 +4,7 @@ import SearchDialog from "../../components/SearchDialog.astro";
 import PropertyCard from "../../components/PropertyCard.astro";
 import Icon from "../../components/Icon.astro";
 import { properties, countries } from "../../data/properties";
-import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText } from "../../data/extras";
+import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod } from "../../data/extras";
 import type { Property } from "../../api/types";
 export function getStaticPaths() { return properties.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Property };
@@ -19,6 +19,8 @@ const feats = featuresOf(p);
 const skupiny = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => ({ g, t: GROUPS[g], f: feats.filter((k) => FEATURES[k].group === g) })).filter((x) => x.f.length);
 const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d);
 const tipy = tipsOf(p);
+const proP = proOf(p);
+const hodiSe = PRO.filter((g) => proP.includes(g.key)).map((g) => ({ g, d: proDuvod(p, g.key) }));
 const pes = p.amenities.includes("pes");
 const podobne = properties.filter((x) => x.slug !== p.slug).sort((a, z) => Number(z.country === p.country || z.amenities.some((v) => p.amenities.includes(v))) - Number(a.country === p.country || a.amenities.some((v) => p.amenities.includes(v)))).slice(0, 3);
 const okoliMapa = JSON.stringify(okoli.map((n) => ({ icon: n.icon, cs: n.name.cs, en: n.name.en, geo: n.geo })));
@@ -80,6 +82,10 @@ const fakta = [
         <ul class="fakta">
           {fakta.map((f) => <li><Icon n={f.i} s={26} w={1.6} /><span><b data-en={f.en}>{f.cs}</b><small data-en={f.se}>{f.s}</small></span></li>)}
         </ul>
+        {hodiSe.length > 0 && <div class="hodi-pro">
+          <h3 data-en="Great for">Hodí se pro</h3>
+          <ul>{hodiSe.map(({ g, d }) => <li><a href={u(`hledani/?pro=${g.key}`)}><span class="hp-ikona"><Icon n={g.icon} s={20} w={1.7} /></span><span><b data-en={g.label.en}>{g.label.cs}</b><small data-en={d.en}>{d.cs}</small></span></a></li>)}</ul>
+        </div>}
         <p class="d2-perex" data-en={p.perex.en}>{p.perex.cs}</p>
         {p.description && p.description.cs.length > 1 && <details class="d2-popis">
           <summary><span data-en="Read the full description">Celý popis</span></summary>

@@ -4,7 +4,7 @@
 // Cenu a termín doplní skript karty.ts podle zadání hledání (z API).
 import type { Property } from "../api/types";
 import { iconSvg } from "../data/icons";
-import { countryOf, CONTINENTS } from "../data/extras";
+import { countryOf, CONTINENTS, proOf, proDuvod } from "../data/extras";
 interface Props { p: Property; eager?: boolean; badge?: { cs: string; en: string } }
 const { p, eager = false, badge } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -14,13 +14,16 @@ const hodn = p.rating ? String(p.rating).replace(".", ",") : "";
 const hl = p.highlights;
 const zeme = countryOf(p.country);
 const kont = CONTINENTS[zeme.continent];
+const pro = proOf(p);
+const duvody = JSON.stringify(Object.fromEntries(pro.map((k) => [k, proDuvod(p, k)])));
 ---
-<article class="karta-n karta2" data-slug={p.slug} data-zeme={p.country} data-vyb={p.amenities.join(" ")} data-hoste={p.maxGuests}>
+<article class="karta-n karta2" data-slug={p.slug} data-zeme={p.country} data-vyb={p.amenities.join(" ")} data-hoste={p.maxGuests} data-pro={pro.join(" ")} data-pro-duvody={duvody}>
   <div class="k2-foto">
     <a class="k2-pas" href={u(`nemovitost/${p.slug}/`)} data-karta-odkaz tabindex="-1" aria-hidden="true">
       {fotky.map((f, i) => <img src={f} alt="" width="800" height="600" loading={eager && i === 0 ? "eager" : "lazy"} decoding="async">)}
     </a>
     {badge && <span class="k2-stitek" data-en={badge.en}>{badge.cs}</span>}
+    <span class="k2-stitek k2-pro-stitek" data-pro-stitek hidden></span>
     <button type="button" class="k2-srdce" data-ulozit={p.slug} aria-pressed="false" aria-label="Uložit"><Fragment set:html={iconSvg("heart", 20, 1.9)} /></button>
     <span class="k2-tecky" aria-hidden="true">{fotky.map((_, i) => <i class={i === 0 ? "on" : ""}></i>)}</span>
   </div>
@@ -31,6 +34,7 @@ const kont = CONTINENTS[zeme.continent];
     </div>
     <p class="k2-zeme"><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${p.country}`)}/></svg><span data-en={`${zeme.name.en}${kont ? " · " + kont.en : ""}`}>{`${zeme.name.cs}${kont ? " · " + kont.cs : ""}`}</span></p>
     <p class="k2-nazev"><span data-en={p.name.en}>{p.name.cs}</span> · <span data-en={hl.en[0]}>{hl.cs[0]}</span></p>
+    <p class="k2-duvod" data-pro-duvod hidden></p>
     <div class="k2-cena" data-kn-cena>
       <p class="k2-termin" data-en="Loading dates…">Načítám termíny…</p>
       <p class="k2-castka" data-en={`from <b>${p.nightly} €</b> per night`} set:html={`od <b>${p.nightly} €</b> za noc`} />

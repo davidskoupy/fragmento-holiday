@@ -32,6 +32,8 @@ paths:
     get:
       tags: [katalog]
       summary: Seznam nemovitostí v nabídce Holiday
+      parameters:
+        - { name: pro, in: query, required: false, schema: { type: string, enum: [pary, rodiny, lyze, parta, surf] }, description: "Jen místa vhodná pro skupinu (S kým jedete)" }
       responses:
         "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Property" } } } } }
   /properties/{slug}:
@@ -258,6 +260,8 @@ components:
         minNights: { type: integer }
         rating: { type: number, minimum: 0, maximum: 10 }
         reviews: { type: integer }
+        suitableFor: { type: array, items: { type: string, enum: [pary, rodiny, lyze, parta, surf] }, description: "S kým jedete: ručně nastavené skupiny. Když chybí, šablona je odvodí z maxGuests, rooms, amenities, highlights a tags (src/data/extras.ts proOf)" }
+        tags: { type: array, items: { type: string }, description: "Štítky z katalogu Fragmenta (sea, mountain, surf, nature…)" }
         features: { type: array, items: { type: string }, description: "Klíče vybavení s ikonou (viz src/data/extras.ts FEATURES), např. vyhled_more, sauna, wifi" }
         nearby: { type: array, items: { type: object, properties: { icon: { type: string }, name: { $ref: "#/components/schemas/T" }, geo: { type: array, items: { type: number } } } }, description: "Místa v okolí; vzdálenost dopočítá šablona" }
         tips: { type: array, items: { type: object, properties: { icon: { type: string }, h: { $ref: "#/components/schemas/T" }, p: { $ref: "#/components/schemas/T" } } }, description: "Naše tipy z okolí" }

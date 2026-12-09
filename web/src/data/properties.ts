@@ -11,7 +11,7 @@ type Lang3 = { cs: string | null; en: string | null; de?: string | null };
 interface Doplnek {
   type: "apartman" | "vila"; nightly: number; minNights: number; rating?: number | null; reviews?: number | null; maxGuests: number;
   amenities: Amenity[]; name?: T; place?: T; perex?: T; highlights?: { cs?: string[]; en?: string[] };
-  rooms?: number; bathrooms?: number; area?: number; geo?: [number, number];
+  rooms?: number; bathrooms?: number; area?: number; geo?: [number, number]; pro?: string[];
 }
 const D = doplnky as unknown as Record<string, Doplnek>;
 const KONTINENT: Record<string, string> = { europe: "evropa", asia: "asie", america: "amerika", africa: "afrika", oceania: "oceanie" };
@@ -63,6 +63,8 @@ function prevod(r: Raw): Property {
     minNights: d.minNights,
     rating: d.rating ?? undefined,
     reviews: d.reviews ?? undefined,
+    tags: ((r.tags as unknown as { cs?: { key: string }[] } | null)?.cs ?? []).map((t) => t.key),
+    suitableFor: d.pro,
   };
 }
 

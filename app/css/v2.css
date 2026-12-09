@@ -429,7 +429,7 @@
 .megamenu { position: absolute; left: 0; right: 0; top: 100%; background: var(--karta); color: var(--text); border-top: 1px solid var(--linka-jemna); box-shadow: 0 24px 40px rgb(var(--zavoj-hluboky) / .14); padding: var(--m-6) 0 var(--m-5); }
 @media (max-width: 1099px) { .megamenu { display: none !important; } }
 .hl2 .megamenu .wrap { min-height: 0; }
-.hl2 .mega-mrizka { display: grid; align-items: start; grid-template-columns: 1fr 1fr 1.2fr 1.4fr; gap: var(--m-7); }
+.hl2 .mega-mrizka { display: grid; align-items: start; grid-template-columns: 1fr 1fr 1.1fr 1.1fr 1.3fr; gap: var(--m-7); }
 .mega-sloupec h2 { font-size: var(--t1); font-weight: var(--w-bold); letter-spacing: var(--tr-stitek); text-transform: uppercase; color: var(--text-3); margin-bottom: var(--m-3); }
 .mega-sloupec ul { display: grid; gap: 2px; }
 .mega-sloupec a { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 10px; margin-inline: -10px; border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-weight: var(--w-med); }
@@ -585,3 +585,43 @@ body.pohled-mapa .pruvodce-plovak { display: none; }
 .hl .hl-bezpecne { min-width: 0; text-align: right; }
 @media (max-width: 559px) { .hl .hl-b-dal { display: none; } .hl .lockup2 img { height: 20px; } .hl .lk2-slovo { font-size: 19px; } }
 body:has(.filtry.otevreno) .pruvodce-plovak, body:has(dialog[open]) .pruvodce-plovak { display: none; }
+
+/* S kým jedete (9. 12.) */
+.kdo2 { display: grid; gap: 10px; width: 100%; max-width: 860px; margin-top: var(--m-1); }
+.kdo2-h { color: var(--tm-1); font-weight: var(--w-bold); font-size: var(--t3); text-shadow: 0 1px 6px rgb(var(--zavoj-hluboky) / .5); }
+.kdo2-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kdo2-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 15px; border-radius: var(--r-pill); background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .38); color: #fff; text-decoration: none; font-size: var(--t2); font-weight: var(--w-bold); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; transition: background .15s; }
+.kdo2-chip:hover { background: rgb(255 255 255 / .3); }
+.kdo2-chip em { font-style: normal; font-weight: var(--w-med); opacity: .75; font-size: var(--t1); }
+@media (max-width: 767px) {
+  .kdo2-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--m-5)); padding-right: var(--m-5); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .kdo2-chips::-webkit-scrollbar { display: none; }
+}
+.pro-volba { margin-top: var(--m-4); padding-top: var(--m-4); border-top: 1px solid var(--linka-jemna); }
+.pro-volba-h { font-weight: var(--w-bold); margin-bottom: var(--m-2); }
+.pro-dlazdice { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.pro-dl { display: grid; justify-items: start; gap: 4px; padding: 12px; border: 1px solid var(--linka); border-radius: 14px; background: var(--karta); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.pro-dl b { font-size: var(--t2); }
+.pro-dl small { color: var(--text-3); font-size: var(--t1); }
+.pro-dl[aria-pressed="true"] { border: 2px solid var(--text); padding: 11px; background: var(--plocha-2, var(--karta)); }
+.pro-tip { margin-top: var(--m-2); padding: 8px 12px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-t); font-size: var(--t2); }
+.k2-pro-stitek { display: inline-flex; align-items: center; gap: 5px; }
+.k2-pro-stitek .ic { width: 14px; height: 14px; }
+.k2-duvod { color: var(--ok-t); font-size: var(--t1); font-weight: var(--w-bold); margin-top: 2px; }
+.pro-aktivni { margin-bottom: var(--m-4); }
+.pro-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); background: var(--text); color: var(--karta); border: 0; font: inherit; font-weight: var(--w-bold); font-size: var(--t2); cursor: pointer; }
+.pro-pill .ic { width: 16px; height: 16px; }
+.pro-pill b { font-weight: var(--w-med); opacity: .8; margin-left: 2px; }
+.hodi-pro { margin: var(--m-5) 0; }
+.hodi-pro h3 { font-size: var(--t4); font-weight: var(--w-bold); margin-bottom: var(--m-3); }
+.hodi-pro ul { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.hodi-pro a { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--linka-jemna); border-radius: 14px; background: var(--karta); color: var(--text); text-decoration: none; height: 100%; }
+.hodi-pro a:hover { border-color: var(--linka); }
+.hp-ikona { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--broskev, #f1e7d3); color: var(--zlaty-text, var(--s700)); }
+.hodi-pro b { display: block; font-size: var(--t2); }
+.hodi-pro small { display: block; color: var(--text-2); font-size: var(--t1); margin-top: 2px; }
+:root[data-theme="dark"] .hp-ikona { background: var(--broskev-tma, #3a2f24); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hp-ikona { background: var(--broskev-tma, #3a2f24); } }
+.md-pro .ic { flex: none; }
+.hp-ikona { background: color-mix(in srgb, var(--broskev, #f1e7d3) 30%, var(--karta)); }
+.filtry .chip[aria-pressed="true"] .pocet { color: inherit; opacity: .75; }

@@ -1,6 +1,9 @@
 ---
 // Vyhledávač termínu (dialog): kam, kdy, kolik hostů → stránka Hledání.
 import { countries } from "../data/properties";
+import { PRO, proCount } from "../data/extras";
+import { iconSvg } from "../data/icons";
+const mistaSlovo = (n: number) => `${n} ${n === 1 ? "místo" : n < 5 ? "místa" : "míst"}`;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 ---
@@ -31,6 +34,13 @@ const u = (x: string) => b + x;
           <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat dítě" data-en-label="Remove a child" disabled>−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat dítě" data-en-label="Add a child">+</button></div>
         </div>
       </div>
+      <div class="pro-volba">
+        <p class="pro-volba-h" id="k-pro" data-en="Who’s travelling">S kým jedete</p>
+        <div class="pro-dlazdice" role="group" aria-labelledby="k-pro" data-hl-pro>
+          {PRO.map((g) => <button type="button" class="pro-dl" aria-pressed="false" data-pro-volba={g.key}><Fragment set:html={iconSvg(g.icon, 20, 1.7)} /><b data-en={g.short.en}>{g.short.cs}</b><small data-en={`${proCount(g.key)} places`}>{mistaSlovo(proCount(g.key))}</small></button>)}
+        </div>
+        <p class="pro-tip" data-pro-tip hidden data-en="You’re travelling with children, so we picked “With kids”. You can untick it.">Jedete s dětmi, vybrali jsme „S dětmi“. Můžete to zrušit.</p>
+      </div>
     </section>
   </div>
   <div class="dlg-pata">
@@ -52,6 +62,21 @@ const u = (x: string) => b + x;
     $<HTMLButtonElement>("[data-pocet='-1']", box)!.disabled = n <= Number(box.dataset.min);
   };
   nastavPocet("[data-hl-dosp]", h.dosp); nastavPocet("[data-hl-deti]", h.deti);
+
+  // S kým jedete: jedna volba, druhým klepnutím se zruší. Děti → nabídneme „S dětmi“.
+  const proBtns = $$("[data-pro-volba]", dlg); const proTip = $("[data-pro-tip]", dlg)!;
+  const kreslPro = () => proBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.proVolba === h.pro)));
+  kreslPro();
+  let rucne = !!h.pro;
+  proBtns.forEach((b) => b.addEventListener("click", () => { h.pro = h.pro === b.dataset.proVolba ? null : b.dataset.proVolba!; rucne = true; proTip.hidden = true; kreslPro(); }));
+  $("[data-hl-deti]", dlg)!.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("[data-pocet]")) return;
+    setTimeout(() => {
+      const deti = Number($<HTMLOutputElement>("[data-hl-deti] output", dlg)!.value);
+      if (deti > 0 && !rucne && !h.pro) { h.pro = "rodiny"; proTip.hidden = false; kreslPro(); }
+      if (deti === 0 && !rucne && h.pro === "rodiny") { h.pro = null; proTip.hidden = true; kreslPro(); }
+    }, 0);
+  });
 
   const zemeBtns = $$("[data-zeme]", dlg); const vse = $("[data-zeme-vse]", dlg)!;
   const kreslZeme = () => {
@@ -79,8 +104,8 @@ const u = (x: string) => b + x;
     odkaz.href = url("hledani/") + hledaniQuery(h);
   });
   $("[data-hl-vymazat]", dlg)!.addEventListener("click", () => {
-    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0;
-    kreslZeme(); kal.clear(); nastavPocet("[data-hl-dosp]", 2); nastavPocet("[data-hl-deti]", 0);
+    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0; h.pro = null; rucne = false; proTip.hidden = true;
+    kreslZeme(); kreslPro(); kal.clear(); nastavPocet("[data-hl-dosp]", 2); nastavPocet("[data-hl-deti]", 0);
   });
 
   // Souhrn v polích vyhledávače (domů, hledání)

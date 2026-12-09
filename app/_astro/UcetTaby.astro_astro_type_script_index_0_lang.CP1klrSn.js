@@ -1,0 +1,1 @@
+import{t as e}from"./client.CQ_bImLe.js";e.session()||location.replace(`/fragmento-holiday/app/`.replace(/\/?$/,`/`)+`ucet/prihlaseni/`);
