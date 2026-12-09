@@ -39,6 +39,7 @@ export interface Property {
   photoAlts?: T[];            // popisky fotek (podle nich šablona řadí fotky do místností)
   verification?: Verification; // Ověřeno Fragmentem (u vlastních nemovitostí vždy)
   bedrooms?: { beds: { type: "double" | "single" | "bunk" | "sofa"; count: number }[]; photo?: number | null }[];
+  faq?: { q: T; a: T }[];
   kids?: { cot?: boolean; highChair?: boolean; babyBath?: boolean; stairGate?: boolean; fencedPool?: boolean | null; toys?: boolean };
 }
 

@@ -271,7 +271,8 @@ export const DETI: { key: string; icon: string; label: T }[] = [
 ];
 
 /** Časté dotazy na detailu, skládané z údajů o místě. Backend může poslat vlastní `faq`. */
-export function faqOf(p: { maxGuests: number; minNights: number; amenities: string[]; verification?: { wifiMbps?: number; keys?: string }; kids?: { cot?: boolean } }): { q: T; a: T }[] {
+export function faqOf(p: { maxGuests: number; minNights: number; amenities: string[]; verification?: { wifiMbps?: number; keys?: string }; kids?: { cot?: boolean }; faq?: { q: T; a: T }[] }): { q: T; a: T }[] {
+  if (p.faq?.length) return p.faq;
   const park = p.amenities.includes("parkovani");
   const pes = p.amenities.includes("pes");
   const out: { q: T; a: T }[] = [
