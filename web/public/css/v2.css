@@ -419,7 +419,7 @@
 .hl-odrolovano .hl2.na-foto .lk2-slovo, .hl2.na-foto.mega-otevreno .lk2-slovo { color: var(--zlaty-text, var(--s700)); border-color: var(--linka); }
 .hl-odrolovano .hl2.na-foto :is(.hl2-nav a, .hl2-mega-btn, .hl2-ulozene, .hl2-menu):hover { background: var(--bg-pas); }
 
-.hl2-mega-btn { display: inline-flex; align-items: center; gap: 6px; min-height: var(--cil); padding: 0 12px; border-radius: var(--r-pill); border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--w-med); cursor: pointer; }
+.hl2-mega-btn { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--cil); padding: 0 12px; border-radius: var(--r-pill); border: 0; background: none; color: var(--text); font: inherit; font-weight: var(--w-med); cursor: pointer; }
 .hl2-mega-btn:hover, .hl2-mega-btn[aria-current="page"], .hl2-mega-btn[aria-expanded="true"] { background: var(--bg-pas); }
 .hl2.na-foto .hl2-mega-btn { color: var(--tm-1); }
 .hl2.na-foto:not(.mega-otevreno) .hl2-mega-btn:hover { background: var(--tm-plocha-2); }
