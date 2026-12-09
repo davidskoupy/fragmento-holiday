@@ -8,7 +8,7 @@ import { properties, countries, amenityNames } from "../data/properties";
 import { CONTINENTS, continentsInUse, countryOf, PRO, proCount, DETI } from "../data/extras";
 import { iconSvg } from "../data/icons";
 import { ZNACKA } from "../config/web";
-import { strankyApartmanu, aptKlic, VLASTNOSTI, type StrankaApt } from "../data/parametry";
+import { strankyApartmanu, aptKlic, VLASTNOSTI, zemeLokativ, type StrankaApt } from "../data/parametry";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hory: "i-hory", parkovani: "i-parkovani", wellness: "i-wellness", pes: "i-pes" };
@@ -16,10 +16,10 @@ const ikonaVyb: Record<string, string> = { bazen: "i-bazen", more: "i-more", hor
 interface Props { stranka?: StrankaApt }
 const { stranka } = Astro.props;
 const vsechny = strankyApartmanu();
-const HUB = { cesta: "hledani/", h1: { cs: "Apartmány a vily", en: "Apartments and villas" }, titulek: { cs: "Apartmány a vily", en: "Apartments and villas" }, popis: { cs: "Všechny apartmány a vily Fragmento Holiday: filtry podle místa, termínu a počtu hostů, mapa a ceny napřímo.", en: "All Fragmento Holiday apartments and villas: filter by place, dates and guests, with a map and direct prices." } };
+const HUB = { cesta: "hledani/", perex: { cs: "", en: "" }, h1: { cs: "Apartmány a vily", en: "Apartments and villas" }, titulek: { cs: "Apartmány a vily", en: "Apartments and villas" }, popis: { cs: "Všechny apartmány a vily Fragmento Holiday: filtry podle místa, termínu a počtu hostů, mapa a ceny napřímo.", en: "All Fragmento Holiday apartments and villas: filter by place, dates and guests, with a map and direct prices." } };
 const ja = stranka ?? HUB;
-const mapaStranek = Object.fromEntries([["", HUB], ...vsechny.map((s) => [aptKlic(s.zeme, s.vlastnost), { cesta: s.cesta, h1: s.h1, titulek: s.titulek, popis: s.popis }])]);
-const drobky = [{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: HUB.h1, cesta: HUB.cesta }, ...(stranka ? [{ nazev: stranka.h1, cesta: stranka.cesta }] : [])];
+const mapaStranek = Object.fromEntries([["", HUB], ...vsechny.map((s) => [aptKlic(s.zeme, s.vlastnost), { cesta: s.cesta, h1: s.h1, titulek: s.titulek, perex: s.perex }])]);
+const drobky = [{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: HUB.h1, cesta: HUB.cesta }, ...(stranka ? [{ nazev: stranka.drobek, cesta: stranka.cesta }] : [])];
 // Odkazy pro procházení (a prohledávače): země a vlastnosti, které mají vlastní stránku
 const odkazyZeme = vsechny.filter((s) => s.zeme && !s.vlastnost);
 const odkazyVlastnosti = vsechny.filter((s) => !s.zeme && s.vlastnost);
@@ -33,6 +33,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
   <div class:list={["hledani-nadpis", { sr: !stranka }]} data-hl-nadpis>
     <nav class="hledani-drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><a href={b} data-en="Home">Domů</a><span aria-hidden="true">/</span><a href={b + HUB.cesta} data-en="Apartments and villas">Apartmány a vily</a></nav>
     <h1 data-hl-h1 data-en={stranka ? stranka.h1.en : "Available stays"}>{stranka ? stranka.h1.cs : "Volné pobyty"}</h1>
+    <p class="hledani-perex" data-hl-perex data-en={stranka?.perex.en ?? ""}>{stranka?.perex.cs ?? ""}</p>
   </div>
   <div class="hledani-hlava">
     <button type="button" class="souhrn" data-otevri="hledat" aria-haspopup="dialog" aria-label="Upravit hledání" data-en-label="Edit search"><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-hledat")}/></svg><span><b><span data-hl-souhrn-kam>Kdekoli</span> · <span data-hl-souhrn-kdy>Přidat termín</span></b><small data-hl-souhrn-kdo>2 hosté</small></span><i><svg class="ico" aria-hidden="true"><use href={u("ikony.svg#i-filtr")}/></svg></i></button>
@@ -116,7 +117,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
   </div>
   <nav class="hledani-odkazy" aria-labelledby="hl-odkazy-h">
   <h2 id="hl-odkazy-h" class="t5" data-en="Browse stays">Procházet pobyty</h2>
-  {odkazyKombinace.length > 0 && <div><h3 data-en={stranka?.zeme ? `More ${stranka.h1.en.replace(/^Apartments and villas /, "")}` : `${stranka?.vlastnost?.fraze.en} by country`}>{stranka?.zeme ? `Další možnosti ${stranka.h1.cs.replace(/^Apartmány a vily /, "")}` : `${stranka?.vlastnost?.fraze.cs.replace(/^./, (x) => x.toUpperCase())} podle země`}</h3><ul>{odkazyKombinace.map((s) => <li><a href={b + s.cesta} data-en={velke(kratky(s).en)}>{velke(kratky(s).cs)}</a> <small>{s.nemovitosti.length}</small></li>)}</ul></div>}
+  {odkazyKombinace.length > 0 && <div><h3 data-en={stranka?.zeme ? `More stays ${zemeLokativ(stranka.zeme).en}` : `${velke(stranka?.vlastnost?.fraze.en ?? "")}: by country`}>{stranka?.zeme ? `Další pobyty ${zemeLokativ(stranka.zeme).cs}` : `${velke(stranka?.vlastnost?.fraze.cs ?? "")}: podle země`}</h3><ul>{odkazyKombinace.map((s) => <li><a href={b + s.cesta} data-en={velke(kratky(s).en)}>{velke(kratky(s).cs)}</a> <small>{s.nemovitosti.length}</small></li>)}</ul></div>}
   <div><h3 data-en="By country">Podle země</h3><ul>{odkazyZeme.map((s) => <li><a href={b + s.cesta} aria-current={s === stranka ? "page" : undefined}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${s.zeme}`)}/></svg><span data-en={countryOf(s.zeme!).name.en}>{countryOf(s.zeme!).name.cs}</span></a> <small>{s.nemovitosti.length}</small></li>)}</ul></div>
   <div><h3 data-en="By type of stay">Podle typu pobytu</h3><ul>{odkazyVlastnosti.map((s) => <li><a href={b + s.cesta} aria-current={s === stranka ? "page" : undefined} data-en={s.vlastnost!.fraze.en.replace(/^./, (x) => x.toUpperCase())}>{s.vlastnost!.fraze.cs.replace(/^./, (x) => x.toUpperCase())}</a> <small>{s.nemovitosti.length}</small></li>)}</ul></div>
 </nav>
@@ -134,7 +135,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
   const h = nactiHledani();
   teckyKaret();
   const root = $("[data-hl-root]")!;
-  const MAPA = JSON.parse($("[data-hl-mapa]")!.textContent!) as { stranky: Record<string, { cesta: string; h1: { cs: string; en: string }; titulek: { cs: string; en: string } }>; vlastnosti: string[] };
+  const MAPA = JSON.parse($("[data-hl-mapa]")!.textContent!) as { stranky: Record<string, { cesta: string; h1: { cs: string; en: string }; titulek: { cs: string; en: string }; perex: { cs: string; en: string } }>; vlastnosti: string[] };
   const uq = new URLSearchParams(location.search);
   // parametrická stránka: předvolba z adresy má přednost před uloženým zadáním
   const preset = { zeme: root.dataset.presetZeme || "", vyb: root.dataset.presetVyb || "", pro: root.dataset.presetPro || "" };
@@ -379,6 +380,7 @@ const kratky = (s: StrankaApt) => s.zeme && s.vlastnost ? (stranka?.zeme ? s.vla
     const ja = s ?? MAPA.stranky[""];
     $("[data-hl-nadpis]")!.classList.toggle("sr", !s);
     $("[data-hl-h1]")!.textContent = s ? (en() ? ja.h1.en : ja.h1.cs) : en() ? "Available stays" : "Volné pobyty";
+    $("[data-hl-perex]")!.textContent = s ? (en() ? s.perex.en : s.perex.cs) : "";
     document.title = `${en() ? ja.titulek.en : ja.titulek.cs} · ${root.dataset.znacka}`;
   }
 
