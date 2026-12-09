@@ -3,7 +3,7 @@
 // onPhoto: průhledná varianta přes úvodní fotku.
 import Icon from "./Icon.astro";
 import { properties, countries } from "../data/properties";
-import { CATEGORIES, CONTINENTS, countryOf } from "../data/extras";
+import { CATEGORIES, CONTINENTS, continentsInUse, countryOf, TEPLO_V_ZIME } from "../data/extras";
 interface Props { onPhoto?: boolean; active?: string }
 const { onPhoto = false, active = "" } = Astro.props;
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -16,7 +16,7 @@ const nav = [
 ];
 const pocet = (k: string) => properties.filter((p) => p.country === k).length;
 const katPocet = (c: (typeof CATEGORIES)[number]) => properties.filter((p) => c.test(p)).length;
-const KAT_ODKAZ: Record<string, string> = { hory: "hledani/?vyb=hory", more: "hledani/?vyb=more", bazen: "hledani/?vyb=bazen", wellness: "hledani/?vyb=wellness", tropy: "hledani/?zeme=th,id" };
+const KAT_ODKAZ: Record<string, string> = { hory: "hledani/?vyb=hory", more: "hledani/?vyb=more", bazen: "hledani/?vyb=bazen", wellness: "hledani/?vyb=wellness", tropy: `hledani/?zeme=${TEPLO_V_ZIME.join(",")}` };
 const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properties[0];
 ---
 <div class:list={["topbar", { "na-foto": onPhoto }]}>
@@ -46,7 +46,7 @@ const tip = properties.find((p) => p.slug === "vila-dokola-korenec") ?? properti
   </div>
   <div class="megamenu" id="megamenu" data-megamenu hidden>
     <div class="wrap mega-mrizka">
-      {Object.entries(CONTINENTS).map(([ck, cv]) => <div class="mega-sloupec">
+      {continentsInUse().map(([ck, cv]) => <div class="mega-sloupec">
         <h2 data-en={cv.en}>{cv.cs}</h2>
         <ul>{Object.keys(countries).filter((k) => countryOf(k).continent === ck).map((k) => <li><a href={u(`hledani/?zeme=${k}`)}><svg class="flag" aria-hidden="true"><use href={u(`ikony.svg#f-${k}`)}/></svg><span data-en={countries[k].en}>{countries[k].cs}</span><small>{pocet(k)}</small></a></li>)}</ul>
       </div>)}

@@ -5,7 +5,7 @@ import PropertyCard from "../components/PropertyCard.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import Icon from "../components/Icon.astro";
 import { properties, bySlug } from "../data/properties";
-import { CATEGORIES } from "../data/extras";
+import { CATEGORIES, TEPLO_V_ZIME } from "../data/extras";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (x: string) => b + x;
 const vyber = ["apartina-3kk", "apartman-na-sjezdovce-plesivec", "vila-dokola-korenec", "apartman-2kk-v-srdci-alp", "boutique-vila-luna-4kk-v-tropicke-zahrade", "uluwatu-bali-4kk", "apartina-2kk", "boutique-vila-nova-3kk-v-tropicke-zahrade"].map((s) => bySlug(s)!);
@@ -20,9 +20,9 @@ const mistaSlovo = (n: number) => `${n} ${n === 1 ? "místo" : n < 5 ? "místa" 
 const places = (n: number) => `${n} place${n === 1 ? "" : "s"}`;
 const nalady = [
   { t: { cs: "Lyže od dveří", en: "Ski from the door" }, s: { cs: "Krušné hory a Alpy", en: "Ore Mountains and the Alps" }, n: pocet((p) => p.amenities.includes("hory")), foto: bySlug("apartman-na-sjezdovce-plesivec")!.photos[0], href: "hledani/?vyb=hory" },
-  { t: { cs: "Moře na dosah", en: "The sea, close by" }, s: { cs: "Jadran, Thajsko, Bali", en: "Adriatic, Thailand, Bali" }, n: pocet((p) => p.amenities.includes("more")), foto: bySlug("apartina-3kk")!.photos[7] ?? bySlug("apartina-3kk")!.photos[0], href: "hledani/?vyb=more" },
+  { t: { cs: "Moře na dosah", en: "The sea, close by" }, s: { cs: "Jadran, Španělsko, Thajsko, Bali", en: "Adriatic, Spain, Thailand, Bali" }, n: pocet((p) => p.amenities.includes("more")), foto: bySlug("apartina-3kk")!.photos[7] ?? bySlug("apartina-3kk")!.photos[0], href: "hledani/?vyb=more" },
   { t: { cs: "Sauna a krb", en: "Sauna and fireplace" }, s: { cs: "Wellness po celý rok", en: "Wellness all year" }, n: pocet((p) => p.amenities.includes("wellness")), foto: bySlug("vila-dokola-korenec")!.photos[3] ?? bySlug("vila-dokola-korenec")!.photos[0], href: "hledani/?vyb=wellness" },
-  { t: { cs: "Když u nás sněží", en: "When it snows at home" }, s: { cs: "Tropy od listopadu do března", en: "Tropics from November to March" }, n: pocet((p) => ["th", "id"].includes(p.country)), foto: bySlug("uluwatu-bali-4kk")!.photos[4] ?? bySlug("uluwatu-bali-4kk")!.photos[0], href: "hledani/?zeme=th,id" },
+  { t: { cs: "Když u nás sněží", en: "When it snows at home" }, s: { cs: "Tropy a Omán od listopadu do března", en: "Tropics and Oman, November to March" }, n: pocet((p) => TEPLO_V_ZIME.includes(p.country)), foto: bySlug("uluwatu-bali-4kk")!.photos[4] ?? bySlug("uluwatu-bali-4kk")!.photos[0], href: `hledani/?zeme=${TEPLO_V_ZIME.join(",")}` },
   { t: { cs: "Práce s výhledem", en: "Work with a view" }, s: { cs: "Wi-Fi a klid všude", en: "Wi-Fi and quiet everywhere" }, n: properties.length, foto: bySlug("apartina-3kk")!.photos[0], href: "hledani/" },
 ];
 ---
