@@ -44,6 +44,16 @@ paths:
       responses:
         "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Property" } } } }
         "404": { $ref: "#/components/responses/Error" }
+  /availability/cheapest:
+    get:
+      tags: [katalog]
+      summary: Nejnižší cena za noc po dnech napříč nabídkou (kalendář v hledání)
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: days, in: query, required: true, schema: { type: integer, minimum: 1, maximum: 120 } }
+        - { name: zeme, in: query, required: false, schema: { type: string }, description: "Kódy zemí oddělené čárkou" }
+      responses:
+        "200": { description: "available = je volné aspoň jedno místo, price = nejnižší cena za noc mezi volnými", content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AvailabilityDay" } } } } }
   /properties/{slug}/availability:
     get:
       tags: [katalog]
@@ -260,6 +270,12 @@ components:
         minNights: { type: integer }
         rating: { type: number, minimum: 0, maximum: 10 }
         reviews: { type: integer }
+        photoAlts: { type: array, items: { $ref: "#/components/schemas/T" }, description: "Popisky fotek ve stejném pořadí jako photos; podle nich šablona řadí fotky do místností. Lepší je poslat i photoRooms." }
+        photoRooms: { type: array, items: { type: string, enum: [loznice, koupelna, obyvak, venku, jine] }, description: "Místnost ke každé fotce (volitelné, jinak se odvodí z popisku)" }
+        verification: { type: object, description: "Ověřeno Fragmentem. U vlastních nemovitostí vždy.", properties: { by: { type: string, enum: [fragmento] }, checkedAt: { type: string, description: "YYYY-MM poslední osobní kontroly" }, wifiMbps: { type: integer }, mainBed: { type: string, example: "180 × 200" }, keys: { type: string, enum: [osobne, schranka] } } }
+        bedrooms: { type: array, items: { type: object, properties: { beds: { type: array, items: { type: object, properties: { type: { type: string, enum: [double, single, bunk, sofa] }, count: { type: integer } } } }, photo: { type: integer, nullable: true, description: "Index fotky ložnice v photos" } } } }
+        kids: { type: object, description: "Dětská výbava (null = netýká se)", properties: { cot: { type: boolean }, highChair: { type: boolean }, babyBath: { type: boolean }, stairGate: { type: boolean }, fencedPool: { type: boolean, nullable: true }, toys: { type: boolean } } }
+        faq: { type: array, items: { type: object, properties: { q: { $ref: "#/components/schemas/T" }, a: { $ref: "#/components/schemas/T" } } }, description: "Vlastní časté dotazy (volitelné, jinak je šablona složí z údajů)" }
         suitableFor: { type: array, items: { type: string, enum: [pary, rodiny, lyze, parta, surf] }, description: "S kým jedete: ručně nastavené skupiny. Když chybí, šablona je odvodí z maxGuests, rooms, amenities, highlights a tags (src/data/extras.ts proOf)" }
         tags: { type: array, items: { type: string }, description: "Štítky z katalogu Fragmenta (sea, mountain, surf, nature…)" }
         features: { type: array, items: { type: string }, description: "Klíče vybavení s ikonou (viz src/data/extras.ts FEATURES), např. vyhled_more, sauna, wifi" }

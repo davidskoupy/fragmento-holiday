@@ -11,7 +11,12 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   <header class="stranka2-hlava">
     <h1 data-en="Saved">Uložené</h1>
     <p class="perex2" data-ulozene-perex data-en="Places you’ve marked with a heart. They stay saved on this device.">Místa, která jste si označili srdíčkem. Zůstanou uložená na tomto zařízení.</p>
+    <div class="pohled-prepinac ul-prepinac" role="group" aria-label="Zobrazení" data-en-label="View" data-ul-prepinac hidden>
+      <button type="button" data-ul-pohled="karty" aria-pressed="true"><Icon n="list" s={18} /><span data-en="Cards">Karty</span></button>
+      <button type="button" data-ul-pohled="porovnat" aria-pressed="false"><Icon n="area" s={18} /><span data-en="Compare">Porovnat</span></button>
+    </div>
   </header>
+  <div class="porovnani" data-porovnani hidden></div>
   <div class="mrizka2" data-ulozene-mrizka>
     {properties.map((p) => <div class="mrizka2-pol" data-ulozene-pol={p.slug} hidden><PropertyCard p={p} /></div>)}
   </div>
@@ -27,12 +32,59 @@ const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   import { vyplnKarty, teckyKaret } from "../scripts/karty";
   import { nactiHledani } from "../scripts/hledani-stav";
   import { nactiUlozene } from "../scripts/ulozene";
+  import { bySlug } from "../data/properties";
+  import { countryOf, proOf, proByKey } from "../data/extras";
+  import { url, en, eur, esc } from "../scripts/ui";
+  import { iconSvg } from "../data/icons";
+  let pohled: "karty" | "porovnat" = "karty";
+  const T = (cs: string, e: string) => (en() ? e : cs);
+  const mrizka = document.querySelector<HTMLElement>("[data-ulozene-mrizka]")!;
+  const por = document.querySelector<HTMLElement>("[data-porovnani]")!;
+  const prep = document.querySelector<HTMLElement>("[data-ul-prepinac]")!;
+  // Porovnání vedle sebe: data z katalogu, cena z karet (po vyplnKarty)
+  function porovnani(slugy: string[]) {
+    const ps = slugy.map((s) => bySlug(s)!).filter(Boolean);
+    const cena = (s: string) => Number(document.querySelector<HTMLElement>(`.karta-n[data-slug="${s}"]`)?.dataset.cena || 0);
+    const ceny = ps.map((p) => cena(p.slug)).filter((c) => c > 0);
+    const min = ceny.length ? Math.min(...ceny) : 0;
+    const ano = (v: boolean) => (v ? iconSvg("check", 18, 2.2, "ic ano") : '<span class="ne">–</span>');
+    const L = (t: { cs: string; en: string }) => esc(en() ? t.en : t.cs);
+    const radky: [string, (p: (typeof ps)[number]) => string][] = [
+      [T("Cena v termínu", "Price for your dates"), (p) => { const c = cena(p.slug); return c ? `<b class="${c === min && ps.length > 1 ? "nej" : ""}">${eur(c)}</b>` : `<span class="ne">${T("obsazeno", "booked")}</span>`; }],
+      [T("Hodnocení", "Rating"), (p) => (p.rating ? `★ ${String(p.rating).replace(".", en() ? "." : ",")}` : "–")],
+      [T("Hosté", "Guests"), (p) => T(`až ${p.maxGuests}`, `up to ${p.maxGuests}`)],
+      [T("Ložnice", "Bedrooms"), (p) => String(p.rooms)],
+      [T("Koupelny", "Bathrooms"), (p) => String(p.bathrooms)],
+      [T("Plocha", "Floor area"), (p) => (p.area ? `${p.area} m²` : "–")],
+      [T("Bazén", "Pool"), (p) => ano(p.amenities.includes("bazen"))],
+      [T("Wellness", "Wellness"), (p) => ano(p.amenities.includes("wellness"))],
+      [T("U moře", "By the sea"), (p) => ano(p.amenities.includes("more"))],
+      [T("Na horách", "Mountains"), (p) => ano(p.amenities.includes("hory"))],
+      ["Wi-Fi", (p) => (p.verification?.wifiMbps ? `${p.verification.wifiMbps} Mb/s` : "–")],
+      [T("Hodí se pro", "Great for"), (p) => proOf(p).map((k) => L(proByKey(k)!.label)).join(", ") || "–"],
+      [T("Nejkratší pobyt", "Minimum stay"), (p) => T(`${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}`, `${p.minNights} nights`)],
+    ];
+    por.innerHTML = `<div class="por-scroll"><table class="por-tab"><thead><tr><th scope="col"><span class="sr">${T("Údaj", "Detail")}</span></th>${ps.map((p) => { const z = countryOf(p.country); return `<th scope="col"><a href="${url(`nemovitost/${p.slug}/`)}"><img src="${p.photos[0]}" alt="" width="400" height="300" loading="lazy"><b>${L(p.name)}</b><small>${L(p.place)} · ${L(z.name)}</small></a></th>`; }).join("")}</tr></thead>
+      <tbody>${radky.map(([n, f]) => `<tr><th scope="row">${n}</th>${ps.map((p) => `<td>${f(p)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function kresliPohled() {
+    const ul = nactiUlozene();
+    const lze = ul.length >= 2;
+    prep.hidden = !lze;
+    if (!lze) pohled = "karty";
+    prep.querySelectorAll("[data-ul-pohled]").forEach((b) => b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.ulPohled === pohled)));
+    mrizka.hidden = pohled === "porovnat";
+    por.hidden = pohled !== "porovnat";
+    if (pohled === "porovnat") porovnani(ul);
+  }
+  prep.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-ul-pohled]"); if (!b) return; pohled = b.dataset.ulPohled as typeof pohled; kresliPohled(); });
   function obnov() {
     const ul = nactiUlozene();
     const pol = [...document.querySelectorAll<HTMLElement>("[data-ulozene-pol]")];
     pol.forEach((p) => (p.hidden = !ul.includes(p.dataset.ulozenePol!)));
     document.querySelector<HTMLElement>("[data-ulozene-prazdno]")!.hidden = ul.length > 0;
-    vyplnKarty(nactiHledani(), pol.filter((p) => !p.hidden).map((p) => p.querySelector<HTMLElement>(".karta-n")!));
+    vyplnKarty(nactiHledani(), pol.filter((p) => !p.hidden).map((p) => p.querySelector<HTMLElement>(".karta-n")!)).then(kresliPohled);
+    kresliPohled();
   }
   obnov(); teckyKaret();
   document.addEventListener("fh:ulozene", obnov);

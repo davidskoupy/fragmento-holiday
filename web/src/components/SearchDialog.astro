@@ -20,7 +20,12 @@ const u = (x: string) => b + x;
     <section class="dlg-krok" aria-labelledby="k-kdy">
       <h3 id="k-kdy" data-en="When">Kdy</h3>
       <div data-hl-kal></div>
-      <p class="fine" data-en="You’ll see nightly prices in each property’s calendar. Without dates we show the next free week.">Ceny za noc uvidíte v kalendáři u každé nemovitosti. Bez termínu ukážeme nejbližší volný týden.</p>
+      <div class="flex-volba" role="group" aria-label="Jak přesný termín" data-en-label="How exact are your dates" data-hl-flex>
+        <button type="button" class="chip" aria-pressed="true" data-flex="0"><span data-en="Exact dates">Přesně</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-flex="1"><span data-en="± 1 day">± 1 den</span></button>
+        <button type="button" class="chip" aria-pressed="false" data-flex="3"><span data-en="± 3 days">± 3 dny</span></button>
+      </div>
+      <p class="fine" data-en="The price under each day is the lowest nightly price across our places. Green days are the cheapest. Without dates we show the next free week.">Pod každým dnem je nejnižší cena za noc u našich míst, zeleně jsou nejlevnější dny. Bez termínu ukážeme nejbližší volný týden.</p>
     </section>
     <section class="dlg-krok" aria-labelledby="k-hoste">
       <h3 id="k-hoste" data-en="Guests">Hosté</h3>
@@ -89,11 +94,16 @@ const u = (x: string) => b + x;
     setTimeout(() => {
       if (b.dataset.zemeVse !== undefined) h.zeme = [];
       else { const z = b.dataset.zeme!; h.zeme = h.zeme.includes(z) ? h.zeme.filter((x) => x !== z) : [...h.zeme, z]; }
-      kreslZeme();
+      kreslZeme(); kal.reload();
     }, 0);
   });
 
-  const kal = kalendar({ el: $("[data-hl-kal]", dlg)!, start: h.od, end: h.do, months: 2, onChange: (s, e) => { h.od = s; h.do = e; } });
+  const kal = kalendar({ el: $("[data-hl-kal]", dlg)!, start: h.od, end: h.do, months: 2, onChange: (s, e) => { h.od = s; h.do = e; }, nejlevnejsi: () => h.zeme });
+  // Flexibilní termín: ± dny (jedna volba)
+  const flexBtns = $$("[data-flex]", dlg);
+  const kreslFlex = () => flexBtns.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.flex) === (h.flex ?? 0))));
+  kreslFlex();
+  flexBtns.forEach((b) => b.addEventListener("click", () => setTimeout(() => { h.flex = Number(b.dataset.flex); kreslFlex(); }, 0)));
 
   const odkaz = $<HTMLAnchorElement>("[data-hl-hledat]", dlg)!;
   odkaz.addEventListener("click", () => {
@@ -104,7 +114,7 @@ const u = (x: string) => b + x;
     odkaz.href = url("hledani/") + hledaniQuery(h);
   });
   $("[data-hl-vymazat]", dlg)!.addEventListener("click", () => {
-    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0; h.pro = null; rucne = false; proTip.hidden = true;
+    h.zeme = []; h.od = h.do = null; h.dosp = 2; h.deti = 0; h.pro = null; h.flex = 0; kreslFlex(); rucne = false; proTip.hidden = true;
     kreslZeme(); kreslPro(); kal.clear(); nastavPocet("[data-hl-dosp]", 2); nastavPocet("[data-hl-deti]", 0);
   });
 

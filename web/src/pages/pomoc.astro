@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
 <Layout title="Pomoc a otázky" description="Časté otázky k rezervaci, platbě, storno, bodům a pobytu ve Fragmento Holiday." css={["obsah"]} js={["objevovani"]} active="pomoc">
 <main id="obsah">
-<nav class="subnav" aria-label="V této části" data-en-label="In this section"><div class="wrap"><ul><li><a href={u("jak-to-funguje/")}><span data-en="How it works">Jak to funguje</span></a></li><li><a href={u("vernostni-program/")}><span data-en="Loyalty programme">Věrnostní program</span></a></li><li><a href={u("standard/")}><span data-en="The Fragmento standard">Standard Fragmenta</span></a></li><li><a href={u("storno-a-podminky/")}><span data-en="Cancellation and terms">Storno a podmínky</span></a></li><li><a href={u("pomoc/")} aria-current="page"><span data-en="Help and questions">Pomoc a otázky</span></a></li><li><a href={u("kontakt/")}><span data-en="Contact">Kontakt</span></a></li></ul></div></nav>
+<ObsahNav aktivni="pomoc" />
 <nav class="toc" aria-label="Témata" data-en-label="Topics"><div class="wrap"><ul><li class="toc-popis"><span data-en="Jump to:">Přejít na:</span></li><li><a class="toc-odkaz" href="#rezervace" data-en="Booking">Rezervace</a></li><li><a class="toc-odkaz" href="#platba" data-en="Payment">Platba</a></li><li><a class="toc-odkaz" href="#storno" data-en="Cancellation">Storno</a></li><li><a class="toc-odkaz" href="#body" data-en="Points">Body</a></li><li><a class="toc-odkaz" href="#pobyt" data-en="Your stay">Pobyt</a></li></ul></div></nav><section class="sekce" aria-labelledby="rezervace">
   <div class="wrap">
     <div class="sekce-hlava"><div><h2 class="h2" id="rezervace" data-en="Booking">Rezervace</h2></div></div>
@@ -36,6 +37,7 @@ const u = (p: string) => b + p;
       <p data-en="Call +420 604 827 601 or write to us.">Zavolejte na +420 604 827 601 nebo napište.</p></div>
       <a class="btn" href={u("kontakt/")} data-en="Contact">Kontakt</a>
     </div></section>
+<ObsahNav aktivni="pomoc" misto="dole" />
 </main>
 <script>
   // Formuláře na obsahových stránkách: bez backendu jen ukážou potvrzení

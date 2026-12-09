@@ -14,8 +14,16 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
     const box = $("[data-kn-cena]", k)!;
     const hoste = h.dosp + h.deti;
     let od = h.od, doo = h.do, volno = true, dalsi = false;
+    let posun = 0;
     if (od && doo) {
       volno = rangeFree(slug, od, doo) && nightsBetween(od, doo) >= p.minNights;
+      // flexibilní termín: zkusíme posun o ± dny se stejnou délkou
+      if (!volno && h.flex && nightsBetween(od, doo) >= p.minNights) {
+        for (let d = 1; d <= h.flex && !volno; d++) for (const s of [-d, d]) {
+          const a = addDays(od, s); if (a < iso(new Date())) continue;
+          if (rangeFree(slug, a, addDays(doo, s))) { od = a; doo = addDays(doo, s); volno = true; posun = s; break; }
+        }
+      }
     } else {
       // bez termínu: nejbližší volný týden (nebo min. délka)
       const n = Math.max(7, p.minNights);
@@ -36,7 +44,8 @@ export async function vyplnKarty(h: Hledani, karty = $$("[data-slug].karta-n")) 
     }
     const q = await api.quote({ slug, checkIn: od, checkOut: doo, adults: h.dosp, children: h.deti });
     k.dataset.cena = String(q.total);
-    box.innerHTML = `<p class="k2-termin">${dalsi ? t("Nejbližší volno ", "Next free ") : ""}${range(od, doo)} · ${guestsWord(hoste)}</p>
+    const posunText = posun ? ` <span class="k2-posun">${t(`posun o ${Math.abs(posun)} ${Math.abs(posun) === 1 ? "den" : "dny"} ${posun < 0 ? "dřív" : "později"}`, `${Math.abs(posun)} day${Math.abs(posun) === 1 ? "" : "s"} ${posun < 0 ? "earlier" : "later"}`)}</span>` : "";
+    box.innerHTML = `<p class="k2-termin">${dalsi ? t("Nejbližší volno ", "Next free ") : ""}${range(od, doo)} · ${guestsWord(hoste)}${posunText}</p>
       <p class="k2-castka"><b>${eur(q.total)}</b> ${t("celkem", "total")} <span class="k2-prima">${t("Přímá cena", "Direct price")}</span></p>`;
     $$<HTMLAnchorElement>("[data-karta-odkaz]", k).forEach((a) => (a.href = url(`nemovitost/${slug}/`) + hledaniQuery({ od, do: doo, dosp: h.dosp, deti: h.deti })));
   }));

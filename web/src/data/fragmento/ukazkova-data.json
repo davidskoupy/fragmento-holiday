@@ -1,0 +1,776 @@
+{
+ "apartina-3kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 129,
+   "hlavniPostel": "180 × 200",
+   "klice": "schranka"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 8
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 9
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 10
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": false,
+   "zabranaSchody": false,
+   "oplocenyBazen": true,
+   "hracky": true
+  }
+ },
+ "apartina-2kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 248,
+   "hlavniPostel": "160 × 200",
+   "klice": "schranka"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": true,
+   "oplocenyBazen": false,
+   "hracky": false
+  }
+ },
+ "apartman-2kk-v-srdci-alp": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 241,
+   "hlavniPostel": "160 × 200",
+   "klice": "schranka"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 2
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 8
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": false,
+   "oplocenyBazen": null,
+   "hracky": false
+  }
+ },
+ "apartman-na-sjezdovce-plesivec": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 235,
+   "hlavniPostel": "180 × 200",
+   "klice": "schranka"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 5
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 6
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 7
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": false,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ },
+ "vila-dokola-korenec": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 266,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 5
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": true,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ },
+ "boutique-vila-luna-4kk-v-tropicke-zahrade": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 77,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 7
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 8
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 9
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": false,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ },
+ "boutique-vila-nova-3kk-v-tropicke-zahrade": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 72,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 7
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 8
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 9
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": true,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ },
+ "uluwatu-bali-4kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 120,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": true,
+   "oplocenyBazen": true,
+   "hracky": true
+  }
+ },
+ "banga-vila-3kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 81,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": false,
+   "zabranaSchody": false,
+   "oplocenyBazen": true,
+   "hracky": true
+  }
+ },
+ "casares-playa-3kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 219,
+   "hlavniPostel": "180 × 200",
+   "klice": "schranka"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 6
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": 7
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": 8
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": false,
+   "zabranaSchody": false,
+   "oplocenyBazen": true,
+   "hracky": true
+  }
+ },
+ "uluwatu-moon-vila-4kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 108,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 4
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": true,
+   "oplocenyBazen": false,
+   "hracky": true
+  }
+ },
+ "uluwatu-sun-vila-4kk": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 77,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 4
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": false,
+   "oplocenyBazen": true,
+   "hracky": true
+  }
+ },
+ "virgin-beach-villa-aurora": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 124,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 5
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 6
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 7
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": false,
+   "zabranaSchody": true,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ },
+ "designovy-apartman-3kk-spanelsko": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 189,
+   "hlavniPostel": "180 × 200",
+   "klice": "schranka"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": false,
+   "zabranaSchody": false,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ },
+ "al-mouj-apartman-oman": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 113,
+   "hlavniPostel": "160 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 4
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": 5
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": false,
+   "oplocenyBazen": true,
+   "hracky": false
+  }
+ },
+ "lintaon-hills-filipiny": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 60,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": true,
+   "oplocenyBazen": null,
+   "hracky": false
+  }
+ },
+ "thajsko-la-casita": {
+  "overeno": {
+   "kontrola": "2026-11",
+   "wifiMbps": 61,
+   "hlavniPostel": "180 × 200",
+   "klice": "osobne"
+  },
+  "loznice": [
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "samostatna",
+      "pocet": 2
+     }
+    ],
+    "foto": null
+   },
+   {
+    "postele": [
+     {
+      "typ": "manzelska",
+      "pocet": 1
+     }
+    ],
+    "foto": null
+   }
+  ],
+  "deti": {
+   "postylka": true,
+   "zidlicka": true,
+   "vanicka": true,
+   "zabranaSchody": false,
+   "oplocenyBazen": null,
+   "hracky": true
+  }
+ }
+}

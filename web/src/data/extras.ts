@@ -240,3 +240,48 @@ export function proDuvod(p: ProData, key: string): T {
   return { cs: vel(cs.join(", ")), en: vel(en.join(", ")) };
 }
 export const proCount = (key: string) => properties.filter((p) => proOf(p).includes(key)).length;
+
+// Místnosti fotek podle popisků (alt). Backend může poslat štítek místnosti přímo.
+export const MISTNOSTI: { key: string; label: T; re: RegExp }[] = [
+  { key: "loznice", label: { cs: "Ložnice", en: "Bedrooms" }, re: /ložnic|postel/i },
+  { key: "koupelna", label: { cs: "Koupelny", en: "Bathrooms" }, re: /koupel|sprch|vana|toalet|wc\b/i },
+  { key: "obyvak", label: { cs: "Obývák a kuchyně", en: "Living and kitchen" }, re: /obýv|kuchy|jídel|sedačk|krb|ostrůvek|interiér/i },
+  { key: "venku", label: { cs: "Venku a okolí", en: "Outdoors and area" }, re: /teras|bazén|zahrad|venk|exteriér|dům|vila|výhled|pláž|balkon|pergol|areál|moře|hory|sjezd/i },
+];
+export const mistnostFotky = (alt: string) => MISTNOSTI.find((m) => m.re.test(alt))?.key ?? "jine";
+
+export const POSTEL: Record<string, { cs: [string, string, string]; en: [string, string] }> = {
+  double: { cs: ["manželská postel", "manželské postele", "manželských postelí"], en: ["double bed", "double beds"] },
+  single: { cs: ["samostatná postel", "samostatné postele", "samostatných postelí"], en: ["single bed", "single beds"] },
+  bunk: { cs: ["palanda", "palandy", "palandy"], en: ["bunk bed", "bunk beds"] },
+  sofa: { cs: ["rozkládací gauč", "rozkládací gauče", "rozkládacích gaučů"], en: ["sofa bed", "sofa beds"] },
+};
+export const posteleText = (beds: { type: string; count: number }[]): T => ({
+  cs: beds.map((b) => `${b.count} ${POSTEL[b.type]?.cs[b.count === 1 ? 0 : b.count < 5 ? 1 : 2] ?? ""}`).join(", "),
+  en: beds.map((b) => `${b.count} ${POSTEL[b.type]?.en[b.count === 1 ? 0 : 1] ?? ""}`).join(", "),
+});
+
+export const DETI: { key: string; icon: string; label: T }[] = [
+  { key: "cot", icon: "baby", label: { cs: "Dětská postýlka", en: "Cot" } },
+  { key: "highChair", icon: "food", label: { cs: "Jídelní židlička", en: "High chair" } },
+  { key: "babyBath", icon: "bath", label: { cs: "Dětská vanička", en: "Baby bath" } },
+  { key: "stairGate", icon: "shield", label: { cs: "Zábrana na schody", en: "Stair gate" } },
+  { key: "fencedPool", icon: "pool", label: { cs: "Oplocený bazén", en: "Fenced pool" } },
+  { key: "toys", icon: "family", label: { cs: "Hračky a hry", en: "Toys and games" } },
+];
+
+/** Časté dotazy na detailu, skládané z údajů o místě. Backend může poslat vlastní `faq`. */
+export function faqOf(p: { maxGuests: number; minNights: number; amenities: string[]; verification?: { wifiMbps?: number; keys?: string }; kids?: { cot?: boolean } }): { q: T; a: T }[] {
+  const park = p.amenities.includes("parkovani");
+  const pes = p.amenities.includes("pes");
+  const out: { q: T; a: T }[] = [
+    { q: { cs: "Je u domu parkování?", en: "Is there parking?" }, a: park ? { cs: "Ano, vlastní parkovací místo je v ceně.", en: "Yes, a private parking space is included." } : { cs: "Vlastní parkování tu není. Kde zaparkovat nejblíž, napíšeme v pokynech k příjezdu.", en: "There is no private parking. We’ll tell you the nearest option in the arrival instructions." } },
+    { q: { cs: "Jak probíhá předání klíčů?", en: "How do we get the keys?" }, a: p.verification?.keys === "osobne" ? { cs: "Klíče vám osobně předá náš správce. Čas příjezdu si domluvíte předem.", en: "Our property manager hands over the keys in person. You agree the arrival time in advance." } : { cs: "Klíče jsou ve schránce s kódem u vchodu. Kód pošleme den před příjezdem.", en: "The keys are in a code box at the entrance. We send the code the day before you arrive." } },
+    { q: { cs: "Jak rychlá je Wi-Fi?", en: "How fast is the Wi-Fi?" }, a: p.verification?.wifiMbps ? { cs: `Při poslední kontrole jsme naměřili ${p.verification.wifiMbps} Mb/s, na videohovory i práci stačí.`, en: `We measured ${p.verification.wifiMbps} Mbps at our last check, enough for video calls and work.` } : { cs: "Wi-Fi je zdarma v celém domě.", en: "Wi-Fi is free throughout." } },
+    { q: { cs: "Můžeme přijet se psem?", en: "Can we bring a dog?" }, a: pes ? { cs: "Ano, pes je vítán. Napište nám prosím předem, jak je velký.", en: "Yes, dogs are welcome. Please let us know its size in advance." } : { cs: "Tady zvířata bohužel povolená nejsou.", en: "Unfortunately pets aren’t allowed here." } },
+    { q: { cs: "Jaký je nejkratší pobyt?", en: "What is the minimum stay?" }, a: { cs: `Nejkratší pobyt je ${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}. Úklid a prádlo jsou v ceně.`, en: `The minimum stay is ${p.minNights} nights. Cleaning and linen are included.` } },
+    { q: { cs: "Hodí se to pro malé děti?", en: "Is it suitable for small children?" }, a: p.kids?.cot ? { cs: "Ano, dětskou postýlku i židličku připravíme zdarma. Co dalšího je k dispozici, najdete ve vybavení pro děti.", en: "Yes, we prepare a cot and high chair free of charge. See the kids’ equipment for more." } : { cs: "Napište nám, co pro děti potřebujete, a domluvíme se.", en: "Tell us what you need for the children and we’ll arrange it." } },
+    { q: { cs: "Kolik nás může přijet?", en: "How many of us can stay?" }, a: { cs: `Nejvíc ${p.maxGuests} ${p.maxGuests < 5 ? "hosté" : "hostů"} včetně dětí.`, en: `Up to ${p.maxGuests} guests including children.` } },
+  ];
+  return out;
+}

@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ObsahNav from "../components/ObsahNav.astro";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p: string) => b + p;
 ---
 <Layout title="Kontakt" description="Telefon, e-mail a kontaktní formulář Fragmento Holiday." css={["obsah"]} js={["objevovani"]} active="kontakt">
 <main id="obsah">
-<nav class="subnav" aria-label="V této části" data-en-label="In this section"><div class="wrap"><ul><li><a href={u("jak-to-funguje/")}><span data-en="How it works">Jak to funguje</span></a></li><li><a href={u("vernostni-program/")}><span data-en="Loyalty programme">Věrnostní program</span></a></li><li><a href={u("standard/")}><span data-en="The Fragmento standard">Standard Fragmenta</span></a></li><li><a href={u("storno-a-podminky/")}><span data-en="Cancellation and terms">Storno a podmínky</span></a></li><li><a href={u("pomoc/")}><span data-en="Help and questions">Pomoc a otázky</span></a></li><li><a href={u("kontakt/")} aria-current="page"><span data-en="Contact">Kontakt</span></a></li></ul></div></nav>
+<ObsahNav aktivni="kontakt" />
 <section class="sekce" aria-labelledby="kontakt-h">
   <div class="wrap">
     <div class="sekce-hlava"><div><h2 class="h2" id="kontakt-h" data-en="How to reach us">Jak se s námi spojit</h2></div></div>
@@ -48,6 +49,7 @@ const u = (p: string) => b + p;
       </form></div>
   </div>
 </section>
+<ObsahNav aktivni="kontakt" misto="dole" />
 </main>
 <script>
   // Formuláře na obsahových stránkách: bez backendu jen ukážou potvrzení

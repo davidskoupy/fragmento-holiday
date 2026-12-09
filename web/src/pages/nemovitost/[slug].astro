@@ -4,7 +4,7 @@ import SearchDialog from "../../components/SearchDialog.astro";
 import PropertyCard from "../../components/PropertyCard.astro";
 import Icon from "../../components/Icon.astro";
 import { properties, countries } from "../../data/properties";
-import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod } from "../../data/extras";
+import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod, MISTNOSTI, mistnostFotky, posteleText, DETI, faqOf } from "../../data/extras";
 import type { Property } from "../../api/types";
 export function getStaticPaths() { return properties.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Property };
@@ -20,6 +20,20 @@ const skupiny = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => ({ g
 const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d);
 const tipy = tipsOf(p);
 const proP = proOf(p);
+// Fotky podle místností (z popisků), jen když jsou aspoň dvě místnosti
+const alty = p.photos.map((_, i) => p.photoAlts?.[i]?.cs ?? "");
+const mistnostFoto = alty.map((a) => (/fotografie \d+$/.test(a) ? "jine" : mistnostFotky(a)));
+const mistnosti = MISTNOSTI.map((m) => ({ ...m, n: mistnostFoto.filter((x) => x === m.key).length })).filter((m) => m.n > 0);
+const ukazMistnosti = mistnosti.length >= 2;
+const altFotky = (i: number) => (alty[i] && !/fotografie \d+$/.test(alty[i]) ? alty[i] : `${p.name.cs}, fotka ${i + 1}`);
+// Ověřeno Fragmentem
+const ov = p.verification;
+const MESIC = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
+const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const ovDatum = ov ? { cs: `${MESIC[Number(ov.checkedAt.slice(5, 7)) - 1]} ${ov.checkedAt.slice(0, 4)}`, en: `${MONTH[Number(ov.checkedAt.slice(5, 7)) - 1]} ${ov.checkedAt.slice(0, 4)}` } : null;
+const loznice = (p.bedrooms ?? []).map((l, i) => ({ i, text: posteleText(l.beds), foto: l.photo != null ? p.photos[l.photo] : null }));
+const deti = p.kids ? DETI.filter((d) => (p.kids as Record<string, boolean | null | undefined>)[d.key] != null).map((d) => ({ ...d, ma: !!(p.kids as Record<string, boolean | null | undefined>)[d.key] })) : [];
+const faq = faqOf(p);
 const hodiSe = PRO.filter((g) => proP.includes(g.key)).map((g) => ({ g, d: proDuvod(p, g.key) }));
 const pes = p.amenities.includes("pes");
 const podobne = properties.filter((x) => x.slug !== p.slug).sort((a, z) => Number(z.country === p.country || z.amenities.some((v) => p.amenities.includes(v))) - Number(a.country === p.country || a.amenities.some((v) => p.amenities.includes(v)))).slice(0, 3);
@@ -54,7 +68,7 @@ const fakta = [
 
   <section class="d2-galerie" data-galerie aria-label="Fotky a mapa" data-en-label="Photos and map">
     <div class="d2-fotky" tabindex="0" aria-label="Fotky, posouvejte do stran" data-en-label="Photos, scroll sideways">
-      {p.photos.map((f, i) => <img src={f} alt={`${p.name.cs}, fotka ${i + 1}`} width="1600" height="1067" loading={i < 3 ? "eager" : "lazy"}>)}
+      {p.photos.map((f, i) => <img src={f} alt={altFotky(i)} data-mistnost={mistnostFoto[i]} width="1600" height="1067" loading={i < 3 ? "eager" : "lazy"}>)}
     </div>
     <div class="d2-mapa-velka" data-gal-mapa role="application" aria-label="Mapa polohy" data-en-label="Location map"></div>
     <div class="d2-prepinac pohled-prepinac" role="group" aria-label="Zobrazení" data-en-label="View">
@@ -65,6 +79,11 @@ const fakta = [
     <button type="button" class="d2-vse" data-gal-vse><Icon n="photo" s={18} /><span data-en={`All ${p.photos.length} photos`}>{`Všech ${p.photos.length} fotek`}</span></button>
   </section>
 
+  {ukazMistnosti && <div class="d2-mistnosti" role="group" aria-label="Fotky podle místností" data-en-label="Photos by room">
+    <button type="button" aria-pressed="true" data-mistnost-vyber=""><span data-en="All">Vše</span> <small>{p.photos.length}</small></button>
+    {mistnosti.map((m) => <button type="button" aria-pressed="false" data-mistnost-vyber={m.key}><span data-en={m.label.en}>{m.label.cs}</span> <small>{m.n}</small></button>)}
+  </div>}
+
   <nav class="d2-sekce-nav" aria-label="Části stránky" data-en-label="Page sections"><ul>
     <li><a href="#prehled" data-en="Overview">Přehled</a></li>
     <li><a href="#vybaveni" data-en="Amenities">Vybavení</a></li>
@@ -72,6 +91,7 @@ const fakta = [
     <li><a href="#pruvodce-misto" data-en="Ask the guide">Průvodce</a></li>
     <li><a href="#recenze" data-en="Reviews">Recenze</a></li>
     <li><a href="#dostupnost" data-en="Availability">Dostupnost</a></li>
+    <li><a href="#dotazy" data-en="FAQ">Dotazy</a></li>
     <li><a href="#pravidla" data-en="Rules">Pravidla</a></li>
   </ul></nav>
 
@@ -82,11 +102,24 @@ const fakta = [
         <ul class="fakta">
           {fakta.map((f) => <li><Icon n={f.i} s={26} w={1.6} /><span><b data-en={f.en}>{f.cs}</b><small data-en={f.se}>{f.s}</small></span></li>)}
         </ul>
+        {ov && ovDatum && <div class="overeno">
+          <div class="ov-hlava"><span class="ov-ikona"><Icon n="shield" s={20} w={1.9} /></span><div><b data-en="Verified by Fragmento">Ověřeno Fragmentem</b><small data-en={`We manage this place ourselves. Last checked in person: ${ovDatum.en}`}>{`Místo spravujeme sami. Naposledy osobně zkontrolováno: ${ovDatum.cs}`}</small></div></div>
+          <ul class="ov-udaje">
+            {ov.wifiMbps && <li><Icon n="wifi" s={22} w={1.6} /><b>{ov.wifiMbps} Mb/s</b><small data-en="Wi-Fi measured on site">Wi-Fi změřená na místě</small></li>}
+            {ov.mainBed && <li><Icon n="bed" s={22} w={1.6} /><b>{ov.mainBed}</b><small data-en="main bed (cm)">hlavní postel (cm)</small></li>}
+            {ov.keys && <li><Icon n="key" s={22} w={1.6} /><b data-en={ov.keys === "osobne" ? "In person" : "Code box"}>{ov.keys === "osobne" ? "Osobně" : "Schránka s kódem"}</b><small data-en="key handover">předání klíčů</small></li>}
+            <li><Icon n="broom" s={22} w={1.6} /><b data-en="Our own team">Vlastní tým</b><small data-en="cleaning and care">úklid a péče</small></li>
+          </ul>
+        </div>}
         {hodiSe.length > 0 && <div class="hodi-pro">
           <h3 data-en="Great for">Hodí se pro</h3>
           <ul>{hodiSe.map(({ g, d }) => <li><a href={u(`hledani/?pro=${g.key}`)}><span class="hp-ikona"><Icon n={g.icon} s={20} w={1.7} /></span><span><b data-en={g.label.en}>{g.label.cs}</b><small data-en={d.en}>{d.cs}</small></span></a></li>)}</ul>
         </div>}
         <p class="d2-perex" data-en={p.perex.en}>{p.perex.cs}</p>
+        {loznice.length > 0 && <div class="spani">
+          <h3 data-en="Where you’ll sleep">Kde budete spát</h3>
+          <ul>{loznice.map((l) => <li>{l.foto ? <img src={l.foto} alt="" width="400" height="300" loading="lazy"> : <span class="spani-ikona"><Icon n="bed" s={30} w={1.4} /></span>}<b data-en={`Bedroom ${l.i + 1}`}>{`Ložnice ${l.i + 1}`}</b><small data-en={l.text.en}>{l.text.cs}</small></li>)}</ul>
+        </div>}
         {p.description && p.description.cs.length > 1 && <details class="d2-popis">
           <summary><span data-en="Read the full description">Celý popis</span></summary>
           {p.description.cs.slice(1).map((t, i) => <p data-en={p.description!.en[i + 1] ?? t}>{t}</p>)}
@@ -99,6 +132,10 @@ const fakta = [
           <h3 data-en={s.t.en}>{s.t.cs}</h3>
           <ul class="vybaveni">{s.f.map((k) => <li><Icon n={FEATURES[k].icon} s={24} w={1.6} /><span data-en={FEATURES[k].en}>{FEATURES[k].cs}</span></li>)}</ul>
         </>)}
+        {deti.length > 0 && <>
+          <h3 data-en="For children">Pro děti</h3>
+          <ul class="vybaveni deti-vyb">{deti.map((d) => <li class:list={{ "nema": !d.ma }}><Icon n={d.ma ? d.icon : "close"} s={24} w={1.6} /><span data-en={d.ma ? d.label.en : `No ${d.label.en.toLowerCase()}`}>{d.ma ? d.label.cs : `${d.label.cs}: není`}</span></li>)}</ul>
+        </>}
       </section>
 
       {tipy.length > 0 && <section aria-labelledby="tipy-h">
@@ -138,6 +175,11 @@ const fakta = [
         <div class="detail-kal" data-detail-kal></div>
         <div class="kal-legenda" aria-hidden="true"><span><i class="l-vyber"></i><span data-en="selected">vybráno</span></span><span><i class="l-rozsah"></i><span data-en="stay">pobyt</span></span><span><i class="l-ne"></i><span data-en="booked">obsazeno</span></span></div>
         <p class="d2-pozn" data-en={`The minimum stay is ${p.minNights} nights. Prices are per night in euros, cleaning and linen included.`}>{`Nejkratší pobyt je ${p.minNights} ${p.minNights < 5 ? "noci" : "nocí"}. Ceny jsou za noc v eurech, úklid a prádlo v ceně.`}</p>
+      </section>
+
+      <section id="dotazy" aria-labelledby="faq-h">
+        <h2 id="faq-h" data-en="Frequently asked questions">Časté dotazy</h2>
+        <div class="faq2">{faq.map((f) => <details><summary><span data-en={f.q.en}>{f.q.cs}</span></summary><p data-en={f.a.en}>{f.a.cs}</p></details>)}</div>
       </section>
 
       <section id="pravidla" aria-labelledby="prav-h">
@@ -225,6 +267,19 @@ const fakta = [
   const gal = document.querySelector<HTMLElement>("[data-galerie]")!;
   const pas = gal.querySelector<HTMLElement>(".d2-fotky")!;
   pas.addEventListener("scroll", () => { gal.querySelector("[data-gal-index]")!.textContent = String(Math.round(pas.scrollLeft / pas.clientWidth) + 1); }, { passive: true });
+  // Fotky podle místností
+  const mistnostBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-mistnost-vyber]")];
+  mistnostBtns.forEach((bt) => bt.addEventListener("click", () => {
+    const k = bt.dataset.mistnostVyber!;
+    mistnostBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === bt)));
+    let n = 0;
+    pas.querySelectorAll<HTMLImageElement>("img").forEach((im) => { const ok = !k || im.dataset.mistnost === k; im.hidden = !ok; if (ok) { n++; im.loading = "eager"; } });
+    gal.classList.toggle("filtr-mistnost", !!k);
+    pas.scrollTo({ left: 0 });
+    gal.querySelector("[data-gal-index]")!.textContent = "1";
+    gal.querySelector("[data-gal-index]")!.parentElement!.lastChild!.textContent = ` / ${n}`;
+    if (gal.classList.contains("mapa")) gal.querySelector<HTMLButtonElement>("[data-gal-pohled='fotky']")!.click();
+  }));
   gal.querySelector("[data-gal-vse]")!.addEventListener("click", (e) => { const on = gal.classList.toggle("vse"); (e.currentTarget as HTMLElement).querySelector("span")!.textContent = on ? T("Méně fotek", "Fewer photos") : T(`Všech ${pas.children.length} fotek`, `All ${pas.children.length} photos`); });
   let galMapa: { zmen: () => void } | null = null;
   gal.querySelectorAll<HTMLButtonElement>("[data-gal-pohled]").forEach((bt) => bt.addEventListener("click", async () => {

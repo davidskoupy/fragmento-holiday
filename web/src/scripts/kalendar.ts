@@ -13,6 +13,8 @@ export interface KalOpts {
   minNights?: number;
   months?: number;          // kolik měsíců vedle sebe (1 nebo 2)
   onChange?: (start: string | null, end: string | null) => void;
+  /** Bez slug: ukázat nejnižší cenu za noc napříč nabídkou (země z callbacku) */
+  nejlevnejsi?: () => string[];
 }
 
 const DNY = [["Po", "Mo"], ["Út", "Tu"], ["St", "We"], ["Čt", "Th"], ["Pá", "Fr"], ["So", "Sa"], ["Ne", "Su"]];
@@ -25,7 +27,17 @@ export function kalendar(o: KalOpts) {
   const months = o.months ?? 2;
   let avail = new Map<string, AvailabilityDay>();
 
+  let levne = new Map<string, number>(); let prah = 0;
   async function load() {
+    if (!o.slug && o.nejlevnejsi) {
+      try {
+        const list = await api.cheapest(iso(view), months * 31 + 7, o.nejlevnejsi());
+        levne = new Map(list.filter((d) => d.available).map((d) => [d.date, d.price]));
+        const ceny = [...levne.entries()].filter(([d]) => d >= today).map(([, c]) => c).sort((a, b) => a - b);
+        prah = ceny[Math.floor(ceny.length * 0.25)] ?? 0;
+      } catch { levne = new Map(); }
+      return;
+    }
     if (!o.slug) return;
     const from = iso(view);
     const days = months * 31 + 7;
@@ -59,9 +71,11 @@ export function kalendar(o: KalOpts) {
       if (day === start) cls.push("is-start");
       if (day === end) cls.push("is-konec");
       if (start && end && day > start && day < end) cls.push("is-rozsah");
-      const price = o.slug && a && isFree ? String(a.price) : " ";
-      const lbl = `${d}. ${m + 1}. ${y}, ${!selectable ? "obsazeno" : o.slug && a ? a.price + " € za noc" : "volno"}`;
-      const lblEn = `${d} ${MONTHS[m]} ${y}, ${!selectable ? "booked" : o.slug && a ? a.price + " € per night" : "available"}`;
+      const lc = !o.slug && isFree ? levne.get(day) : undefined;
+      if (lc && lc <= prah) cls.push("is-levne");
+      const price = o.slug && a && isFree ? String(a.price) : lc ? String(lc) : " ";
+      const lbl = `${d}. ${m + 1}. ${y}, ${!selectable ? "obsazeno" : o.slug && a ? a.price + " € za noc" : lc ? `od ${lc} € za noc` : "volno"}`;
+      const lblEn = `${d} ${MONTHS[m]} ${y}, ${!selectable ? "booked" : o.slug && a ? a.price + " € per night" : lc ? `from ${lc} € per night` : "available"}`;
       cells += `<button type="button" class="${cls.join(" ")}" data-iso="${day}" ${selectable ? `aria-pressed="${day === start || day === end}"` : 'aria-disabled="true"'} aria-label="${esc(en() ? lblEn : lbl)}" data-cs-label="${esc(lbl)}" data-en-label="${esc(lblEn)}"><b>${d}</b><small>${price}</small></button>`;
     }
     return `<div class="kal"><div class="kal-hlava"><h3>${t(`${MESICE[m]} ${y}`, `${MONTHS[m]} ${y}`)}</h3></div><div class="kal-mrizka">${cells}</div></div>`;
@@ -107,6 +121,7 @@ export function kalendar(o: KalOpts) {
   return {
     ready,
     get: () => ({ start, end }),
+    reload() { load().then(render); },
     set(s: string | null, e: string | null) { start = s; end = e; if (s) view = new Date(parse(s).getFullYear(), parse(s).getMonth(), 1); load().then(render); },
     clear() { start = end = null; render(); o.onChange?.(null, null); },
   };
