@@ -50,6 +50,7 @@ const u = (p: string) => b + p;
 <link rel="alternate" hreflang="en" href={urlEn}>
 <link rel="alternate" hreflang="x-default" href={urlCs}>
 <meta name="theme-color" content="#263E3E">
+<meta name="color-scheme" content="light">
 <meta property="og:site_name" content={ZNACKA.nazev}>
 <meta property="og:type" content={ogType}>
 <meta property="og:title" content={title}>
@@ -146,6 +147,7 @@ const u = (p: string) => b + p;
   if (g) document.querySelectorAll<HTMLElement>("[data-registrace-odkaz]").forEach((a) => (a.hidden = true));
   if (!g) document.querySelectorAll<HTMLAnchorElement>("[data-ucet-tab]").forEach((a) => (a.href = url("ucet/prihlaseni/")));
   import("../scripts/ulozene").then((m) => m.initUlozene());
+  import("../scripts/rozpracovana").then((m) => m.initRozpracovana());
   import("../scripts/pruvodce").then((m) => { m.initPruvodce(); m.initBublina(); });
   // Dialogy (nabídka): otevřít data-otevri, zavřít data-zavri
   document.addEventListener("click", (e) => {

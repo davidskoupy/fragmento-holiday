@@ -34,18 +34,20 @@ const nalady = [
   <img class="hero2-foto" src={u("assets/img/ai-terasa-rano.webp")} alt="" width="1344" height="752" fetchpriority="high">
   <SiteHeader onPhoto />
   <div class="wrap hero2-telo">
-    <h1 data-en="Places you’ll want <i>to come back to.</i>">Místa, kam se budete <i>chtít vracet.</i></h1>
-    <p class="hero2-perex" data-en="A cabin in the mountains, an apartment by the sea or a villa in the tropics. We choose and manage every one ourselves and rent them to you directly.">Chata na horách, apartmán u moře nebo vila v tropech. Všechno vybíráme a spravujeme sami a pronajímáme vám napřímo.</p>
-    <div class="claim2">
-      <span class="claim2-ikona"><Icon n="check" s={24} w={2.4} /></span>
-      <span><b data-en="Cheaper direct than on Booking or Airbnb">Napřímo levněji než na Bookingu i Airbnb</b><span data-en="No commission to platforms. The price is always the total, nothing is added.">Žádná provize platformám. Cena je vždy celková, nic nepřibude.</span></span>
-    </div>
-    <div class="hledac2" role="search" aria-label="Hledat pobyt" data-en-label="Find a stay">
-      <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="Where">Kam</small><span data-hl-souhrn-kam>Hory, moře, tropy…</span></button>
-      <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="When">Kdy</small><span data-hl-souhrn-kdy>Přidat termín</span></button>
-      <button type="button" data-otevri="hledat" aria-haspopup="dialog"><small data-en="Guests">Hosté</small><span data-hl-souhrn-kdo>2 hosté</span></button>
+    <p class="hero2-nad" data-en="Holiday homes booked direct">Ubytování napřímo</p>
+    <h1 data-en="Apartments and villas <i>in the mountains, by the sea and in the tropics</i>">Apartmány a vily <i>na horách, u moře i v tropech</i></h1>
+    <p class="hero2-perex" data-en="We choose and manage every place ourselves. You book directly with us, for less than on Booking or Airbnb.">Každé místo sami vybíráme a spravujeme. Rezervujete přímo u nás, levněji než na Bookingu nebo Airbnb.</p>
+    <div class="hledac2" role="search" aria-label="Hledat ubytování" data-en-label="Find a place to stay">
+      <button type="button" data-otevri="hledat" aria-haspopup="dialog"><Icon n="pin" s={22} /><span class="hl2-pole"><small data-en="Where">Kam</small><span data-hl-souhrn-kam>Hory, moře, tropy…</span></span></button>
+      <button type="button" data-otevri="hledat" aria-haspopup="dialog"><Icon n="calendar" s={22} /><span class="hl2-pole"><small data-en="When">Kdy</small><span data-hl-souhrn-kdy>Přidat termín</span></span></button>
+      <button type="button" data-otevri="hledat" aria-haspopup="dialog"><Icon n="guests" s={22} /><span class="hl2-pole"><small data-en="Guests">Hosté</small><span data-hl-souhrn-kdo>2 hosté</span></span></button>
       <button type="button" class="hledac2-btn" data-otevri="hledat"><Icon n="search" s={20} w={2.2} /><span data-en="Search">Hledat</span></button>
     </div>
+    <ul class="hero2-vyhody">
+      <li><Icon n="check" s={18} w={2.4} /><span data-en="Cheaper direct than on Booking or Airbnb">Napřímo levněji než na Bookingu i Airbnb</span></li>
+      <li><Icon n="check" s={18} w={2.4} /><span data-en="Total price, nothing added later">Cena vždy celková, nic nepřibude</span></li>
+      <li><Icon n="check" s={18} w={2.4} /><span data-en="Our own people on site">Vlastní lidé na místě</span></li>
+    </ul>
     <nav class="kdo2" aria-labelledby="kdo2-h">
       <p class="kdo2-h" id="kdo2-h" data-en="Who is it for?">Pro koho to bude?</p>
       <div class="kdo2-chips">

@@ -275,6 +275,7 @@ const fakta = [
             <div class="ovl"><button type="button" data-pocet="-1" aria-label="Ubrat miminko" data-en-label="Remove an infant">−</button><output aria-live="polite" value="0">0</output><button type="button" data-pocet="1" aria-label="Přidat miminko" data-en-label="Add an infant">+</button></div>
           </div>
         </div>
+        <p class="hoste-plno" data-hoste-plno role="status" hidden></p>
         <p class="pr-mimi" data-pr-mimi hidden></p>
         <p class="hlaska-pole" data-pr-chyba hidden></p>
         <a class="btn gold wide" href={u("rezervace/termin/")} data-rezervovat aria-disabled="true" data-en="Reserve">Rezervovat</a>
@@ -398,6 +399,7 @@ const fakta = [
   import { nactiHledani, ulozHledani, hledaniQuery } from "../../scripts/hledani-stav";
   import { $, $$, t, tt, cena, cenaText, dayShort, range, nightsWord, guestsWord, infantsWord, url, onLang } from "../../scripts/ui";
   import { taxaHtml } from "../../scripts/souhrn";
+  import { hlidejHosty } from "../../scripts/hoste";
   import { nightsBetween } from "../../api/mock";
 
   const main = $("main[data-slug]")!;
@@ -409,6 +411,8 @@ const fakta = [
   const deti = () => Number($<HTMLOutputElement>("[data-d-deti] output", panel)!.value);
   pocet("[data-d-dosp]", Math.min(h.dosp, maxG)); pocet("[data-d-deti]", Math.min(h.deti, maxG - Math.min(h.dosp, maxG))); pocet("[data-d-mimi]", h.mimi ?? 0);
   const mimi = () => Number($<HTMLOutputElement>("[data-d-mimi] output", panel)!.value);
+  const obnovLimit = hlidejHosty($("[data-d-dosp]", panel)!, $("[data-d-deti]", panel)!, maxG, $("[data-hoste-plno]", panel));
+  document.addEventListener("fh:jazyk", obnovLimit);
 
   let od: string | null = null, doo: string | null = null;
   const kal = kalendar({ el: $("[data-detail-kal]")!, slug, start: h.od, end: h.do, minNights: minN, months: 2, onChange: (s, e) => { od = s; doo = e; prepocitej(); } });

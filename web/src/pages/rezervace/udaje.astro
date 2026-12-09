@@ -7,7 +7,7 @@ import { seznamZemi } from "../../data/zeme";
 const b = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const { top, zbytek } = seznamZemi(LANG);
 const volby = (z: typeof top) => z.map((x) => `<option value="${x.iso}" data-tel="${x.tel}">${x[LANG]}</option>`).join("");
-const predvolby = [...top, ...zbytek].filter((x, i, a) => a.findIndex((y) => y.tel === x.tel) === i).map((x) => `<option value="${x.tel}" data-iso="${x.iso}">${x.iso} ${x.tel}</option>`).join("");
+const predvolby = [...top, ...zbytek].filter((x, i, a) => a.findIndex((y) => y.tel === x.tel) === i).map((x) => `<option value="${x.tel}" data-iso="${x.iso}" data-nazev="${x[LANG]}">${x.iso} ${x.tel}</option>`).join("");
 ---
 <Layout title={{ cs: "Rezervace: údaje", en: "Booking: your details" }} css={["rezervace"]} header="rez">
 <main id="obsah" class="rez">
@@ -87,6 +87,7 @@ const predvolby = [...top, ...zbytek].filter((x, i, a) => a.findIndex((y) => y.t
 </main>
 <script>
   import { api } from "../../api/client";
+  import { vyberZeme } from "../../scripts/vyber-zeme";
   import { vyplnSouhrn, hlaska } from "../../scripts/souhrn";
   import { nextFree, addDays, resetDraftStatus } from "../../api/mock";
   import { bySlug } from "../../data/properties";
@@ -108,7 +109,7 @@ const predvolby = [...top, ...zbytek].filter((x, i, a) => a.findIndex((y) => y.t
   const maZemi = (iso: string) => [...zeme.options].some((o) => o.value === iso);
   const zProhlizece = navigator.languages.map((l) => l.split("-")[1]?.toUpperCase()).find((r) => r && maZemi(r));
   zeme.value = c?.country && maZemi(c.country) ? c.country : document.documentElement.lang === "en" ? zProhlizece ?? "" : "CZ";
-  const nastavPredvolbu = () => { const o = zeme.selectedOptions[0]; if (o?.dataset.tel) predvolba.value = o.dataset.tel; };
+  const nastavPredvolbu = () => { const o = zeme.selectedOptions[0]; if (o?.dataset.tel) { predvolba.value = o.dataset.tel; predvolba.dispatchEvent(new Event("change")); } };
   nastavPredvolbu();
   zeme.addEventListener("change", () => { if (!tel.value.trim()) nastavPredvolbu(); over(zeme); });
   // uložený telefon v E.164 rozdělíme na předvolbu a číslo
@@ -117,6 +118,8 @@ const predvolby = [...top, ...zbytek].filter((x, i, a) => a.findIndex((y) => y.t
     const pr = [...predvolba.options].map((o) => o.value).sort((a, z) => z.length - a.length).find((v) => ulozeny.replace(/\s/g, "").startsWith(v));
     if (pr) { predvolba.value = pr; tel.value = ulozeny.replace(/\s/g, "").slice(pr.length); } else tel.value = ulozeny;
   }
+  // Vlajka a hledání v seznamu zemí a předvoleb
+  vyberZeme(zeme, { typ: "zeme" }); vyberZeme(predvolba, { typ: "predvolba" });
   // Faktura na firmu
   const fakturaPrepni = $<HTMLInputElement>("[data-faktura-prepni]")!, faktura = $("[data-faktura]")!;
   const fakturaStav = () => { faktura.hidden = !fakturaPrepni.checked; $$<HTMLInputElement>("[data-povinne-faktura]", faktura).forEach((el) => (el.required = fakturaPrepni.checked)); };
