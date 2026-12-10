@@ -286,3 +286,40 @@ export function faqOf(p: { maxGuests: number; minNights: number; amenities: stri
   ];
   return out;
 }
+
+// AI průvodce na detailu: koho se ptát, ve 4. pádě („Zeptejte se na …“), a hotové otázky z dat domu a Inspirace.
+// Čeština skloňuje jména domů i míst, proto ruční seznam; dům, který v něm chybí, dostane obecné „tento dům a okolí“.
+const PRUVODCE_NA: Record<string, T> = {
+  "al-mouj-apartman-oman": { cs: "Al Mouj a Maskat", en: "Al Mouj and Muscat" },
+  "apartina-2kk": { cs: "Apartinu a Rtinu", en: "Apartina and Rtina" },
+  "apartina-3kk": { cs: "Apartinu a Rtinu", en: "Apartina and Rtina" },
+  "apartman-2kk-v-srdci-alp": { cs: "apartmán a Ponte di Legno", en: "the apartment and Ponte di Legno" },
+  "apartman-na-sjezdovce-plesivec": { cs: "apartmán Na sjezdovce a Abertamy", en: "Na Sjezdovce and Abertamy" },
+  "banga-vila-3kk": { cs: "vilu Harmonia a Uluwatu", en: "Villa Harmonia and Uluwatu" },
+  "boutique-vila-luna-4kk-v-tropicke-zahrade": { cs: "vilu Luna a Mae Nam", en: "Villa Luna and Mae Nam" },
+  "boutique-vila-nova-3kk-v-tropicke-zahrade": { cs: "vilu Nova a Mae Nam", en: "Villa Nova and Mae Nam" },
+  "casares-playa-3kk": { cs: "Casares Playa a okolí", en: "Casares Playa and the area" },
+  "designovy-apartman-3kk-spanelsko": { cs: "apartmán a Casares Costa", en: "the apartment and Casares Costa" },
+  "lintaon-hills-filipiny": { cs: "Lintaon Hills a Leyte", en: "Lintaon Hills and Leyte" },
+  "thajsko-la-casita": { cs: "La Casitu a okolí", en: "La Casita and the area" },
+  "uluwatu-bali-4kk": { cs: "vilu Eclipse a Uluwatu", en: "Villa Eclipse and Uluwatu" },
+  "uluwatu-moon-vila-4kk": { cs: "vilu Moon a Uluwatu", en: "Villa Moon and Uluwatu" },
+  "uluwatu-sun-vila-4kk": { cs: "vilu Sun a Uluwatu", en: "Villa Sun and Uluwatu" },
+  "vila-dokola-korenec": { cs: "vilu Dokola a Kořenec", en: "Villa Dokola and Kořenec" },
+  "virgin-beach-villa-aurora": { cs: "vilu Aurora a Virgin Beach", en: "Villa Aurora and Virgin Beach" },
+};
+export const pruvodceNa = (p: { slug: string; guideAbout?: T }): T => p.guideAbout ?? PRUVODCE_NA[p.slug] ?? { cs: "tento dům a okolí", en: "this place and the area" };
+
+/** Až 4 otázky pro průvodce: z článků Inspirace k domu, nejbližší místo z okolí, děti, parkování / cesta. */
+export function pruvodceOtazky(p: { slug: string; geo: [number, number]; nearby?: Nearby[] }, zClanku: { cs: string[]; en: string[] }[] = []): { cs: string[]; en: string[] } {
+  const cs: string[] = [], en: string[] = [];
+  const pridej = (c: string, e: string) => { if (cs.length < 4 && !cs.includes(c)) { cs.push(c); en.push(e); } };
+  const clanek = zClanku[0];
+  if (clanek) clanek.cs.slice(0, 2).forEach((q, i) => pridej(q, clanek.en[i] ?? q));
+  const blizko = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d)[0];
+  if (blizko) pridej(`Jak daleko je ${blizko.name.cs}?`, `How far is ${blizko.name.en}?`);
+  pridej("Hodí se pro děti?", "Is it good for kids?");
+  pridej("Tipy na výlety v okolí", "Tips for trips nearby");
+  pridej("Jak se tam dostaneme?", "How do we get there?");
+  return { cs, en };
+}

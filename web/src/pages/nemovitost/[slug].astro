@@ -9,7 +9,7 @@ import Icon from "../../components/Icon.astro";
 import KontaktOsoba from "../../components/KontaktOsoba.astro";
 import { OSOBA } from "../../data/nav";
 import { properties, countries } from "../../data/properties";
-import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod, MISTNOSTI, mistnostFotky, posteleText, DETI, faqOf } from "../../data/extras";
+import { FEATURES, GROUPS, featuresOf, nearbyOf, tipsOf, km, kmText, PRO, proOf, proDuvod, MISTNOSTI, mistnostFotky, posteleText, DETI, faqOf, pruvodceNa, pruvodceOtazky } from "../../data/extras";
 import type { Property } from "../../api/types";
 import ClanekKarta from "../../components/ClanekKarta.astro";
 import { clankyPro } from "../../data/inspirace";
@@ -27,6 +27,8 @@ const skupiny = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).map((g) => ({ g
 const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d);
 const tipy = tipsOf(p);
 const clanky = clankyPro(p.slug).slice(0, 3);
+// AI průvodce: „Zeptejte se na Apartinu a Rtinu“ + hotové otázky z Inspirace a okolí domu (čte je pruvodce.ts)
+const pruvodce = { na: pruvodceNa(p), otazky: pruvodceOtazky(p, clankyPro(p.slug).map((c) => c.otazky)) };
 // Časové pásmo nemovitosti (např. „UTC+8“), aby host v Česku nebo jinde věděl, že jde o místní čas.
 const posun = (tz: string) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(new Date(Date.UTC(2027, 0, 15))).find((x) => x.type === "timeZoneName")?.value.replace("GMT", "UTC") ?? "";
 // Jen když se místní čas liší od českého (Chorvatsko, Itálie nebo Španělsko ho mají stejný).
@@ -71,7 +73,7 @@ const fakta = [
 ];
 ---
 <Layout title={p.name} description={p.perex} image={p.photos[0]} schema={[schemaNemovitost(p), schemaDrobky([{ nazev: { cs: "Domů", en: "Home" }, cesta: "" }, { nazev: zeme, cesta: `hledani/?zeme=${p.country}` }, { nazev: p.name, cesta: `nemovitost/${p.slug}/` }])]} css={["objevovani"]} js={["objevovani"]} active="hledani" tabbar={false}>
-<main id="obsah" class="wrap d2" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests} data-postylka={p.kids?.cot === true ? "ano" : p.kids?.cot === false ? "ne" : ""} data-jmeno={JSON.stringify(p.name)} data-geo={JSON.stringify(p.geo)} data-okoli={okoliMapa}>
+<main id="obsah" class="wrap d2" data-slug={p.slug} data-min={p.minNights} data-max={p.maxGuests} data-postylka={p.kids?.cot === true ? "ano" : p.kids?.cot === false ? "ne" : ""} data-jmeno={JSON.stringify(p.name)} data-pruvodce={JSON.stringify(pruvodce)} data-geo={JSON.stringify(p.geo)} data-okoli={okoliMapa}>
   <nav class="drobky" aria-label="Drobečková navigace" data-en-label="Breadcrumb"><ol><li><a href={b} data-en="Home">Domů</a></li><li><a href={u(`hledani/?zeme=${p.country}`)} data-en={zeme.en}>{zeme.cs}</a></li><li aria-current="page"><span data-en={p.name.en}>{p.name.cs}</span></li></ol></nav>
 
   <header class="d2-hlava">
@@ -187,7 +189,7 @@ const fakta = [
       </section>}
 
       <section id="pruvodce-misto" aria-labelledby="pm-h">
-        <h2 id="pm-h" data-en="Ask about the place">Zeptejte se na místo</h2>
+        <h2 id="pm-h" data-en={`Ask about ${pruvodce.na.en}`}>{`Zeptejte se na ${pruvodce.na.cs}`}</h2>
         <div class="pruvodce-inline">
           <div class="pd-hlava"><span class="pd-ikona"><Icon n="chat" s={20} /></span><div><b data-en="Fragmento guide">Průvodce Fragmenta</b><p data-en="Knows the property and the area, answers straight away">Zná dům i okolí, odpoví hned</p></div></div>
           <div class="guide" data-guide-inline></div>
@@ -291,7 +293,10 @@ const fakta = [
           <li><Icon n="shield" s={18} w={2} /><span data-en="Free cancellation up to 30 days before">Zrušení zdarma do 30 dnů předem</span></li>
         </ul>
       </aside>
-      <div class="panel-osoba"><KontaktOsoba varianta="panel" nadpis={{ cs: "Máte dotaz?", en: "Any questions?" }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /><button type="button" class="panel-pruvodce" data-otevri-pruvodce><Icon n="chat" s={18} /><span data-en="Ask the guide about this place">Zeptat se průvodce na místo</span></button></div>
+      <div class="panel-osoba"><KontaktOsoba varianta="panel" nadpis={{ cs: "Máte dotaz?", en: "Any questions?" }} zprava={{ cs: `Dobrý den, mám dotaz k ${p.name.cs}.`, en: `Hello, I have a question about ${p.name.en}.` }} /><div class="pp-bublina">
+        <button type="button" class="pp-hlavni" data-otevri-pruvodce><span class="pp-ikona"><Icon n="chat" s={20} /><span class="pp-tecka" aria-hidden="true"></span></span><span class="pp-text"><b data-en={`Ask about ${pruvodce.na.en}`}>{`Zeptejte se na ${pruvodce.na.cs}`}</b><small data-en="Our AI guide answers straight away, even at night">AI průvodce odpoví hned, i v noci</small></span></button>
+        {pruvodce.otazky.cs.length > 0 && <div class="pp-otazky">{pruvodce.otazky.cs.slice(0, 2).map((q, i) => <button type="button" class="pb-q" data-otevri-pruvodce data-otazka={q} data-otazka-en={pruvodce.otazky.en[i]} data-en={pruvodce.otazky.en[i]}>{q}</button>)}</div>}
+      </div></div>
     </div>
   </div>
 
