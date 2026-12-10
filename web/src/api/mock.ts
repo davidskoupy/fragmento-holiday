@@ -316,7 +316,17 @@ export async function askGuide(slug: string, message: string, _history: GuideMes
   if (!slug) return generalGuide(q, L, lang);
   const p = bySlug(slug); if (!p) fail("NOT_FOUND", "Nemovitost nenalezena.");
   const name = lang === "en" ? p!.name.en : p!.name.cs;
-  const zClanku = odpovedZClanku(slug, q, lang);
+  // „Jak daleko je …?“: vzdálenost k místu z okolí, které dotaz jmenuje
+  if (/daleko|how far|vzdálen|vzdalen/.test(q)) {
+    const okoli = (nearbyBySlug[slug] ?? []).map((n) => ({ n, d: km(p!.geo, n.geo) })).sort((a, z) => a.d - z.d);
+    const bez = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const hit = okoli.find(({ n }) => bez(lang === "en" ? n.name.en : n.name.cs).split(/[^a-z0-9]+/).some((w) => w.length >= 4 && bez(q).includes(w.slice(0, 5)))) ?? okoli[0];
+    if (hit) {
+      const jm = lang === "en" ? hit.n.name.en : hit.n.name.cs;
+      return { text: L(`${jm} je od domu ${kmText(hit.d)} vzdušnou čarou. ${hit.d < 1.5 ? "Dojdete pěšky." : hit.d < 15 ? "Autem je to pár minut." : "Počítejte s cestou autem."} Přesný popis cesty pošleme po rezervaci.`, `${jm} is ${kmText(hit.d)} from the house as the crow flies. ${hit.d < 1.5 ? "You can walk there." : hit.d < 15 ? "It’s a few minutes by car." : "Plan on driving."} We send detailed directions after booking.`), suggestions: lang === "en" ? ["Tips for trips nearby", "Is it good for kids?", "Is there parking?"] : ["Tipy na výlety v okolí", "Hodí se pro děti?", "Je tam parkování?"] };
+    }
+  }
+  const zClanku = /park/.test(q) ? null : odpovedZClanku(slug, q, lang);
   if (zClanku) return { text: zClanku, suggestions: clankyPro(slug)[0]?.otazky[lang] };
   const feats = (featuresBySlug[slug] ?? []).map((f) => (lang === "en" ? FEATURES[f].en : FEATURES[f].cs).toLowerCase());
   const near = (nearbyBySlug[slug] ?? []).map((n) => `${lang === "en" ? n.name.en : n.name.cs} (${kmText(km(p!.geo, n.geo))})`);

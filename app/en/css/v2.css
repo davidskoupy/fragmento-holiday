@@ -1182,8 +1182,39 @@ html[data-mena="CZK"] .cena-rozsah .pole::after { content: "Kč"; }
   .pf-text { display: none; }
   .pruvodce-fab { padding: 6px; min-height: 0; }
 }
+/* 10. 12.: na detailu se plovoucí průvodce vrací i s bublinou, která mluví o konkrétním domě a místě.
+   Ukáže se až pod galerií, zmizí u průvodce na stránce a u patičky, na mobilu po dalším rolování (pruvodce.ts). */
+.pb-obsah { display: grid; gap: 10px; min-width: 0; }
+.pb-otazky { display: flex; flex-wrap: wrap; gap: 6px; }
+.pb-otazky[hidden] { display: none; }
+.pb-q { min-height: 36px; padding: 6px 12px; border-radius: var(--r-pill); border: 1px solid var(--linka-pole); background: var(--karta); color: var(--text); font: inherit; font-size: var(--t1); font-weight: var(--w-med); line-height: 1.25; text-align: left; cursor: pointer; }
+.pb-q:hover { border-color: var(--akcent); color: var(--akcent); }
+body:has(.d2) .pruvodce-bublina { max-width: 320px; }
+/* Od 1040 px má detail vpravo lepicí rezervační panel: plovoucí bublina by ho zakrývala,
+   proto je bublina součástí panelu (pod Lenkou) a plovoucí tlačítko se schová. */
 @media (min-width: 1040px) { body:has(.d2) .pruvodce-plovak { display: none; } }
-body:has(.d2) .pruvodce-bublina { display: none !important; }
+/* Na mobilu jen nadpis a věta, ať bublina zabere co nejmíň místa; otázky jsou v průvodci */
+@media (max-width: 767px) {
+  body:has(.d2) .pruvodce-bublina .pb-otazky, body:has(.d2) .pruvodce-bublina .pb-text span { display: none; }
+  body:has(.d2) .pruvodce-bublina { padding-block: 12px; }
+}
+.pp-bublina { position: relative; margin-top: 8px; padding: 10px 12px; border-radius: 16px 16px 16px 4px; background: var(--karta); border: 1px solid var(--linka-jemna); box-shadow: var(--stin-karta, 0 2px 10px rgba(0,0,0,.06)); display: grid; gap: 10px; }
+.pp-hlavni { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.pp-ikona { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--akcent); color: var(--na-akcentu); }
+.pp-tecka { position: absolute; right: -1px; top: -1px; width: 11px; height: 11px; border-radius: 50%; background: #3BB273; box-shadow: 0 0 0 2px var(--karta); }
+.pp-text { display: grid; gap: 2px; min-width: 0; }
+.pp-text b { font-size: var(--t3); line-height: 1.25; }
+.pp-text small { font-size: var(--t1); color: var(--text-3); }
+.pp-hlavni:hover b { color: var(--akcent); }
+.pp-otazky { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Na nízkých obrazovkách by se panel nevešel: hotové otázky jen tam, kde je místo */
+@media (max-height: 1039px) {
+  .pp-otazky, .pp-text small { display: none; }
+  .pp-bublina { padding: 5px 12px 5px 6px; border-radius: 22px 22px 22px 4px; }
+  .pp-ikona { width: 32px; height: 32px; }
+  .pp-ikona svg { width: 18px; height: 18px; }
+  .pp-text b { font-size: var(--t2); }
+}
 .pruvodce-plovak { transition: opacity var(--d-2) ease, transform var(--d-2) ease; }
 .pruvodce-plovak.ceka { opacity: 0; transform: translateY(12px); }
 .pruvodce-plovak.ceka > * { pointer-events: none; }
@@ -1313,4 +1344,12 @@ body:has(.d2) .pruvodce-bublina { display: none !important; }
 @media (min-width: 768px) {
   .hledac2 { border: 3px solid var(--zlata); }
   .hledac2 > button { padding-inline: 16px; }
+}
+
+/* 10. 12.: na nízkých noteboocích (výška do 919 px) se lepicí panel na detailu nevešel a spodek
+   (Lenka, bublina průvodce) zůstával pod okrajem. Hustší počítadla hostů a bez poznámky o platbě. */
+@media (min-width: 1040px) and (max-height: 919px) {
+  .d2-telo .panel-rez .pocitadlo { min-height: 46px; }
+  .d2-telo .panel-rez .vyber-hoste { gap: 4px; }
+  .d2-telo .panel-rez .pr-pozn { display: none; }
 }
