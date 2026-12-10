@@ -63,7 +63,9 @@
   ],
   "photos": 4,
   "translatedTo": "cs",
-  "issues": []
+  "issues": [
+   "warning: marked \"already rented\" but no Booking/Airbnb/web link"
+  ]
  },
  {
   "slug": "uluwatu-moon-vila-4kk",
@@ -130,7 +132,9 @@
   ],
   "photos": 4,
   "translatedTo": "cs",
-  "issues": []
+  "issues": [
+   "warning: marked \"already rented\" but no Booking/Airbnb/web link"
+  ]
  },
  {
   "slug": "apartina-3kk",

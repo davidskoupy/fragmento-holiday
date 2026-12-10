@@ -25,6 +25,7 @@ Proměnné prostředí:
 
 - `BASE` cesta webu, výchozí `/fragmento-holiday/app/`. Pro vlastní doménu `BASE=/`.
 - `OUT_DIR` kam se sestaví, výchozí `../app`.
+- `PUBLIC_NABIDKA=pronajimane` jen nemovitosti, které mají na fragmento.cz zapnuté „Pronajímá se“ (`isRented`). Bez něj šablona ukazuje všechny jako ukázková data.
 - `PUBLIC_API_URL` adresa backendu. Když není, běží mock v prohlížeči. Když je, šablona volá API podle `contract/openapi.yaml`.
 
 ## Pro backend (Vladimír, Roman)

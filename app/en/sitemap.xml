@@ -3,7 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/search/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/hledani/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/search/"/>
@@ -19,7 +19,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/croatia/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/chorvatsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/croatia/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/italy/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/italie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/italy/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/czechia/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/cesko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/czechia/"/>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/thailand/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/thajsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/thailand/"/>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/bali/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/"/>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/spain/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/spanelsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/spain/"/>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/oman/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/oman/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/oman/"/>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/philippines/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/filipiny/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/philippines/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/by-the-sea/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/u-more/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/by-the-sea/"/>
@@ -109,7 +109,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/in-the-mountains/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/na-horach/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/in-the-mountains/"/>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/with-a-pool/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/s-bazenem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/with-a-pool/"/>
@@ -130,7 +130,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/with-spa-and-sauna/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/s-wellness/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/with-spa-and-sauna/"/>
@@ -141,7 +141,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-couples/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/pro-pary/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-couples/"/>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-families-with-kids/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/pro-rodiny-s-detmi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-families-with-kids/"/>
@@ -163,7 +163,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-skiing/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/na-lyze/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-skiing/"/>
@@ -174,7 +174,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-groups-of-friends/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/pro-partu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-groups-of-friends/"/>
@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-surfers/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/pro-surfare/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/for-surfers/"/>
@@ -196,7 +196,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/thailand/for-families-with-kids/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/thajsko/pro-rodiny-s-detmi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/thailand/for-families-with-kids/"/>
@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/with-a-pool/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/bali/s-bazenem/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/with-a-pool/"/>
@@ -217,7 +217,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/with-spa-and-sauna/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/bali/s-wellness/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/with-spa-and-sauna/"/>
@@ -228,7 +228,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/for-families-with-kids/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/bali/pro-rodiny-s-detmi/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/for-families-with-kids/"/>
@@ -239,7 +239,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/for-groups-of-friends/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/apartmany/bali/pro-partu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/apartments/bali/for-groups-of-friends/"/>
@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartina-3kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartina-3kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartina-3kk/"/>
@@ -263,7 +263,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartina-2kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartina-2kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartina-2kk/"/>
@@ -276,7 +276,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartman-2kk-v-srdci-alp/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartman-2kk-v-srdci-alp/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartman-2kk-v-srdci-alp/"/>
@@ -289,7 +289,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartman-na-sjezdovce-plesivec/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/apartman-na-sjezdovce-plesivec/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/apartman-na-sjezdovce-plesivec/"/>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/vila-dokola-korenec/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/vila-dokola-korenec/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/vila-dokola-korenec/"/>
@@ -315,7 +315,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/boutique-vila-luna-4kk-v-tropicke-zahrade/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/boutique-vila-luna-4kk-v-tropicke-zahrade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/boutique-vila-luna-4kk-v-tropicke-zahrade/"/>
@@ -328,7 +328,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/boutique-vila-nova-3kk-v-tropicke-zahrade/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/boutique-vila-nova-3kk-v-tropicke-zahrade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/boutique-vila-nova-3kk-v-tropicke-zahrade/"/>
@@ -341,7 +341,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/uluwatu-bali-4kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-bali-4kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/uluwatu-bali-4kk/"/>
@@ -354,7 +354,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/banga-vila-3kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/banga-vila-3kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/banga-vila-3kk/"/>
@@ -367,7 +367,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/casares-playa-3kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/casares-playa-3kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/casares-playa-3kk/"/>
@@ -380,7 +380,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/uluwatu-moon-vila-4kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-moon-vila-4kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/uluwatu-moon-vila-4kk/"/>
@@ -393,7 +393,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/uluwatu-sun-vila-4kk/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/uluwatu-sun-vila-4kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/uluwatu-sun-vila-4kk/"/>
@@ -406,7 +406,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/virgin-beach-villa-aurora/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/virgin-beach-villa-aurora/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/virgin-beach-villa-aurora/"/>
@@ -419,7 +419,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/designovy-apartman-3kk-spanelsko/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/designovy-apartman-3kk-spanelsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/designovy-apartman-3kk-spanelsko/"/>
@@ -432,7 +432,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/al-mouj-apartman-oman/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/al-mouj-apartman-oman/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/al-mouj-apartman-oman/"/>
@@ -445,7 +445,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/lintaon-hills-filipiny/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/lintaon-hills-filipiny/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/lintaon-hills-filipiny/"/>
@@ -458,7 +458,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/stay/thajsko-la-casita/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/nemovitost/thajsko-la-casita/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/stay/thajsko-la-casita/"/>
@@ -471,7 +471,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/how-it-works/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/jak-to-funguje/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/how-it-works/"/>
@@ -479,7 +479,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/standard/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/standard/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/standard/"/>
@@ -487,7 +487,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/loyalty-programme/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/vernostni-program/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/loyalty-programme/"/>
@@ -495,7 +495,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/help/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/pomoc/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/help/"/>
@@ -503,7 +503,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/cancellation-and-terms/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/storno-a-podminky/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/cancellation-and-terms/"/>
@@ -511,7 +511,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/contact/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/kontakt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/contact/"/>
@@ -519,7 +519,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/"/>
@@ -527,7 +527,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/seasons/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/sezona/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/seasons/"/>
@@ -535,7 +535,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/day-by-day/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/den-po-dni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/day-by-day/"/>
@@ -543,7 +543,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/who-its-for/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/pro-koho/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/who-its-for/"/>
@@ -551,7 +551,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/practical/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/prakticke/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/practical/"/>
@@ -559,7 +559,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/croatia/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/chorvatsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/croatia/"/>
@@ -567,7 +567,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/czechia/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/cesko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/czechia/"/>
@@ -575,7 +575,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/thailand/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/thajsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/thailand/"/>
@@ -583,7 +583,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/italy/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/italie/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/italy/"/>
@@ -591,7 +591,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/spain/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/spanelsko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/spain/"/>
@@ -599,7 +599,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/bali/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/bali/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/bali/"/>
@@ -607,7 +607,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/journal/oman/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/inspirace/oman/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/journal/oman/"/>
@@ -687,7 +687,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/privacy-policy/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/ochrana-osobnich-udaju/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/privacy-policy/"/>
@@ -695,7 +695,7 @@
   </url>
   <url>
     <loc>https://davidskoupy.github.io/fragmento-holiday/app/en/cookies/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.2</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://davidskoupy.github.io/fragmento-holiday/app/cookies/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://davidskoupy.github.io/fragmento-holiday/app/en/cookies/"/>

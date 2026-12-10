@@ -26,7 +26,7 @@
  "bathrooms": 1,
  "areaM2": 127,
  "maxGuests": 6,
- "isRented": false,
+ "isRented": true,
  "rentedOn": [],
  "tags": [
   {
@@ -149,7 +149,7 @@
  "imageCount": 16,
  "sharesTotal": 8,
  "isFallback": false,
- "updatedAt": "2026-10-26T14:24:06.882Z",
+ "updatedAt": "2026-12-10T12:11:38.281Z",
  "description": [
   "Představujeme vám moderní vilu s dispozicí 3+kk na exotickém ostrově Bali, ideální pro milovníky tropického životního stylu, surfingu a relaxace. Vila je navržena v minimalistickém stylu, který klade důraz na funkčnost, komfort a propojení s okolní přírodou. Nachází se v jedné z nejžádanějších lokalit, která je známá svými plážemi a vlnami.",
   "**Dispozice a vybavení** Vila je prakticky navržena pro pohodlí až šesti osob a nabízí dvě (nebo tři, podle konkrétního provedení) útulné ložnice, moderní koupelny a prostorný obývací prostor s plně vybavenou kuchyňskou linkou. Součástí vily je privátní bazén a terasa, ideální pro posezení a odpočinek.",

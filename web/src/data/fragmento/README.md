@@ -20,4 +20,4 @@ hlavní přednosti (benefits), dlouhý popis, popis lokality s atrakcemi v okol�
 - vzdálenosti (pláž, letiště, obchod) jako čísla; dnes jen v textu
 - hodnocení a recenze hostů (jen jedna věta `rentalProof` u Apartiny)
 - max. hostů chybí u 9 ze 17, anglický překlad chybí u 11 ze 17 (EN pak vrací češtinu)
-- `status` je stav prodeje podílů (AVAILABLE/SOLD/COMING_SOON), ne obsazenost pro hosty; `isRented` je pravda jen u Apartiny 2+kk, 3+kk a Vily Dokola
+- `status` je stav prodeje podílů (AVAILABLE/SOLD/COMING_SOON), ne obsazenost pro hosty; `isRented` („Pronajímá se“) je k 10. 12. pravda u Apartiny 2+kk a 3+kk, Vily Dokola, Uluwatu Eclipse (uluwatu-bali-4kk) a Harmonia (banga-vila-3kk); podle něj se má řídit nabídka, viz contract/POZADAVKY-BACKEND.md bod 12

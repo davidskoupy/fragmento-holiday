@@ -117,10 +117,18 @@ function prevod(r: Raw): Property {
   };
 }
 
+// Co se nabízí hostům, má v ostrém provozu řídit katalog fragmento.cz: parametr `isRented`
+// („Pronajímá se“ v administraci, štítek PRONAJÍMÁ SE na fragmento.cz). Stav prodeje podílů
+// (`status`, např. SOLD) na nabídku vliv nemá. Skryté záznamy (HIDDEN) pak také ne.
+// Zatím šablona ukazuje všechny domy jako ukázková data (David 10. 12. 2026); jen pronajímané
+// ukáže build s PUBLIC_NABIDKA=pronajimane. Viz contract/POZADAVKY-BACKEND.md, bod 12.
+const JEN_PRONAJIMANE = import.meta.env.PUBLIC_NABIDKA === "pronajimane";
+export const nabizetHostum = (r: { public: boolean; isRented: boolean }) => !JEN_PRONAJIMANE || (r.public && r.isRented);
+
 // Nejdřív místa, která už hosté znají, pak ostatní podle zdroje.
 const PORADI = Object.keys(D);
 export const properties: Property[] = data.properties
-  .filter((r) => D[r.slug] && (r.photos as unknown[]).length > 0)
+  .filter((r) => nabizetHostum(r) && D[r.slug] && (r.photos as unknown[]).length > 0)
   .sort((a, b) => PORADI.indexOf(a.slug) - PORADI.indexOf(b.slug))
   .map(prevod);
 
