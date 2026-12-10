@@ -1,1 +1,0 @@
-import{t as e}from"./client.BoGkhRYl.js";import{E as t}from"./ui.BWVrOXoI.js";e.session()||location.replace(t(`ucet/prihlaseni/`));
