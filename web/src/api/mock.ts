@@ -213,10 +213,12 @@ function demoBookings(): Booking[] {
     paymentMethod: "karta",
   });
   const t = iso(new Date());
+  // Jen domy z nabídky (Pronajímá se); když oblíbený chybí, vezme se jiný nabízený.
+  const dum = (slug: string, n: number) => (bySlug(slug) ?? properties[n % properties.length]).slug;
   return [
-    mk("FH-2027-0142", "apartina-3kk", addDays(t, 52), 7, "potvrzeno"),
-    mk("FH-2026-0088", "apartman-na-sjezdovce-plesivec", addDays(t, -40), 4, "probehlo"),
-    mk("FH-2026-0031", "vila-dokola-korenec", addDays(t, -210), 3, "probehlo"),
+    mk("FH-2027-0142", dum("apartina-3kk", 0), addDays(t, 52), 7, "potvrzeno"),
+    mk("FH-2026-0088", dum("apartman-na-sjezdovce-plesivec", 1), addDays(t, -40), 4, "probehlo"),
+    mk("FH-2026-0031", dum("vila-dokola-korenec", 2), addDays(t, -210), 3, "probehlo"),
   ];
 }
 

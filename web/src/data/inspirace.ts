@@ -45,7 +45,7 @@ export interface Clanek {
 
 const F = "https://www.fragmento.cz/media/properties/";
 
-export const CLANKY: Clanek[] = [
+const VSECHNY_CLANKY: Clanek[] = [
   {
     slug: "zadar-v-zime",
     rubrika: "sezona",
@@ -281,6 +281,12 @@ export const CLANKY: Clanek[] = [
     otazky: { cs: ["Kolik stojí golf?", "Je u vily parkování?", "Kam na výlet s dětmi?"], en: ["How much is golf?", "Is there parking at the villa?", "Where to go with kids?"] },
   },
 ];
+
+/** Články jen k domům, které se hostům nabízejí (parametr „Pronajímá se“ z fragmento.cz).
+ *  Dům mimo nabídku z článku vypadne, článek bez jediného nabízeného domu se nezobrazí. */
+export const CLANKY: Clanek[] = VSECHNY_CLANKY
+  .map((c) => ({ ...c, nemovitosti: c.nemovitosti.filter((s) => bySlug(s)) }))
+  .filter((c) => c.nemovitosti.length > 0);
 
 /** Země článku = země hlavní nemovitosti (kód jako u vlajek, např. "hr"). */
 export const zemeClanku = (c: Clanek) => bySlug(c.nemovitosti[0])?.country ?? "";

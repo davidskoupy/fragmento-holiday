@@ -37,6 +37,14 @@
   "lateChangeDays": 30,
   "publicBookingFrom": "2026-12-01"
  },
+ "magazine": {
+  "enabled": false,
+  "authorPage": false,
+  "rssFeed": false,
+  "legalReview": false,
+  "featured": null,
+  "questions": []
+ },
  "header": {
   "cta": {
    "label": "Mám zájem",

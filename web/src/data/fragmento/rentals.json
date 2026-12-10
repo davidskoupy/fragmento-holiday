@@ -1,6 +1,6 @@
 {
  "source": "https://www.fragmento.cz/api/mcp",
- "fetchedAt": "2026-12-09T08:57:58+00:00",
+ "fetchedAt": "2026-12-10T12:15:46+00:00",
  "note": "Generováno web/scripts/fragmento_import.py. Neupravovat ručně.",
  "properties": [
   {
@@ -407,7 +407,7 @@
    "slug": "uluwatu-bali-4kk",
    "public": true,
    "status": "AVAILABLE",
-   "isRented": false,
+   "isRented": true,
    "rentedOn": [],
    "links": {
     "booking": null,
@@ -937,7 +937,7 @@
     "uluwatu-sun-vila-4kk",
     "uluwatu-moon-vila-4kk"
    ],
-   "updatedAt": "2026-10-26T14:24:06.804Z"
+   "updatedAt": "2026-12-10T12:11:41.719Z"
   },
   {
    "slug": "uluwatu-moon-vila-4kk",
@@ -2100,7 +2100,7 @@
    "slug": "banga-vila-3kk",
    "public": true,
    "status": "AVAILABLE",
-   "isRented": false,
+   "isRented": true,
    "rentedOn": [],
    "links": {
     "booking": null,
@@ -2637,7 +2637,7 @@
     "uluwatu-sun-vila-4kk",
     "uluwatu-moon-vila-4kk"
    ],
-   "updatedAt": "2026-10-26T14:24:06.882Z"
+   "updatedAt": "2026-12-10T12:11:38.281Z"
   },
   {
    "slug": "apartina-3kk",
