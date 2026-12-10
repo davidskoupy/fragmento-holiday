@@ -109,8 +109,8 @@
 .guide { display: flex; flex-direction: column; }
 .g-zpravy { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: var(--m-4); min-height: 180px; }
 .g-zpravy p { max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: var(--t3); line-height: var(--lh-hlas); white-space: pre-line; }
-.g-pruvodce { align-self: flex-start; background: var(--bg-pas); border-bottom-left-radius: 4px !important; color: var(--text); }
-.g-host { align-self: flex-end; background: var(--akcent); color: var(--na-akcentu); border-bottom-right-radius: 4px !important; }
+.g-zpravy .g-pruvodce { align-self: flex-start; background: var(--bg-pas); border-bottom-left-radius: 4px !important; color: var(--text); }
+.g-zpravy .g-host { align-self: flex-end; background: var(--akcent); color: var(--na-akcentu); border-bottom-right-radius: 4px !important; }
 .g-pise { color: var(--text-3) !important; font-style: italic; }
 .g-chipy { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--m-4) var(--m-3); }
 .g-chipy button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--linka); background: var(--karta); color: var(--text); font: inherit; font-size: var(--t2); cursor: pointer; }
@@ -1353,3 +1353,7 @@ body:has(.d2) .pruvodce-bublina { max-width: 320px; }
   .d2-telo .panel-rez .vyber-hoste { gap: 4px; }
   .d2-telo .panel-rez .pr-pozn { display: none; }
 }
+
+/* 10. 12.: zprávy průvodce v sekci na detailu přebíjelo .d2-obsah p (tmavý text na tmavé bublině hosta) */
+.d2-obsah .g-zpravy .g-host { color: var(--na-akcentu); }
+.d2-obsah .g-zpravy .g-pruvodce { color: var(--text); }

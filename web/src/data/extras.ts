@@ -311,15 +311,15 @@ const PRUVODCE_NA: Record<string, T> = {
 export const pruvodceNa = (p: { slug: string; guideAbout?: T }): T => p.guideAbout ?? PRUVODCE_NA[p.slug] ?? { cs: "tento dům a okolí", en: "this place and the area" };
 
 /** Až 4 otázky pro průvodce: z článků Inspirace k domu, nejbližší místo z okolí, děti, parkování / cesta. */
-export function pruvodceOtazky(p: { slug: string; geo: [number, number]; nearby?: Nearby[] }, zClanku: { cs: string[]; en: string[] }[] = []): { cs: string[]; en: string[] } {
+export function pruvodceOtazky(p: { slug: string; geo: [number, number]; nearby?: Nearby[]; tips?: Tip[] }, zClanku: { otazky: { cs: string[]; en: string[] }; odpovedi?: { cs: (string | null)[] } }[] = []): { cs: string[]; en: string[] } {
   const cs: string[] = [], en: string[] = [];
   const pridej = (c: string, e: string) => { if (cs.length < 4 && !cs.includes(c)) { cs.push(c); en.push(e); } };
-  const clanek = zClanku[0];
-  if (clanek) clanek.cs.slice(0, 2).forEach((q, i) => pridej(q, clanek.en[i] ?? q));
+  // z článků jen otázky, na které máme ověřenou odpověď (skutečná AI pak odpoví na všechno)
+  for (const c of zClanku) c.otazky.cs.forEach((q, i) => { if (cs.length < 2 && (!c.odpovedi || c.odpovedi.cs[i])) pridej(q, c.otazky.en[i] ?? q); });
   const blizko = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z) => a.d - z.d)[0];
   if (blizko) pridej(`Jak daleko je ${blizko.name.cs}?`, `How far is ${blizko.name.en}?`);
   pridej("Hodí se pro děti?", "Is it good for kids?");
-  pridej("Tipy na výlety v okolí", "Tips for trips nearby");
+  if (tipsOf(p).length || blizko) pridej("Tipy na výlety v okolí", "Tips for trips nearby");
   pridej("Jak se tam dostaneme?", "How do we get there?");
   return { cs, en };
 }

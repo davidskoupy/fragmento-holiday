@@ -41,6 +41,7 @@ export interface Clanek {
   oddily: Oddil[];
   faq: { q: T; a: T }[];
   otazky: { cs: string[]; en: string[] };   // hotové otázky pro AI průvodce
+  odpovedi?: { cs: (string | null)[]; en: (string | null)[] }; // odpovědi mocku na hotové otázky (ve stejném pořadí, null = zatím neověřeno, bublina otázku nenabídne)
 }
 
 const F = "https://www.fragmento.cz/media/properties/";
@@ -82,6 +83,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Kam letět?", en: "Which airport?" }, a: { cs: "Do Zadaru létá v zimě méně spojů. Často se vyplatí Split nebo Záhřeb a pronájem auta.", en: "Fewer flights serve Zadar in winter. Split or Zagreb plus a hire car is often the better option." } },
     ],
     otazky: { cs: ["Je Paklenica v zimě otevřená?", "Kam s dětmi, když prší?", "Kde koupit Paški sir?"], en: ["Is Paklenica open in winter?", "Where to go with kids when it rains?", "Where can we buy Pag cheese?"] },
+    odpovedi: { cs: ["Ano, kaňon Paklenica pod Velebitem je otevřený celý rok. V zimě tu potkáte hlavně horolezce. Vezměte pevné boty a vyrazte dopoledne, kaňon se brzy schová do stínu. Ze Rtiny je to autem asi 50 minut.", "Do Zadaru (autem asi 40 minut): staré město, kavárny a obchody jsou otevřené i v zimě a Mořské varhany hrají za každého počasí. V apartmánu pak pomůže wellness v areálu.", "Přímo v sýrárnách na ostrově Pag, přes most je to ze Rtiny kousek. Většinou vás nechají ochutnat."], en: ["Yes, Paklenica canyon below Velebit is open all year. In winter you’ll mostly meet climbers. Wear sturdy shoes and go in the morning, the canyon soon falls into shade. It’s about 50 minutes by car from Rtina.", "Head to Zadar (about 40 minutes by car): the old town’s cafés and shops stay open in winter and the Sea Organ plays in any weather. Back at the apartment, there’s the wellness area.", "Straight from the cheese dairies on the island of Pag, a short drive over the bridge from Rtina. They usually let you taste first."] },
   },
   {
     slug: "tyden-na-plesivci",
@@ -116,6 +118,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Hodí se to pro malé děti?", en: "Is it good for small children?" }, a: { cs: "Ano, mírné sjezdovky jsou hned u domu a apartmán je pro 6 hostů.", en: "Yes, gentle slopes are right by the house and the apartment sleeps 6." } },
     ],
     otazky: { cs: ["Kde si půjčit lyže?", "Je u domu parkování?", "Co dělat, když nebude sníh?"], en: ["Where can we hire skis?", "Is there parking at the house?", "What if there’s no snow?"] },
+    odpovedi: { cs: ["Lyže si půjčíte ve skiareálu Plešivec, sjezdovka je přímo u domu. Konkrétní půjčovnu vám rádi doporučíme.", "Ano, parkování u apartmánu je v ceně.", "Areál zasněžuje celé sjezdovky, takže se lyžuje i v horší zimě. Když přijde obleva, vyplatí se den v Karlových Varech s kolonádami a termálním bazénem, nebo procházka k vyhlídkám."], en: ["You can hire skis at the Plešivec ski resort, the slope is right by the house. We’re happy to recommend a specific rental shop.", "Yes, parking at the apartment is included.", "The resort makes snow on all its slopes, so you can ski even in a weaker winter. If a thaw comes, spend a day in Karlovy Vary with its colonnades and thermal pool, or walk to the viewpoints."] },
   },
   {
     slug: "ko-samui-kdy-jet",
@@ -148,6 +151,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Jak se na Samui dostat?", en: "How do we get to Samui?" }, a: { cs: "Letadlem přes Bangkok přímo na ostrov, nebo levněji do Surat Thani a dál trajektem.", en: "Fly via Bangkok straight to the island, or more cheaply to Surat Thani and on by ferry." } },
     ],
     otazky: { cs: ["Jak se dostat z letiště do vily?", "Jaká je voda v lednu?", "Dají se vzít obě vily?"], en: ["How do we get from the airport to the villa?", "What’s the sea like in January?", "Can we book both villas?"] },
+    odpovedi: { cs: ["Letadlem přes Bangkok přímo na ostrov Ko Samui, nebo levněji do Surat Thani a dál trajektem. Přesný popis cesty k vile pošleme po rezervaci.", "V lednu začíná na Samui nejlepší období: sucho, slunce a klidné, čisté moře. Ideální je leden až duben.", "Ano. Vily Luna a Nova stojí ve stejné tropické zahradě, s větší partou se dají vzít obě."], en: ["Fly via Bangkok straight to Ko Samui, or more cheaply to Surat Thani and on by ferry. We send detailed directions to the villa after booking.", "January starts Samui’s best season: dry, sunny, with calm, clear sea. January to April is ideal.", "Yes. Villas Luna and Nova share the same tropical garden, so a larger group can book both."] },
   },
   {
     slug: "tonale-lyze-do-kvetna",
@@ -174,6 +178,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Do kdy se v Tonale lyžuje?", en: "How late can you ski in Tonale?" }, a: { cs: "Ledovec Presena bývá otevřený obvykle do začátku května. Aktuální stav ověřte před cestou na stránkách areálu.", en: "The Presena glacier is usually open until early May. Check the resort’s website for current conditions before you travel." } },
     ],
     otazky: { cs: ["Jak daleko je to na lanovku?", "Kde si půjčit lyže?", "Je v apartmánu úložna na lyže?"], en: ["How far is the cable car?", "Where can we hire skis?", "Is there a ski room?"] },
+    odpovedi: { cs: ["Lanovka na ledovec Presena vede z Passo del Tonale. Lyžařský autobus staví kousek od domu.", "Lyže si půjčíte v Ponte di Legno nebo na Passo del Tonale. Konkrétní půjčovnu vám rádi doporučíme.", null], en: ["The cable car to the Presena glacier leaves from Passo del Tonale. The ski bus stops near the house.", "You can hire skis in Ponte di Legno or at Passo del Tonale. We’re happy to recommend a specific shop.", null] },
   },
   {
     slug: "costa-del-sol-v-zime",
@@ -200,6 +205,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Dá se v zimě koupat?", en: "Can you swim in winter?" }, a: { cs: "Moře má v zimě kolem 15 °C, otužilci ano, ostatní spíš bazén.", en: "The sea is around 15 °C in winter: fine for the hardy, the pool for everyone else." } },
     ],
     otazky: { cs: ["Kam letět?", "Je v apartmánu topení?", "Kde je nejbližší golf?"], en: ["Which airport?", "Is the apartment heated?", "Where is the nearest golf course?"] },
+    odpovedi: { cs: ["Nejbližší je letiště Málaga, odtud vede cesta po pobřeží na západ. Přesný popis cesty pošleme po rezervaci.", null, "Costa del Sol je golfová oblast, hřiště jsou v okolí Casares i Estepony. Konkrétní tip vám rádi pošleme."], en: ["The nearest airport is Málaga, then it’s a drive west along the coast. We send detailed directions after booking.", null, "The Costa del Sol is golf country, with courses around Casares and Estepona. We’re happy to send a specific tip."] },
   },
   {
     slug: "uluwatu-pro-surfare",
@@ -227,6 +233,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Půjčí nám prkno?", en: "Can we rent a board?" }, a: { cs: "Prkna se půjčují v půjčovnách u pláží i ve školách. Rádi poradíme s konkrétní.", en: "Boards are for rent at beach shops and surf schools. We’re happy to recommend one." } },
     ],
     otazky: { cs: ["Která vila je nejblíž spotům?", "Doporučíte surfovou školu?", "Potřebujeme skútr?"], en: ["Which villa is closest to the breaks?", "Can you recommend a surf school?", "Do we need a scooter?"] },
+    odpovedi: { cs: ["Čtyři vily v Uluwatu stojí blízko sebe a k útesovým spotům Uluwatu, Padang Padang a Bingin to mají všechny podobně. Kterou vybrat podle vaší partu, poradí Lenka.", "Školy vozí začátečníky na písečné pláže s mírnějšími vlnami, útesové spoty nechte zkušeným. Konkrétní školu vám rádi doporučíme.", null], en: ["The four Uluwatu villas are close together, and all are a similar distance from the reef breaks at Uluwatu, Padang Padang and Bingin. Lenka can help you pick one for your group.", "Schools take beginners to sandy beaches with gentler waves; leave the reef breaks to experienced surfers. We’re happy to recommend a specific school.", null] },
   },
   {
     slug: "oman-kdy-jet",
@@ -253,6 +260,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Potřebuju vízum?", en: "Do I need a visa?" }, a: { cs: "Pravidla se mění, ověřte si aktuální podmínky pro vaše občanství před cestou.", en: "Rules change, so check the current requirements for your nationality before you travel." } },
     ],
     otazky: { cs: ["Jak se dostat z letiště?", "Je to vhodné pro děti?", "Kde si půjčit auto?"], en: ["How do we get from the airport?", "Is it good for kids?", "Where can we hire a car?"] },
+    odpovedi: { cs: ["Z letiště v Maskatu je to do Al Mouj kousek autem. Přesný popis příjezdu pošleme po rezervaci.", "Ano, pláž Azura je 100 metrů od domu a marína s promenádou 400 metrů, všechno dojdete pěšky. S dětmi jeďte od října do dubna, v létě bývá přes 40 °C.", "Auto se vyplatí na výlety, třeba do Wadi Shab (asi 2 hodiny). Půjčovny jsou na letišti v Maskatu."], en: ["Al Mouj is a short drive from Muscat airport. We send detailed arrival instructions after booking.", "Yes, Azura beach is 100 metres away and the marina and promenade 400 metres, all within walking distance. Go with kids between October and April; summer is over 40 °C.", "A car is worth it for day trips such as Wadi Shab (about 2 hours). There are rental desks at Muscat airport."] },
   },
   {
     slug: "korenec-vikend",
@@ -279,6 +287,7 @@ const VSECHNY_CLANKY: Clanek[] = [
       { q: { cs: "Hodí se vila pro děti?", en: "Is the villa good for kids?" }, a: { cs: "Ano, kolem je zahrada a louky, jeskyně děti baví.", en: "Yes, there’s a garden and meadows around it, and kids love the caves." } },
     ],
     otazky: { cs: ["Kolik stojí golf?", "Je u vily parkování?", "Kam na výlet s dětmi?"], en: ["How much is golf?", "Is there parking at the villa?", "Where to go with kids?"] },
+    odpovedi: { cs: ["Ceny hry na golfovém hřišti Kořenec najdete na jeho stránkách. Hřiště je hned u domu.", "Ano, parkování u vily je v ceně.", "Do Moravského krasu, asi 45 minut autem: Punkevní jeskyně s plavbou lodičkou a propast Macocha. Lístky v sezóně kupte předem."], en: ["Green fees are on the Kořenec golf course’s website. The course is right by the house.", "Yes, parking at the villa is included.", "The Moravian Karst, about 45 minutes by car: the Punkva Caves with a boat ride and the Macocha Abyss. Buy tickets ahead in high season."] },
   },
 ];
 

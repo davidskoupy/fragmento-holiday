@@ -28,7 +28,7 @@ const okoli = nearbyOf(p).map((n) => ({ ...n, d: km(p.geo, n.geo) })).sort((a, z
 const tipy = tipsOf(p);
 const clanky = clankyPro(p.slug).slice(0, 3);
 // AI průvodce: „Zeptejte se na Apartinu a Rtinu“ + hotové otázky z Inspirace a okolí domu (čte je pruvodce.ts)
-const pruvodce = { na: pruvodceNa(p), otazky: pruvodceOtazky(p, clankyPro(p.slug).map((c) => c.otazky)) };
+const pruvodce = { na: pruvodceNa(p), otazky: pruvodceOtazky(p, clankyPro(p.slug)) };
 // Časové pásmo nemovitosti (např. „UTC+8“), aby host v Česku nebo jinde věděl, že jde o místní čas.
 const posun = (tz: string) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(new Date(Date.UTC(2027, 0, 15))).find((x) => x.type === "timeZoneName")?.value.replace("GMT", "UTC") ?? "";
 // Jen když se místní čas liší od českého (Chorvatsko, Itálie nebo Španělsko ho mají stejný).

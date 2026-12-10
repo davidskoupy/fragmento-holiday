@@ -316,6 +316,14 @@ export async function askGuide(slug: string, message: string, _history: GuideMes
   if (!slug) return generalGuide(q, L, lang);
   const p = bySlug(slug); if (!p) fail("NOT_FOUND", "Nemovitost nenalezena.");
   const name = lang === "en" ? p!.name.en : p!.name.cs;
+  // Hotové otázky z článků Inspirace (nabízí je bublina a průvodce) mají připravenou odpověď
+  const norm = (x: string) => x.toLowerCase().replace(/[?!.\s]+$/g, "").trim();
+  for (const c of clankyPro(slug)) {
+    const i = c.otazky[lang].findIndex((x) => norm(x) === norm(q));
+    if (i < 0 || !c.odpovedi) continue;
+    const odp = c.odpovedi[lang][i] ?? L("Na tohle nemám ověřenou odpověď. Napište Lence, zjistí to a ozve se.", "I don’t have a verified answer to that. Message Lenka and she’ll find out for you.");
+    return { text: odp, suggestions: c.otazky[lang].filter((_, j) => j !== i) };
+  }
   // „Jak daleko je …?“: vzdálenost k místu z okolí, které dotaz jmenuje
   if (/daleko|how far|vzdálen|vzdalen/.test(q)) {
     const okoli = (nearbyBySlug[slug] ?? []).map((n) => ({ n, d: km(p!.geo, n.geo) })).sort((a, z) => a.d - z.d);
@@ -332,12 +340,16 @@ export async function askGuide(slug: string, message: string, _history: GuideMes
   const near = (nearbyBySlug[slug] ?? []).map((n) => `${lang === "en" ? n.name.en : n.name.cs} (${kmText(km(p!.geo, n.geo))})`);
   const tips = (tipsBySlug[slug] ?? []).map((t) => (lang === "en" ? t.h.en : t.h.cs));
   let text: string;
-  if (/dět|deti|kid|child|rodin|family/.test(q)) text = L(`${name} je pro rodiny dobrá volba: až ${p!.maxGuests} hostů, ${p!.rooms} ${p!.rooms < 5 ? "pokoje" : "pokojů"} a ${feats.slice(0, 3).join(", ")}. Dětskou postýlku připravíme na požádání. Na výlet s dětmi: ${tips[0] ?? near[0] ?? "zeptejte se na konkrétní místo"}.`, `${name} works well for families: up to ${p!.maxGuests} guests, ${p!.rooms} rooms and ${feats.slice(0, 3).join(", ")}. We can prepare a cot on request. A day out with kids: ${tips[0] ?? near[0] ?? "ask about a specific place"}.`);
-  else if (/letiště|letiste|airport|dostat|doprav|auto|car|get there/.test(q)) text = L(`Nejbližší body v okolí: ${near.join(", ")}. Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a popis příjezdu pošleme po rezervaci.`, `Nearby: ${near.join(", ")}. Distances are as the crow flies. We send the exact address and arrival instructions after booking.`);
+  const vybava = feats.length ? L(` a ${feats.slice(0, 3).join(", ")}`, ` and ${feats.slice(0, 3).join(", ")}`) : "";
+  const hoste = (n: number) => (n < 5 ? "hosty" : "hostů");
+  if (/dět|deti|kid|child|rodin|family/.test(q)) text = L(`${name} je pro rodiny dobrá volba: až ${p!.maxGuests} ${hoste(p!.maxGuests)}, ${p!.rooms} ${p!.rooms < 5 ? "pokoje" : "pokojů"}${vybava}. Dětskou postýlku připravíme na požádání.${tips[0] ?? near[0] ? ` Na výlet s dětmi: ${tips[0] ?? near[0]}.` : ""}`, `${name} works well for families: up to ${p!.maxGuests} guests, ${p!.rooms} rooms${vybava}. We can prepare a cot on request.${tips[0] ?? near[0] ? ` A day out with kids: ${tips[0] ?? near[0]}.` : ""}`);
+  else if (/letiště|letiste|airport|dostat|dostan|doprav|auto|car|get there/.test(q)) text = near.length ? L(`Nejbližší body v okolí: ${near.join(", ")}. Vzdálenosti jsou vzdušnou čarou. Přesnou adresu a popis příjezdu pošleme po rezervaci.`, `Nearby: ${near.join(", ")}. Distances are as the crow flies. We send the exact address and arrival instructions after booking.`) : L(`Přesnou adresu a popis příjezdu do místa ${p!.place.cs.split(",")[0]} pošleme po rezervaci. S letenkami a dopravou vám ráda poradí Lenka.`, `We send the exact address and arrival instructions for ${p!.place.en.split(",")[0]} after booking. Lenka is happy to help with flights and transport.`);
   else if (/park/.test(q)) text = feats.some((f) => f.includes("park")) ? L("Ano, parkování je u domu a je v ceně.", "Yes, parking is at the property and included.") : L("Parkování v místě je možné, podrobnosti pošleme v pokynech k příjezdu.", "Parking is available locally; details come with your arrival instructions.");
   else if (/pes|psa|dog|pet/.test(q)) text = L("Psy zatím nepřijímáme. Pokud je to pro vás důležité, napište nám a zeptáme se majitele.", "We don’t accept dogs yet. If it matters to you, write to us and we’ll ask the owner.");
   else if (/prác|prac|wifi|work/.test(q)) text = L(`Wi-Fi je ve všech našich nemovitostech. ${name} je klidné místo, na práci s výhledem ideální.`, `Wi-Fi is in all our properties. ${name} is quiet and good for working with a view.`);
-  else if (/výlet|vylet|okolí|okoli|tip|trip|do |see/.test(q)) text = L(`Z okolí doporučujeme: ${tips.join(", ")}. Blízko je také ${near.slice(0, 2).join(" a ")}.`, `Around here we recommend: ${tips.join(", ")}. Also close: ${near.slice(0, 2).join(" and ")}.`);
+  else if (/výlet|vylet|okolí|okoli|tip|trip|do |see/.test(q)) text = tips.length || near.length
+    ? L(`${tips.length ? `Z okolí doporučujeme: ${tips.join(", ")}.` : ""}${near.length ? ` Blízko je ${near.slice(0, 2).join(" a ")}.` : ""}`.trim(), `${tips.length ? `Around here we recommend: ${tips.join(", ")}.` : ""}${near.length ? ` Close by: ${near.slice(0, 2).join(" and ")}.` : ""}`.trim())
+    : L(`Tipy na výlety kolem místa ${p!.place.cs.split(",")[0]} pro vás připravujeme. Zatím se zeptejte Lenky, ráda poradí.`, `We’re still putting together trip tips around ${p!.place.en.split(",")[0]}. Until then, ask Lenka, she’s happy to help.`);
   else if (/cen|price|kolik|cost|levn/.test(q)) text = L("V kalendáři je cena za noc. Celková cena pobytu už zahrnuje i závěrečný úklid a prádlo, na místě se platí jen pobytová taxa obce. Napřímo neplatíme provizi platformám, proto je to levnější než na Bookingu nebo Airbnb.", "The calendar shows the nightly price. The total for your stay already includes final cleaning and linen; only the local tourist tax is paid on site. Booking direct has no platform commission, so it costs less than on Booking or Airbnb.");
   else text = L(`${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} Mohu poradit s výlety, cestou, vybavením nebo s tím, jestli se místo hodí pro děti.`, `${name}: ${(lang === "en" ? p!.perex.en : p!.perex.cs)} I can help with trips, getting there, amenities or whether it suits kids.`);
   return { text, suggestions: lang === "en" ? ["Is it good for kids?", "How do we get there?", "Tips for trips nearby", "Is there parking?"] : ["Hodí se pro děti?", "Jak se tam dostaneme?", "Tipy na výlety v okolí", "Je tam parkování?"] };
@@ -361,7 +373,7 @@ function odpovedZClanku(slug: string, q: string, lang: "cs" | "en"): string | nu
       if (skore > (nej?.skore ?? 0)) nej = { skore, text: k.text, clanek: c.nazev[lang] };
     }
   }
-  if (!nej) return null;
+  if (!nej || nej.skore < 2) return null;
   return lang === "en" ? `${nej.text} More in our article “${nej.clanek}”.` : `${nej.text} Víc v našem článku „${nej.clanek}“.`;
 }
 
