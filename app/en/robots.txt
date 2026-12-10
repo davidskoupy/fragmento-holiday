@@ -1,3 +1,0 @@
-# Náhled: neindexovat. V produkci nastavte PUBLIC_INDEXOVAT=ano.
-User-agent: *
-Disallow: /

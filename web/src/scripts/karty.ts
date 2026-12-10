@@ -61,10 +61,32 @@ export function obsazeneNaKonec(karty: HTMLElement[]) {
   });
 }
 
-/** Tečky pod fotkami karty podle posunu */
+/** Slideshow fotek na kartě: tečky podle posunu, šipky na desktopu (při najetí),
+ *  na dotyku nativní posun prstem se scroll-snap. Bez automatického přehrávání. */
 export function teckyKaret(root: ParentNode = document) {
   $$<HTMLElement>(".k2-pas", root as HTMLElement).forEach((pas) => {
-    const tecky = pas.parentElement?.querySelectorAll(".k2-tecky i"); if (!tecky?.length) return;
-    pas.addEventListener("scroll", () => { const i = Math.round(pas.scrollLeft / pas.clientWidth); tecky.forEach((t, j) => t.classList.toggle("on", i === j)); }, { passive: true });
+    if (pas.dataset.slideshow) return; pas.dataset.slideshow = "1";
+    const foto = pas.parentElement!;
+    const tecky = foto.querySelectorAll(".k2-tecky i");
+    const sipky = foto.querySelectorAll<HTMLButtonElement>("[data-k2-sipka]");
+    const fotky = pas.querySelectorAll("img");
+    const pocet = fotky.length; if (pocet < 2) return;
+    const aktualni = () => Math.round(pas.scrollLeft / Math.max(1, pas.clientWidth));
+    const obnov = () => {
+      const i = aktualni();
+      tecky.forEach((t, j) => t.classList.toggle("on", i === j));
+      sipky.forEach((b) => { b.hidden = b.dataset.k2Sipka === "-1" ? i <= 0 : i >= pocet - 1; });
+    };
+    let ramec = 0;
+    pas.addEventListener("scroll", () => { cancelAnimationFrame(ramec); ramec = requestAnimationFrame(obnov); }, { passive: true });
+    // Při najetí načte zbylé fotky dopředu, aby listování bylo plynulé.
+    foto.addEventListener("pointerenter", () => fotky.forEach((f) => { f.loading = "eager"; }), { once: true });
+    const plynule = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sipky.forEach((b) => b.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const cil = Math.min(pocet - 1, Math.max(0, aktualni() + Number(b.dataset.k2Sipka)));
+      pas.scrollTo({ left: cil * pas.clientWidth, behavior: plynule ? "smooth" : "auto" });
+    }));
+    obnov();
   });
 }
